@@ -1,0 +1,12 @@
+---
+title: "Collecting data from World Values Survey"
+format: html
+---
+
+```{r}
+load("WV6_Data_R_v20201117.rdata")
+
+world_values <- WV6_Data_R_v20201117.rdata
+
+write.csv(world_values, "../../data/raw-data/world-values-survey/world_values_survey.csv", row.names=TRUE)
+```
