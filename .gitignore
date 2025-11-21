@@ -1,4 +1,10 @@
 /.quarto/
 world-values-survey.csv
+<<<<<<< HEAD
 world-values-survey.csv.zip
 raw-data/wvs6/wvs6.csv
+=======
+*.zip
+*.rdata
+#/data/
+>>>>>>> 9a44b489ec118da689ae3ba309dd82917c1f3397

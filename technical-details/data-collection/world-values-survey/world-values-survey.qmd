@@ -2,11 +2,15 @@
 title: "Collecting data from World Values Survey"
 format: html
 ---
+Importing data from World Values Survey with RData file download
 
 ```{r}
+#Load the dataset
 load("WV6_Data_R_v20201117.rdata")
 
+#Assign it to a variable
 world_values <- WV6_Data_R_v20201117.rdata
 
+#Export to csv format
 write.csv(world_values, "../../data/raw-data/world-values-survey/world_values_survey.csv", row.names=TRUE)
 ```
