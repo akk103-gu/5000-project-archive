@@ -1,32 +1,65 @@
 # Supervised Learning Workflow Plan
 
 ## Overview
-This document outlines the workflow for implementing supervised learning models to explore how family leave policies predict attitudes toward women across countries.
+This document outlines the workflow for implementing supervised learning models to explore how family leave policies predict attitudes toward women across countries. The analysis uses **raw policy variables as features** and both **PC-based and individual attitude measures as targets**.
 
 ## Research Question
 
 **Can family leave policies predict attitudes toward women?**
 
-Specifically: Do countries with more generous family leave policies tend to have more progressive attitudes toward women's social position?
+Specifically: 
+- Do countries with more generous family leave policies tend to have more progressive attitudes (PC1)?
+- Which specific attitudes are most strongly predicted by policies?
+- Which policies are the strongest predictors?
+
+---
 
 ## Data Sources
 
 ### Input Data Files
-1. **Policy Data**: `data/processed-data/oecd-family-database/[policy-file].csv`
-   - ~15 policy variables including:
-     - Continuous: `mtlv_min_amt`, `mtlv_pdr`, `mtlv_pre_max_dur`, `mtlv_tencont_months`, `paid_paternity`
-     - Binary: `mtlv_ten_any`, `gvt_subsidized`, `dismissal_prohibited`, etc.
-   - Will be used as **FEATURES (predictors)**
+1. **Policy Data** (FEATURES): `data/processed-data/policy/policy_merged.csv`
+   - 15 policy variables:
+     - **Continuous (5)**: `mtlv_min_amt`, `mtlv_pdr`, `mtlv_pre_max_dur`, `mtlv_tencont_months`, `paid_paternity`
+     - **Binary (10)**: `mtlv_ten_any`, `gvt_subsidized`, `dismissal_prohibited`, `dadstoo`, `maternal_part`, `maternal_ag`, `maternal_dom`, `maternal_self`, `mat_bfeed_6mon`, `breastfeed_duration`
+   - All 15 raw variables will be used as predictors
    
-2. **Attitudes Data**: `data/processed-data/attitudes/world-values-survey/wvs_clean.csv`
+2. **Attitudes Data** (TARGETS): `data/processed-data/attitudes/world-values-survey/wvs_clean.csv`
    - 66 countries
-   - 11 attitude variables
+   - 11 attitude variables: `political_leader`, `university_edu`, `business_leader`, `housewife_fulfilling`, `jobs_scarce_2`, `income_problem`, `womens_movement`, `womens_group_R`, `wife_violence`, `political_opportunities`, `women_democracy`
    - Already cleaned and processed
-   - Will be used as **TARGETS (what we predict)**
 
-3. **Dimensionality Reduction Results** (already computed):
-   - Policy PCA: PC1 (20.0% variance), PC2 (14.8%), PC3 (14.0%), PC4 (12.9%)
-   - Attitudes PCA: PC1 (42.8% variance), PC2 (16.3%), PC3 (13.2%)
+3. **Pre-computed PCA Results** (from dimensionality reduction notebooks):
+   - **Attitude PCA** (from dim-red-attitudes.ipynb): PC1 (42.8%), PC2 (16.3%), PC3 (13.2%)
+   - PC scores will be extracted for use as targets
+
+---
+
+## Analysis Structure
+
+### Part A: PC-Based Targets (Primary Analysis)
+Uses attitude principal components as targets - more robust, captures main dimensions:
+
+- **Task A1**: Policies → Attitude PC1
+  - **A1a (Regression)**: Predict continuous PC1 score
+  - **A1b (Binary)**: Classify Progressive vs Conservative
+  - **A1c (Multiclass)**: Classify Conservative/Moderate/Progressive
+  - **Why PC1**: Represents general progressive/conservative dimension (42.8% variance) - most important
+  
+- **Task A2**: Policies → Attitude PC2 (Regression only) [EXPLORATORY]
+  - PC2 = second dimension (16.3% variance)
+  - From your loadings: political rights vs domesticity dimension
+  
+- **Task A3**: Policies → Attitude PC3 (Regression only) [EXPLORATORY]
+  - PC3 = third dimension (13.2% variance)
+  - Captures additional attitude facets
+
+### Part B: Individual Attitude Variables (Secondary Analysis)
+Uses raw attitude variables as targets - more specific, shows which exact beliefs policies predict:
+
+- **Task B**: Policies → Each of 11 Attitude Variables (11 Regression Models)
+  - One model per attitude variable
+  - Compare R² across attitudes to identify which are most predictable
+  - Provides concrete, interpretable findings for specific beliefs
 
 ---
 
@@ -35,839 +68,957 @@ Specifically: Do countries with more generous family leave policies tend to have
 ### Part 1: Data Preparation
 
 #### Step 1.1: Load and Merge Datasets
-
-#### Step 1.2: Load Pre-computed PCA Scores
 ```python
-# Option A: Re-run PCA from dimensionality reduction notebooks
-# - Copy PCA code from dim-red-policy.ipynb (for FEATURES)
-# - Copy PCA code from dim-red-attitudes.ipynb (for TARGETS)
-# - Extract PC scores for merged countries only
+# Load policy data
+policy_df = pd.read_csv("data/processed-data/policy/policy_merged.csv")
+# Keep: country + 15 policy variables
+# Drop: ISO2, ISO3, Unnamed: 0 (if present)
 
-# Option B: Save PCA scores during dimensionality reduction phase
-# - Go back to dim-red notebooks
-# - Add code to save PC scores as CSV
-# - Load those saved scores here
+# Load attitudes data
+wvs_df = pd.read_csv("data/processed-data/attitudes/world-values-survey/wvs_clean.csv")
+# Keep: country + 11 attitude variables
 
-# Result: 
-# - policy_pc1, policy_pc2, policy_pc3, policy_pc4 for each country (FEATURES)
-# - attitude_pc1, attitude_pc2, attitude_pc3 for each country (TARGETS)
+# Merge datasets
+merged = policy_df.merge(wvs_df, on='country', how='inner')
+# Inner join: only countries with BOTH datasets
+# Check sample size: merged.shape (expect ~40-50 countries)
+# Verify: merged.isna().sum() to check for missing values
 ```
 
-#### Step 1.3: Create Target Variables
-
+#### Step 1.2: Extract Attitude PC Scores for Merged Countries
 ```python
-# REGRESSION TARGET: Attitude PC1 Score (Continuous)
-# - Use attitude PC1 as-is from PCA
-# - Represents general progressive/conservative dimension (42.8% variance)
-# - Higher values = more progressive attitudes
+# Re-run PCA from dim-red-attitudes.ipynb on merged countries only
 
-# BINARY TARGET: Progressive/Conservative Classification
-# - Calculate median of attitude PC1
-# - Create binary: 1 if above median (progressive), 0 if below (conservative)
-# - Check class balance (should be ~50/50)
-# - Store as: attitude_binary
+# Prepare attitude variables
+attitude_vars = ['political_leader', 'university_edu', 'business_leader', 
+                 'housewife_fulfilling', 'jobs_scarce_2', 'income_problem',
+                 'womens_movement', 'womens_group_R', 'wife_violence',
+                 'political_opportunities', 'women_democracy']
+wvs_data = merged[attitude_vars]
 
-# MULTICLASS TARGET: Attitude Tiers
-# - Use pd.qcut to split attitude PC1 into tertiles
-# - Labels: 'Conservative' (0), 'Moderate' (1), 'Progressive' (2)
-# - Check class balance (should be ~33/33/33)
-# - Store as: attitude_multiclass
+# Standardize (same as in dim-red notebook)
+from sklearn.preprocessing import StandardScaler
+scaler = StandardScaler()
+wvs_standardized = scaler.fit_transform(wvs_data)
 
-# Display summary statistics for each target
+# Run PCA
+from sklearn.decomposition import PCA
+pca = PCA()
+wvs_pca = pca.fit_transform(wvs_standardized)
+
+# Verify explained variance matches original analysis
+print(pca.explained_variance_ratio_[:3])  # Should be ~[0.428, 0.163, 0.132]
+
+# Extract PC scores
+merged['attitude_pc1'] = wvs_pca[:, 0]  # 42.8% variance
+merged['attitude_pc2'] = wvs_pca[:, 1]  # 16.3% variance
+merged['attitude_pc3'] = wvs_pca[:, 2]  # 13.2% variance
+
+# Display summary
+print("Attitude PC1 range:", merged['attitude_pc1'].min(), "to", merged['attitude_pc1'].max())
 ```
 
-#### Step 1.4: Define Feature Sets
+#### Step 1.3: Create Derived Targets
 ```python
-# FEATURE SET 1: Raw Policy Variables (~15 variables)
-# - All policy variables from merged dataset
-# - Includes both continuous and binary policy indicators
-# - Example columns: mtlv_pre_max_dur, mtlv_pdr, paid_paternity, gvt_subsidized, etc.
-# - Will need to standardize before modeling
+# BINARY TARGET: Progressive (1) vs Conservative (0)
+median_pc1 = merged['attitude_pc1'].median()
+merged['attitude_binary'] = (merged['attitude_pc1'] > median_pc1).astype(int)
+print("Binary class distribution:\n", merged['attitude_binary'].value_counts())
+# Should be approximately 50/50
 
-# FEATURE SET 2: Policy PC Scores (4-7 components)
-# - PC1, PC2, PC3, PC4 from policy PCA (captures ~62% of variance)
-# - Already standardized (mean=0, std=1)
-# - Reduces dimensionality and handles multicollinearity
-# - May lose some predictive information
+# MULTICLASS TARGET: Conservative (0) / Moderate (1) / Progressive (2)
+merged['attitude_multiclass'] = pd.qcut(merged['attitude_pc1'], 
+                                         q=3, 
+                                         labels=[0, 1, 2])
+print("Multiclass distribution:\n", merged['attitude_multiclass'].value_counts())
+# Should be approximately 33/33/33
 
-# Recommendation: Try BOTH feature sets and compare performance
-# - Raw variables: More interpretable ("maternity leave duration predicts attitudes")
-# - PC scores: Better for small samples, handles correlation
+# Summary of all targets
+print("\nTarget variables created:")
+print("- Continuous: attitude_pc1, attitude_pc2, attitude_pc3")
+print("- Binary: attitude_binary")
+print("- Multiclass: attitude_multiclass")
+print("- Individual attitudes:", attitude_vars)
+```
 
-# Create both versions:
-# X_raw = merged[policy_columns]
-# X_pca = merged[['policy_pc1', 'policy_pc2', 'policy_pc3', 'policy_pc4']]
+#### Step 1.4: Define Feature Set
+```python
+# FEATURES: All 15 raw policy variables
+policy_features = [
+    # Continuous (5)
+    'mtlv_min_amt', 'mtlv_pdr', 'mtlv_pre_max_dur', 
+    'mtlv_tencont_months', 'paid_paternity',
+    # Binary (10)
+    'mtlv_ten_any', 'gvt_subsidized', 'dismissal_prohibited',
+    'dadstoo', 'maternal_part', 'maternal_ag', 'maternal_dom', 
+    'maternal_self', 'mat_bfeed_6mon', 'breastfeed_duration'
+]
+
+# Extract feature matrix
+X = merged[policy_features]
+print("Feature matrix shape:", X.shape)  # Should be (n_countries, 15)
+
+# NOTE: Standardization will be done INSIDE CV loop to prevent data leakage
+# Never fit scaler on test data!
 ```
 
 ---
 
-### Part 2: Train-Test Split Strategy
+### Part 2: Cross-Validation Strategy
 
 ```python
-# Challenge: Small sample size (~40-50 countries)
-# Cannot do traditional 80/20 split - too few test samples
+# PRIMARY STRATEGY: K-Fold Cross-Validation
+from sklearn.model_selection import KFold, StratifiedKFold
 
-# Strategy 1: K-Fold Cross-Validation
-# - Use 5-fold or 10-fold CV
-# - Each country appears in test set exactly once
-# - Report average performance across folds
-# - Recommendation: Use this for model evaluation
+# For regression tasks (continuous targets)
+cv_reg = KFold(n_splits=5, shuffle=True, random_state=42)
 
-# Strategy 2: Leave-One-Out Cross-Validation (LOOCV)
-# - Train on n-1 countries, test on 1
-# - Repeat for all countries
-# - Very thorough but computationally expensive
-# - Use if you have time
+# For classification tasks (binary/multiclass targets)
+cv_clf = StratifiedKFold(n_splits=5, shuffle=True, random_state=42)
 
-# Strategy 3: Stratified K-Fold (for classification)
-# - Ensures each fold has similar class distribution
-# - Important for binary/multiclass targets
+# Why not train_test_split?
+# - With ~40-50 countries, 80/20 split = only 8-10 test samples
+# - Unreliable performance estimates
+# - CV uses all data and provides stability assessment (mean ± std)
 
-# DO NOT use simple train_test_split - sample size too small
+# Why 5 folds?
+# - Each fold has ~8-10 countries in test set
+# - Good balance between computational cost and reliability
+# - Each country used for testing exactly once
 ```
 
 ---
 
 ### Part 3: Model Selection
 
-#### For Each Task Type:
-
-##### Regression Models (Continuous Targets)
+#### For Regression Tasks
 ```python
-# Model 1: Linear Regression (Baseline)
-# - Simple, interpretable
-# - Check R² and RMSE
-# - Examine coefficients to see which features matter most
+# Models to train for each continuous target:
 
-# Model 2: Ridge Regression
-# - Regularized linear model
-# - Helps with multicollinearity (important if using raw variables)
-# - Tune alpha parameter with cross-validation
+# 1. Linear Regression (BASELINE)
+from sklearn.linear_model import LinearRegression
+lr = LinearRegression()
 
-# Model 3: Lasso Regression
-# - Regularized with feature selection
-# - Can identify most important predictors
-# - Some coefficients will be exactly 0
+# 2. Ridge Regression (RECOMMENDED - handles multicollinearity)
+from sklearn.linear_model import Ridge, RidgeCV
+# Use RidgeCV for automatic alpha selection
+alphas = [0.01, 0.1, 1, 10, 100, 1000]
+ridge = RidgeCV(alphas=alphas, cv=5)
 
-# Model 4: Random Forest Regressor
-# - Non-linear relationships
-# - Feature importance scores
-# - Less interpretable but often better performance
+# 3. Lasso Regression (feature selection)
+from sklearn.linear_model import Lasso, LassoCV
+# Lasso sets some coefficients to exactly 0
+alphas_lasso = [0.001, 0.01, 0.1, 1, 10]
+lasso = LassoCV(alphas=alphas_lasso, cv=5, max_iter=10000)
 
-# Model 5: Gradient Boosting Regressor (Optional)
-# - Often best performance
-# - Risk of overfitting with small samples
+# 4. Random Forest Regressor (non-linear)
+from sklearn.ensemble import RandomForestRegressor
+rf_reg = RandomForestRegressor(n_estimators=100, max_depth=5, 
+                                min_samples_split=5, random_state=42)
 
-# Recommendation: Start with Linear + Ridge, add Random Forest
+# Evaluation metrics:
+from sklearn.metrics import r2_score, mean_squared_error, mean_absolute_error
+# Report: R², RMSE, MAE
 ```
 
-##### Binary Classification Models
+#### For Classification Tasks
 ```python
-# Model 1: Logistic Regression (Baseline)
-# - Interpretable coefficients (odds ratios)
-# - Check accuracy, precision, recall, F1-score
-# - Examine coefficients
+# Models for binary and multiclass:
 
-# Model 2: Ridge/Lasso Logistic Regression
-# - Regularized versions
-# - Better with correlated features
+# 1. Logistic Regression (BASELINE)
+from sklearn.linear_model import LogisticRegression
+logreg = LogisticRegression(max_iter=1000, random_state=42)
+
+# 2. Ridge Logistic Regression (RECOMMENDED)
+ridge_log = LogisticRegression(penalty='l2', C=1.0, max_iter=1000, random_state=42)
+# Tune C with GridSearchCV: [0.01, 0.1, 1, 10, 100]
+
+# 3. Lasso Logistic Regression (feature selection)
+lasso_log = LogisticRegression(penalty='l1', solver='liblinear', 
+                                C=1.0, random_state=42)
+
+# 4. Random Forest Classifier (non-linear)
+from sklearn.ensemble import RandomForestClassifier
+rf_clf = RandomForestClassifier(n_estimators=100, max_depth=5,
+                                 min_samples_split=5, random_state=42)
+
+# For multiclass: add multi_class='multinomial' to LogisticRegression
+multinomial = LogisticRegression(multi_class='multinomial', solver='lbfgs',
+                                  max_iter=1000, random_state=42)
+
+# Evaluation metrics:
+from sklearn.metrics import accuracy_score, precision_recall_fscore_support, roc_auc_score, confusion_matrix
+# Report: Accuracy, Precision, Recall, F1, ROC-AUC
+```
+
+---
+
+## PART A: PC-BASED TARGETS (PRIMARY ANALYSIS)
+
+### Task A1a: Policies → Attitude PC1 (REGRESSION)
+
+**Goal**: Predict continuous attitude PC1 score from policy variables
+
+```python
+# Setup
+X = merged[policy_features]
+y = merged['attitude_pc1']
+
+# Create pipeline with standardization
+from sklearn.pipeline import Pipeline
+from sklearn.preprocessing import StandardScaler
+
+# Model 1: Linear Regression
+lr_pipeline = Pipeline([
+    ('scaler', StandardScaler()),
+    ('lr', LinearRegression())
+])
+
+# Cross-validation
+from sklearn.model_selection import cross_val_score
+r2_scores = cross_val_score(lr_pipeline, X, y, cv=cv_reg, scoring='r2')
+rmse_scores = -cross_val_score(lr_pipeline, X, y, cv=cv_reg, 
+                                scoring='neg_root_mean_squared_error')
+
+print("Linear Regression Results:")
+print(f"  R² = {r2_scores.mean():.3f} ± {r2_scores.std():.3f}")
+print(f"  RMSE = {rmse_scores.mean():.3f} ± {rmse_scores.std():.3f}")
+
+# Model 2: Ridge Regression (RECOMMENDED)
+ridge_pipeline = Pipeline([
+    ('scaler', StandardScaler()),
+    ('ridge', RidgeCV(alphas=[0.01, 0.1, 1, 10, 100, 1000], cv=5))
+])
+
+r2_ridge = cross_val_score(ridge_pipeline, X, y, cv=cv_reg, scoring='r2')
+rmse_ridge = -cross_val_score(ridge_pipeline, X, y, cv=cv_reg,
+                               scoring='neg_root_mean_squared_error')
+
+print("Ridge Regression Results:")
+print(f"  R² = {r2_ridge.mean():.3f} ± {r2_ridge.std():.3f}")
+print(f"  RMSE = {rmse_ridge.mean():.3f} ± {rmse_ridge.std():.3f}")
+
+# Fit final model on all data to examine coefficients
+ridge_pipeline.fit(X, y)
+best_alpha = ridge_pipeline.named_steps['ridge'].alpha_
+print(f"  Best alpha: {best_alpha}")
+
+# Extract feature importance (coefficients)
+coefficients = ridge_pipeline.named_steps['ridge'].coef_
+feature_importance = pd.DataFrame({
+    'feature': policy_features,
+    'coefficient': coefficients
+}).sort_values('coefficient', key=abs, ascending=False)
+
+print("\nTop 5 Policy Predictors of Attitude PC1:")
+print(feature_importance.head())
+
+# Model 3: Lasso (for comparison and feature selection)
+lasso_pipeline = Pipeline([
+    ('scaler', StandardScaler()),
+    ('lasso', LassoCV(alphas=[0.001, 0.01, 0.1, 1, 10], cv=5, max_iter=10000))
+])
+
+r2_lasso = cross_val_score(lasso_pipeline, X, y, cv=cv_reg, scoring='r2')
+print(f"\nLasso Regression R² = {r2_lasso.mean():.3f} ± {r2_lasso.std():.3f}")
+
+# Fit to see which features have non-zero coefficients
+lasso_pipeline.fit(X, y)
+lasso_coefs = pd.DataFrame({
+    'feature': policy_features,
+    'coefficient': lasso_pipeline.named_steps['lasso'].coef_
+})
+print("\nFeatures selected by Lasso (non-zero coefficients):")
+print(lasso_coefs[lasso_coefs['coefficient'] != 0])
+
+# Model 4: Random Forest (check for non-linear effects)
+rf_pipeline = Pipeline([
+    ('scaler', StandardScaler()),
+    ('rf', RandomForestRegressor(n_estimators=100, max_depth=5, 
+                                  min_samples_split=5, random_state=42))
+])
+
+r2_rf = cross_val_score(rf_pipeline, X, y, cv=cv_reg, scoring='r2')
+print(f"\nRandom Forest R² = {r2_rf.mean():.3f} ± {r2_rf.std():.3f}")
+
+# Compare all models
+comparison = pd.DataFrame({
+    'Model': ['Linear', 'Ridge', 'Lasso', 'Random Forest'],
+    'Mean R²': [r2_scores.mean(), r2_ridge.mean(), r2_lasso.mean(), r2_rf.mean()],
+    'Std R²': [r2_scores.std(), r2_ridge.std(), r2_lasso.std(), r2_rf.std()]
+})
+print("\nModel Comparison:")
+print(comparison)
+
+# Visualization 1: Predicted vs Actual
+from sklearn.model_selection import cross_val_predict
+y_pred = cross_val_predict(ridge_pipeline, X, y, cv=cv_reg)
+
+plt.figure(figsize=(8, 6))
+plt.scatter(y, y_pred, alpha=0.6)
+plt.plot([y.min(), y.max()], [y.min(), y.max()], 'r--', lw=2)
+plt.xlabel('Actual Attitude PC1')
+plt.ylabel('Predicted Attitude PC1')
+plt.title(f'Policies → Attitude PC1 (R² = {r2_ridge.mean():.3f})')
+plt.grid(True, alpha=0.3)
+
+# Add country labels for outliers
+residuals = y - y_pred
+for idx in residuals.abs().nlargest(3).index:
+    plt.annotate(merged.loc[idx, 'country'], 
+                 (y.iloc[idx], y_pred[idx]),
+                 fontsize=8)
+plt.show()
+
+# Visualization 2: Feature Importance
+plt.figure(figsize=(10, 6))
+top_features = feature_importance.head(10)
+plt.barh(top_features['feature'], top_features['coefficient'])
+plt.xlabel('Coefficient (Impact on Attitude PC1)')
+plt.title('Top 10 Policy Predictors of Attitude PC1')
+plt.tight_layout()
+plt.show()
+```
+
+**Key Outputs**:
+- R² value: % of attitude variance explained by policies
+- RMSE: Average prediction error
+- Feature coefficients: Which policies predict progressive attitudes
+- Predicted vs actual plot: How well model fits
+- Outlier countries: Which don't fit the pattern
+
+---
+
+### Task A1b: Policies → Attitude PC1 (BINARY CLASSIFICATION)
+
+**Goal**: Classify countries as Progressive (1) or Conservative (0) based on policies
+
+```python
+# Setup
+X = merged[policy_features]
+y = merged['attitude_binary']
+
+# Check class balance
+print("Class distribution:", y.value_counts())
+
+# Model 1: Logistic Regression
+logreg_pipeline = Pipeline([
+    ('scaler', StandardScaler()),
+    ('logreg', LogisticRegression(max_iter=1000, random_state=42))
+])
+
+# Cross-validation with multiple metrics
+from sklearn.model_selection import cross_validate
+scoring = ['accuracy', 'precision', 'recall', 'f1', 'roc_auc']
+cv_results = cross_validate(logreg_pipeline, X, y, cv=cv_clf, scoring=scoring)
+
+print("Logistic Regression Results:")
+for metric in scoring:
+    scores = cv_results[f'test_{metric}']
+    print(f"  {metric}: {scores.mean():.3f} ± {scores.std():.3f}")
+
+# Model 2: Ridge Logistic Regression (tune C)
+from sklearn.model_selection import GridSearchCV
+ridge_log_pipeline = Pipeline([
+    ('scaler', StandardScaler()),
+    ('logreg', LogisticRegression(penalty='l2', max_iter=1000, random_state=42))
+])
+
+param_grid = {'logreg__C': [0.01, 0.1, 1, 10, 100]}
+grid_search = GridSearchCV(ridge_log_pipeline, param_grid, cv=5, scoring='roc_auc')
+grid_search.fit(X, y)
+
+print(f"\nBest C for Ridge Logistic: {grid_search.best_params_['logreg__C']}")
+print(f"Best ROC-AUC: {grid_search.best_score_:.3f}")
 
 # Model 3: Random Forest Classifier
-# - Non-linear decision boundaries
-# - Feature importance
-# - Good for small samples
+rf_clf_pipeline = Pipeline([
+    ('scaler', StandardScaler()),
+    ('rf', RandomForestClassifier(n_estimators=100, max_depth=5,
+                                   min_samples_split=5, random_state=42))
+])
 
-# Model 4: Support Vector Machine (SVM) (Optional)
-# - Can work well with small samples
-# - Tune C and kernel parameters
+rf_scores = cross_validate(rf_clf_pipeline, X, y, cv=cv_clf, scoring=scoring)
+print("\nRandom Forest Results:")
+for metric in scoring:
+    scores = rf_scores[f'test_{metric}']
+    print(f"  {metric}: {scores.mean():.3f} ± {scores.std():.3f}")
 
-# Recommendation: Logistic Regression + Random Forest
+# Confusion Matrix
+from sklearn.metrics import confusion_matrix
+y_pred = cross_val_predict(logreg_pipeline, X, y, cv=cv_clf)
+cm = confusion_matrix(y, y_pred)
+
+print("\nConfusion Matrix:")
+print("              Predicted")
+print("           Conservative  Progressive")
+print(f"Conservative    {cm[0,0]:3d}        {cm[0,1]:3d}")
+print(f"Progressive     {cm[1,0]:3d}        {cm[1,1]:3d}")
+
+# Feature importance (odds ratios)
+logreg_pipeline.fit(X, y)
+coefficients = logreg_pipeline.named_steps['logreg'].coef_[0]
+odds_ratios = np.exp(coefficients)
+
+feature_importance_clf = pd.DataFrame({
+    'feature': policy_features,
+    'coefficient': coefficients,
+    'odds_ratio': odds_ratios
+}).sort_values('coefficient', key=abs, ascending=False)
+
+print("\nTop 5 Policies (by odds ratio):")
+print(feature_importance_clf.head())
+
+# Visualization: ROC Curve
+from sklearn.metrics import roc_curve, auc
+y_proba = cross_val_predict(logreg_pipeline, X, y, cv=cv_clf, method='predict_proba')[:, 1]
+fpr, tpr, _ = roc_curve(y, y_proba)
+roc_auc = auc(fpr, tpr)
+
+plt.figure(figsize=(8, 6))
+plt.plot(fpr, tpr, label=f'ROC curve (AUC = {roc_auc:.3f})')
+plt.plot([0, 1], [0, 1], 'k--', label='Random classifier')
+plt.xlabel('False Positive Rate')
+plt.ylabel('True Positive Rate')
+plt.title('ROC Curve: Policies → Progressive/Conservative Classification')
+plt.legend()
+plt.grid(True, alpha=0.3)
+plt.show()
 ```
 
-##### Multiclass Classification Models
-```python
-# Same models as binary, but with multiclass setting
-# - Logistic Regression with multi_class='multinomial'
-# - Random Forest (naturally handles multiclass)
-# - SVM with multiclass strategy
+**Key Outputs**:
+- Accuracy: % of countries correctly classified
+- ROC-AUC: Discrimination ability (0.5=random, 1.0=perfect)
+- Confusion matrix: Types of errors made
+- Odds ratios: How policies affect probability of being progressive
 
-# Additional metrics:
-# - Confusion matrix to see which classes are confused
-# - Per-class precision/recall
+---
+
+### Task A1c: Policies → Attitude PC1 (MULTICLASS CLASSIFICATION)
+
+**Goal**: Classify countries as Conservative (0), Moderate (1), or Progressive (2)
+
+```python
+# Setup
+X = merged[policy_features]
+y = merged['attitude_multiclass']
+
+# Check class balance
+print("Class distribution:\n", y.value_counts())
+
+# Model: Multinomial Logistic Regression
+multinomial_pipeline = Pipeline([
+    ('scaler', StandardScaler()),
+    ('logreg', LogisticRegression(multi_class='multinomial', solver='lbfgs',
+                                   max_iter=1000, random_state=42))
+])
+
+# Cross-validation
+scoring = ['accuracy', 'f1_macro', 'f1_weighted']
+cv_results = cross_validate(multinomial_pipeline, X, y, cv=cv_clf, scoring=scoring)
+
+print("Multinomial Logistic Regression Results:")
+for metric in scoring:
+    scores = cv_results[f'test_{metric}']
+    print(f"  {metric}: {scores.mean():.3f} ± {scores.std():.3f}")
+
+# Random Forest for comparison
+rf_multi_pipeline = Pipeline([
+    ('scaler', StandardScaler()),
+    ('rf', RandomForestClassifier(n_estimators=100, max_depth=5,
+                                   min_samples_split=5, random_state=42))
+])
+
+rf_scores = cross_validate(rf_multi_pipeline, X, y, cv=cv_clf, scoring=scoring)
+print("\nRandom Forest Results:")
+for metric in scoring:
+    scores = rf_scores[f'test_{metric}']
+    print(f"  {metric}: {scores.mean():.3f} ± {scores.std():.3f}")
+
+# Confusion Matrix (3x3)
+y_pred = cross_val_predict(multinomial_pipeline, X, y, cv=cv_clf)
+cm = confusion_matrix(y, y_pred)
+
+print("\nConfusion Matrix:")
+print("                 Predicted")
+print("           Conservative  Moderate  Progressive")
+print(f"Conservative    {cm[0,0]:3d}        {cm[0,1]:3d}       {cm[0,2]:3d}")
+print(f"Moderate        {cm[1,0]:3d}        {cm[1,1]:3d}       {cm[1,2]:3d}")
+print(f"Progressive     {cm[2,0]:3d}        {cm[2,1]:3d}       {cm[2,2]:3d}")
+
+# Per-class metrics
+from sklearn.metrics import classification_report
+print("\nPer-Class Performance:")
+print(classification_report(y, y_pred, 
+                           target_names=['Conservative', 'Moderate', 'Progressive']))
+
+# Visualization: Confusion Matrix Heatmap
+import seaborn as sns
+plt.figure(figsize=(8, 6))
+sns.heatmap(cm, annot=True, fmt='d', cmap='Blues',
+            xticklabels=['Conservative', 'Moderate', 'Progressive'],
+            yticklabels=['Conservative', 'Moderate', 'Progressive'])
+plt.ylabel('Actual')
+plt.xlabel('Predicted')
+plt.title('Confusion Matrix: Multiclass Attitude Classification')
+plt.show()
+```
+
+**Key Insight**: Expect "Moderate" class to have lowest F1 score - it's between the extremes and hardest to predict. This suggests attitudes exist on a continuum rather than discrete categories.
+
+---
+
+### Task A2: Policies → Attitude PC2 (REGRESSION)
+
+**Goal**: Explore if policies predict the second attitude dimension (political rights vs domesticity)
+
+```python
+# Setup
+X = merged[policy_features]
+y = merged['attitude_pc2']
+
+# Use Ridge Regression (best performer from A1a)
+ridge_pipeline = Pipeline([
+    ('scaler', StandardScaler()),
+    ('ridge', RidgeCV(alphas=[0.01, 0.1, 1, 10, 100, 1000], cv=5))
+])
+
+# Cross-validation
+r2_scores = cross_val_score(ridge_pipeline, X, y, cv=cv_reg, scoring='r2')
+print(f"Policies → Attitude PC2: R² = {r2_scores.mean():.3f} ± {r2_scores.std():.3f}")
+
+# Fit and examine coefficients
+ridge_pipeline.fit(X, y)
+coefficients = pd.DataFrame({
+    'feature': policy_features,
+    'coefficient': ridge_pipeline.named_steps['ridge'].coef_
+}).sort_values('coefficient', key=abs, ascending=False)
+
+print("\nTop 5 Policies Predicting PC2:")
+print(coefficients.head())
+
+# Compare to PC1 results
+# Question: Are the same policies important, or different ones?
 ```
 
 ---
 
-### Part 4: Implementation Workflow
+### Task A3: Policies → Attitude PC3 (REGRESSION)
 
-#### Task 1: Policies → Attitudes (Regression)
-
-```python
-# GOAL: Predict attitude PC1 (continuous progressive/conservative score) from policy variables
-
-# 1. Prepare data
-# X = policy variables (raw or PC scores)
-# y = attitude_pc1 (continuous target)
-
-# 2. Standardize features if using raw policy variables
-# scaler = StandardScaler()
-# Note: Only fit scaler on training data within CV loop to prevent data leakage
-# If using policy PC scores, already standardized
-
-# 3. Set up cross-validation
-# cv = KFold(n_splits=5, shuffle=True, random_state=42)
-# Note: 5-fold means ~8-10 countries in each test fold
-
-# 4. Train baseline model: Linear Regression
-# model = LinearRegression()
-# scores = cross_val_score(model, X, y, cv=cv, scoring='r2')
-# Report: mean R², std R², mean RMSE
-# Interpretation: What % of attitude variance can policies explain?
-
-# 5. Train regularized models
-# Ridge Regression:
-#   - Tune alpha in [0.01, 0.1, 1, 10, 100, 1000]
-#   - Use GridSearchCV with inner CV
-#   - Helps with multicollinearity among policy variables
-# Lasso Regression:
-#   - Tune alpha in [0.001, 0.01, 0.1, 1, 10]
-#   - Performs feature selection (some coefficients → 0)
-#   - Identifies which policies matter most
-
-# 6. Train Random Forest Regressor
-# rf = RandomForestRegressor(random_state=42)
-# Tune parameters:
-#   - n_estimators: [50, 100, 200]
-#   - max_depth: [3, 5, 7, None]
-#   - min_samples_split: [2, 5, 10]
-# Watch for overfitting: train R² >> test R²
-# With ~40 samples, simpler trees may work better
-
-# 7. Compare all models
-# Create summary table:
-# | Model | Mean R² | Std R² | Mean RMSE | Best Params |
-# Choose best model based on:
-#   - Highest mean R²
-#   - Low std (stable across folds)
-#   - Not overfitting (check train vs test)
-
-# 8. Feature importance analysis (for best model)
-# If Linear/Ridge/Lasso:
-#   - Extract coefficients
-#   - Sort by absolute value
-#   - Plot top 10 features
-#   - Interpretation: Which policies most strongly predict attitudes?
-# If Random Forest:
-#   - Extract feature_importances_
-#   - Plot top 10
-#   - Interpretation: Which policies contribute most to predictions?
-
-# 9. Visualize predictions
-# Scatter plot: predicted attitude PC1 vs actual attitude PC1
-# - Add diagonal line (perfect predictions)
-# - Label countries as points
-# - Color by predicted tertile (Conservative/Moderate/Progressive)
-# Identify outliers:
-#   - Countries with much higher attitudes than policies predict
-#   - Countries with much lower attitudes than policies predict
-
-# 10. Residual analysis
-# Plot residuals (actual - predicted) vs predicted values
-# Check for patterns:
-#   - Random scatter = good
-#   - Systematic pattern = model missing something
-```
-
-#### Task 2: Policies → Attitudes (Binary Classification)
+**Goal**: Explore if policies predict the third attitude dimension
 
 ```python
-# GOAL: Classify countries as Progressive (1) or Conservative (0) based on policies
+# Setup
+X = merged[policy_features]
+y = merged['attitude_pc3']
 
-# 1. Prepare data
-# X = policy variables
-# y = attitude_binary (0 = conservative, 1 = progressive)
+# Ridge Regression
+ridge_pipeline = Pipeline([
+    ('scaler', StandardScaler()),
+    ('ridge', RidgeCV(alphas=[0.01, 0.1, 1, 10, 100, 1000], cv=5))
+])
 
-# 2. Check class balance
-# print(y.value_counts())
-# Should be roughly 50/50 from median split
+r2_scores = cross_val_score(ridge_pipeline, X, y, cv=cv_reg, scoring='r2')
+print(f"Policies → Attitude PC3: R² = {r2_scores.mean():.3f} ± {r2_scores.std():.3f}")
 
-# 3. Set up stratified cross-validation
-# cv = StratifiedKFold(n_splits=5, shuffle=True, random_state=42)
-# Ensures each fold has balanced classes
-
-# 4. Train baseline: Logistic Regression
-# model = LogisticRegression(max_iter=1000, random_state=42)
-# Evaluate multiple metrics:
-#   - Accuracy: Overall correct predictions
-#   - Precision: Of predicted progressive, how many actually are?
-#   - Recall: Of actual progressive, how many did we catch?
-#   - F1-score: Harmonic mean of precision and recall
-#   - ROC-AUC: Area under ROC curve (discrimination ability)
-# Use cross_val_score for each metric
-
-# 5. Train regularized logistic regression
-# Ridge (L2) penalty:
-#   - LogisticRegression(penalty='l2', C=X)
-#   - Tune C (inverse of regularization): [0.01, 0.1, 1, 10, 100]
-#   - Smaller C = more regularization
-# Lasso (L1) penalty:
-#   - LogisticRegression(penalty='l1', solver='liblinear', C=X)
-#   - Can perform feature selection
-#   - Use same C values
-
-# 6. Train Random Forest Classifier
-# rf = RandomForestClassifier(random_state=42)
-# Tune same parameters as regression version
-# Check class probabilities for decision boundary analysis
-
-# 7. Compare models
-# Table: | Model | Accuracy | Precision | Recall | F1 | ROC-AUC |
-# Select best model
-
-# 8. Confusion matrix (for best model)
-# Use cross_val_predict to get predictions for all samples
-# predictions = cross_val_predict(best_model, X, y, cv=cv)
-# confusion_matrix(y, predictions)
-# Visualize as heatmap:
-#   - True Negatives (Conservative → Conservative): Correct
-#   - True Positives (Progressive → Progressive): Correct
-#   - False Positives (Conservative → Progressive): Type I error
-#   - False Negatives (Progressive → Conservative): Type II error
-# Question: Which error is more common?
-
-# 9. Feature importance
-# For logistic regression:
-#   - Coefficients represent log-odds
-#   - Positive = increases probability of progressive
-#   - Negative = increases probability of conservative
-#   - Convert to odds ratios: exp(coefficient)
-# For Random Forest:
-#   - Feature importances (0-1 scale)
-
-# 10. Probability analysis
-# Get predicted probabilities for all countries
-# proba = best_model.predict_proba(X)[:, 1]  # Probability of progressive
-# Create dataframe: country, actual class, predicted class, probability
-# Identify:
-#   - High confidence correct (prob near 0 or 1, correct prediction)
-#   - Low confidence (prob near 0.5) - these countries are "borderline"
-#   - High confidence wrong (strong prediction but incorrect)
-
-# 11. ROC Curve visualization
-# Plot ROC curve for best model
-# Shows trade-off between true positive rate and false positive rate
-# AUC close to 1.0 = excellent, 0.5 = random guessing
-```
-
-#### Task 3: Policies → Attitudes (Multiclass Classification)
-
-```python
-# GOAL: Classify countries into Conservative/Moderate/Progressive based on policies
-
-# 1. Prepare data
-# X = policy variables
-# y = attitude_multiclass (0=Conservative, 1=Moderate, 2=Progressive)
-
-# 2. Check class balance
-# print(y.value_counts())
-# Should be roughly 33/33/33 from tertile split
-
-# 3. Set up stratified CV
-# cv = StratifiedKFold(n_splits=5, shuffle=True, random_state=42)
-
-# 4. Train Logistic Regression (multinomial)
-# model = LogisticRegression(multi_class='multinomial', max_iter=1000)
-# Metrics:
-#   - Overall accuracy
-#   - Macro-averaged F1 (average of F1 for each class)
-#   - Weighted F1 (weighted by class size)
-# Use cross_val_score with scoring='accuracy' and scoring='f1_macro'
-
-# 5. Train regularized versions
-# Ridge: penalty='l2', tune C
-# Lasso: penalty='l1', tune C (if solver supports it)
-
-# 6. Train Random Forest Classifier
-# Same as binary version
-# Naturally handles multiclass
-
-# 7. Compare models
-# Table: | Model | Accuracy | Macro F1 | Weighted F1 |
-
-# 8. Confusion matrix (3x3)
-# Rows = actual class, Columns = predicted class
-# Heatmap with all 9 cells
-# Questions:
-#   - Are Conservative and Progressive easily distinguished?
-#   - Is Moderate often confused with Conservative or Progressive?
-#   - Which class is hardest to predict?
-
-# 9. Per-class metrics
-# Classification report:
-# precision    recall  f1-score   support
-# Conservative    X        X        X         N
-# Moderate        X        X        X         N
-# Progressive     X        X        X         N
-# Identifies which classes are well-predicted vs poorly-predicted
-
-# 10. Feature importance
-# Same as binary task
-
-# 11. Probability analysis (for each class)
-# predict_proba gives [P(Conservative), P(Moderate), P(Progressive)]
-# For each country:
-#   - What's the predicted class?
-#   - What's the confidence (max probability)?
-#   - Is there a close second choice?
-# Identify countries where model is uncertain (probabilities similar)
+# Summary across all PCs
+print("\nSummary: How well do policies predict each attitude dimension?")
+print("PC1 (42.8% variance): R² = [insert from A1a]")
+print("PC2 (16.3% variance): R² = [insert from A2]")
+print("PC3 (13.2% variance): R² = [insert from A3]")
+print("\nInterpretation: Does PC1 (general dimension) have highest R²?")
 ```
 
 ---
 
-### Part 5: Model Evaluation and Comparison
+## PART B: INDIVIDUAL ATTITUDE VARIABLES (SECONDARY ANALYSIS)
 
-#### Across All Three Tasks:
+### Task B: Policies → Each Individual Attitude (11 REGRESSIONS)
+
+**Goal**: Identify which specific attitudes are most predictable from policies
+
 ```python
-# Create master comparison table showing best model for each task
+# Setup
+X = merged[policy_features]
 
-# Example table:
-# | Task Type | Best Model | Performance | Key Insight |
-# | Regression | Ridge (α=1.0) | R²=0.45 | Policies explain 45% of attitude variance |
-# | Binary | Random Forest | Accuracy=0.78 | Can classify progressive/conservative with 78% accuracy |
-# | Multiclass | Logistic Reg | Accuracy=0.62 | Moderate class often misclassified |
+# List of 11 attitude variables
+attitude_vars = ['political_leader', 'university_edu', 'business_leader', 
+                 'housewife_fulfilling', 'jobs_scarce_2', 'income_problem',
+                 'womens_movement', 'womens_group_R', 'wife_violence',
+                 'political_opportunities', 'women_democracy']
 
-# Questions to answer:
-# 1. How well can policies predict attitudes overall?
-#    - Look at R² for regression
-#    - Look at accuracy for classification
-#    - Compare to baseline (random guessing)
+# Store results
+results = []
 
-# 2. Which task type works best?
-#    - Regression: Captures nuance but may have low R²
-#    - Binary: Simpler, may have higher accuracy
-#    - Multiclass: Most granular, but "Moderate" may be hard to predict
+# Loop through each attitude variable
+for attitude in attitude_vars:
+    y = merged[attitude]
+    
+    # Ridge Regression
+    ridge_pipeline = Pipeline([
+        ('scaler', StandardScaler()),
+        ('ridge', RidgeCV(alphas=[0.01, 0.1, 1, 10, 100, 1000], cv=5))
+    ])
+    
+    # Cross-validation
+    r2_scores = cross_val_score(ridge_pipeline, X, y, cv=cv_reg, scoring='r2')
+    rmse_scores = -cross_val_score(ridge_pipeline, X, y, cv=cv_reg,
+                                    scoring='neg_root_mean_squared_error')
+    
+    # Fit to get top predictor
+    ridge_pipeline.fit(X, y)
+    coefficients = ridge_pipeline.named_steps['ridge'].coef_
+    top_feature_idx = np.argmax(np.abs(coefficients))
+    top_feature = policy_features[top_feature_idx]
+    top_coef = coefficients[top_feature_idx]
+    
+    # Store results
+    results.append({
+        'attitude': attitude,
+        'mean_r2': r2_scores.mean(),
+        'std_r2': r2_scores.std(),
+        'mean_rmse': rmse_scores.mean(),
+        'top_predictor': top_feature,
+        'top_coef': top_coef
+    })
 
-# 3. Which features matter most consistently?
-#    - Compare feature importance across all 3 tasks
-#    - Do the same policies show up as important?
-#    - Create summary: "Top 5 policies that predict attitudes"
+# Create results dataframe
+results_df = pd.DataFrame(results).sort_values('mean_r2', ascending=False)
 
-# 4. Are there systematic patterns in errors?
-#    - Which countries are consistently mispredicted?
-#    - Do outliers appear across multiple tasks?
-#    - What might explain these outliers?
+print("Policies → Individual Attitudes (sorted by R²):")
+print(results_df)
+
+# Visualization: R² for each attitude
+plt.figure(figsize=(12, 6))
+plt.barh(results_df['attitude'], results_df['mean_r2'])
+plt.xlabel('R² (Variance Explained)')
+plt.title('How Well Do Policies Predict Each Specific Attitude?')
+plt.axvline(results_df['mean_r2'].mean(), color='r', linestyle='--', 
+            label=f'Average R² = {results_df["mean_r2"].mean():.3f}')
+plt.legend()
+plt.tight_layout()
+plt.show()
+
+# Key questions to answer:
+# 1. Which attitudes are MOST predictable from policies? (top 3)
+# 2. Which attitudes are LEAST predictable? (bottom 3)
+# 3. How does average R² compare to PC1 R²?
+# 4. Do economic attitudes predict better than political attitudes?
+
+# Detailed analysis of top 3 most predictable attitudes
+print("\n=== DETAILED ANALYSIS: TOP 3 MOST PREDICTABLE ATTITUDES ===")
+for i, row in results_df.head(3).iterrows():
+    attitude = row['attitude']
+    print(f"\n{attitude} (R² = {row['mean_r2']:.3f}):")
+    
+    # Re-fit to get all coefficients
+    y = merged[attitude]
+    ridge_pipeline = Pipeline([
+        ('scaler', StandardScaler()),
+        ('ridge', RidgeCV(alphas=[0.01, 0.1, 1, 10, 100, 1000], cv=5))
+    ])
+    ridge_pipeline.fit(X, y)
+    
+    # Get top 5 predictors
+    coefficients = pd.DataFrame({
+        'policy': policy_features,
+        'coefficient': ridge_pipeline.named_steps['ridge'].coef_
+    }).sort_values('coefficient', key=abs, ascending=False)
+    
+    print("  Top 5 policy predictors:")
+    for j, (_, policy_row) in enumerate(coefficients.head(5).iterrows(), 1):
+        print(f"    {j}. {policy_row['policy']}: {policy_row['coefficient']:.4f}")
+```
+
+**Key Outputs**:
+- Ranking of attitudes by predictability (R²)
+- Top policy predictor for each attitude
+- Comparison: which attitudes are most vs least explained by policies
+- Insight: economic attitudes vs political attitudes vs domestic attitudes
+
+---
+
+## Part 5: Overall Comparison and Synthesis
+
+### Compare All Tasks
+
+```python
+# Create master summary table
+
+summary = pd.DataFrame({
+    'Task': [
+        'PC1 - Regression',
+        'PC1 - Binary Classification',
+        'PC1 - Multiclass Classification',
+        'PC2 - Regression',
+        'PC3 - Regression',
+        'Individual Attitudes (average)'
+    ],
+    'Performance Metric': [
+        f'R² = {r2_pc1:.3f}',  # from A1a
+        f'Accuracy = {acc_binary:.3f}',  # from A1b
+        f'Accuracy = {acc_multi:.3f}',  # from A1c
+        f'R² = {r2_pc2:.3f}',  # from A2
+        f'R² = {r2_pc3:.3f}',  # from A3
+        f'R² = {results_df["mean_r2"].mean():.3f}'  # from B
+    ],
+    'Key Finding': [
+        'insert key insight',
+        'insert key insight',
+        'insert key insight',
+        'insert key insight',
+        'insert key insight',
+        'insert key insight'
+    ]
+})
+
+print(summary)
+
+# Visualization: Performance across tasks
+# Create appropriate visualization comparing R² or accuracy across tasks
+```
+
+### Identify Top Policy Predictors Across All Tasks
+
+```python
+# Aggregate feature importance across all regression tasks
+# Count how many times each policy appears in top 5 across tasks
+# Create "consensus ranking" of most important policies
+
+# Example pseudo-code:
+# top_policies_counts = {}
+# for task in [A1a, A2, A3, B1-B11]:
+#     top_5 = get_top_5_features(task)
+#     for policy in top_5:
+#         top_policies_counts[policy] += 1
+
+# Create visualization of most consistently important policies
+```
+
+### Outlier Analysis
+
+```python
+# Identify countries that are consistently hard to predict
+
+# For PC1 regression (Task A1a):
+y = merged['attitude_pc1']
+y_pred = cross_val_predict(best_model_pipeline, X, y, cv=cv_reg)
+merged['pc1_residual'] = abs(y - y_pred)
+
+# Sort by residual to find outliers
+outliers = merged.nlargest(5, 'pc1_residual')[['country', 'attitude_pc1', 'pc1_residual']]
+print("Countries with largest prediction errors (PC1):")
+print(outliers)
+
+# For each outlier country, investigate:
+# - What are their actual attitudes (PC1 score)?
+# - What did model predict?
+# - What are their policy characteristics?
+# - Why might they not fit the pattern?
+#   - Recent social movements?
+#   - Top-down policy reform?
+#   - Cultural/historical factors?
 ```
 
 ---
 
-### Part 6: Visualization and Interpretation
+## Part 6: Visualization and Reporting
 
-#### Regression Task Visualizations:
-```python
-# 1. Predicted vs Actual scatter plot
-# - X-axis: Actual attitude PC1
-# - Y-axis: Predicted attitude PC1
-# - Add diagonal line (perfect predictions)
-# - Label countries as points (or hover labels)
-# - Color by region or actual tertile
-# - Add R² value in corner
-# Interpretation: How close are points to diagonal? Where are outliers?
+### Key Visualizations to Create
 
-# 2. Residual plot
-# - X-axis: Predicted attitude PC1
-# - Y-axis: Residuals (actual - predicted)
-# - Add horizontal line at y=0
-# - Look for patterns:
-#   - Random scatter = good model
-#   - Funnel shape = heteroscedasticity
-#   - Curve = non-linear relationship missed
-# Identify largest positive and negative residuals (biggest errors)
+1. **Predicted vs Actual (PC1 Regression)**
+   - Scatter plot with diagonal line
+   - Label outlier countries
+   - Show R² value
 
-# 3. Feature importance bar chart
-# - Top 10 most important policy features
-# - For linear models: coefficient magnitude
-# - For tree models: feature importance scores
-# - Add labels showing direction (positive/negative effect)
-# Interpretation: Which policies most strongly predict progressive attitudes?
+2. **Feature Importance Comparison**
+   - Side-by-side bar charts: top predictors for PC1, PC2, PC3
+   - Identify which policies are consistently important
 
-# 4. Coefficient plot (if using linear model)
-# - All features with confidence intervals
-# - Horizontal line at 0
-# - Features with CI crossing 0 = not significant
-# - Helps identify which policies reliably predict attitudes
-```
+3. **ROC Curve (Binary Classification)**
+   - Show discrimination ability
+   - Compare logistic vs random forest
 
-#### Binary Classification Visualizations:
-```python
-# 1. Confusion matrix heatmap
-# - 2x2 grid: Actual (rows) vs Predicted (columns)
-# - Annotate with counts and percentages
-# - Color scale showing frequency
-# - Labels: Conservative/Progressive
-# Questions:
-#   - How many correct vs incorrect?
-#   - Which error is more common (FP or FN)?
+4. **Confusion Matrix (Multiclass)**
+   - 3x3 heatmap
+   - Shows which classes are confused
 
-# 2. ROC Curve
-# - X-axis: False Positive Rate
-# - Y-axis: True Positive Rate
-# - Show AUC score in legend
-# - Add diagonal line (random classifier)
-# - If comparing models: overlay multiple curves
-# Interpretation: How well can model discriminate?
+5. **R² Comparison Across Attitudes**
+   - Bar chart of all 11 attitudes sorted by R²
+   - Highlights which specific beliefs are most predictable
 
-# 3. Probability distribution
-# - Histogram of predicted probabilities
-# - Separate distributions for actual Conservative vs Progressive
-# - Shows how confident predictions are
-# - Good model: two distinct peaks near 0 and 1
-# - Poor model: overlapping distributions
-
-# 4. Feature importance
-# - Same as regression
-# - For logistic regression: can show odds ratios
-#   - OR > 1: increases odds of progressive
-#   - OR < 1: decreases odds of progressive
-```
-
-#### Multiclass Classification Visualizations:
-```python
-# 1. Confusion matrix heatmap (3x3)
-# - Rows: Conservative, Moderate, Progressive (actual)
-# - Columns: Conservative, Moderate, Progressive (predicted)
-# - Normalize by row to show percentages
-# - Diagonal = correct predictions
-# Questions:
-#   - Is Moderate class confused with Conservative or Progressive?
-#   - Are Conservative and Progressive well-separated?
-
-# 2. Per-class performance bar chart
-# - X-axis: Conservative, Moderate, Progressive
-# - Y-axis: F1-score (or precision/recall)
-# - Shows which classes are well-predicted
-# - Typically: Moderate has lowest F1
-
-# 3. Feature importance
-# - Same bar chart as before
-# - Note: Features may affect classes differently
-```
-
-#### Overall Summary Visualizations:
-```python
-# 1. Model performance comparison
-# - Bar chart with 3 groups (Regression, Binary, Multiclass)
-# - Y-axis: Performance metric (R², Accuracy)
-# - Different colored bars for different models
-# - Error bars showing CV standard deviation
-# Shows: Which model type works best? Which algorithm?
-
-# 2. Top policy predictors summary
-# - Combined feature importance across all 3 tasks
-# - Rank policies by how often they appear in top 5
-# - Create "consensus" ranking of most important policies
-
-# 3. Country-level analysis table
-# - For each country:
-#   - Actual attitude category
-#   - Predicted attitude (from each task)
-#   - Prediction errors
-# - Sort by total error to identify hardest countries to predict
-# - Flag outliers for discussion
-```
+6. **Model Performance Summary**
+   - Table or chart comparing all tasks
+   - Shows which type of prediction works best
 
 ---
 
-### Part 7: Interpretation and Discussion
+## Part 7: Interpretation and Discussion
 
-#### Things to Discuss:
+### Questions to Answer
 
-##### Overall Predictive Power:
-```
-# How well can policies predict attitudes?
-# - Regression R²: What % of attitude variance do policies explain?
-#   - R² < 0.3: Weak relationship, other factors matter more
-#   - R² 0.3-0.5: Moderate relationship
-#   - R² > 0.5: Strong relationship (rare in social science)
-# - Classification accuracy: Better than random (50% for binary, 33% for multiclass)?
-# - Are predictions stable across CV folds? (Low std = yes)
+1. **Overall Predictive Power**
+   - What % of attitude variance do policies explain? (PC1 R²)
+   - Is this weak (<0.3), moderate (0.3-0.5), or strong (>0.5)?
+   - Interpretation: What does this tell us about policy-attitude relationship?
 
-# Interpretation example:
-# "Policies explain 35% of cross-country variation in attitudes (R²=0.35),
-# suggesting that while policy generosity is associated with progressive attitudes,
-# other factors like history, religion, and economic development also play important roles."
-```
+2. **Which Policies Matter Most?**
+   - Top 3-5 policies across all tasks
+   - Do maternity or paternity policies predict better?
+   - Do financial (payment rates) or temporal (duration) policies matter more?
+   - Are universal (no tenure requirement) or selective policies more predictive?
 
-##### Which Policies Matter Most?
-```
-# From feature importance analysis:
-# - Which 3-5 policies consistently appear as top predictors?
-# - Do maternity leave policies predict better than paternity leave?
-# - Do tenure-based vs universal policies matter?
-# - Are financial policies (payment rates) or time-based (duration) more important?
+3. **Which Attitudes Are Most Predictable?**
+   - From Task B: Which specific attitudes have highest R²?
+   - Are economic attitudes (jobs, income) more predictable than political (leadership)?
+   - What does this suggest about policy-attitude mechanisms?
 
-# Example insights:
-# "Paid paternity leave is the strongest predictor of progressive attitudes (coef=0.42),
-# suggesting that gender-equal family policies may be linked to broader gender equality norms."
+4. **Classification Performance**
+   - Can we reliably classify progressive vs conservative countries? (>70% accuracy?)
+   - Is "Moderate" a distinct category or just in-between? (confusion matrix)
+   - Practical implication: Can policies be used to identify attitudinal regimes?
 
-# "Interestingly, maternity leave duration does not significantly predict attitudes,
-# while payment rate does, suggesting quality matters more than quantity."
-```
+5. **PC Dimensions**
+   - Does PC1 have highest R²? (Should, since it's the main dimension)
+   - Do policies predict PC2 or PC3 differently?
+   - What does this tell us about which attitude facets relate to policy?
 
-##### Task-Specific Findings:
+6. **Outlier Countries**
+   - Which countries don't fit the pattern?
+   - High residuals: More progressive attitudes than policies predict
+     - Interpretation: Grassroots progressive movements without institutional support?
+   - Low residuals: More conservative attitudes than policies predict
+     - Interpretation: Top-down policy reform ahead of cultural change?
 
-###### Regression Task:
-```
-# - Continuous attitudes allow nuanced predictions
-# - May reveal non-linear relationships
-# - Outliers are informative: which countries don't fit the pattern?
-```
+7. **Limitations**
+   - Small sample size (~40-50 countries)
+   - Cross-sectional (can't establish causality)
+   - Omitted variables (GDP, democracy, religion, etc.)
+   - Measurement error in surveys
+   - Policy vs practice (de jure vs de facto)
 
-###### Binary Classification:
-```
-# - Can we reliably distinguish progressive from conservative countries based on policies?
-# - What's the accuracy? Is it actionable (>70%)?
-# - Confusion matrix: Do we make more false positives or false negatives?
-#   - FP: Predict progressive but actually conservative
-#   - FN: Predict conservative but actually progressive
-# - Countries near decision boundary (prob ~0.5) are genuinely "moderate"
-```
-
-###### Multiclass Classification:
-```
-# - Is "Moderate" a distinct category or just "in between"?
-# - Confusion matrix likely shows Moderate confused with both extremes
-# - Per-class F1 scores: Conservative and Progressive likely higher than Moderate
-# - This suggests attitudes exist on a continuum, not discrete categories
-```
-
-##### Outlier Countries:
-```
-# Countries with large prediction errors warrant discussion:
-
-# High Residual (More progressive attitudes than policies predict):
-# - May have recent progressive social movements
-# - May have barriers to policy implementation (political gridlock?)
-# - May have progressive attitudes without institutional support
-# Example: "Country X has progressive attitudes (PC1=0.8) but minimal policies (PC1=-0.3),
-# suggesting grassroots support for reform that hasn't yet translated into law."
-
-# Low Residual (More conservative attitudes than policies predict):
-# - May have top-down policy reforms ahead of cultural change
-# - May have legacy policies from different political era
-# - Economic incentives (e.g., labor shortage) drove policy, not attitudes
-# Example: "Country Y has generous policies but conservative attitudes,
-# possibly reflecting pronatalist economic policies rather than gender equality values."
-```
-
-##### Feature Set Comparison:
-```
-# Raw policy variables vs PC scores:
-# - Which feature set had better performance?
-# - If PC scores won: Suggests policy generosity is what matters, not specific policies
-# - If raw variables won: Suggests specific policy details matter beyond general generosity
-# - This tells you whether attitudes respond to overall policy environment or specific provisions
-```
-
-##### Limitations to Address:
-```
-# 1. Small sample size (~40-50 countries)
-#    - Limits statistical power
-#    - Can't use complex models
-#    - Results may not generalize to countries without data
-
-# 2. Cross-sectional data
-#    - Can't establish causality (do policies shape attitudes or vice versa?)
-#    - Can only show correlation
-#    - Would need longitudinal data to see if policy changes → attitude changes
-
-# 3. Measurement issues
-#    - Attitude data from surveys: response bias, translation issues
-#    - Policy data may not capture implementation (de jure vs de facto)
-#    - Timing: Policies and attitudes measured in different years?
-
-# 4. Omitted variables
-#    - Economic development (GDP per capita)
-#    - Political system (democracy vs autocracy)
-#    - Religion and cultural traditions
-#    - Colonial history
-#    - These confounders may explain both policies AND attitudes
-
-# 5. Selection bias
-#    - Countries with both datasets may not be representative
-#    - May oversample certain regions or development levels
-#    - Check: What's the geographic/economic distribution of your sample?
-
-# 6. Ecological fallacy
-#    - Country-level attitudes may not reflect individual-level dynamics
-#    - Relationship between policies and attitudes may differ within vs between countries
-```
-
-##### Implications and Contributions:
-```
-# What does this analysis contribute to understanding family policy and gender attitudes?
-
-# If policies predict attitudes well:
-# - Suggests policy environments may shape cultural norms
-# - Policymakers: Generous family policies may contribute to gender equality beyond just material benefits
-# - Specific policies that matter most: Focus reform efforts there
-
-# If policies predict attitudes poorly:
-# - Suggests attitudes and policies evolve somewhat independently
-# - Other factors (religion, history, economic development) may be more important
-# - Policy reform alone may not change attitudes
-
-# Specific contributions:
-# - Identifies which specific policies are linked to progressive attitudes
-# - Reveals countries that defy the general pattern (outliers)
-# - Provides baseline for future research with more data or longitudinal design
-```
+8. **Implications**
+   - If policies predict well: Suggests policy environment shapes attitudes
+   - If policies predict poorly: Suggests attitudes evolve independently
+   - Specific policies to focus on: Where should reform efforts go?
 
 ---
 
 ## Code Organization
 
-### Recommended File Structure:
-```
-technical-details/supervised-learning/
-├── workflow-plan.md (this document)
-├── main.ipynb (main analysis notebook)
-└── results/
-    ├── model-performance.csv
-    ├── feature-importance.csv
-    └── predictions.csv
-```
+### Recommended Notebook Structure
 
-### Notebook Structure for main.ipynb:
 ```
-Section 1: Introduction and Setup
+technical-details/supervised-learning/main.ipynb
+
+Section 1: Setup and Data Preparation
 - Import libraries
-- Load data
+- Load policy and attitudes data
 - Merge datasets
-- Overview of research question
+- Extract attitude PC scores
+- Create binary/multiclass targets
+- Define feature set
 
-Section 2: Data Preparation
-- Load/compute PCA scores
-- Create target variables (continuous, binary, multiclass)
-- Define feature sets (raw vs PC scores)
-- Train-test strategy (cross-validation setup)
-
-Section 3: Task 1 - Regression (Policies → Attitude PC1)
-- Baseline model
-- Regularized models  
-- Random Forest
-- Model comparison
+Section 2: Task A1a - PC1 Regression
+- Train models (Linear, Ridge, Lasso, RF)
+- Compare performance
 - Feature importance
 - Visualizations
 
-Section 4: Task 2 - Binary Classification (Policies → Progressive/Conservative)
-- Logistic regression
-- Regularized versions
-- Random Forest
-- Model comparison
+Section 3: Task A1b - PC1 Binary Classification
+- Train models
 - Confusion matrix
 - ROC curve
-- Feature importance
+- Feature importance (odds ratios)
 
-Section 5: Task 3 - Multiclass Classification (Policies → Attitude Tiers)
-- Multinomial logistic regression
-- Random Forest
-- Model comparison
-- Confusion matrix (3x3)
+Section 4: Task A1c - PC1 Multiclass Classification
+- Train models
+- 3x3 confusion matrix
 - Per-class metrics
+- Analysis of "Moderate" class
+
+Section 5: Task A2 - PC2 Regression (Exploratory)
+- Ridge regression
 - Feature importance
+- Compare to PC1
 
-Section 6: Overall Comparison and Interpretation
-- Compare all three tasks
-- Identify top policy predictors
-- Outlier analysis
-- Discussion of findings
+Section 6: Task A3 - PC3 Regression (Exploratory)
+- Ridge regression
+- Feature importance
+- Summary across all PCs
+
+Section 7: Task B - Individual Attitudes (11 Regressions)
+- Loop through all attitudes
+- Create summary table
+- R² comparison visualization
+- Detailed analysis of top 3
+
+Section 8: Overall Comparison
+- Master summary table
+- Top policy predictors across tasks
+- Performance visualization
+
+Section 9: Outlier Analysis
+- Identify hard-to-predict countries
+- Investigate characteristics
+- Hypothesize why outliers exist
+
+Section 10: Discussion and Conclusions
+- Answer key questions
 - Limitations
-
-Section 7: Conclusions
-- Summary of key findings
 - Implications
 - Future directions
 ```
 
 ---
 
-## Key Implementation Notes
-
-### Handling Small Sample Size:
-- Use cross-validation, NOT train-test split
-- Be cautious of overfitting (prefer simpler models)
-- Report both mean AND std of CV scores
-- Consider using fewer features (PC scores instead of raw variables)
-
-### Dealing with Multicollinearity:
-- Attitude variables likely correlated (that's why PC1 is 42%!)
-- Policy variables also likely correlated
-- Use Ridge/Lasso regularization OR use PC scores as features
-
-### Standardization:
-- Already done for PCA
-- If using raw variables, standardize again before modeling
-- Use StandardScaler, fit on training folds only (prevent data leakage)
-
-### Random States:
-- Set random_state=42 (or any number) for reproducibility
-- Use same random state for all models to ensure fair comparison
-
-### Model Complexity:
-- Start simple (linear models)
-- Add complexity only if it improves CV performance
-- Watch for overfitting (train score >> test score)
-
----
-
 ## Success Criteria
 
-By the end of this analysis, you should be able to answer:
+By the end, you should be able to answer:
 
-1. **Can policies predict attitudes?** 
-   - Quantify with R² (regression) and accuracy (classification)
-   - Compare to baseline (random guessing)
-
+1. **Can policies predict attitudes?**
+   - Yes/No + quantify with R² and accuracy
+   
 2. **How well?**
-   - Regression: What % of attitude variance do policies explain?
-   - Binary: Can we classify progressive vs conservative with >70% accuracy?
-   - Multiclass: Can we distinguish all three tiers, or just extremes?
+   - PC1: % of variance explained
+   - Binary: % accuracy
+   - Compare to baseline (random)
 
 3. **Which policies matter most?**
-   - Top 3-5 policy predictors from feature importance analysis
-   - Do maternity, paternity, or universal policies predict best?
-   - Financial vs time-based policies?
+   - Top 3-5 consistent predictors
+   - Type: maternity/paternity, financial/temporal, universal/selective
 
-4. **Are there outliers?** 
-   - Countries where policies don't predict attitudes well
-   - Why might they be exceptions? (Recent reforms? Cultural factors?)
+4. **Which attitudes are most predictable?**
+   - Ranking of 11 attitudes by R²
+   - Economic vs political vs domestic
 
-5. **What are the implications?**
-   - Do policies shape attitudes, or is the relationship weak?
-   - Where should policymakers focus reform efforts?
-   - What does this tell us about the policy-culture relationship?
+5. **What are the outliers?**
+   - Countries that don't fit
+   - Why they might be exceptions
 
-6. **What are the limitations?**
-   - Acknowledge sample size, cross-sectional design, omitted variables
-   - Suggest future research directions
+6. **What does it mean?**
+   - Policy-attitude relationship strength
+   - Implications for policy reform
+   - Suggestions for future research
 
 ---
 
 ## Next Steps
 
-1. Review this workflow plan
-2. Set up main.ipynb notebook with section headers
-3. Start with **Part 1: Data Preparation**
-   - Load and merge datasets
-   - Check sample size after merge
-   - Create all target variables
-4. Implement **Task 1 (Regression)** completely
-   - This will establish your code patterns
-   - Debug any issues with small sample
-5. Replicate for **Tasks 2 and 3** (Binary and Multiclass)
-   - Most code will be similar
-   - Just change target variable and metrics
-6. Create **comparison visualizations**
-7. Write **interpretation and discussion**
+1. ✅ Review this workflow plan
+2. ⬜ Create `main.ipynb` with section structure
+3. ⬜ Implement Part 1: Data Preparation
+   - Merge datasets
+   - Extract PC scores
+   - Create all targets
+4. ⬜ Implement Task A1a: PC1 Regression (full workflow)
+   - This establishes your code patterns
+5. ⬜ Replicate for A1b, A1c (similar code, different targets)
+6. ⬜ Implement A2, A3 (exploratory PC2, PC3)
+7. ⬜ Implement Task B (11 individual attitudes)
+   - Use loop to automate
+8. ⬜ Create comparison visualizations
+9. ⬜ Write interpretation and discussion
+10. ⬜ Review and refine
 
-Good luck! This analysis will provide valuable insights into how family policies relate to gender attitudes across countries.
+Good luck! This comprehensive analysis will provide deep insights into how family policies relate to gender attitudes across countries.
