@@ -1,0 +1,3082 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.7.32">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Clustering for the merged data set – DSAN-5000: Project</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.5.1/jquery.min.js" integrity="sha512-bLT0Qm9VnAYZDflyKcBaQ2gg0hSYNQrJ8RilYldYQ1FxQYoCLtUjuuRuZo+fjqhx/qtq/1itJ0C2ejDxltZVFg==" crossorigin="anonymous"></script><script src="../../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../../">
+<link href="../../../assets/gu-logo.png" rel="icon" type="image/png">
+<script src="../../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../../site_libs/quarto-html/quarto-syntax-highlighting-37eea08aefeeee20ff55810ff984fec1.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../../site_libs/bootstrap/bootstrap-c1fac2584b48ed01fb6e278e36375074.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.6/require.min.js" integrity="sha512-c3Nl8+7g4LMSTdrm621y7kf9v3SDPnhxLNhcjFJbKECVnmZHTdo+IRO05sNLTH/D3vA6u1X32ehoLC7WFVdheg==" crossorigin="anonymous"></script>
+
+<script type="application/javascript">define('jquery', [],function() {return window.jQuery;})</script>
+
+
+</head>
+
+<body class="nav-fixed quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../../../index.html">
+    <span class="navbar-title">DSAN-5000: Project</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../../index.html"> 
+<span class="menu-text">Home</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../../instructions/overview.html"> 
+<span class="menu-text">Instructions</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../../instructions/test.html"> 
+<span class="menu-text">Test</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../../report/report.html"> 
+<span class="menu-text">Report</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-technical-details" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Technical details</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-technical-details">    
+        <li>
+    <a class="dropdown-item" href="../../../technical-details/data-collection/main.html">
+ <span class="dropdown-text">Data-collection</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../technical-details/data-cleaning/main.html">
+ <span class="dropdown-text">Data-cleaning</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../technical-details/eda/main.html">
+ <span class="dropdown-text">Exploratory Data Analysis</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../technical-details/unsupervised-learning/main.html">
+ <span class="dropdown-text">Unsupervised Learning</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../technical-details/supervised-learning/main.html">
+ <span class="dropdown-text">Supervised Learning</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../technical-details/progress-log.html">
+ <span class="dropdown-text">Progress Log</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../technical-details/llm-usage-log.html">
+ <span class="dropdown-text">LLM usage Log</span></a>
+  </li>  
+    </ul>
+  </li>
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#data-pre-processing" id="toc-data-pre-processing" class="nav-link active" data-scroll-target="#data-pre-processing">Data Pre-processing</a></li>
+  <li><a href="#feature-selection" id="toc-feature-selection" class="nav-link" data-scroll-target="#feature-selection">Feature Selection</a></li>
+  <li><a href="#clustering-k-means" id="toc-clustering-k-means" class="nav-link" data-scroll-target="#clustering-k-means">Clustering: K-means</a></li>
+  <li><a href="#dbscan-clustering" id="toc-dbscan-clustering" class="nav-link" data-scroll-target="#dbscan-clustering">DBSCAN Clustering</a>
+  <ul class="collapse">
+  <li><a href="#agglomerative-clustering" id="toc-agglomerative-clustering" class="nav-link" data-scroll-target="#agglomerative-clustering">Agglomerative Clustering</a></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Clustering for the merged data set</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>Now we optimize the hyperparameters of clustering algorithims to see how/where the countries “group” together based on these variables. This will help us see if there are patterns consistent between countries.</p>
+<section id="data-pre-processing" class="level3">
+<h3 class="anchored" data-anchor-id="data-pre-processing">Data Pre-processing</h3>
+<div id="3bc6efee" class="cell" data-execution_count="2">
+<div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> seaborn <span class="im">as</span> sns</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="co">#for standardizing data</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.preprocessing <span class="im">import</span> StandardScaler</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="co">#algorithims to perform clustering</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.cluster <span class="im">import</span> KMeans</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.cluster <span class="im">import</span> DBSCAN</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.cluster <span class="im">import</span> AgglomerativeClustering</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a><span class="co">#from sklearn.cluster import SpectralClustering</span></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a><span class="co">#for measuring how well the clustering algorithm did</span></span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.metrics <span class="im">import</span> silhouette_score</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.metrics <span class="im">import</span> calinski_harabasz_score</span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a><span class="co">#importing dataset</span></span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>policy_attitudes_df <span class="op">=</span> pd.read_csv(<span class="st">"../../../data/processed-data/merged/policy_attitudes.csv"</span>)</span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>display(policy_attitudes_df.head())</span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(policy_attitudes_df.isna().<span class="bu">sum</span>())</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-quarto-postprocess="true" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">Unnamed: 0</th>
+<th data-quarto-table-cell-role="th">ISO3</th>
+<th data-quarto-table-cell-role="th">political_leader</th>
+<th data-quarto-table-cell-role="th">university_edu</th>
+<th data-quarto-table-cell-role="th">business_leader</th>
+<th data-quarto-table-cell-role="th">housewife_fulfilling</th>
+<th data-quarto-table-cell-role="th">jobs_scarce_2</th>
+<th data-quarto-table-cell-role="th">income_problem</th>
+<th data-quarto-table-cell-role="th">womens_movement</th>
+<th data-quarto-table-cell-role="th">womens_group_R</th>
+<th data-quarto-table-cell-role="th">...</th>
+<th data-quarto-table-cell-role="th">gvt_subsidized</th>
+<th data-quarto-table-cell-role="th">paid_paternity</th>
+<th data-quarto-table-cell-role="th">dismissal_prohibited</th>
+<th data-quarto-table-cell-role="th">dadstoo</th>
+<th data-quarto-table-cell-role="th">maternal_part</th>
+<th data-quarto-table-cell-role="th">maternal_dom</th>
+<th data-quarto-table-cell-role="th">maternal_ag</th>
+<th data-quarto-table-cell-role="th">maternal_self</th>
+<th data-quarto-table-cell-role="th">mat_bfeed_6mon</th>
+<th data-quarto-table-cell-role="th">breastfeed_duration</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">0</td>
+<td>0</td>
+<td>AND</td>
+<td>0.886454</td>
+<td>0.974104</td>
+<td>0.855578</td>
+<td>0.553785</td>
+<td>0.975100</td>
+<td>0.857570</td>
+<td>0.697211</td>
+<td>0.035857</td>
+<td>...</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>1.0</td>
+<td>1.0</td>
+<td>1.0</td>
+<td>1.0</td>
+<td>1.0</td>
+<td>1.0</td>
+<td>1.0</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">1</td>
+<td>1</td>
+<td>ARG</td>
+<td>0.804586</td>
+<td>0.864407</td>
+<td>0.823529</td>
+<td>0.498504</td>
+<td>0.880359</td>
+<td>0.824526</td>
+<td>0.409771</td>
+<td>0.063809</td>
+<td>...</td>
+<td>1.0</td>
+<td>2.0</td>
+<td>1.0</td>
+<td>1.0</td>
+<td>1.0</td>
+<td>1.0</td>
+<td>1.0</td>
+<td>0.0</td>
+<td>1.0</td>
+<td>1.0</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">2</td>
+<td>2</td>
+<td>ARM</td>
+<td>0.525756</td>
+<td>0.817661</td>
+<td>0.569092</td>
+<td>0.461161</td>
+<td>0.457073</td>
+<td>0.549469</td>
+<td>0.358136</td>
+<td>0.032706</td>
+<td>...</td>
+<td>1.0</td>
+<td>7.0</td>
+<td>1.0</td>
+<td>1.0</td>
+<td>1.0</td>
+<td>1.0</td>
+<td>1.0</td>
+<td>1.0</td>
+<td>1.0</td>
+<td>1.0</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">3</td>
+<td>3</td>
+<td>AUL</td>
+<td>0.891340</td>
+<td>0.974076</td>
+<td>0.909542</td>
+<td>0.346939</td>
+<td>0.932708</td>
+<td>0.936569</td>
+<td>0.687259</td>
+<td>0.140099</td>
+<td>...</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">4</td>
+<td>4</td>
+<td>BNG</td>
+<td>0.384167</td>
+<td>0.571667</td>
+<td>0.335000</td>
+<td>0.425000</td>
+<td>0.240000</td>
+<td>0.412500</td>
+<td>0.649167</td>
+<td>0.092500</td>
+<td>...</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+</tr>
+</tbody>
+</table>
+
+<p>5 rows × 30 columns</p>
+</div>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Unnamed: 0                  0
+ISO3                        0
+political_leader            0
+university_edu              0
+business_leader             0
+housewife_fulfilling        0
+jobs_scarce_2               0
+income_problem              0
+womens_movement             0
+womens_group_R              0
+wife_violence               0
+political_opportunities     0
+women_democracy             0
+country                     0
+ISO2                        0
+mtlv_min_amt               34
+mtlv_pdr                   33
+mtlv_pre_max_dur           39
+mtlv_ten_any               33
+mtlv_tencont_months        33
+gvt_subsidized             38
+paid_paternity             38
+dismissal_prohibited       38
+dadstoo                    34
+maternal_part              34
+maternal_dom               34
+maternal_ag                34
+maternal_self              35
+mat_bfeed_6mon             34
+breastfeed_duration        34
+dtype: int64</code></pre>
+</div>
+</div>
+<p>Remove the extra column.</p>
+<div id="7567694d" class="cell" data-execution_count="3">
+<div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co">#remove extra column</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>policy_attitudes_df <span class="op">=</span> policy_attitudes_df.drop(columns<span class="op">=</span><span class="st">"Unnamed: 0"</span>)</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>display(policy_attitudes_df.head())</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-quarto-postprocess="true" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">ISO3</th>
+<th data-quarto-table-cell-role="th">political_leader</th>
+<th data-quarto-table-cell-role="th">university_edu</th>
+<th data-quarto-table-cell-role="th">business_leader</th>
+<th data-quarto-table-cell-role="th">housewife_fulfilling</th>
+<th data-quarto-table-cell-role="th">jobs_scarce_2</th>
+<th data-quarto-table-cell-role="th">income_problem</th>
+<th data-quarto-table-cell-role="th">womens_movement</th>
+<th data-quarto-table-cell-role="th">womens_group_R</th>
+<th data-quarto-table-cell-role="th">wife_violence</th>
+<th data-quarto-table-cell-role="th">...</th>
+<th data-quarto-table-cell-role="th">gvt_subsidized</th>
+<th data-quarto-table-cell-role="th">paid_paternity</th>
+<th data-quarto-table-cell-role="th">dismissal_prohibited</th>
+<th data-quarto-table-cell-role="th">dadstoo</th>
+<th data-quarto-table-cell-role="th">maternal_part</th>
+<th data-quarto-table-cell-role="th">maternal_dom</th>
+<th data-quarto-table-cell-role="th">maternal_ag</th>
+<th data-quarto-table-cell-role="th">maternal_self</th>
+<th data-quarto-table-cell-role="th">mat_bfeed_6mon</th>
+<th data-quarto-table-cell-role="th">breastfeed_duration</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">0</td>
+<td>AND</td>
+<td>0.886454</td>
+<td>0.974104</td>
+<td>0.855578</td>
+<td>0.553785</td>
+<td>0.975100</td>
+<td>0.857570</td>
+<td>0.697211</td>
+<td>0.035857</td>
+<td>0.985060</td>
+<td>...</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>1.0</td>
+<td>1.0</td>
+<td>1.0</td>
+<td>1.0</td>
+<td>1.0</td>
+<td>1.0</td>
+<td>1.0</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">1</td>
+<td>ARG</td>
+<td>0.804586</td>
+<td>0.864407</td>
+<td>0.823529</td>
+<td>0.498504</td>
+<td>0.880359</td>
+<td>0.824526</td>
+<td>0.409771</td>
+<td>0.063809</td>
+<td>0.955135</td>
+<td>...</td>
+<td>1.0</td>
+<td>2.0</td>
+<td>1.0</td>
+<td>1.0</td>
+<td>1.0</td>
+<td>1.0</td>
+<td>1.0</td>
+<td>0.0</td>
+<td>1.0</td>
+<td>1.0</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">2</td>
+<td>ARM</td>
+<td>0.525756</td>
+<td>0.817661</td>
+<td>0.569092</td>
+<td>0.461161</td>
+<td>0.457073</td>
+<td>0.549469</td>
+<td>0.358136</td>
+<td>0.032706</td>
+<td>0.989370</td>
+<td>...</td>
+<td>1.0</td>
+<td>7.0</td>
+<td>1.0</td>
+<td>1.0</td>
+<td>1.0</td>
+<td>1.0</td>
+<td>1.0</td>
+<td>1.0</td>
+<td>1.0</td>
+<td>1.0</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">3</td>
+<td>AUL</td>
+<td>0.891340</td>
+<td>0.974076</td>
+<td>0.909542</td>
+<td>0.346939</td>
+<td>0.932708</td>
+<td>0.936569</td>
+<td>0.687259</td>
+<td>0.140099</td>
+<td>0.977386</td>
+<td>...</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">4</td>
+<td>BNG</td>
+<td>0.384167</td>
+<td>0.571667</td>
+<td>0.335000</td>
+<td>0.425000</td>
+<td>0.240000</td>
+<td>0.412500</td>
+<td>0.649167</td>
+<td>0.092500</td>
+<td>0.985833</td>
+<td>...</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+</tr>
+</tbody>
+</table>
+
+<p>5 rows × 29 columns</p>
+</div>
+</div>
+</div>
+<p>Impute missing values, round binary imputations to 0 or 1 before standardization.</p>
+<div id="8ea3eb99" class="cell" data-execution_count="4">
+<div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co">#Count the number of missing values</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(policy_attitudes_df.isnull().<span class="bu">sum</span>().<span class="bu">sum</span>()) <span class="co">#total missing values, 589</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"</span><span class="ch">\n</span><span class="st">"</span>, policy_attitudes_df.isnull().<span class="bu">sum</span>()) <span class="co">#missing values per column</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="co">#print("\n", policy_attitudes_df.isnull().sum(axis=1)) #missing values per row</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>525
+
+ ISO3                        0
+political_leader            0
+university_edu              0
+business_leader             0
+housewife_fulfilling        0
+jobs_scarce_2               0
+income_problem              0
+womens_movement             0
+womens_group_R              0
+wife_violence               0
+political_opportunities     0
+women_democracy             0
+country                     0
+ISO2                        0
+mtlv_min_amt               34
+mtlv_pdr                   33
+mtlv_pre_max_dur           39
+mtlv_ten_any               33
+mtlv_tencont_months        33
+gvt_subsidized             38
+paid_paternity             38
+dismissal_prohibited       38
+dadstoo                    34
+maternal_part              34
+maternal_dom               34
+maternal_ag                34
+maternal_self              35
+mat_bfeed_6mon             34
+breastfeed_duration        34
+dtype: int64</code></pre>
+</div>
+</div>
+<div id="f04c161b" class="cell" data-execution_count="5">
+<div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="co">#Impute missing data to keep as many rows as possible</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="co">#Only apply imputations to numerical columns, otherwise error thrown</span></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>numerical_cols <span class="op">=</span> policy_attitudes_df.select_dtypes(include<span class="op">=</span>[np.number]).columns</span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(numerical_cols)</span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a><span class="co">#Impute with 5 nearest neighbors</span></span>
+<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.impute <span class="im">import</span> KNNImputer</span>
+<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a>imputer <span class="op">=</span> KNNImputer(n_neighbors<span class="op">=</span><span class="dv">5</span>)</span>
+<span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a>imputer.set_output(transform<span class="op">=</span><span class="st">"pandas"</span>)</span>
+<span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1"></a>policy_attitudes_df[numerical_cols] <span class="op">=</span> imputer.fit_transform(policy_attitudes_df[numerical_cols]) </span>
+<span id="cb6-14"><a href="#cb6-14" aria-hidden="true" tabindex="-1"></a><span class="co">#fills in nan vlaues with most closely estimated value based on 5 most similar countries given other available data</span></span>
+<span id="cb6-15"><a href="#cb6-15" aria-hidden="true" tabindex="-1"></a><span class="co">#applied to only the numerical columns</span></span>
+<span id="cb6-16"><a href="#cb6-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-17"><a href="#cb6-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-18"><a href="#cb6-18" aria-hidden="true" tabindex="-1"></a>display(policy_attitudes_df.head())</span>
+<span id="cb6-19"><a href="#cb6-19" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">len</span>(policy_attitudes_df))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Index(['political_leader', 'university_edu', 'business_leader',
+       'housewife_fulfilling', 'jobs_scarce_2', 'income_problem',
+       'womens_movement', 'womens_group_R', 'wife_violence',
+       'political_opportunities', 'women_democracy', 'mtlv_min_amt',
+       'mtlv_pdr', 'mtlv_pre_max_dur', 'mtlv_ten_any', 'mtlv_tencont_months',
+       'gvt_subsidized', 'paid_paternity', 'dismissal_prohibited', 'dadstoo',
+       'maternal_part', 'maternal_dom', 'maternal_ag', 'maternal_self',
+       'mat_bfeed_6mon', 'breastfeed_duration'],
+      dtype='object')</code></pre>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-quarto-postprocess="true" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">ISO3</th>
+<th data-quarto-table-cell-role="th">political_leader</th>
+<th data-quarto-table-cell-role="th">university_edu</th>
+<th data-quarto-table-cell-role="th">business_leader</th>
+<th data-quarto-table-cell-role="th">housewife_fulfilling</th>
+<th data-quarto-table-cell-role="th">jobs_scarce_2</th>
+<th data-quarto-table-cell-role="th">income_problem</th>
+<th data-quarto-table-cell-role="th">womens_movement</th>
+<th data-quarto-table-cell-role="th">womens_group_R</th>
+<th data-quarto-table-cell-role="th">wife_violence</th>
+<th data-quarto-table-cell-role="th">...</th>
+<th data-quarto-table-cell-role="th">gvt_subsidized</th>
+<th data-quarto-table-cell-role="th">paid_paternity</th>
+<th data-quarto-table-cell-role="th">dismissal_prohibited</th>
+<th data-quarto-table-cell-role="th">dadstoo</th>
+<th data-quarto-table-cell-role="th">maternal_part</th>
+<th data-quarto-table-cell-role="th">maternal_dom</th>
+<th data-quarto-table-cell-role="th">maternal_ag</th>
+<th data-quarto-table-cell-role="th">maternal_self</th>
+<th data-quarto-table-cell-role="th">mat_bfeed_6mon</th>
+<th data-quarto-table-cell-role="th">breastfeed_duration</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">0</td>
+<td>AND</td>
+<td>0.886454</td>
+<td>0.974104</td>
+<td>0.855578</td>
+<td>0.553785</td>
+<td>0.975100</td>
+<td>0.857570</td>
+<td>0.697211</td>
+<td>0.035857</td>
+<td>0.985060</td>
+<td>...</td>
+<td>0.4</td>
+<td>2.8</td>
+<td>0.4</td>
+<td>1.0</td>
+<td>1.0</td>
+<td>1.0</td>
+<td>1.0</td>
+<td>1.0</td>
+<td>1.0</td>
+<td>1.0</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">1</td>
+<td>ARG</td>
+<td>0.804586</td>
+<td>0.864407</td>
+<td>0.823529</td>
+<td>0.498504</td>
+<td>0.880359</td>
+<td>0.824526</td>
+<td>0.409771</td>
+<td>0.063809</td>
+<td>0.955135</td>
+<td>...</td>
+<td>1.0</td>
+<td>2.0</td>
+<td>1.0</td>
+<td>1.0</td>
+<td>1.0</td>
+<td>1.0</td>
+<td>1.0</td>
+<td>0.0</td>
+<td>1.0</td>
+<td>1.0</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">2</td>
+<td>ARM</td>
+<td>0.525756</td>
+<td>0.817661</td>
+<td>0.569092</td>
+<td>0.461161</td>
+<td>0.457073</td>
+<td>0.549469</td>
+<td>0.358136</td>
+<td>0.032706</td>
+<td>0.989370</td>
+<td>...</td>
+<td>1.0</td>
+<td>7.0</td>
+<td>1.0</td>
+<td>1.0</td>
+<td>1.0</td>
+<td>1.0</td>
+<td>1.0</td>
+<td>1.0</td>
+<td>1.0</td>
+<td>1.0</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">3</td>
+<td>AUL</td>
+<td>0.891340</td>
+<td>0.974076</td>
+<td>0.909542</td>
+<td>0.346939</td>
+<td>0.932708</td>
+<td>0.936569</td>
+<td>0.687259</td>
+<td>0.140099</td>
+<td>0.977386</td>
+<td>...</td>
+<td>1.0</td>
+<td>9.4</td>
+<td>1.0</td>
+<td>0.8</td>
+<td>0.8</td>
+<td>0.8</td>
+<td>0.8</td>
+<td>0.4</td>
+<td>0.8</td>
+<td>0.8</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">4</td>
+<td>BNG</td>
+<td>0.384167</td>
+<td>0.571667</td>
+<td>0.335000</td>
+<td>0.425000</td>
+<td>0.240000</td>
+<td>0.412500</td>
+<td>0.649167</td>
+<td>0.092500</td>
+<td>0.985833</td>
+<td>...</td>
+<td>0.4</td>
+<td>0.6</td>
+<td>0.2</td>
+<td>0.2</td>
+<td>1.0</td>
+<td>0.8</td>
+<td>1.0</td>
+<td>0.4</td>
+<td>0.8</td>
+<td>0.8</td>
+</tr>
+</tbody>
+</table>
+
+<p>5 rows × 29 columns</p>
+</div>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>66</code></pre>
+</div>
+</div>
+<div id="1c395673" class="cell" data-execution_count="6">
+<div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="co">#Round imputed binary values into 0 or 1 based on imputed value</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>binary_cols <span class="op">=</span> [<span class="st">'mtlv_ten_any'</span>, <span class="st">'gvt_subsidized'</span>, <span class="st">'dismissal_prohibited'</span>, <span class="st">'dadstoo'</span>, <span class="st">'maternal_part'</span>, <span class="st">'maternal_ag'</span>, <span class="st">'maternal_dom'</span>, <span class="st">'maternal_self'</span>, <span class="st">'mat_bfeed_6mon'</span>, <span class="st">'breastfeed_duration'</span>] </span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>policy_attitudes_df[binary_cols] <span class="op">=</span> policy_attitudes_df[binary_cols].<span class="bu">round</span>().astype(<span class="bu">int</span>)</span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>display(policy_attitudes_df.head())</span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">len</span>(policy_attitudes_df))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-quarto-postprocess="true" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">ISO3</th>
+<th data-quarto-table-cell-role="th">political_leader</th>
+<th data-quarto-table-cell-role="th">university_edu</th>
+<th data-quarto-table-cell-role="th">business_leader</th>
+<th data-quarto-table-cell-role="th">housewife_fulfilling</th>
+<th data-quarto-table-cell-role="th">jobs_scarce_2</th>
+<th data-quarto-table-cell-role="th">income_problem</th>
+<th data-quarto-table-cell-role="th">womens_movement</th>
+<th data-quarto-table-cell-role="th">womens_group_R</th>
+<th data-quarto-table-cell-role="th">wife_violence</th>
+<th data-quarto-table-cell-role="th">...</th>
+<th data-quarto-table-cell-role="th">gvt_subsidized</th>
+<th data-quarto-table-cell-role="th">paid_paternity</th>
+<th data-quarto-table-cell-role="th">dismissal_prohibited</th>
+<th data-quarto-table-cell-role="th">dadstoo</th>
+<th data-quarto-table-cell-role="th">maternal_part</th>
+<th data-quarto-table-cell-role="th">maternal_dom</th>
+<th data-quarto-table-cell-role="th">maternal_ag</th>
+<th data-quarto-table-cell-role="th">maternal_self</th>
+<th data-quarto-table-cell-role="th">mat_bfeed_6mon</th>
+<th data-quarto-table-cell-role="th">breastfeed_duration</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">0</td>
+<td>AND</td>
+<td>0.886454</td>
+<td>0.974104</td>
+<td>0.855578</td>
+<td>0.553785</td>
+<td>0.975100</td>
+<td>0.857570</td>
+<td>0.697211</td>
+<td>0.035857</td>
+<td>0.985060</td>
+<td>...</td>
+<td>0</td>
+<td>2.8</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">1</td>
+<td>ARG</td>
+<td>0.804586</td>
+<td>0.864407</td>
+<td>0.823529</td>
+<td>0.498504</td>
+<td>0.880359</td>
+<td>0.824526</td>
+<td>0.409771</td>
+<td>0.063809</td>
+<td>0.955135</td>
+<td>...</td>
+<td>1</td>
+<td>2.0</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">2</td>
+<td>ARM</td>
+<td>0.525756</td>
+<td>0.817661</td>
+<td>0.569092</td>
+<td>0.461161</td>
+<td>0.457073</td>
+<td>0.549469</td>
+<td>0.358136</td>
+<td>0.032706</td>
+<td>0.989370</td>
+<td>...</td>
+<td>1</td>
+<td>7.0</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">3</td>
+<td>AUL</td>
+<td>0.891340</td>
+<td>0.974076</td>
+<td>0.909542</td>
+<td>0.346939</td>
+<td>0.932708</td>
+<td>0.936569</td>
+<td>0.687259</td>
+<td>0.140099</td>
+<td>0.977386</td>
+<td>...</td>
+<td>1</td>
+<td>9.4</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">4</td>
+<td>BNG</td>
+<td>0.384167</td>
+<td>0.571667</td>
+<td>0.335000</td>
+<td>0.425000</td>
+<td>0.240000</td>
+<td>0.412500</td>
+<td>0.649167</td>
+<td>0.092500</td>
+<td>0.985833</td>
+<td>...</td>
+<td>0</td>
+<td>0.6</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+</tr>
+</tbody>
+</table>
+
+<p>5 rows × 29 columns</p>
+</div>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>66</code></pre>
+</div>
+</div>
+<p>When standardizing, we apply the standardization to all the numerical values - including the binary data. This impacts our analysis as noted in the dimensionality reduction section.</p>
+<div id="4dbe5e81" class="cell" data-execution_count="7">
+<div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="co">#decriptive statistics of features</span></span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="co">#print(policy_attitudes_df.describe())</span></span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a><span class="co">#standardize features on only the numerical data (not the country, ISO2 or ISO3)</span></span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>scaler <span class="op">=</span> StandardScaler() <span class="co">#initialize scaler object</span></span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a><span class="co">#find only numerical columns</span></span>
+<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a>numerical_cols <span class="op">=</span> policy_attitudes_df.select_dtypes(include<span class="op">=</span>[np.number]).columns</span>
+<span id="cb11-9"><a href="#cb11-9" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(numerical_cols)</span>
+<span id="cb11-10"><a href="#cb11-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-11"><a href="#cb11-11" aria-hidden="true" tabindex="-1"></a><span class="co">#scale the numerical and not binary data columns</span></span>
+<span id="cb11-12"><a href="#cb11-12" aria-hidden="true" tabindex="-1"></a>scaled_data <span class="op">=</span> scaler.fit_transform(policy_attitudes_df[numerical_cols])</span>
+<span id="cb11-13"><a href="#cb11-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-14"><a href="#cb11-14" aria-hidden="true" tabindex="-1"></a>policy_attitudes_df[numerical_cols] <span class="op">=</span> scaled_data <span class="co">#add back to the original dataframe with the country, ISO2 and ISO3</span></span>
+<span id="cb11-15"><a href="#cb11-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-16"><a href="#cb11-16" aria-hidden="true" tabindex="-1"></a>display(policy_attitudes_df.head())</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Index(['political_leader', 'university_edu', 'business_leader',
+       'housewife_fulfilling', 'jobs_scarce_2', 'income_problem',
+       'womens_movement', 'womens_group_R', 'wife_violence',
+       'political_opportunities', 'women_democracy', 'mtlv_min_amt',
+       'mtlv_pdr', 'mtlv_pre_max_dur', 'mtlv_ten_any', 'mtlv_tencont_months',
+       'gvt_subsidized', 'paid_paternity', 'dismissal_prohibited', 'dadstoo',
+       'maternal_part', 'maternal_dom', 'maternal_ag', 'maternal_self',
+       'mat_bfeed_6mon', 'breastfeed_duration'],
+      dtype='object')</code></pre>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-quarto-postprocess="true" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">ISO3</th>
+<th data-quarto-table-cell-role="th">political_leader</th>
+<th data-quarto-table-cell-role="th">university_edu</th>
+<th data-quarto-table-cell-role="th">business_leader</th>
+<th data-quarto-table-cell-role="th">housewife_fulfilling</th>
+<th data-quarto-table-cell-role="th">jobs_scarce_2</th>
+<th data-quarto-table-cell-role="th">income_problem</th>
+<th data-quarto-table-cell-role="th">womens_movement</th>
+<th data-quarto-table-cell-role="th">womens_group_R</th>
+<th data-quarto-table-cell-role="th">wife_violence</th>
+<th data-quarto-table-cell-role="th">...</th>
+<th data-quarto-table-cell-role="th">gvt_subsidized</th>
+<th data-quarto-table-cell-role="th">paid_paternity</th>
+<th data-quarto-table-cell-role="th">dismissal_prohibited</th>
+<th data-quarto-table-cell-role="th">dadstoo</th>
+<th data-quarto-table-cell-role="th">maternal_part</th>
+<th data-quarto-table-cell-role="th">maternal_dom</th>
+<th data-quarto-table-cell-role="th">maternal_ag</th>
+<th data-quarto-table-cell-role="th">maternal_self</th>
+<th data-quarto-table-cell-role="th">mat_bfeed_6mon</th>
+<th data-quarto-table-cell-role="th">breastfeed_duration</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">0</td>
+<td>AND</td>
+<td>1.326206</td>
+<td>1.415245</td>
+<td>1.051567</td>
+<td>1.104168</td>
+<td>1.569146</td>
+<td>1.313278</td>
+<td>0.891100</td>
+<td>-0.980010</td>
+<td>0.879403</td>
+<td>...</td>
+<td>-1.697749</td>
+<td>-0.873135</td>
+<td>-1.927248</td>
+<td>0.565685</td>
+<td>0.124035</td>
+<td>0.254</td>
+<td>0.254</td>
+<td>0.780869</td>
+<td>0.254</td>
+<td>0.254</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">1</td>
+<td>ARG</td>
+<td>0.939359</td>
+<td>0.652054</td>
+<td>0.885610</td>
+<td>0.717949</td>
+<td>1.173650</td>
+<td>1.110652</td>
+<td>-0.902780</td>
+<td>-0.675011</td>
+<td>0.316818</td>
+<td>...</td>
+<td>0.589015</td>
+<td>-1.011412</td>
+<td>0.518875</td>
+<td>0.565685</td>
+<td>0.124035</td>
+<td>0.254</td>
+<td>0.254</td>
+<td>-1.280625</td>
+<td>0.254</td>
+<td>0.254</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">2</td>
+<td>ARM</td>
+<td>-0.378181</td>
+<td>0.326834</td>
+<td>-0.431953</td>
+<td>0.457047</td>
+<td>-0.593364</td>
+<td>-0.576045</td>
+<td>-1.225028</td>
+<td>-1.014383</td>
+<td>0.960442</td>
+<td>...</td>
+<td>0.589015</td>
+<td>-0.147181</td>
+<td>0.518875</td>
+<td>0.565685</td>
+<td>0.124035</td>
+<td>0.254</td>
+<td>0.254</td>
+<td>0.780869</td>
+<td>0.254</td>
+<td>0.254</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">3</td>
+<td>AUL</td>
+<td>1.349294</td>
+<td>1.415054</td>
+<td>1.331014</td>
+<td>-0.340974</td>
+<td>1.392182</td>
+<td>1.797716</td>
+<td>0.828988</td>
+<td>0.157437</td>
+<td>0.735130</td>
+<td>...</td>
+<td>0.589015</td>
+<td>0.267650</td>
+<td>0.518875</td>
+<td>0.565685</td>
+<td>0.124035</td>
+<td>0.254</td>
+<td>0.254</td>
+<td>-1.280625</td>
+<td>0.254</td>
+<td>0.254</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">4</td>
+<td>BNG</td>
+<td>-1.047228</td>
+<td>-1.384622</td>
+<td>-1.644164</td>
+<td>0.204405</td>
+<td>-1.499537</td>
+<td>-1.415957</td>
+<td>0.591260</td>
+<td>-0.361944</td>
+<td>0.893946</td>
+<td>...</td>
+<td>-1.697749</td>
+<td>-1.253397</td>
+<td>-1.927248</td>
+<td>-1.767767</td>
+<td>0.124035</td>
+<td>0.254</td>
+<td>0.254</td>
+<td>-1.280625</td>
+<td>0.254</td>
+<td>0.254</td>
+</tr>
+</tbody>
+</table>
+
+<p>5 rows × 29 columns</p>
+</div>
+</div>
+</div>
+</section>
+<section id="feature-selection" class="level3">
+<h3 class="anchored" data-anchor-id="feature-selection">Feature Selection</h3>
+<div id="4558e5ea" class="cell" data-execution_count="151">
+<div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="co">#sns.pairplot(policy_attitudes_df)</span></span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a><span class="co">#plt.show()</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<div id="566d5ed9" class="cell" data-execution_count="8">
+<div class="sourceCode cell-code" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="co"># LLM recommended doing correlation matrix to have numerical representation of these correlations in addition to pairplot</span></span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>corr_matrix <span class="op">=</span> policy_attitudes_df[numerical_cols].corr()</span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a>plt.figure(figsize<span class="op">=</span>(<span class="dv">20</span>, <span class="dv">16</span>))</span>
+<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a>sns.heatmap(corr_matrix, annot<span class="op">=</span><span class="va">True</span>, cmap<span class="op">=</span><span class="st">'coolwarm'</span>, vmin<span class="op">=-</span><span class="dv">1</span>, vmax<span class="op">=</span><span class="dv">1</span>)</span>
+<span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a>plt.title(<span class="st">"Feature Correlation Matrix"</span>)</span>
+<span id="cb14-7"><a href="#cb14-7" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="clustering_files/figure-html/cell-9-output-1.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>From the dimensionality reduction of the merged dataset, we saw that the following are likely orthogonal and should be strongly considered to be kept unless high collinearity with other variable in correlation matrix:</p>
+<ul>
+<li>paid_paternity</li>
+<li>mtlv_ten_any</li>
+<li>housewife_fulfilling</li>
+<li>university_edu</li>
+<li>mtlv_pre_max_dur</li>
+<li>dadstoo</li>
+<li>mat_bfeed_6mon</li>
+<li>income_problem</li>
+<li>business_leader</li>
+<li>political_leader</li>
+</ul>
+<p>Now we can also look at the heatmap correlation matrix above to determine which features co-vary with each other too much.</p>
+<ul>
+<li><em>jobs_scarce</em> and political_leader
+<ul>
+<li>Since political_leader was likely orthogonal in the PCA, we will drop jobs_scarce.</li>
+</ul></li>
+<li><em>income_problem</em> and political_leader
+<ul>
+<li>Again, we will opt to keep political leader here.</li>
+</ul></li>
+<li><em>dismissal_prohibited</em> vs.&nbsp;political leader
+<ul>
+<li>Keep poltiical leader</li>
+</ul></li>
+<li>university_edu vs.&nbsp;political_leader vs.&nbsp;business_leader
+<ul>
+<li>keep only university_edu since it was part of an earlier PC, and shows lowest correlation. this will represent both political_leader and busines_leader</li>
+</ul></li>
+<li>breastfeed_duration vs.&nbsp;mat_bfeed_6months
+<ul>
+<li>keep breastfeed_duration since it was likely orthogonal, and easier to understand as variable</li>
+</ul></li>
+<li>mtlv_pre_max_dur vs.&nbsp;mtlv_min_amt
+<ul>
+<li>keep mtlv_min_amt because more general</li>
+</ul></li>
+<li>maternal_part could represent mat_ag, mat_self, and mat_dom
+<ul>
+<li>they are similar in concept and have overlapping correlation</li>
+</ul></li>
+<li>dadstoo vs.&nbsp;paid paternity
+<ul>
+<li>delete dads too, paid paternity accounts for more variation in PCA</li>
+</ul></li>
+</ul>
+<p>To drop: - jobs_scarce - income_problem - dismissal_prohibited - political leader - business leader - mat_bfeed_6months - mtlv_pre_max_dur - maternal_ag - maternal_self - maternal_dom - dadstoo</p>
+<div id="0ac1a0da" class="cell" data-execution_count="9">
+<div class="sourceCode cell-code" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="co">#Dropping columns</span></span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>cols_to_del <span class="op">=</span> [</span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>    <span class="st">'jobs_scarce_2'</span>,</span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a>    <span class="st">'income_problem'</span>,</span>
+<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a>    <span class="st">'dismissal_prohibited'</span>,</span>
+<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a>    <span class="st">'political_leader'</span>,</span>
+<span id="cb15-7"><a href="#cb15-7" aria-hidden="true" tabindex="-1"></a>    <span class="st">'business_leader'</span>,</span>
+<span id="cb15-8"><a href="#cb15-8" aria-hidden="true" tabindex="-1"></a>    <span class="st">'mat_bfeed_6mon'</span>,</span>
+<span id="cb15-9"><a href="#cb15-9" aria-hidden="true" tabindex="-1"></a>    <span class="st">'mtlv_pre_max_dur'</span>,</span>
+<span id="cb15-10"><a href="#cb15-10" aria-hidden="true" tabindex="-1"></a>    <span class="st">'maternal_ag'</span>,</span>
+<span id="cb15-11"><a href="#cb15-11" aria-hidden="true" tabindex="-1"></a>    <span class="st">'maternal_self'</span>,</span>
+<span id="cb15-12"><a href="#cb15-12" aria-hidden="true" tabindex="-1"></a>    <span class="st">'maternal_dom'</span>,</span>
+<span id="cb15-13"><a href="#cb15-13" aria-hidden="true" tabindex="-1"></a>    <span class="st">'dadstoo'</span></span>
+<span id="cb15-14"><a href="#cb15-14" aria-hidden="true" tabindex="-1"></a>]</span>
+<span id="cb15-15"><a href="#cb15-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-16"><a href="#cb15-16" aria-hidden="true" tabindex="-1"></a>policy_attitudes_df <span class="op">=</span> policy_attitudes_df.drop(columns<span class="op">=</span>cols_to_del)</span>
+<span id="cb15-17"><a href="#cb15-17" aria-hidden="true" tabindex="-1"></a>display(policy_attitudes_df)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-quarto-postprocess="true" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">ISO3</th>
+<th data-quarto-table-cell-role="th">university_edu</th>
+<th data-quarto-table-cell-role="th">housewife_fulfilling</th>
+<th data-quarto-table-cell-role="th">womens_movement</th>
+<th data-quarto-table-cell-role="th">womens_group_R</th>
+<th data-quarto-table-cell-role="th">wife_violence</th>
+<th data-quarto-table-cell-role="th">political_opportunities</th>
+<th data-quarto-table-cell-role="th">women_democracy</th>
+<th data-quarto-table-cell-role="th">country</th>
+<th data-quarto-table-cell-role="th">ISO2</th>
+<th data-quarto-table-cell-role="th">mtlv_min_amt</th>
+<th data-quarto-table-cell-role="th">mtlv_pdr</th>
+<th data-quarto-table-cell-role="th">mtlv_ten_any</th>
+<th data-quarto-table-cell-role="th">mtlv_tencont_months</th>
+<th data-quarto-table-cell-role="th">gvt_subsidized</th>
+<th data-quarto-table-cell-role="th">paid_paternity</th>
+<th data-quarto-table-cell-role="th">maternal_part</th>
+<th data-quarto-table-cell-role="th">breastfeed_duration</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">0</td>
+<td>AND</td>
+<td>1.415245</td>
+<td>1.104168</td>
+<td>0.891100</td>
+<td>-0.980010</td>
+<td>0.879403</td>
+<td>-0.166369</td>
+<td>1.431367</td>
+<td>Andorra</td>
+<td>AD</td>
+<td>0.882090</td>
+<td>-1.912657</td>
+<td>0.286299</td>
+<td>0.243501</td>
+<td>-1.697749</td>
+<td>-0.873135</td>
+<td>0.124035</td>
+<td>0.254</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">1</td>
+<td>ARG</td>
+<td>0.652054</td>
+<td>0.717949</td>
+<td>-0.902780</td>
+<td>-0.675011</td>
+<td>0.316818</td>
+<td>0.811435</td>
+<td>0.917224</td>
+<td>Argentina</td>
+<td>AR</td>
+<td>0.882090</td>
+<td>-0.592804</td>
+<td>-3.492850</td>
+<td>0.243501</td>
+<td>0.589015</td>
+<td>-1.011412</td>
+<td>0.124035</td>
+<td>0.254</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">2</td>
+<td>ARM</td>
+<td>0.326834</td>
+<td>0.457047</td>
+<td>-1.225028</td>
+<td>-1.014383</td>
+<td>0.960442</td>
+<td>1.372790</td>
+<td>0.358998</td>
+<td>Armenia</td>
+<td>AM</td>
+<td>0.882090</td>
+<td>0.765306</td>
+<td>0.286299</td>
+<td>1.248782</td>
+<td>0.589015</td>
+<td>-0.147181</td>
+<td>0.124035</td>
+<td>0.254</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">3</td>
+<td>AUL</td>
+<td>1.415054</td>
+<td>-0.340974</td>
+<td>0.828988</td>
+<td>0.157437</td>
+<td>0.735130</td>
+<td>0.476751</td>
+<td>0.700794</td>
+<td>Australia</td>
+<td>AU</td>
+<td>-0.630065</td>
+<td>-0.734353</td>
+<td>0.286299</td>
+<td>0.243501</td>
+<td>0.589015</td>
+<td>0.267650</td>
+<td>0.124035</td>
+<td>0.254</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">4</td>
+<td>BNG</td>
+<td>-1.384622</td>
+<td>0.204405</td>
+<td>0.591260</td>
+<td>-0.361944</td>
+<td>0.893946</td>
+<td>0.041946</td>
+<td>1.388396</td>
+<td>Bangladesh</td>
+<td>BD</td>
+<td>0.222946</td>
+<td>-0.076339</td>
+<td>0.286299</td>
+<td>0.015638</td>
+<td>-1.697749</td>
+<td>-1.253397</td>
+<td>0.124035</td>
+<td>0.254</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">61</td>
+<td>URU</td>
+<td>1.254507</td>
+<td>0.316190</td>
+<td>0.896023</td>
+<td>0.352762</td>
+<td>0.408286</td>
+<td>-0.512977</td>
+<td>-0.031999</td>
+<td>Uruguay</td>
+<td>UY</td>
+<td>0.009693</td>
+<td>-0.650189</td>
+<td>0.286299</td>
+<td>-0.359667</td>
+<td>0.589015</td>
+<td>-0.008904</td>
+<td>0.124035</td>
+<td>0.254</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">62</td>
+<td>USA</td>
+<td>0.997774</td>
+<td>-0.649538</td>
+<td>-0.051186</td>
+<td>0.074644</td>
+<td>0.588173</td>
+<td>0.081049</td>
+<td>0.329191</td>
+<td>United States of America</td>
+<td>US</td>
+<td>-1.056570</td>
+<td>0.076687</td>
+<td>0.286299</td>
+<td>0.685825</td>
+<td>0.589015</td>
+<td>0.509634</td>
+<td>-8.062258</td>
+<td>0.254</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">63</td>
+<td>UZB</td>
+<td>-2.428678</td>
+<td>0.230954</td>
+<td>0.723775</td>
+<td>0.112708</td>
+<td>-1.216010</td>
+<td>0.236169</td>
+<td>-2.084859</td>
+<td>Uzbekistan</td>
+<td>UZ</td>
+<td>0.882090</td>
+<td>0.382740</td>
+<td>0.286299</td>
+<td>1.248782</td>
+<td>-1.697749</td>
+<td>-1.357105</td>
+<td>0.124035</td>
+<td>0.254</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">64</td>
+<td>VEN</td>
+<td>0.350119</td>
+<td>-0.422330</td>
+<td>-0.192826</td>
+<td>-0.949470</td>
+<td>0.117601</td>
+<td>-0.361865</td>
+<td>-0.285411</td>
+<td>Venezuela</td>
+<td>VE</td>
+<td>0.882090</td>
+<td>1.913005</td>
+<td>0.286299</td>
+<td>1.248782</td>
+<td>0.589015</td>
+<td>-0.147181</td>
+<td>0.124035</td>
+<td>0.254</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">65</td>
+<td>ZIM</td>
+<td>0.604789</td>
+<td>0.547264</td>
+<td>0.777523</td>
+<td>0.945756</td>
+<td>-0.495339</td>
+<td>0.629293</td>
+<td>-0.237803</td>
+<td>Zimbabwe</td>
+<td>ZW</td>
+<td>-0.300492</td>
+<td>-0.347961</td>
+<td>0.286299</td>
+<td>-0.332859</td>
+<td>-1.697749</td>
+<td>0.233081</td>
+<td>0.124035</td>
+<td>0.254</td>
+</tr>
+</tbody>
+</table>
+
+<p>66 rows × 18 columns</p>
+</div>
+</div>
+</div>
+<div id="ddfd9d04" class="cell" data-execution_count="10">
+<div class="sourceCode cell-code" id="cb16"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="co"># LLM recommended doing correlation matrix to have numerical representation of these correlations in addition to pairplot</span></span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>numerical_cols <span class="op">=</span> policy_attitudes_df.select_dtypes(include<span class="op">=</span>[np.number]).columns</span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>corr_matrix <span class="op">=</span> policy_attitudes_df[numerical_cols].corr()</span>
+<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a>plt.figure(figsize<span class="op">=</span>(<span class="dv">20</span>, <span class="dv">16</span>))</span>
+<span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a>sns.heatmap(corr_matrix, annot<span class="op">=</span><span class="va">True</span>, cmap<span class="op">=</span><span class="st">'coolwarm'</span>, vmin<span class="op">=-</span><span class="dv">1</span>, vmax<span class="op">=</span><span class="dv">1</span>)</span>
+<span id="cb16-7"><a href="#cb16-7" aria-hidden="true" tabindex="-1"></a>plt.title(<span class="st">"Feature Correlation Matrix"</span>)</span>
+<span id="cb16-8"><a href="#cb16-8" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="clustering_files/figure-html/cell-11-output-1.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="clustering-k-means" class="level3">
+<h3 class="anchored" data-anchor-id="clustering-k-means">Clustering: K-means</h3>
+<div id="93b9f827" class="cell" data-execution_count="11">
+<div class="sourceCode cell-code" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="co">#create new dataframe with only numerical values</span></span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>cluster_df <span class="op">=</span> policy_attitudes_df[numerical_cols]</span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>display(cluster_df)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-quarto-postprocess="true" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">university_edu</th>
+<th data-quarto-table-cell-role="th">housewife_fulfilling</th>
+<th data-quarto-table-cell-role="th">womens_movement</th>
+<th data-quarto-table-cell-role="th">womens_group_R</th>
+<th data-quarto-table-cell-role="th">wife_violence</th>
+<th data-quarto-table-cell-role="th">political_opportunities</th>
+<th data-quarto-table-cell-role="th">women_democracy</th>
+<th data-quarto-table-cell-role="th">mtlv_min_amt</th>
+<th data-quarto-table-cell-role="th">mtlv_pdr</th>
+<th data-quarto-table-cell-role="th">mtlv_ten_any</th>
+<th data-quarto-table-cell-role="th">mtlv_tencont_months</th>
+<th data-quarto-table-cell-role="th">gvt_subsidized</th>
+<th data-quarto-table-cell-role="th">paid_paternity</th>
+<th data-quarto-table-cell-role="th">maternal_part</th>
+<th data-quarto-table-cell-role="th">breastfeed_duration</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">0</td>
+<td>1.415245</td>
+<td>1.104168</td>
+<td>0.891100</td>
+<td>-0.980010</td>
+<td>0.879403</td>
+<td>-0.166369</td>
+<td>1.431367</td>
+<td>0.882090</td>
+<td>-1.912657</td>
+<td>0.286299</td>
+<td>0.243501</td>
+<td>-1.697749</td>
+<td>-0.873135</td>
+<td>0.124035</td>
+<td>0.254</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">1</td>
+<td>0.652054</td>
+<td>0.717949</td>
+<td>-0.902780</td>
+<td>-0.675011</td>
+<td>0.316818</td>
+<td>0.811435</td>
+<td>0.917224</td>
+<td>0.882090</td>
+<td>-0.592804</td>
+<td>-3.492850</td>
+<td>0.243501</td>
+<td>0.589015</td>
+<td>-1.011412</td>
+<td>0.124035</td>
+<td>0.254</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">2</td>
+<td>0.326834</td>
+<td>0.457047</td>
+<td>-1.225028</td>
+<td>-1.014383</td>
+<td>0.960442</td>
+<td>1.372790</td>
+<td>0.358998</td>
+<td>0.882090</td>
+<td>0.765306</td>
+<td>0.286299</td>
+<td>1.248782</td>
+<td>0.589015</td>
+<td>-0.147181</td>
+<td>0.124035</td>
+<td>0.254</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">3</td>
+<td>1.415054</td>
+<td>-0.340974</td>
+<td>0.828988</td>
+<td>0.157437</td>
+<td>0.735130</td>
+<td>0.476751</td>
+<td>0.700794</td>
+<td>-0.630065</td>
+<td>-0.734353</td>
+<td>0.286299</td>
+<td>0.243501</td>
+<td>0.589015</td>
+<td>0.267650</td>
+<td>0.124035</td>
+<td>0.254</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">4</td>
+<td>-1.384622</td>
+<td>0.204405</td>
+<td>0.591260</td>
+<td>-0.361944</td>
+<td>0.893946</td>
+<td>0.041946</td>
+<td>1.388396</td>
+<td>0.222946</td>
+<td>-0.076339</td>
+<td>0.286299</td>
+<td>0.015638</td>
+<td>-1.697749</td>
+<td>-1.253397</td>
+<td>0.124035</td>
+<td>0.254</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">61</td>
+<td>1.254507</td>
+<td>0.316190</td>
+<td>0.896023</td>
+<td>0.352762</td>
+<td>0.408286</td>
+<td>-0.512977</td>
+<td>-0.031999</td>
+<td>0.009693</td>
+<td>-0.650189</td>
+<td>0.286299</td>
+<td>-0.359667</td>
+<td>0.589015</td>
+<td>-0.008904</td>
+<td>0.124035</td>
+<td>0.254</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">62</td>
+<td>0.997774</td>
+<td>-0.649538</td>
+<td>-0.051186</td>
+<td>0.074644</td>
+<td>0.588173</td>
+<td>0.081049</td>
+<td>0.329191</td>
+<td>-1.056570</td>
+<td>0.076687</td>
+<td>0.286299</td>
+<td>0.685825</td>
+<td>0.589015</td>
+<td>0.509634</td>
+<td>-8.062258</td>
+<td>0.254</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">63</td>
+<td>-2.428678</td>
+<td>0.230954</td>
+<td>0.723775</td>
+<td>0.112708</td>
+<td>-1.216010</td>
+<td>0.236169</td>
+<td>-2.084859</td>
+<td>0.882090</td>
+<td>0.382740</td>
+<td>0.286299</td>
+<td>1.248782</td>
+<td>-1.697749</td>
+<td>-1.357105</td>
+<td>0.124035</td>
+<td>0.254</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">64</td>
+<td>0.350119</td>
+<td>-0.422330</td>
+<td>-0.192826</td>
+<td>-0.949470</td>
+<td>0.117601</td>
+<td>-0.361865</td>
+<td>-0.285411</td>
+<td>0.882090</td>
+<td>1.913005</td>
+<td>0.286299</td>
+<td>1.248782</td>
+<td>0.589015</td>
+<td>-0.147181</td>
+<td>0.124035</td>
+<td>0.254</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">65</td>
+<td>0.604789</td>
+<td>0.547264</td>
+<td>0.777523</td>
+<td>0.945756</td>
+<td>-0.495339</td>
+<td>0.629293</td>
+<td>-0.237803</td>
+<td>-0.300492</td>
+<td>-0.347961</td>
+<td>0.286299</td>
+<td>-0.332859</td>
+<td>-1.697749</td>
+<td>0.233081</td>
+<td>0.124035</td>
+<td>0.254</td>
+</tr>
+</tbody>
+</table>
+
+<p>66 rows × 15 columns</p>
+</div>
+</div>
+</div>
+<div id="0deaeb90" class="cell" data-execution_count="12">
+<div class="sourceCode cell-code" id="cb18"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="co">### HYPERPARAMETER K TUNING (FINDING OPTIMAL # CLUTERS) WITH INERTIA AND SILHOUETTE SCORE</span></span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>k_values <span class="op">=</span> <span class="bu">range</span>(<span class="dv">2</span>,<span class="dv">15</span>)</span>
+<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a>inertia_scores <span class="op">=</span> []</span>
+<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a>silhouette_scores <span class="op">=</span> []</span>
+<span id="cb18-5"><a href="#cb18-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-6"><a href="#cb18-6" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> k <span class="kw">in</span> k_values:</span>
+<span id="cb18-7"><a href="#cb18-7" aria-hidden="true" tabindex="-1"></a>    <span class="co">#concudct k-means clustering on standardized data</span></span>
+<span id="cb18-8"><a href="#cb18-8" aria-hidden="true" tabindex="-1"></a>    kmeans_model <span class="op">=</span> KMeans(n_clusters<span class="op">=</span>k, n_init<span class="op">=</span><span class="dv">500</span>, max_iter<span class="op">=</span><span class="dv">5000</span>, tol<span class="op">=</span><span class="fl">1e-6</span>) <span class="co">#initialize the model with k=2-20 clusters</span></span>
+<span id="cb18-9"><a href="#cb18-9" aria-hidden="true" tabindex="-1"></a>    kmeans_model.fit(cluster_df) <span class="co">#fit model to data</span></span>
+<span id="cb18-10"><a href="#cb18-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-11"><a href="#cb18-11" aria-hidden="true" tabindex="-1"></a>    <span class="co">#save results</span></span>
+<span id="cb18-12"><a href="#cb18-12" aria-hidden="true" tabindex="-1"></a>    inertia <span class="op">=</span> kmeans_model.inertia_</span>
+<span id="cb18-13"><a href="#cb18-13" aria-hidden="true" tabindex="-1"></a>    inertia_scores.append(inertia) <span class="co">#save inertia score of model with k clusters</span></span>
+<span id="cb18-14"><a href="#cb18-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-15"><a href="#cb18-15" aria-hidden="true" tabindex="-1"></a>    score <span class="op">=</span> silhouette_score(cluster_df, kmeans_model.labels_)</span>
+<span id="cb18-16"><a href="#cb18-16" aria-hidden="true" tabindex="-1"></a>    silhouette_scores.append(score) <span class="co">#save silhouette score of model with k clusters</span></span>
+<span id="cb18-17"><a href="#cb18-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-18"><a href="#cb18-18" aria-hidden="true" tabindex="-1"></a><span class="co">#PLOT THE INERTIA AND SILHOUETTE SCORES AGAINST THE K VALUE TO COMPARE</span></span>
+<span id="cb18-19"><a href="#cb18-19" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(<span class="dv">1</span>, <span class="dv">2</span>, figsize<span class="op">=</span>(<span class="dv">15</span>, <span class="dv">5</span>))</span>
+<span id="cb18-20"><a href="#cb18-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-21"><a href="#cb18-21" aria-hidden="true" tabindex="-1"></a>ax[<span class="dv">0</span>].plot(k_values, inertia_scores, marker<span class="op">=</span><span class="st">'o'</span>)</span>
+<span id="cb18-22"><a href="#cb18-22" aria-hidden="true" tabindex="-1"></a>ax[<span class="dv">0</span>].set_title(<span class="st">'Elbow Method (Inertia)'</span>)</span>
+<span id="cb18-23"><a href="#cb18-23" aria-hidden="true" tabindex="-1"></a>ax[<span class="dv">0</span>].set_xlabel(<span class="st">'Number of Clusters (k)'</span>)</span>
+<span id="cb18-24"><a href="#cb18-24" aria-hidden="true" tabindex="-1"></a>ax[<span class="dv">0</span>].set_ylabel(<span class="st">'Inertia (Sum of Squared Distances)'</span>)</span>
+<span id="cb18-25"><a href="#cb18-25" aria-hidden="true" tabindex="-1"></a>ax[<span class="dv">0</span>].grid(<span class="va">True</span>)</span>
+<span id="cb18-26"><a href="#cb18-26" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-27"><a href="#cb18-27" aria-hidden="true" tabindex="-1"></a>ax[<span class="dv">1</span>].plot(k_values, silhouette_scores, marker<span class="op">=</span><span class="st">'o'</span>, color<span class="op">=</span><span class="st">'orange'</span>)</span>
+<span id="cb18-28"><a href="#cb18-28" aria-hidden="true" tabindex="-1"></a>ax[<span class="dv">1</span>].set_title(<span class="st">'Silhouette Score'</span>)</span>
+<span id="cb18-29"><a href="#cb18-29" aria-hidden="true" tabindex="-1"></a>ax[<span class="dv">1</span>].set_xlabel(<span class="st">'Number of Clusters (k)'</span>)</span>
+<span id="cb18-30"><a href="#cb18-30" aria-hidden="true" tabindex="-1"></a>ax[<span class="dv">1</span>].set_ylabel(<span class="st">'Silhouette Score'</span>)</span>
+<span id="cb18-31"><a href="#cb18-31" aria-hidden="true" tabindex="-1"></a>ax[<span class="dv">1</span>].grid(<span class="va">True</span>)</span>
+<span id="cb18-32"><a href="#cb18-32" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-33"><a href="#cb18-33" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="clustering_files/figure-html/cell-13-output-1.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>When running the k-means clustering optimization for its hyperparameters, the silhouette scores were sensitive to the randomness of the initialization point (where the k-means algorithim randomly initialized its starting centroids). This suggests that the countries do not “cluster” very cleanly into neat groups, but rather than there is a lot of variation that cannot be captured by putting countries into different buckets. This matches up with our PCA results which told us that the data cannot really be reduced into a single dimension and capture all the variation. The differences between the countries are complex.</p>
+<p>To stablize this sensitivity to the random initialization, LLM suggested setting a value for the n_init argument in the function. This will make the algorithm run several times with different random seeds and return the single best result with the lowest inertia.</p>
+<p>After doing this, we can see that the inertia (which measures internal cohesion within each cluster) flattens out around k=4, 5, or 6. When looking at the silhouette scores (which tells how well-defined each cluster is), we can see that k=2 is the most optimal, but k=5 is also a high silhouette score. Taking these two pieces of information, we will select k=5.</p>
+<p>Now we apply the K-means clustering algorithim with the optimal hyperparameter. In other words, when looking for the optimal number of clusters in this data set, we see there are most likely 5. Now we apply the k-means clustering algorithim to find 5 clusters.</p>
+<p>Importantly, we found the optimal hyperparameter and applied this optimal hyperparameter to find 2 clusters on the entire merged dataset with covarying features removed. Now, when we go to visualize these results, we do so on the T-SNE reduced dimensions data to better visualize the results. The groups found are based on the original non-covarying features, but the visualization is mapped onto the T-SNE reduced dimensions. If we do not map the results onto the T-SNE dimensions, we have a hard time seeing the clusters appear, since the data has so many features.</p>
+<div id="5d335c96" class="cell" data-execution_count="13">
+<div class="sourceCode cell-code" id="cb19"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="co">### APPLYING KMEANS CLUSTERING WITH OPTIMAL K=2 CLUSTERS AS DETERMINED ABOVE</span></span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>optimal_k <span class="op">=</span> <span class="dv">5</span></span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a>kmeans_optimal <span class="op">=</span> KMeans(n_clusters<span class="op">=</span>optimal_k, n_init<span class="op">=</span><span class="dv">500</span>, max_iter<span class="op">=</span><span class="dv">5000</span>, tol<span class="op">=</span><span class="fl">1e-6</span>)</span>
+<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a>kmeans_optimal.fit(cluster_df)</span>
+<span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-6"><a href="#cb19-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-7"><a href="#cb19-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-8"><a href="#cb19-8" aria-hidden="true" tabindex="-1"></a><span class="co">### VISUALIZE RESULTS ON T-SNE REDUCED DIMENSIONS</span></span>
+<span id="cb19-9"><a href="#cb19-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-10"><a href="#cb19-10" aria-hidden="true" tabindex="-1"></a><span class="co">#PREDICTED LABELS ACCORDING TO KMEANS CLUSTERING WITH 3 GROUPS</span></span>
+<span id="cb19-11"><a href="#cb19-11" aria-hidden="true" tabindex="-1"></a><span class="co">#add as new column to T-SNE reduced dimensions data, recommended by LLM to be able to see the clusters more clearly</span></span>
+<span id="cb19-12"><a href="#cb19-12" aria-hidden="true" tabindex="-1"></a><span class="co">#rather than the original 15 variable dataframe of the merged data</span></span>
+<span id="cb19-13"><a href="#cb19-13" aria-hidden="true" tabindex="-1"></a>cluster_kmeans <span class="op">=</span> pd.read_csv(<span class="st">"../../../data/transformed-data/merged/merged-tsne.csv"</span>)</span>
+<span id="cb19-14"><a href="#cb19-14" aria-hidden="true" tabindex="-1"></a>cluster_kmeans <span class="op">=</span> cluster_kmeans.drop(columns<span class="op">=</span><span class="st">"Unnamed: 0"</span>)</span>
+<span id="cb19-15"><a href="#cb19-15" aria-hidden="true" tabindex="-1"></a>cluster_kmeans[<span class="st">'cluster_label'</span>] <span class="op">=</span> kmeans_optimal.labels_</span>
+<span id="cb19-16"><a href="#cb19-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-17"><a href="#cb19-17" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(cluster_kmeans[<span class="st">'cluster_label'</span>].value_counts())</span>
+<span id="cb19-18"><a href="#cb19-18" aria-hidden="true" tabindex="-1"></a>display(cluster_kmeans.head())</span>
+<span id="cb19-19"><a href="#cb19-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-20"><a href="#cb19-20" aria-hidden="true" tabindex="-1"></a><span class="co">#CREATING SCATTERPLOTS OF CLUSTERS ON THE T-SNE REDUCED DIMENSIONS DATA</span></span>
+<span id="cb19-21"><a href="#cb19-21" aria-hidden="true" tabindex="-1"></a>plt.figure(figsize<span class="op">=</span>(<span class="dv">10</span>, <span class="dv">6</span>))</span>
+<span id="cb19-22"><a href="#cb19-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-23"><a href="#cb19-23" aria-hidden="true" tabindex="-1"></a>sns.scatterplot(</span>
+<span id="cb19-24"><a href="#cb19-24" aria-hidden="true" tabindex="-1"></a>    data<span class="op">=</span>cluster_kmeans, </span>
+<span id="cb19-25"><a href="#cb19-25" aria-hidden="true" tabindex="-1"></a>    x<span class="op">=</span><span class="st">'dim_1'</span>, </span>
+<span id="cb19-26"><a href="#cb19-26" aria-hidden="true" tabindex="-1"></a>    y<span class="op">=</span><span class="st">'dim_2'</span>, </span>
+<span id="cb19-27"><a href="#cb19-27" aria-hidden="true" tabindex="-1"></a>    hue<span class="op">=</span><span class="st">'cluster_label'</span>, </span>
+<span id="cb19-28"><a href="#cb19-28" aria-hidden="true" tabindex="-1"></a>    palette<span class="op">=</span><span class="st">'viridis'</span>, </span>
+<span id="cb19-29"><a href="#cb19-29" aria-hidden="true" tabindex="-1"></a>    s<span class="op">=</span><span class="dv">50</span>, </span>
+<span id="cb19-30"><a href="#cb19-30" aria-hidden="true" tabindex="-1"></a>    alpha<span class="op">=</span><span class="fl">0.7</span></span>
+<span id="cb19-31"><a href="#cb19-31" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb19-32"><a href="#cb19-32" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-33"><a href="#cb19-33" aria-hidden="true" tabindex="-1"></a><span class="co">#print(kmeans_optimal.cluster_centers_)</span></span>
+<span id="cb19-34"><a href="#cb19-34" aria-hidden="true" tabindex="-1"></a><span class="co">#centers = kmeans_optimal.cluster_centers_</span></span>
+<span id="cb19-35"><a href="#cb19-35" aria-hidden="true" tabindex="-1"></a><span class="co">#plt.scatter(centers[:, 0], centers[:, 1], c='red', s=100, marker='X', label='Centroids') #first centroid is dim_1, second centroid is dim_2</span></span>
+<span id="cb19-36"><a href="#cb19-36" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-37"><a href="#cb19-37" aria-hidden="true" tabindex="-1"></a>plt.title(<span class="st">'Country Clusters (T-SNE Dimensions)'</span>)</span>
+<span id="cb19-38"><a href="#cb19-38" aria-hidden="true" tabindex="-1"></a>plt.xlabel(<span class="st">'T-SNE Dimension 1'</span>)</span>
+<span id="cb19-39"><a href="#cb19-39" aria-hidden="true" tabindex="-1"></a>plt.ylabel(<span class="st">'T-SNE Dimension 2'</span>)</span>
+<span id="cb19-40"><a href="#cb19-40" aria-hidden="true" tabindex="-1"></a>plt.legend(title<span class="op">=</span><span class="st">'Cluster ID'</span>)</span>
+<span id="cb19-41"><a href="#cb19-41" aria-hidden="true" tabindex="-1"></a>plt.grid(<span class="va">True</span>)</span>
+<span id="cb19-42"><a href="#cb19-42" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-43"><a href="#cb19-43" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>cluster_label
+1    33
+2    14
+0    14
+4     4
+3     1
+Name: count, dtype: int64</code></pre>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-quarto-postprocess="true" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">country</th>
+<th data-quarto-table-cell-role="th">dim_1</th>
+<th data-quarto-table-cell-role="th">dim_2</th>
+<th data-quarto-table-cell-role="th">cluster_label</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">0</td>
+<td>Andorra</td>
+<td>5.472433</td>
+<td>-1.099499</td>
+<td>2</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">1</td>
+<td>Argentina</td>
+<td>6.878377</td>
+<td>3.745827</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">2</td>
+<td>Armenia</td>
+<td>-2.438383</td>
+<td>3.661668</td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">3</td>
+<td>Australia</td>
+<td>6.093768</td>
+<td>1.040746</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">4</td>
+<td>Bangladesh</td>
+<td>-9.730059</td>
+<td>-1.503568</td>
+<td>2</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="clustering_files/figure-html/cell-14-output-3.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+<div id="444b32bc" class="cell" data-execution_count="14">
+<div class="sourceCode cell-code" id="cb21"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> plotly.express <span class="im">as</span> px</span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a>fig <span class="op">=</span> px.scatter(cluster_kmeans,</span>
+<span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a>                 x <span class="op">=</span> cluster_kmeans[<span class="st">'dim_1'</span>],</span>
+<span id="cb21-5"><a href="#cb21-5" aria-hidden="true" tabindex="-1"></a>                 y <span class="op">=</span> cluster_kmeans[<span class="st">'dim_2'</span>], </span>
+<span id="cb21-6"><a href="#cb21-6" aria-hidden="true" tabindex="-1"></a>                 color<span class="op">=</span><span class="st">'cluster_label'</span>,</span>
+<span id="cb21-7"><a href="#cb21-7" aria-hidden="true" tabindex="-1"></a>                 title<span class="op">=</span><span class="st">"Similarity in attitudes towards women by country"</span>,</span>
+<span id="cb21-8"><a href="#cb21-8" aria-hidden="true" tabindex="-1"></a>                 hover_name<span class="op">=</span>cluster_kmeans[<span class="st">'country'</span>]</span>
+<span id="cb21-9"><a href="#cb21-9" aria-hidden="true" tabindex="-1"></a>                )</span>
+<span id="cb21-10"><a href="#cb21-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb21-11"><a href="#cb21-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb21-12"><a href="#cb21-12" aria-hidden="true" tabindex="-1"></a>fig.show()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<pre><code>Unable to display output for mime type(s): application/vnd.plotly.v1+json</code></pre>
+</div>
+</div>
+<p>When mapping the clustering results onto the T-SNE reduced dimensions data, we can see that the countries do not separate into clusters very cleanly. Again, this lines up with the results of our PCA which seemed to imply that the variation between the countries is complex and highly variable in the sphere of attitudes towards women and family policy.</p>
+<p>However, there are some clusters emerging among countries with similar geographic similarity again. Again, we can see from these resutls that there is similarity among countries in their attitudes towards women and family policies, but it does not solely determine where a country will land in terms of attitudes towards women and family policy. This makes sense given the complexity and vast number of considerations that go into the psychology of how people view others of a certain demographic category like women, who have a long history of being marginalized. The same applies for family policy, with perhaps an additional layer of complexity to given the legal and political barriers to passing policies, which may reflect further ideological differences.</p>
+</section>
+<section id="dbscan-clustering" class="level2">
+<h2 class="anchored" data-anchor-id="dbscan-clustering">DBSCAN Clustering</h2>
+<p>Now, we apply a different algorithim to this dataset to see if and how the clusters may appear differently than the more simple k-means algorithim. Since DBSCAN looks for density rather than radius of similarity like k-means. Since the clusters in the k-means seemed to have trouble grouping together the two countries on the outermost area of the data points, DBSCAN may have better accuracy.</p>
+<p><strong>How to decide the starting range of hyperparameters to tune?</strong></p>
+<div id="c88fd392" class="cell" data-execution_count="39">
+<div class="sourceCode cell-code" id="cb23"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="co">### FIND OPTIMAL HYPERPARAMETER PAIRS</span></span>
+<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a><span class="co">#these are the default arguments in DBSCAN (eps=0.5, *, min_samples=5, metric='euclidean', metric_params=None, algorithm='auto', leaf_size=30, p=None, n_jobs=None)</span></span>
+<span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-4"><a href="#cb23-4" aria-hidden="true" tabindex="-1"></a>eps_values <span class="op">=</span> np.arange(<span class="fl">0.1</span>, <span class="dv">5</span>, <span class="fl">0.1</span>) <span class="co">#since data is standardized, this means we will search for eps that are around 0.1-3 standard deviations apart</span></span>
+<span id="cb23-5"><a href="#cb23-5" aria-hidden="true" tabindex="-1"></a>min_samples_values <span class="op">=</span> np.arange(<span class="dv">4</span>,<span class="dv">25</span>) <span class="co">#since dataset is small, we want to define core points as those with smaller number of neighbors, otherwise everything would be a giant cluster</span></span>
+<span id="cb23-6"><a href="#cb23-6" aria-hidden="true" tabindex="-1"></a><span class="co">#example, if eps = 0.8 and min_sample = 4 it means the DBSCAN model will define core points as those who are no more than 0.8 units (st deviations) away from each other AND have 3 neighbors at that distance (+1 including itself = 4)</span></span>
+<span id="cb23-7"><a href="#cb23-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-8"><a href="#cb23-8" aria-hidden="true" tabindex="-1"></a>dbscan_results <span class="op">=</span> [] <span class="co">#need to store all together since tuning 2 hyperparameters at the same time (ie. which exact combo of hyperparameters is best?)</span></span>
+<span id="cb23-9"><a href="#cb23-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-10"><a href="#cb23-10" aria-hidden="true" tabindex="-1"></a><span class="co">#create a list of all these values, every possible combo of eps and min_samples from ranges above</span></span>
+<span id="cb23-11"><a href="#cb23-11" aria-hidden="true" tabindex="-1"></a><span class="co">#instead of using meshgrid, LLM suggested using itertools to more cleanly iterate through every possible pair since meshgrid returns 2 matrices</span></span>
+<span id="cb23-12"><a href="#cb23-12" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> itertools</span>
+<span id="cb23-13"><a href="#cb23-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-14"><a href="#cb23-14" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> eps, min_samples <span class="kw">in</span> itertools.product(eps_values, min_samples_values):</span>
+<span id="cb23-15"><a href="#cb23-15" aria-hidden="true" tabindex="-1"></a>    <span class="co">#conduct dbscan clustering on standardized data</span></span>
+<span id="cb23-16"><a href="#cb23-16" aria-hidden="true" tabindex="-1"></a>    <span class="co">#print(eps, min_samples)</span></span>
+<span id="cb23-17"><a href="#cb23-17" aria-hidden="true" tabindex="-1"></a>    dbscan_model <span class="op">=</span> DBSCAN(eps<span class="op">=</span>eps, min_samples<span class="op">=</span>min_samples) <span class="co">#initialize dbscan model</span></span>
+<span id="cb23-18"><a href="#cb23-18" aria-hidden="true" tabindex="-1"></a>    dbscan_model.fit(cluster_df) <span class="co">#fit to standardized data</span></span>
+<span id="cb23-19"><a href="#cb23-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-20"><a href="#cb23-20" aria-hidden="true" tabindex="-1"></a>    <span class="co">#calculate important values</span></span>
+<span id="cb23-21"><a href="#cb23-21" aria-hidden="true" tabindex="-1"></a>    n_unique_labels <span class="op">=</span> <span class="bu">len</span>(<span class="bu">set</span>(dbscan_model.labels_)) <span class="co">#count how many clusters were found</span></span>
+<span id="cb23-22"><a href="#cb23-22" aria-hidden="true" tabindex="-1"></a>    n_noise <span class="op">=</span> <span class="bu">list</span>(dbscan_model.labels_).count(<span class="op">-</span><span class="dv">1</span>) <span class="co">#number of data points labeled as noise with these hyperparameters</span></span>
+<span id="cb23-23"><a href="#cb23-23" aria-hidden="true" tabindex="-1"></a>    p_noise <span class="op">=</span> n_noise <span class="op">/</span> <span class="bu">len</span>(cluster_df)</span>
+<span id="cb23-24"><a href="#cb23-24" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb23-25"><a href="#cb23-25" aria-hidden="true" tabindex="-1"></a>    <span class="co">#save results   </span></span>
+<span id="cb23-26"><a href="#cb23-26" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> n_unique_labels <span class="op">&gt;</span> <span class="dv">1</span>: <span class="co">#if it finds more than 1 cluster based on the hyperparameters, calculate and save its silhouette score</span></span>
+<span id="cb23-27"><a href="#cb23-27" aria-hidden="true" tabindex="-1"></a>        score <span class="op">=</span> silhouette_score(cluster_df, dbscan_model.labels_)</span>
+<span id="cb23-28"><a href="#cb23-28" aria-hidden="true" tabindex="-1"></a>        dbscan_results.append({</span>
+<span id="cb23-29"><a href="#cb23-29" aria-hidden="true" tabindex="-1"></a>            <span class="st">'eps'</span>: eps,</span>
+<span id="cb23-30"><a href="#cb23-30" aria-hidden="true" tabindex="-1"></a>            <span class="st">'min_samples'</span>: min_samples,</span>
+<span id="cb23-31"><a href="#cb23-31" aria-hidden="true" tabindex="-1"></a>            <span class="st">'silhouette_score'</span>: score,</span>
+<span id="cb23-32"><a href="#cb23-32" aria-hidden="true" tabindex="-1"></a>            <span class="st">'n_clusters'</span>: n_unique_labels,</span>
+<span id="cb23-33"><a href="#cb23-33" aria-hidden="true" tabindex="-1"></a>            <span class="st">'n_noise'</span>: n_noise,</span>
+<span id="cb23-34"><a href="#cb23-34" aria-hidden="true" tabindex="-1"></a>            <span class="st">'noise_percent'</span>: p_noise} <span class="co">#percent of data points that are labeled as noise with these hyperparameters</span></span>
+<span id="cb23-35"><a href="#cb23-35" aria-hidden="true" tabindex="-1"></a>        )</span>
+<span id="cb23-36"><a href="#cb23-36" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-37"><a href="#cb23-37" aria-hidden="true" tabindex="-1"></a>    <span class="cf">else</span>:</span>
+<span id="cb23-38"><a href="#cb23-38" aria-hidden="true" tabindex="-1"></a>        <span class="cf">pass</span> <span class="co">#if no more than 1 cluster is found, skip</span></span>
+<span id="cb23-39"><a href="#cb23-39" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-40"><a href="#cb23-40" aria-hidden="true" tabindex="-1"></a>dbscan_df <span class="op">=</span> pd.DataFrame(dbscan_results)</span>
+<span id="cb23-41"><a href="#cb23-41" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-42"><a href="#cb23-42" aria-hidden="true" tabindex="-1"></a>dbscan_df <span class="op">=</span> dbscan_df.sort_values(by<span class="op">=</span><span class="st">'silhouette_score'</span>, ascending<span class="op">=</span><span class="va">False</span>)</span>
+<span id="cb23-43"><a href="#cb23-43" aria-hidden="true" tabindex="-1"></a>display(dbscan_df.head(<span class="dv">10</span>)) <span class="co">#n_clusters includes noise cluster</span></span>
+<span id="cb23-44"><a href="#cb23-44" aria-hidden="true" tabindex="-1"></a>display(dbscan_df[dbscan_df[<span class="st">'n_clusters'</span>] <span class="op">&gt;</span> <span class="dv">2</span>].head(<span class="dv">10</span>)) <span class="co">#shows only more than 2 n_clusters, where 1 cluster is noise</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-quarto-postprocess="true" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">eps</th>
+<th data-quarto-table-cell-role="th">min_samples</th>
+<th data-quarto-table-cell-role="th">silhouette_score</th>
+<th data-quarto-table-cell-role="th">n_clusters</th>
+<th data-quarto-table-cell-role="th">n_noise</th>
+<th data-quarto-table-cell-role="th">noise_percent</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">489</td>
+<td>4.9</td>
+<td>5</td>
+<td>0.347719</td>
+<td>2</td>
+<td>5</td>
+<td>0.075758</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">498</td>
+<td>4.9</td>
+<td>14</td>
+<td>0.347719</td>
+<td>2</td>
+<td>5</td>
+<td>0.075758</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">488</td>
+<td>4.9</td>
+<td>4</td>
+<td>0.347719</td>
+<td>2</td>
+<td>5</td>
+<td>0.075758</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">490</td>
+<td>4.9</td>
+<td>6</td>
+<td>0.347719</td>
+<td>2</td>
+<td>5</td>
+<td>0.075758</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">491</td>
+<td>4.9</td>
+<td>7</td>
+<td>0.347719</td>
+<td>2</td>
+<td>5</td>
+<td>0.075758</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">492</td>
+<td>4.9</td>
+<td>8</td>
+<td>0.347719</td>
+<td>2</td>
+<td>5</td>
+<td>0.075758</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">493</td>
+<td>4.9</td>
+<td>9</td>
+<td>0.347719</td>
+<td>2</td>
+<td>5</td>
+<td>0.075758</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">494</td>
+<td>4.9</td>
+<td>10</td>
+<td>0.347719</td>
+<td>2</td>
+<td>5</td>
+<td>0.075758</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">495</td>
+<td>4.9</td>
+<td>11</td>
+<td>0.347719</td>
+<td>2</td>
+<td>5</td>
+<td>0.075758</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">497</td>
+<td>4.9</td>
+<td>13</td>
+<td>0.347719</td>
+<td>2</td>
+<td>5</td>
+<td>0.075758</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-quarto-postprocess="true" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">eps</th>
+<th data-quarto-table-cell-role="th">min_samples</th>
+<th data-quarto-table-cell-role="th">silhouette_score</th>
+<th data-quarto-table-cell-role="th">n_clusters</th>
+<th data-quarto-table-cell-role="th">n_noise</th>
+<th data-quarto-table-cell-role="th">noise_percent</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">97</td>
+<td>3.0</td>
+<td>6</td>
+<td>0.074279</td>
+<td>3</td>
+<td>25</td>
+<td>0.378788</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">96</td>
+<td>3.0</td>
+<td>5</td>
+<td>0.064573</td>
+<td>3</td>
+<td>24</td>
+<td>0.363636</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">79</td>
+<td>2.9</td>
+<td>4</td>
+<td>0.041988</td>
+<td>3</td>
+<td>24</td>
+<td>0.363636</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">66</td>
+<td>2.8</td>
+<td>4</td>
+<td>-0.006058</td>
+<td>4</td>
+<td>26</td>
+<td>0.393939</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">54</td>
+<td>2.7</td>
+<td>4</td>
+<td>-0.007871</td>
+<td>4</td>
+<td>27</td>
+<td>0.409091</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">44</td>
+<td>2.6</td>
+<td>4</td>
+<td>-0.017879</td>
+<td>3</td>
+<td>36</td>
+<td>0.545455</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">31</td>
+<td>2.4</td>
+<td>6</td>
+<td>-0.070738</td>
+<td>3</td>
+<td>47</td>
+<td>0.712121</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">40</td>
+<td>2.5</td>
+<td>8</td>
+<td>-0.077847</td>
+<td>3</td>
+<td>47</td>
+<td>0.712121</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">24</td>
+<td>2.3</td>
+<td>4</td>
+<td>-0.083420</td>
+<td>3</td>
+<td>48</td>
+<td>0.727273</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">32</td>
+<td>2.4</td>
+<td>7</td>
+<td>-0.087130</td>
+<td>3</td>
+<td>49</td>
+<td>0.742424</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<p>So far we’re not seeing great clusters forming, again consistent with PCA and K-means clustering results. DBSCAN is struggling to find dense well defined clusters, again supporting that the countries attitudes towads women and family policy are extremely variable.</p>
+<p>We will select eps = 3 and min_samples = 6 to visualize more than 1 cluster. Remember that 2 clusters = 1 labeled group, 1 group noise, so 3 clusters = 2 clusters, 1 noise group.</p>
+<div id="828fd68a" class="cell" data-execution_count="42">
+<div class="sourceCode cell-code" id="cb24"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="co">### APPLY DBSCAN WITH OPTIMAL HYPERPARAMETER PAIRS FOUND ABOVE</span></span>
+<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a>optimal_eps <span class="op">=</span> <span class="dv">3</span></span>
+<span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a>optimal_min_samples <span class="op">=</span> <span class="dv">6</span></span>
+<span id="cb24-4"><a href="#cb24-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-5"><a href="#cb24-5" aria-hidden="true" tabindex="-1"></a>dbscan_optimal <span class="op">=</span> DBSCAN(eps<span class="op">=</span>optimal_eps, min_samples<span class="op">=</span>optimal_min_samples)</span>
+<span id="cb24-6"><a href="#cb24-6" aria-hidden="true" tabindex="-1"></a>dbscan_optimal.fit(cluster_df)</span>
+<span id="cb24-7"><a href="#cb24-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-8"><a href="#cb24-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-9"><a href="#cb24-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-10"><a href="#cb24-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-11"><a href="#cb24-11" aria-hidden="true" tabindex="-1"></a><span class="co">### VISUALIZE ON T-SNE REDUCED DIMENSIONS DATA</span></span>
+<span id="cb24-12"><a href="#cb24-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-13"><a href="#cb24-13" aria-hidden="true" tabindex="-1"></a><span class="co">#PREDICTED CLUSTERED WITH DBSCAN CLUSTERING ALGORITHM WITH OPTIMAL EPS AND MIN_SAMPLES HYPERPARAMETERS</span></span>
+<span id="cb24-14"><a href="#cb24-14" aria-hidden="true" tabindex="-1"></a><span class="co">#add as new column to T-SNE reduced dimensions data, recommended by LLM to be able to see the clusters more clearly</span></span>
+<span id="cb24-15"><a href="#cb24-15" aria-hidden="true" tabindex="-1"></a><span class="co">#rather than the original 15 variable dataframe of the merged data</span></span>
+<span id="cb24-16"><a href="#cb24-16" aria-hidden="true" tabindex="-1"></a>cluster_dbscan <span class="op">=</span> pd.read_csv(<span class="st">"../../../data/transformed-data/merged/merged-tsne.csv"</span>)</span>
+<span id="cb24-17"><a href="#cb24-17" aria-hidden="true" tabindex="-1"></a>cluster_dbscan[<span class="st">'cluster_label'</span>] <span class="op">=</span> dbscan_optimal.labels_</span>
+<span id="cb24-18"><a href="#cb24-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-19"><a href="#cb24-19" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(cluster_dbscan[<span class="st">'cluster_label'</span>].value_counts())</span>
+<span id="cb24-20"><a href="#cb24-20" aria-hidden="true" tabindex="-1"></a>display(cluster_dbscan.head())</span>
+<span id="cb24-21"><a href="#cb24-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-22"><a href="#cb24-22" aria-hidden="true" tabindex="-1"></a><span class="co">#CREATING SCATTERPLOTS OF CLUSTERS WITH ONLY 2 FEATURES AT A TIME</span></span>
+<span id="cb24-23"><a href="#cb24-23" aria-hidden="true" tabindex="-1"></a>plt.figure(figsize<span class="op">=</span>(<span class="dv">10</span>, <span class="dv">6</span>))</span>
+<span id="cb24-24"><a href="#cb24-24" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-25"><a href="#cb24-25" aria-hidden="true" tabindex="-1"></a>sns.scatterplot(</span>
+<span id="cb24-26"><a href="#cb24-26" aria-hidden="true" tabindex="-1"></a>    data<span class="op">=</span>cluster_dbscan, </span>
+<span id="cb24-27"><a href="#cb24-27" aria-hidden="true" tabindex="-1"></a>    x<span class="op">=</span><span class="st">'dim_1'</span>, </span>
+<span id="cb24-28"><a href="#cb24-28" aria-hidden="true" tabindex="-1"></a>    y<span class="op">=</span><span class="st">'dim_2'</span>, </span>
+<span id="cb24-29"><a href="#cb24-29" aria-hidden="true" tabindex="-1"></a>    hue<span class="op">=</span><span class="st">'cluster_label'</span>, </span>
+<span id="cb24-30"><a href="#cb24-30" aria-hidden="true" tabindex="-1"></a>    palette<span class="op">=</span><span class="st">'viridis'</span>, </span>
+<span id="cb24-31"><a href="#cb24-31" aria-hidden="true" tabindex="-1"></a>    s<span class="op">=</span><span class="dv">50</span>, </span>
+<span id="cb24-32"><a href="#cb24-32" aria-hidden="true" tabindex="-1"></a>    alpha<span class="op">=</span><span class="fl">0.7</span></span>
+<span id="cb24-33"><a href="#cb24-33" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb24-34"><a href="#cb24-34" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-35"><a href="#cb24-35" aria-hidden="true" tabindex="-1"></a>plt.title(<span class="st">'Country Clusters (T-SNE Dimensions)'</span>)</span>
+<span id="cb24-36"><a href="#cb24-36" aria-hidden="true" tabindex="-1"></a>plt.xlabel(<span class="st">'T-SNE Dimension 1'</span>)</span>
+<span id="cb24-37"><a href="#cb24-37" aria-hidden="true" tabindex="-1"></a>plt.ylabel(<span class="st">'T-SNE Dimension 2'</span>)</span>
+<span id="cb24-38"><a href="#cb24-38" aria-hidden="true" tabindex="-1"></a>plt.legend(title<span class="op">=</span><span class="st">'Cluster ID'</span>)</span>
+<span id="cb24-39"><a href="#cb24-39" aria-hidden="true" tabindex="-1"></a>plt.grid(<span class="va">True</span>)</span>
+<span id="cb24-40"><a href="#cb24-40" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-41"><a href="#cb24-41" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>cluster_label
+ 0    35
+-1    25
+ 1     6
+Name: count, dtype: int64</code></pre>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-quarto-postprocess="true" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">Unnamed: 0</th>
+<th data-quarto-table-cell-role="th">country</th>
+<th data-quarto-table-cell-role="th">dim_1</th>
+<th data-quarto-table-cell-role="th">dim_2</th>
+<th data-quarto-table-cell-role="th">cluster_label</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">0</td>
+<td>0</td>
+<td>Andorra</td>
+<td>5.472433</td>
+<td>-1.099499</td>
+<td>-1</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">1</td>
+<td>1</td>
+<td>Argentina</td>
+<td>6.878377</td>
+<td>3.745827</td>
+<td>-1</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">2</td>
+<td>2</td>
+<td>Armenia</td>
+<td>-2.438383</td>
+<td>3.661668</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">3</td>
+<td>3</td>
+<td>Australia</td>
+<td>6.093768</td>
+<td>1.040746</td>
+<td>0</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">4</td>
+<td>4</td>
+<td>Bangladesh</td>
+<td>-9.730059</td>
+<td>-1.503568</td>
+<td>1</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="clustering_files/figure-html/cell-17-output-3.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+<section id="agglomerative-clustering" class="level3">
+<h3 class="anchored" data-anchor-id="agglomerative-clustering">Agglomerative Clustering</h3>
+<div id="71199291" class="cell" data-execution_count="45">
+<div class="sourceCode cell-code" id="cb26"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a>linkage_methods <span class="op">=</span> [<span class="st">'ward'</span>, <span class="st">'complete'</span>, <span class="st">'average'</span>, <span class="st">'single'</span>]</span>
+<span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-3"><a href="#cb26-3" aria-hidden="true" tabindex="-1"></a>n_clusters <span class="op">=</span> <span class="bu">range</span>(<span class="dv">2</span>,<span class="dv">10</span>)</span>
+<span id="cb26-4"><a href="#cb26-4" aria-hidden="true" tabindex="-1"></a>agg_results <span class="op">=</span> []</span>
+<span id="cb26-5"><a href="#cb26-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-6"><a href="#cb26-6" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> n <span class="kw">in</span> n_clusters:</span>
+<span id="cb26-7"><a href="#cb26-7" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> link <span class="kw">in</span> linkage_methods:</span>
+<span id="cb26-8"><a href="#cb26-8" aria-hidden="true" tabindex="-1"></a>        agg_model <span class="op">=</span> AgglomerativeClustering(n_clusters<span class="op">=</span>n, linkage<span class="op">=</span>link)</span>
+<span id="cb26-9"><a href="#cb26-9" aria-hidden="true" tabindex="-1"></a>        agg_model.fit(cluster_df)</span>
+<span id="cb26-10"><a href="#cb26-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-11"><a href="#cb26-11" aria-hidden="true" tabindex="-1"></a>        sil_score <span class="op">=</span> silhouette_score(cluster_df, agg_model.labels_)</span>
+<span id="cb26-12"><a href="#cb26-12" aria-hidden="true" tabindex="-1"></a>        ch_score <span class="op">=</span> calinski_harabasz_score(cluster_df, agg_model.labels_)</span>
+<span id="cb26-13"><a href="#cb26-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-14"><a href="#cb26-14" aria-hidden="true" tabindex="-1"></a>        <span class="co">#save results</span></span>
+<span id="cb26-15"><a href="#cb26-15" aria-hidden="true" tabindex="-1"></a>        agg_results.append({</span>
+<span id="cb26-16"><a href="#cb26-16" aria-hidden="true" tabindex="-1"></a>            <span class="st">'n_clusters'</span>:n,</span>
+<span id="cb26-17"><a href="#cb26-17" aria-hidden="true" tabindex="-1"></a>            <span class="st">'linkage_method'</span>:link,</span>
+<span id="cb26-18"><a href="#cb26-18" aria-hidden="true" tabindex="-1"></a>            <span class="st">'silhouette_score'</span>:sil_score,</span>
+<span id="cb26-19"><a href="#cb26-19" aria-hidden="true" tabindex="-1"></a>            <span class="st">'calinski_harabasz_score'</span>:ch_score</span>
+<span id="cb26-20"><a href="#cb26-20" aria-hidden="true" tabindex="-1"></a>        })</span>
+<span id="cb26-21"><a href="#cb26-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-22"><a href="#cb26-22" aria-hidden="true" tabindex="-1"></a>agg_df <span class="op">=</span> pd.DataFrame(agg_results)</span>
+<span id="cb26-23"><a href="#cb26-23" aria-hidden="true" tabindex="-1"></a>agg_df <span class="op">=</span> agg_df.sort_values(by<span class="op">=</span><span class="st">'silhouette_score'</span>, ascending<span class="op">=</span><span class="va">False</span>)</span>
+<span id="cb26-24"><a href="#cb26-24" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-25"><a href="#cb26-25" aria-hidden="true" tabindex="-1"></a>display(agg_df.head(<span class="dv">10</span>))</span>
+<span id="cb26-26"><a href="#cb26-26" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-27"><a href="#cb26-27" aria-hidden="true" tabindex="-1"></a><span class="co">#PLOT RESULTS</span></span>
+<span id="cb26-28"><a href="#cb26-28" aria-hidden="true" tabindex="-1"></a><span class="co">#LLM generated code below to plot results side by side as I try to select optimal hyperparameters</span></span>
+<span id="cb26-29"><a href="#cb26-29" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(<span class="dv">1</span>, <span class="dv">2</span>, figsize<span class="op">=</span>(<span class="dv">15</span>, <span class="dv">6</span>))</span>
+<span id="cb26-30"><a href="#cb26-30" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-31"><a href="#cb26-31" aria-hidden="true" tabindex="-1"></a><span class="co">#silhouette score</span></span>
+<span id="cb26-32"><a href="#cb26-32" aria-hidden="true" tabindex="-1"></a>sns.lineplot(</span>
+<span id="cb26-33"><a href="#cb26-33" aria-hidden="true" tabindex="-1"></a>    data<span class="op">=</span>agg_df, </span>
+<span id="cb26-34"><a href="#cb26-34" aria-hidden="true" tabindex="-1"></a>    x<span class="op">=</span><span class="st">'n_clusters'</span>, </span>
+<span id="cb26-35"><a href="#cb26-35" aria-hidden="true" tabindex="-1"></a>    y<span class="op">=</span><span class="st">'silhouette_score'</span>, </span>
+<span id="cb26-36"><a href="#cb26-36" aria-hidden="true" tabindex="-1"></a>    hue<span class="op">=</span><span class="st">'linkage_method'</span>,      </span>
+<span id="cb26-37"><a href="#cb26-37" aria-hidden="true" tabindex="-1"></a>    marker<span class="op">=</span><span class="st">'o'</span>,         </span>
+<span id="cb26-38"><a href="#cb26-38" aria-hidden="true" tabindex="-1"></a>    ax<span class="op">=</span>ax[<span class="dv">0</span>] <span class="co">#on left graph</span></span>
+<span id="cb26-39"><a href="#cb26-39" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb26-40"><a href="#cb26-40" aria-hidden="true" tabindex="-1"></a>ax[<span class="dv">0</span>].set_title(<span class="st">'Silhouette Score (Higher is Better)'</span>)</span>
+<span id="cb26-41"><a href="#cb26-41" aria-hidden="true" tabindex="-1"></a>ax[<span class="dv">0</span>].set_ylabel(<span class="st">'Silhouette Score'</span>)</span>
+<span id="cb26-42"><a href="#cb26-42" aria-hidden="true" tabindex="-1"></a>ax[<span class="dv">0</span>].set_xlabel(<span class="st">'Number of Clusters (k)'</span>)</span>
+<span id="cb26-43"><a href="#cb26-43" aria-hidden="true" tabindex="-1"></a>ax[<span class="dv">0</span>].grid(<span class="va">True</span>)</span>
+<span id="cb26-44"><a href="#cb26-44" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-45"><a href="#cb26-45" aria-hidden="true" tabindex="-1"></a><span class="co">#ch score</span></span>
+<span id="cb26-46"><a href="#cb26-46" aria-hidden="true" tabindex="-1"></a>sns.lineplot(</span>
+<span id="cb26-47"><a href="#cb26-47" aria-hidden="true" tabindex="-1"></a>    data<span class="op">=</span>agg_df, </span>
+<span id="cb26-48"><a href="#cb26-48" aria-hidden="true" tabindex="-1"></a>    x<span class="op">=</span><span class="st">'n_clusters'</span>, </span>
+<span id="cb26-49"><a href="#cb26-49" aria-hidden="true" tabindex="-1"></a>    y<span class="op">=</span><span class="st">'calinski_harabasz_score'</span>, </span>
+<span id="cb26-50"><a href="#cb26-50" aria-hidden="true" tabindex="-1"></a>    hue<span class="op">=</span><span class="st">'linkage_method'</span>, </span>
+<span id="cb26-51"><a href="#cb26-51" aria-hidden="true" tabindex="-1"></a>    marker<span class="op">=</span><span class="st">'o'</span>, </span>
+<span id="cb26-52"><a href="#cb26-52" aria-hidden="true" tabindex="-1"></a>    ax<span class="op">=</span>ax[<span class="dv">1</span>] <span class="co">#on right graph</span></span>
+<span id="cb26-53"><a href="#cb26-53" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb26-54"><a href="#cb26-54" aria-hidden="true" tabindex="-1"></a>ax[<span class="dv">1</span>].set_title(<span class="st">'Calinski-Harabasz Score (Higher is Better)'</span>)</span>
+<span id="cb26-55"><a href="#cb26-55" aria-hidden="true" tabindex="-1"></a>ax[<span class="dv">1</span>].set_ylabel(<span class="st">'Calinski-Harabasz Score'</span>)</span>
+<span id="cb26-56"><a href="#cb26-56" aria-hidden="true" tabindex="-1"></a>ax[<span class="dv">1</span>].set_xlabel(<span class="st">'Number of Clusters (k)'</span>)</span>
+<span id="cb26-57"><a href="#cb26-57" aria-hidden="true" tabindex="-1"></a>ax[<span class="dv">1</span>].grid(<span class="va">True</span>)</span>
+<span id="cb26-58"><a href="#cb26-58" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-59"><a href="#cb26-59" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()</span>
+<span id="cb26-60"><a href="#cb26-60" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-quarto-postprocess="true" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">n_clusters</th>
+<th data-quarto-table-cell-role="th">linkage_method</th>
+<th data-quarto-table-cell-role="th">silhouette_score</th>
+<th data-quarto-table-cell-role="th">calinski_harabasz_score</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">2</td>
+<td>2</td>
+<td>average</td>
+<td>0.442067</td>
+<td>4.891832</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">3</td>
+<td>2</td>
+<td>single</td>
+<td>0.442067</td>
+<td>4.891832</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">1</td>
+<td>2</td>
+<td>complete</td>
+<td>0.381373</td>
+<td>4.146559</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">6</td>
+<td>3</td>
+<td>average</td>
+<td>0.344608</td>
+<td>4.252343</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">7</td>
+<td>3</td>
+<td>single</td>
+<td>0.344608</td>
+<td>4.252343</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">5</td>
+<td>3</td>
+<td>complete</td>
+<td>0.313360</td>
+<td>4.114449</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">11</td>
+<td>4</td>
+<td>single</td>
+<td>0.313341</td>
+<td>4.254386</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">10</td>
+<td>4</td>
+<td>average</td>
+<td>0.290288</td>
+<td>4.040121</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">15</td>
+<td>5</td>
+<td>single</td>
+<td>0.289027</td>
+<td>4.137613</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">14</td>
+<td>5</td>
+<td>average</td>
+<td>0.271222</td>
+<td>4.960540</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="clustering_files/figure-html/cell-18-output-2.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+<div id="d19e562d" class="cell" data-execution_count="47">
+<div class="sourceCode cell-code" id="cb27"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a><span class="co">### APPLY AGGLOMERATIVE WITH OPTIMAL HYPERPARAMETER PAIRS FOUND ABOVE</span></span>
+<span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a>optimal_n_clusters <span class="op">=</span> <span class="dv">4</span></span>
+<span id="cb27-3"><a href="#cb27-3" aria-hidden="true" tabindex="-1"></a>optimal_linkage <span class="op">=</span> <span class="st">'complete'</span></span>
+<span id="cb27-4"><a href="#cb27-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-5"><a href="#cb27-5" aria-hidden="true" tabindex="-1"></a>agg_optimal <span class="op">=</span> AgglomerativeClustering(n_clusters<span class="op">=</span>optimal_n_clusters, linkage<span class="op">=</span>optimal_linkage)</span>
+<span id="cb27-6"><a href="#cb27-6" aria-hidden="true" tabindex="-1"></a>agg_optimal.fit(cluster_df)</span>
+<span id="cb27-7"><a href="#cb27-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-8"><a href="#cb27-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-9"><a href="#cb27-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-10"><a href="#cb27-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-11"><a href="#cb27-11" aria-hidden="true" tabindex="-1"></a><span class="co">### VISUALIZE ON T-SNE REDUCED DIMENSIONS DATA</span></span>
+<span id="cb27-12"><a href="#cb27-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-13"><a href="#cb27-13" aria-hidden="true" tabindex="-1"></a><span class="co">#PREDICTED CLUSTERED WITH DBSCAN CLUSTERING ALGORITHM WITH OPTIMAL EPS AND MIN_SAMPLES HYPERPARAMETERS</span></span>
+<span id="cb27-14"><a href="#cb27-14" aria-hidden="true" tabindex="-1"></a><span class="co">#add as new column to T-SNE reduced dimensions data, recommended by LLM to be able to see the clusters more clearly</span></span>
+<span id="cb27-15"><a href="#cb27-15" aria-hidden="true" tabindex="-1"></a><span class="co">#rather than the original 15 variable dataframe of the merged data</span></span>
+<span id="cb27-16"><a href="#cb27-16" aria-hidden="true" tabindex="-1"></a>cluster_agg <span class="op">=</span> pd.read_csv(<span class="st">"../../../data/transformed-data/merged/merged-tsne.csv"</span>)</span>
+<span id="cb27-17"><a href="#cb27-17" aria-hidden="true" tabindex="-1"></a>cluster_agg[<span class="st">'cluster_label'</span>] <span class="op">=</span> agg_optimal.labels_</span>
+<span id="cb27-18"><a href="#cb27-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-19"><a href="#cb27-19" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(cluster_agg[<span class="st">'cluster_label'</span>].value_counts())</span>
+<span id="cb27-20"><a href="#cb27-20" aria-hidden="true" tabindex="-1"></a>display(cluster_agg.head())</span>
+<span id="cb27-21"><a href="#cb27-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-22"><a href="#cb27-22" aria-hidden="true" tabindex="-1"></a><span class="co">#CREATING SCATTERPLOTS OF CLUSTERS WITH ONLY 2 FEATURES AT A TIME</span></span>
+<span id="cb27-23"><a href="#cb27-23" aria-hidden="true" tabindex="-1"></a>plt.figure(figsize<span class="op">=</span>(<span class="dv">10</span>, <span class="dv">6</span>))</span>
+<span id="cb27-24"><a href="#cb27-24" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-25"><a href="#cb27-25" aria-hidden="true" tabindex="-1"></a>sns.scatterplot(</span>
+<span id="cb27-26"><a href="#cb27-26" aria-hidden="true" tabindex="-1"></a>    data<span class="op">=</span>cluster_agg, </span>
+<span id="cb27-27"><a href="#cb27-27" aria-hidden="true" tabindex="-1"></a>    x<span class="op">=</span><span class="st">'dim_1'</span>, </span>
+<span id="cb27-28"><a href="#cb27-28" aria-hidden="true" tabindex="-1"></a>    y<span class="op">=</span><span class="st">'dim_2'</span>, </span>
+<span id="cb27-29"><a href="#cb27-29" aria-hidden="true" tabindex="-1"></a>    hue<span class="op">=</span><span class="st">'cluster_label'</span>, </span>
+<span id="cb27-30"><a href="#cb27-30" aria-hidden="true" tabindex="-1"></a>    palette<span class="op">=</span><span class="st">'viridis'</span>, </span>
+<span id="cb27-31"><a href="#cb27-31" aria-hidden="true" tabindex="-1"></a>    s<span class="op">=</span><span class="dv">50</span>, </span>
+<span id="cb27-32"><a href="#cb27-32" aria-hidden="true" tabindex="-1"></a>    alpha<span class="op">=</span><span class="fl">0.7</span></span>
+<span id="cb27-33"><a href="#cb27-33" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb27-34"><a href="#cb27-34" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-35"><a href="#cb27-35" aria-hidden="true" tabindex="-1"></a>plt.title(<span class="st">'Country Clusters (T-SNE Dimensions)'</span>)</span>
+<span id="cb27-36"><a href="#cb27-36" aria-hidden="true" tabindex="-1"></a>plt.xlabel(<span class="st">'T-SNE Dimension 1'</span>)</span>
+<span id="cb27-37"><a href="#cb27-37" aria-hidden="true" tabindex="-1"></a>plt.ylabel(<span class="st">'T-SNE Dimension 2'</span>)</span>
+<span id="cb27-38"><a href="#cb27-38" aria-hidden="true" tabindex="-1"></a>plt.legend(title<span class="op">=</span><span class="st">'Cluster ID'</span>)</span>
+<span id="cb27-39"><a href="#cb27-39" aria-hidden="true" tabindex="-1"></a>plt.grid(<span class="va">True</span>)</span>
+<span id="cb27-40"><a href="#cb27-40" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-41"><a href="#cb27-41" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>cluster_label
+1    57
+0     7
+2     1
+3     1
+Name: count, dtype: int64</code></pre>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-quarto-postprocess="true" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">Unnamed: 0</th>
+<th data-quarto-table-cell-role="th">country</th>
+<th data-quarto-table-cell-role="th">dim_1</th>
+<th data-quarto-table-cell-role="th">dim_2</th>
+<th data-quarto-table-cell-role="th">cluster_label</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">0</td>
+<td>0</td>
+<td>Andorra</td>
+<td>5.472433</td>
+<td>-1.099499</td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">1</td>
+<td>1</td>
+<td>Argentina</td>
+<td>6.878377</td>
+<td>3.745827</td>
+<td>0</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">2</td>
+<td>2</td>
+<td>Armenia</td>
+<td>-2.438383</td>
+<td>3.661668</td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">3</td>
+<td>3</td>
+<td>Australia</td>
+<td>6.093768</td>
+<td>1.040746</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">4</td>
+<td>4</td>
+<td>Bangladesh</td>
+<td>-9.730059</td>
+<td>-1.503568</td>
+<td>1</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="clustering_files/figure-html/cell-19-output-3.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>In all three clustering methods, it’s difficult to see any clear clusters. Again supporting that the countries’ attitudes towards women and family policies differ in very variable ways.</p>
+
+
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+        const codeEl = trigger.previousElementSibling.cloneNode(true);
+        for (const childEl of codeEl.children) {
+          if (isCodeAnnotation(childEl)) {
+            childEl.remove();
+          }
+        }
+        return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

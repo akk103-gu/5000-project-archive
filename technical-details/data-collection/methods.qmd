@@ -3,3 +3,30 @@
 In this section, provide an overview summary of the methods used on this page. This should include a brief description of the key techniques, algorithms, tools, or processes employed in your work. Make sure to outline the approach taken for data collection, processing, analysis, or any specific technical steps relevant to the project.
 
 If you are developing a package, include a reference to the relevant documentation and provide a link here for easy access. Ensure that the package details are properly documented in its dedicated section, but mentioned and connected here for a complete understanding of the methods used in this project.
+
+
+
+# Data Collection
+
+This is where our explanation for the data collection process should go. Writing a draft skeleton but should edit
+
+## Data Sources
+
+# Family Policy Data
+
+- OECD Family Database*
+- World Policy Center
+
+## Data Collection Methods
+
+Downloaded directly from the websites where data sources were found
+
+# Attitudes Towards Women Data
+
+- World Values Survey
+
+
+
+
+*Note on API usage:
+- We used an API data source at first but it proved to limit our dataset significantly, leading us to find other data sources. Unfortunately the new data sources we found were not available on an API, but after meeting with Profesor Hickman we confirmed that using it at least once in this manner fulfilled the requirement even if we didn't end up using the data from that source.

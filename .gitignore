@@ -3,4 +3,5 @@ world-values-survey.csv
 world-values-survey.csv.zip
 raw-data/wvs6/wvs6.csv
 data\raw-data\wvs7.csv
+data/raw-data/attitudes/WVS_Cross-National_Wave_7_csv_v6_0.csv
 *.rdata
