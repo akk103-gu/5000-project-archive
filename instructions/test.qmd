@@ -1,1 +1,0 @@
-This is test to see whether this file will render itself into the _site folder and push onto GU Domains website

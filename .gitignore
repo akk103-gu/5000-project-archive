@@ -1,7 +1,13 @@
 /.quarto/
+
+#attitudes wave 6 data
+*.rdata
 world-values-survey.csv
 world-values-survey.csv.zip
 raw-data/wvs6/wvs6.csv
+
+#attitudes wave 7 data
 data\raw-data\wvs7.csv
 data/raw-data/attitudes/WVS_Cross-National_Wave_7_csv_v6_0.csv
-*.rdata
+
+
