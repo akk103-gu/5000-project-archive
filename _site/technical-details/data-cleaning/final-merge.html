@@ -132,14 +132,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span class="menu-text">Home</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="../../instructions/overview.html"> 
-<span class="menu-text">Instructions</span></a>
-  </li>  
-  <li class="nav-item">
-    <a class="nav-link" href="../../instructions/test.html"> 
-<span class="menu-text">Test</span></a>
-  </li>  
-  <li class="nav-item">
     <a class="nav-link" href="../../report/report.html"> 
 <span class="menu-text">Report</span></a>
   </li>  
@@ -220,7 +212,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<div id="e2bd5eb9" class="cell" data-execution_count="57">
+<div id="e2bd5eb9" class="cell" data-execution_count="16">
 <div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="co">#Load data into pandas dataframe</span></span>
@@ -380,6 +372,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <tr class="header">
 <th data-quarto-table-cell-role="th"></th>
 <th data-quarto-table-cell-role="th">country</th>
+<th data-quarto-table-cell-role="th">ISO3</th>
 <th data-quarto-table-cell-role="th">political_leader</th>
 <th data-quarto-table-cell-role="th">university_edu</th>
 <th data-quarto-table-cell-role="th">business_leader</th>
@@ -397,6 +390,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <tbody>
 <tr class="odd">
 <td data-quarto-table-cell-role="th">0</td>
+<td>Andorra</td>
 <td>AND</td>
 <td>0.886454</td>
 <td>0.974104</td>
@@ -413,6 +407,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tr>
 <tr class="even">
 <td data-quarto-table-cell-role="th">1</td>
+<td>Argentina</td>
 <td>ARG</td>
 <td>0.804586</td>
 <td>0.864407</td>
@@ -429,6 +424,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tr>
 <tr class="odd">
 <td data-quarto-table-cell-role="th">2</td>
+<td>Armenia</td>
 <td>ARM</td>
 <td>0.525756</td>
 <td>0.817661</td>
@@ -445,7 +441,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tr>
 <tr class="even">
 <td data-quarto-table-cell-role="th">3</td>
-<td>AUL</td>
+<td>Australia</td>
+<td>AUS</td>
 <td>0.891340</td>
 <td>0.974076</td>
 <td>0.909542</td>
@@ -461,7 +458,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tr>
 <tr class="odd">
 <td data-quarto-table-cell-role="th">4</td>
-<td>BNG</td>
+<td>Bangladesh</td>
+<td>BGD</td>
 <td>0.384167</td>
 <td>0.571667</td>
 <td>0.335000</td>
@@ -481,15 +479,21 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 </div>
-<div id="fc0efed2" class="cell" data-execution_count="58">
-<div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co">##### ANDREW COULD INCORPORATE INTO CLEANING BUT CAN ALSO KEEP AS IS BELOW</span></span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="co">#Drop jobs_scarce from attitudes_df</span></span>
-<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>attitudes_df <span class="op">=</span> attitudes_df.drop(<span class="st">'jobs_scarce'</span>, axis<span class="op">=</span><span class="dv">1</span>)</span>
+<p>We needed to ensure that when merging the datasets contained codes and names referring to the same country.</p>
+<div id="e00c056d" class="cell" data-execution_count="17">
+<div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co">#Cleaning the country names and codes to ensure they align</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>policy_country <span class="op">=</span> policy_df[[<span class="st">"country"</span>, <span class="st">"ISO2"</span>, <span class="st">"ISO3"</span>]]</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>attitudes_country <span class="op">=</span> attitudes_df[[<span class="st">"country"</span>, <span class="st">"ISO3"</span>]]</span>
 <span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="co">#Rename country as ISO3</span></span>
-<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>attitudes_df <span class="op">=</span> attitudes_df.rename(columns<span class="op">=</span>{<span class="st">'country'</span>:<span class="st">'ISO3'</span>})</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>display(policy_country)</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>display(attitudes_country)</span>
 <span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>display(attitudes_df.head())</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a><span class="co">#Keep only those with similar ISO3 codes</span></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>country_df <span class="op">=</span> pd.merge(attitudes_country, </span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>                      policy_country, </span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>                      how<span class="op">=</span><span class="st">"left"</span>, </span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>                      on<span class="op">=</span>[<span class="st">"ISO3"</span>, <span class="st">"country"</span>])</span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>display(country_df)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-display">
 <div>
 
@@ -498,6 +502,263 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <thead>
 <tr class="header">
 <th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">country</th>
+<th data-quarto-table-cell-role="th">ISO2</th>
+<th data-quarto-table-cell-role="th">ISO3</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">0</td>
+<td>Afghanistan</td>
+<td>AF</td>
+<td>AFG</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">1</td>
+<td>Albania</td>
+<td>AL</td>
+<td>ALB</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">2</td>
+<td>Algeria</td>
+<td>DZ</td>
+<td>DZA</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">3</td>
+<td>Andorra</td>
+<td>AD</td>
+<td>AND</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">4</td>
+<td>Angola</td>
+<td>AO</td>
+<td>AGO</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">188</td>
+<td>Venezuela</td>
+<td>VE</td>
+<td>VEN</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">189</td>
+<td>Vietnam</td>
+<td>VN</td>
+<td>VNM</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">190</td>
+<td>Yemen</td>
+<td>YE</td>
+<td>YEM</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">191</td>
+<td>Zambia</td>
+<td>ZM</td>
+<td>ZMB</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">192</td>
+<td>Zimbabwe</td>
+<td>ZW</td>
+<td>ZWE</td>
+</tr>
+</tbody>
+</table>
+
+<p>193 rows × 3 columns</p>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-quarto-postprocess="true" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">country</th>
+<th data-quarto-table-cell-role="th">ISO3</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">0</td>
+<td>Andorra</td>
+<td>AND</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">1</td>
+<td>Argentina</td>
+<td>ARG</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">2</td>
+<td>Armenia</td>
+<td>ARM</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">3</td>
+<td>Australia</td>
+<td>AUS</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">4</td>
+<td>Bangladesh</td>
+<td>BGD</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">...</td>
+<td>...</td>
+<td>...</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">60</td>
+<td>Uruguay</td>
+<td>URY</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">61</td>
+<td>Uzbekistan</td>
+<td>UZB</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">62</td>
+<td>Venezuela</td>
+<td>VEN</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">63</td>
+<td>Vietnam</td>
+<td>VNM</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">64</td>
+<td>Zimbabwe</td>
+<td>ZWE</td>
+</tr>
+</tbody>
+</table>
+
+<p>65 rows × 2 columns</p>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-quarto-postprocess="true" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">country</th>
+<th data-quarto-table-cell-role="th">ISO3</th>
+<th data-quarto-table-cell-role="th">ISO2</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">0</td>
+<td>Andorra</td>
+<td>AND</td>
+<td>AD</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">1</td>
+<td>Argentina</td>
+<td>ARG</td>
+<td>AR</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">2</td>
+<td>Armenia</td>
+<td>ARM</td>
+<td>AM</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">3</td>
+<td>Australia</td>
+<td>AUS</td>
+<td>AU</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">4</td>
+<td>Bangladesh</td>
+<td>BGD</td>
+<td>BD</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">60</td>
+<td>Uruguay</td>
+<td>URY</td>
+<td>UY</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">61</td>
+<td>Uzbekistan</td>
+<td>UZB</td>
+<td>UZ</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">62</td>
+<td>Venezuela</td>
+<td>VEN</td>
+<td>VE</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">63</td>
+<td>Vietnam</td>
+<td>VNM</td>
+<td>VN</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">64</td>
+<td>Zimbabwe</td>
+<td>ZWE</td>
+<td>ZW</td>
+</tr>
+</tbody>
+</table>
+
+<p>65 rows × 3 columns</p>
+</div>
+</div>
+</div>
+<div id="fc0efed2" class="cell" data-execution_count="3">
+<div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co">##### ANDREW COULD INCORPORATE INTO CLEANING BUT CAN ALSO KEEP AS IS BELOW</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="co">#Drop jobs_scarce from attitudes_df</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>attitudes_df <span class="op">=</span> attitudes_df.drop(<span class="st">'jobs_scarce'</span>, axis<span class="op">=</span><span class="dv">1</span>)</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="co">#Rename country as ISO3</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a><span class="co">#attitudes_df = attitudes_df.rename(columns={'country':'ISO3'})</span></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>display(attitudes_df.head())</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-quarto-postprocess="true" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">country</th>
 <th data-quarto-table-cell-role="th">ISO3</th>
 <th data-quarto-table-cell-role="th">political_leader</th>
 <th data-quarto-table-cell-role="th">university_edu</th>
@@ -515,6 +776,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <tbody>
 <tr class="odd">
 <td data-quarto-table-cell-role="th">0</td>
+<td>Andorra</td>
 <td>AND</td>
 <td>0.886454</td>
 <td>0.974104</td>
@@ -530,6 +792,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tr>
 <tr class="even">
 <td data-quarto-table-cell-role="th">1</td>
+<td>Argentina</td>
 <td>ARG</td>
 <td>0.804586</td>
 <td>0.864407</td>
@@ -545,6 +808,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tr>
 <tr class="odd">
 <td data-quarto-table-cell-role="th">2</td>
+<td>Armenia</td>
 <td>ARM</td>
 <td>0.525756</td>
 <td>0.817661</td>
@@ -560,7 +824,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tr>
 <tr class="even">
 <td data-quarto-table-cell-role="th">3</td>
-<td>AUL</td>
+<td>Australia</td>
+<td>AUS</td>
 <td>0.891340</td>
 <td>0.974076</td>
 <td>0.909542</td>
@@ -575,7 +840,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tr>
 <tr class="odd">
 <td data-quarto-table-cell-role="th">4</td>
-<td>BNG</td>
+<td>Bangladesh</td>
+<td>BGD</td>
 <td>0.384167</td>
 <td>0.571667</td>
 <td>0.335000</td>
@@ -594,16 +860,16 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 </div>
-<div id="1e2c690d" class="cell" data-execution_count="59">
-<div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co">#Merge data and retain ISO3</span></span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>policy_attitudes_df <span class="op">=</span> pd.merge(attitudes_df,</span>
-<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>                policy_df,</span>
-<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>                on<span class="op">=</span>[<span class="st">"ISO3"</span>],</span>
-<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>                how<span class="op">=</span><span class="st">"left"</span>,</span>
-<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>                )</span>
-<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>display(policy_attitudes_df.head())</span>
-<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">len</span>(policy_attitudes_df))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div id="1e2c690d" class="cell" data-execution_count="4">
+<div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co">#Merge data and retain ISO3</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>policy_attitudes_df <span class="op">=</span> pd.merge(attitudes_df,</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>                policy_df,</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>                on<span class="op">=</span>[<span class="st">"ISO3"</span>, <span class="st">"country"</span>],</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>                how<span class="op">=</span><span class="st">"left"</span>,</span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>                )</span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>display(policy_attitudes_df.head())</span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">len</span>(policy_attitudes_df))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-display">
 <div>
 
@@ -612,6 +878,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <thead>
 <tr class="header">
 <th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">country</th>
 <th data-quarto-table-cell-role="th">ISO3</th>
 <th data-quarto-table-cell-role="th">political_leader</th>
 <th data-quarto-table-cell-role="th">university_edu</th>
@@ -621,7 +888,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <th data-quarto-table-cell-role="th">income_problem</th>
 <th data-quarto-table-cell-role="th">womens_movement</th>
 <th data-quarto-table-cell-role="th">womens_group_R</th>
-<th data-quarto-table-cell-role="th">wife_violence</th>
 <th data-quarto-table-cell-role="th">...</th>
 <th data-quarto-table-cell-role="th">gvt_subsidized</th>
 <th data-quarto-table-cell-role="th">paid_paternity</th>
@@ -638,6 +904,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <tbody>
 <tr class="odd">
 <td data-quarto-table-cell-role="th">0</td>
+<td>Andorra</td>
 <td>AND</td>
 <td>0.886454</td>
 <td>0.974104</td>
@@ -647,7 +914,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <td>0.857570</td>
 <td>0.697211</td>
 <td>0.035857</td>
-<td>0.985060</td>
 <td>...</td>
 <td>NaN</td>
 <td>NaN</td>
@@ -662,6 +928,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tr>
 <tr class="even">
 <td data-quarto-table-cell-role="th">1</td>
+<td>Argentina</td>
 <td>ARG</td>
 <td>0.804586</td>
 <td>0.864407</td>
@@ -671,7 +938,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <td>0.824526</td>
 <td>0.409771</td>
 <td>0.063809</td>
-<td>0.955135</td>
 <td>...</td>
 <td>1.0</td>
 <td>2.0</td>
@@ -686,6 +952,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tr>
 <tr class="odd">
 <td data-quarto-table-cell-role="th">2</td>
+<td>Armenia</td>
 <td>ARM</td>
 <td>0.525756</td>
 <td>0.817661</td>
@@ -695,7 +962,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <td>0.549469</td>
 <td>0.358136</td>
 <td>0.032706</td>
-<td>0.989370</td>
 <td>...</td>
 <td>1.0</td>
 <td>7.0</td>
@@ -710,7 +976,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tr>
 <tr class="even">
 <td data-quarto-table-cell-role="th">3</td>
-<td>AUL</td>
+<td>Australia</td>
+<td>AUS</td>
 <td>0.891340</td>
 <td>0.974076</td>
 <td>0.909542</td>
@@ -719,22 +986,22 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <td>0.936569</td>
 <td>0.687259</td>
 <td>0.140099</td>
-<td>0.977386</td>
 <td>...</td>
-<td>NaN</td>
-<td>NaN</td>
-<td>NaN</td>
-<td>NaN</td>
-<td>NaN</td>
-<td>NaN</td>
-<td>NaN</td>
-<td>NaN</td>
-<td>NaN</td>
-<td>NaN</td>
+<td>1.0</td>
+<td>0.0</td>
+<td>1.0</td>
+<td>1.0</td>
+<td>1.0</td>
+<td>1.0</td>
+<td>1.0</td>
+<td>1.0</td>
+<td>0.0</td>
+<td>0.0</td>
 </tr>
 <tr class="odd">
 <td data-quarto-table-cell-role="th">4</td>
-<td>BNG</td>
+<td>Bangladesh</td>
+<td>BGD</td>
 <td>0.384167</td>
 <td>0.571667</td>
 <td>0.335000</td>
@@ -743,18 +1010,17 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <td>0.412500</td>
 <td>0.649167</td>
 <td>0.092500</td>
-<td>0.985833</td>
 <td>...</td>
-<td>NaN</td>
-<td>NaN</td>
-<td>NaN</td>
-<td>NaN</td>
-<td>NaN</td>
-<td>NaN</td>
-<td>NaN</td>
-<td>NaN</td>
-<td>NaN</td>
-<td>NaN</td>
+<td>0.0</td>
+<td>0.0</td>
+<td>0.0</td>
+<td>0.0</td>
+<td>1.0</td>
+<td>0.0</td>
+<td>1.0</td>
+<td>0.0</td>
+<td>0.0</td>
+<td>0.0</td>
 </tr>
 </tbody>
 </table>
@@ -763,7 +1029,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <div class="cell-output cell-output-stdout">
-<pre><code>66</code></pre>
+<pre><code>65</code></pre>
 </div>
 </div>
 <section id="limitation" class="level3">
@@ -776,77 +1042,16 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>If we imputed: Since neither are ideal, we decided to go with the option that would give us more data to work with in the rest of the analysis. In an ideal world, we would find data for the missing countries on their attitudes towards women rather than imputing so many data points. Given this decision we recognize that the unsupervised and supervised learning results will be a reflection of data that is heavily imputed. Thus we are very likely to see results that are not reflective of true, real-world data. However, the results can still give us an idea of what the results may be especially given that the imputation method is specifically designed to find values that are most “likely” given other closely related rows in the dataset.</p>
 <p>Since we dropped rows with missing data from WVS: Since neither are ideal, we decided to go with the option that would help preserve the true data that we were able to collect for this project. We reocgnize that this is a limitation of the project and that later analyses will be done on a small data set.</p>
 <div id="a888085d" class="cell" data-execution_count="15">
-<div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co">#Archive: </span></span>
-<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Dropping rows where no value for wvs - this was before we joined with attidues on the left.</span></span>
-<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="co">#policy_attitudes_df = policy_attitudes_df.dropna(subset=['university_edu'])</span></span>
-<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a><span class="co">#display(policy_attitudes_df.head())</span></span>
-<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a><span class="co">#print(len(policy_attitudes_df))</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="co">#Archive: </span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Dropping rows where no value for wvs - this was before we joined with attidues on the left.</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="co">#policy_attitudes_df = policy_attitudes_df.dropna(subset=['university_edu'])</span></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a><span class="co">#display(policy_attitudes_df.head())</span></span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a><span class="co">#print(len(policy_attitudes_df))</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
-<p>Some ISO3 values from the attitudes data did not match the ISO3 values from the policy data as they were out of date. Thus we re-map the updated ISO3 codes and add back in the country names and ISO2 codes.</p>
-<div id="b89b66ce" class="cell" data-execution_count="63">
-<div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="co">#Missing country names and ISO2</span></span>
-<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="co">#LLM generated the code in this cell to streamline this process of filling in missing country names an ISO2 values with updated codes</span></span>
-<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>missing_iso_map <span class="op">=</span> {</span>
-<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>    <span class="st">"AUL"</span>: {<span class="st">"country"</span>: <span class="st">"Australia"</span>, <span class="st">"ISO2"</span>: <span class="st">"AU"</span>},</span>
-<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>    <span class="st">"BNG"</span>: {<span class="st">"country"</span>: <span class="st">"Bangladesh"</span>, <span class="st">"ISO2"</span>: <span class="st">"BD"</span>},</span>
-<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>    <span class="st">"CZR"</span>: {<span class="st">"country"</span>: <span class="st">"Czechia"</span>, <span class="st">"ISO2"</span>: <span class="st">"CZ"</span>},</span>
-<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>    <span class="st">"DRV"</span>: {<span class="st">"country"</span>: <span class="st">"Vietnam"</span>, <span class="st">"ISO2"</span>: <span class="st">"VN"</span>},</span>
-<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a>    <span class="st">"GMY"</span>: {<span class="st">"country"</span>: <span class="st">"Germany"</span>, <span class="st">"ISO2"</span>: <span class="st">"DE"</span>},</span>
-<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a>    <span class="st">"GUA"</span>: {<span class="st">"country"</span>: <span class="st">"Guatemala"</span>, <span class="st">"ISO2"</span>: <span class="st">"GT"</span>},</span>
-<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a>    <span class="st">"HKG"</span>: {<span class="st">"country"</span>: <span class="st">"Hong Kong"</span>, <span class="st">"ISO2"</span>: <span class="st">"HK"</span>},</span>
-<span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a>    <span class="st">"INS"</span>: {<span class="st">"country"</span>: <span class="st">"Indonesia"</span>, <span class="st">"ISO2"</span>: <span class="st">"ID"</span>},</span>
-<span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1"></a>    <span class="st">"KEN"</span>: {<span class="st">"country"</span>: <span class="st">"Kenya"</span>, <span class="st">"ISO2"</span>: <span class="st">"KE"</span>},</span>
-<span id="cb6-14"><a href="#cb6-14" aria-hidden="true" tabindex="-1"></a>    <span class="st">"KYR"</span>: {<span class="st">"country"</span>: <span class="st">"Kyrgyzstan"</span>, <span class="st">"ISO2"</span>: <span class="st">"KG"</span>},</span>
-<span id="cb6-15"><a href="#cb6-15" aria-hidden="true" tabindex="-1"></a>    <span class="st">"KZK"</span>: {<span class="st">"country"</span>: <span class="st">"Kazakhstan"</span>, <span class="st">"ISO2"</span>: <span class="st">"KZ"</span>},</span>
-<span id="cb6-16"><a href="#cb6-16" aria-hidden="true" tabindex="-1"></a>    <span class="st">"LEB"</span>: {<span class="st">"country"</span>: <span class="st">"Lebanon"</span>, <span class="st">"ISO2"</span>: <span class="st">"LB"</span>},</span>
-<span id="cb6-17"><a href="#cb6-17" aria-hidden="true" tabindex="-1"></a>    <span class="st">"LIB"</span>: {<span class="st">"country"</span>: <span class="st">"Libya"</span>, <span class="st">"ISO2"</span>: <span class="st">"LY"</span>},</span>
-<span id="cb6-18"><a href="#cb6-18" aria-hidden="true" tabindex="-1"></a>    <span class="st">"MAD"</span>: {<span class="st">"country"</span>: <span class="st">"Maldives"</span>, <span class="st">"ISO2"</span>: <span class="st">"MV"</span>},</span>
-<span id="cb6-19"><a href="#cb6-19" aria-hidden="true" tabindex="-1"></a>    <span class="st">"MAL"</span>: {<span class="st">"country"</span>: <span class="st">"Malaysia"</span>, <span class="st">"ISO2"</span>: <span class="st">"MY"</span>},</span>
-<span id="cb6-20"><a href="#cb6-20" aria-hidden="true" tabindex="-1"></a>    <span class="st">"MAU"</span>: {<span class="st">"country"</span>: <span class="st">"Macau"</span>, <span class="st">"ISO2"</span>: <span class="st">"MO"</span>},</span>
-<span id="cb6-21"><a href="#cb6-21" aria-hidden="true" tabindex="-1"></a>    <span class="st">"MOR"</span>: {<span class="st">"country"</span>: <span class="st">"Morocco"</span>, <span class="st">"ISO2"</span>: <span class="st">"MA"</span>},</span>
-<span id="cb6-22"><a href="#cb6-22" aria-hidden="true" tabindex="-1"></a>    <span class="st">"MYA"</span>: {<span class="st">"country"</span>: <span class="st">"Myanmar"</span>, <span class="st">"ISO2"</span>: <span class="st">"MM"</span>},</span>
-<span id="cb6-23"><a href="#cb6-23" aria-hidden="true" tabindex="-1"></a>    <span class="st">"NEW"</span>: {<span class="st">"country"</span>: <span class="st">"New Zealand"</span>, <span class="st">"ISO2"</span>: <span class="st">"NZ"</span>},</span>
-<span id="cb6-24"><a href="#cb6-24" aria-hidden="true" tabindex="-1"></a>    <span class="st">"NIG"</span>: {<span class="st">"country"</span>: <span class="st">"Nigeria"</span>, <span class="st">"ISO2"</span>: <span class="st">"NG"</span>},</span>
-<span id="cb6-25"><a href="#cb6-25" aria-hidden="true" tabindex="-1"></a>    <span class="st">"NIRL"</span>: {<span class="st">"country"</span>: <span class="st">"Northern Ireland"</span>, <span class="st">"ISO2"</span>: <span class="st">"GB"</span>}, <span class="co"># Mapped to UK (GB)</span></span>
-<span id="cb6-26"><a href="#cb6-26" aria-hidden="true" tabindex="-1"></a>    <span class="st">"NTH"</span>: {<span class="st">"country"</span>: <span class="st">"Netherlands"</span>, <span class="st">"ISO2"</span>: <span class="st">"NL"</span>},</span>
-<span id="cb6-27"><a href="#cb6-27" aria-hidden="true" tabindex="-1"></a>    <span class="st">"PHI"</span>: {<span class="st">"country"</span>: <span class="st">"Philippines"</span>, <span class="st">"ISO2"</span>: <span class="st">"PH"</span>},</span>
-<span id="cb6-28"><a href="#cb6-28" aria-hidden="true" tabindex="-1"></a>    <span class="st">"PRI"</span>: {<span class="st">"country"</span>: <span class="st">"Puerto Rico"</span>, <span class="st">"ISO2"</span>: <span class="st">"PR"</span>},</span>
-<span id="cb6-29"><a href="#cb6-29" aria-hidden="true" tabindex="-1"></a>    <span class="st">"ROK"</span>: {<span class="st">"country"</span>: <span class="st">"South Korea"</span>, <span class="st">"ISO2"</span>: <span class="st">"KR"</span>},</span>
-<span id="cb6-30"><a href="#cb6-30" aria-hidden="true" tabindex="-1"></a>    <span class="st">"SIN"</span>: {<span class="st">"country"</span>: <span class="st">"Singapore"</span>, <span class="st">"ISO2"</span>: <span class="st">"SG"</span>},</span>
-<span id="cb6-31"><a href="#cb6-31" aria-hidden="true" tabindex="-1"></a>    <span class="st">"SLO"</span>: {<span class="st">"country"</span>: <span class="st">"Slovakia"</span>, <span class="st">"ISO2"</span>: <span class="st">"SK"</span>},</span>
-<span id="cb6-32"><a href="#cb6-32" aria-hidden="true" tabindex="-1"></a>    <span class="st">"TAJ"</span>: {<span class="st">"country"</span>: <span class="st">"Tajikistan"</span>, <span class="st">"ISO2"</span>: <span class="st">"TJ"</span>},</span>
-<span id="cb6-33"><a href="#cb6-33" aria-hidden="true" tabindex="-1"></a>    <span class="st">"TAW"</span>: {<span class="st">"country"</span>: <span class="st">"Taiwan"</span>, <span class="st">"ISO2"</span>: <span class="st">"TW"</span>},</span>
-<span id="cb6-34"><a href="#cb6-34" aria-hidden="true" tabindex="-1"></a>    <span class="st">"THI"</span>: {<span class="st">"country"</span>: <span class="st">"Thailand"</span>, <span class="st">"ISO2"</span>: <span class="st">"TH"</span>},</span>
-<span id="cb6-35"><a href="#cb6-35" aria-hidden="true" tabindex="-1"></a>    <span class="st">"UKG"</span>: {<span class="st">"country"</span>: <span class="st">"United Kingdom"</span>, <span class="st">"ISO2"</span>: <span class="st">"GB"</span>},</span>
-<span id="cb6-36"><a href="#cb6-36" aria-hidden="true" tabindex="-1"></a>    <span class="st">"URU"</span>: {<span class="st">"country"</span>: <span class="st">"Uruguay"</span>, <span class="st">"ISO2"</span>:<span class="st">"UY"</span>},</span>
-<span id="cb6-37"><a href="#cb6-37" aria-hidden="true" tabindex="-1"></a>    <span class="st">"ZIM"</span>: {<span class="st">"country"</span>: <span class="st">"Zimbabwe"</span>, <span class="st">"ISO2"</span>: <span class="st">"ZW"</span>}</span>
-<span id="cb6-38"><a href="#cb6-38" aria-hidden="true" tabindex="-1"></a>}</span>
-<span id="cb6-39"><a href="#cb6-39" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-40"><a href="#cb6-40" aria-hidden="true" tabindex="-1"></a><span class="co"># 1. Separate the reference into Country and ISO2 lookups</span></span>
-<span id="cb6-41"><a href="#cb6-41" aria-hidden="true" tabindex="-1"></a>iso3_to_country <span class="op">=</span> {k: v[<span class="st">'country'</span>] <span class="cf">for</span> k, v <span class="kw">in</span> missing_iso_map.items()}</span>
-<span id="cb6-42"><a href="#cb6-42" aria-hidden="true" tabindex="-1"></a>iso3_to_iso2 <span class="op">=</span> {k: v[<span class="st">'ISO2'</span>] <span class="cf">for</span> k, v <span class="kw">in</span> missing_iso_map.items()}</span>
-<span id="cb6-43"><a href="#cb6-43" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-44"><a href="#cb6-44" aria-hidden="true" tabindex="-1"></a><span class="co"># 2. Fill missing Country Names (Only where currently NaN)</span></span>
-<span id="cb6-45"><a href="#cb6-45" aria-hidden="true" tabindex="-1"></a>policy_attitudes_df[<span class="st">'country'</span>] <span class="op">=</span> policy_attitudes_df[<span class="st">'country'</span>].fillna(</span>
-<span id="cb6-46"><a href="#cb6-46" aria-hidden="true" tabindex="-1"></a>    policy_attitudes_df[<span class="st">'ISO3'</span>].<span class="bu">map</span>(iso3_to_country)</span>
-<span id="cb6-47"><a href="#cb6-47" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb6-48"><a href="#cb6-48" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-49"><a href="#cb6-49" aria-hidden="true" tabindex="-1"></a><span class="co"># 3. Fill missing ISO2 codes (Only where currently NaN)</span></span>
-<span id="cb6-50"><a href="#cb6-50" aria-hidden="true" tabindex="-1"></a>policy_attitudes_df[<span class="st">'ISO2'</span>] <span class="op">=</span> policy_attitudes_df[<span class="st">'ISO2'</span>].fillna(</span>
-<span id="cb6-51"><a href="#cb6-51" aria-hidden="true" tabindex="-1"></a>    policy_attitudes_df[<span class="st">'ISO3'</span>].<span class="bu">map</span>(iso3_to_iso2)</span>
-<span id="cb6-52"><a href="#cb6-52" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb6-53"><a href="#cb6-53" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-54"><a href="#cb6-54" aria-hidden="true" tabindex="-1"></a><span class="co"># 4. Verify</span></span>
-<span id="cb6-55"><a href="#cb6-55" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Remaining missing ISO2 codes:"</span>, policy_attitudes_df[<span class="st">'ISO2'</span>].isna().<span class="bu">sum</span>())</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>Remaining missing ISO2 codes: 0</code></pre>
-</div>
-</div>
-<div id="bce32f2b" class="cell" data-execution_count="64">
-<div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Export to processed-data folder</span></span>
-<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>policy_attitudes_df.to_csv(<span class="st">'../../data/processed-data/merged/policy_attitudes.csv'</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div id="bce32f2b" class="cell" data-execution_count="5">
+<div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Export to processed-data folder</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>policy_attitudes_df.to_csv(<span class="st">'../../data/processed-data/merged/policy_attitudes.csv'</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 
 
