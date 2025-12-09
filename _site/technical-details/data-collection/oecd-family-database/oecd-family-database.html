@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>oecd-family-database – DSAN-5000: Project</title>
+<title>Using API call for family policy data – DSAN-5000: Project</title>
 <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -133,37 +133,51 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span class="menu-text">Report</span></a>
   </li>  
   <li class="nav-item dropdown ">
-    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-technical-details" role="link" data-bs-toggle="dropdown" aria-expanded="false">
- <span class="menu-text">Technical details</span>
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-data-preparation" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Data Preparation</span>
     </a>
-    <ul class="dropdown-menu" aria-labelledby="nav-menu-technical-details">    
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-data-preparation">    
         <li>
     <a class="dropdown-item" href="../../../technical-details/data-collection/main.html">
- <span class="dropdown-text">Data-collection</span></a>
+ <span class="dropdown-text">Data Collection</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../../../technical-details/data-cleaning/main.html">
- <span class="dropdown-text">Data-cleaning</span></a>
+ <span class="dropdown-text">Data Cleaning</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-unsupervised-learning" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Unsupervised Learning</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-unsupervised-learning">    
+        <li>
+    <a class="dropdown-item" href="../../../technical-details/unsupervised-learning/dimensionality-reduction/main.html">
+ <span class="dropdown-text">Dimensionality Reduction</span></a>
   </li>  
         <li>
-    <a class="dropdown-item" href="../../../technical-details/eda/main.html">
- <span class="dropdown-text">Exploratory Data Analysis</span></a>
+    <a class="dropdown-item" href="../../../technical-details/unsupervised-learning/clustering/main.html">
+ <span class="dropdown-text">Clustering</span></a>
   </li>  
-        <li>
-    <a class="dropdown-item" href="../../../technical-details/unsupervised-learning/main.html">
- <span class="dropdown-text">Unsupervised Learning</span></a>
+    </ul>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" href="../../../technical-details/supervised-learning/main.html"> 
+<span class="menu-text">Supervised Learning</span></a>
   </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-logs" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Logs</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-logs">    
         <li>
-    <a class="dropdown-item" href="../../../technical-details/supervised-learning/main.html">
- <span class="dropdown-text">Supervised Learning</span></a>
+    <a class="dropdown-item" href="../../../technical-details/llm-usage-log.html">
+ <span class="dropdown-text">LLM Usage Log</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../../../technical-details/progress-log.html">
  <span class="dropdown-text">Progress Log</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../../../technical-details/llm-usage-log.html">
- <span class="dropdown-text">LLM usage Log</span></a>
   </li>  
     </ul>
   </li>
@@ -182,12 +196,28 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
         
     </div>
 <!-- main -->
-<main class="content" id="quarto-document-content"><header id="title-block-header" class="quarto-title-block"></header>
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Using API call for family policy data</h1>
+</div>
 
 
 
+<div class="quarto-title-meta">
 
-<p>Import OECD Family Database datasets with API call</p>
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>Below is the code we used to initially collect the data from an API before we knew that it would limit our dataset too much.</p>
 <div id="f3189ca5" class="cell" data-execution_count="4">
 <div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> requests</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>

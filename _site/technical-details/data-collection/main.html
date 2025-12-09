@@ -98,37 +98,51 @@ ul.task-list li input[type="checkbox"] {
 <span class="menu-text">Report</span></a>
   </li>  
   <li class="nav-item dropdown ">
-    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-technical-details" role="link" data-bs-toggle="dropdown" aria-expanded="false">
- <span class="menu-text">Technical details</span>
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-data-preparation" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Data Preparation</span>
     </a>
-    <ul class="dropdown-menu" aria-labelledby="nav-menu-technical-details">    
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-data-preparation">    
         <li>
     <a class="dropdown-item" href="../../technical-details/data-collection/main.html">
- <span class="dropdown-text">Data-collection</span></a>
+ <span class="dropdown-text">Data Collection</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../../technical-details/data-cleaning/main.html">
- <span class="dropdown-text">Data-cleaning</span></a>
+ <span class="dropdown-text">Data Cleaning</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-unsupervised-learning" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Unsupervised Learning</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-unsupervised-learning">    
+        <li>
+    <a class="dropdown-item" href="../../technical-details/unsupervised-learning/dimensionality-reduction/main.html">
+ <span class="dropdown-text">Dimensionality Reduction</span></a>
   </li>  
         <li>
-    <a class="dropdown-item" href="../../technical-details/eda/main.html">
- <span class="dropdown-text">Exploratory Data Analysis</span></a>
+    <a class="dropdown-item" href="../../technical-details/unsupervised-learning/clustering/main.html">
+ <span class="dropdown-text">Clustering</span></a>
   </li>  
-        <li>
-    <a class="dropdown-item" href="../../technical-details/unsupervised-learning/main.html">
- <span class="dropdown-text">Unsupervised Learning</span></a>
+    </ul>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" href="../../technical-details/supervised-learning/main.html"> 
+<span class="menu-text">Supervised Learning</span></a>
   </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-logs" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Logs</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-logs">    
         <li>
-    <a class="dropdown-item" href="../../technical-details/supervised-learning/main.html">
- <span class="dropdown-text">Supervised Learning</span></a>
+    <a class="dropdown-item" href="../../technical-details/llm-usage-log.html">
+ <span class="dropdown-text">LLM Usage Log</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../../technical-details/progress-log.html">
  <span class="dropdown-text">Progress Log</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../../technical-details/llm-usage-log.html">
- <span class="dropdown-text">LLM usage Log</span></a>
   </li>  
     </ul>
   </li>
@@ -158,9 +172,10 @@ ul.task-list li input[type="checkbox"] {
   <ul class="collapse">
   <li><a href="#api-usage" id="toc-api-usage" class="nav-link" data-scroll-target="#api-usage">API Usage</a></li>
   </ul></li>
+  <li><a href="#using-api-call-for-family-policy-data" id="toc-using-api-call-for-family-policy-data" class="nav-link" data-scroll-target="#using-api-call-for-family-policy-data">Using API call for family policy data</a></li>
   <li><a href="#conclusion-and-future-steps" id="toc-conclusion-and-future-steps" class="nav-link" data-scroll-target="#conclusion-and-future-steps">Conclusion and Future Steps</a></li>
   </ul>
-<div class="quarto-alternate-notebooks"><h2>Notebooks</h2><ul><li><a href="oecd-family-database/oecd-family-database-preview.html"><i class="bi bi-journal-code"></i>oecd-family-database.ipynb</a></li></ul></div></nav>
+<div class="quarto-alternate-notebooks"><h2>Notebooks</h2><ul><li><a href="oecd-family-database/oecd-family-database-preview.html"><i class="bi bi-journal-code"></i>Using API call for family policy data</a></li></ul></div></nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content"><header id="title-block-header" class="quarto-title-block"></header>
@@ -192,8 +207,11 @@ ul.task-list li input[type="checkbox"] {
 <p>To meet project requirements, we sought a source of data that we could access through an API, which we found through the OECD Family Database. Unfortunately, the data we got from this source did not overlap much with the data from the World Values Survey. When trying to merge these two datasets we ended up with around 30 rows of data which we determined was too low for the rest of our analyses. While we considered using multiple time frames to increase the number of rows we had (ie USA in 2000, USA in 2005, USA in 2010, etc.), we opted to search for more data on more countries.</p>
 <p>Since the number of countries in the world is inherently limited to 193, we knew we would not have a large dataset to work with, but could at least look for ways to increase our data set. Fortunately, we were able to find data sources with this information, although they did not have API access.</p>
 <p>Below is an example of our initial data collection with API, althoguh this is not the data we ended up using in our analyses.</p>
-<div class="quarto-embed-nb-cell">
-<p>Import OECD Family Database datasets with API call</p>
+</section>
+</section>
+<section id="using-api-call-for-family-policy-data" class="level1 quarto-embed-nb-cell">
+<h1>Using API call for family policy data</h1>
+<p>Below is the code we used to initially collect the data from an API before we knew that it would limit our dataset too much.</p>
 <div id="f3189ca5" class="cell" data-execution_count="4">
 <div class="cell-output cell-output-stdout">
 <pre><code>  STRUCTURE                       STRUCTURE_ID    STRUCTURE_NAME ACTION  \
@@ -274,9 +292,7 @@ ul.task-list li input[type="checkbox"] {
 [5 rows x 34 columns]</code></pre>
 </div>
 </div>
-<a class="quarto-notebook-link" id="nblink-1" href="oecd-family-database/oecd-family-database-preview.html#a6c313b4">Source: oecd-family-database.ipynb</a></div>
-</section>
-</section>
+<a class="quarto-notebook-link" id="nblink-1" href="oecd-family-database/oecd-family-database-preview.html#a6c313b4">Source: Using API call for family policy data</a></section>
 <section id="conclusion-and-future-steps" class="level1">
 <h1>Conclusion and Future Steps</h1>
 <p>How we could potentially improve the data collection methods, specify what we would or could do to improve</p>

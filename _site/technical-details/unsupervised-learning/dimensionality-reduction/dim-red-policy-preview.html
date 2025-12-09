@@ -1,0 +1,2028 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+    <meta charset="utf-8">
+    <meta name="generator" content="quarto-1.7.32">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+    <title>Dimensionality Reduction for Family Policy Variables – DSAN-5000: Project</title>
+    <style>
+      code{white-space: pre-wrap;}
+      span.smallcaps{font-variant: small-caps;}
+      div.columns{display: flex; gap: min(4vw, 1.5em);}
+      div.column{flex: auto; overflow-x: auto;}
+      div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+      ul.task-list{list-style: none;}
+      ul.task-list li input[type="checkbox"] {
+        width: 0.8em;
+        margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+        vertical-align: middle;
+      }
+      /* CSS for syntax highlighting */
+      html { -webkit-text-size-adjust: 100%; }
+      pre > code.sourceCode { white-space: pre; position: relative; }
+      pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+      pre > code.sourceCode > span:empty { height: 1.2em; }
+      .sourceCode { overflow: visible; }
+      code.sourceCode > span { color: inherit; text-decoration: inherit; }
+      div.sourceCode { margin: 1em 0; }
+      pre.sourceCode { margin: 0; }
+      @media screen {
+      div.sourceCode { overflow: auto; }
+      }
+      @media print {
+      pre > code.sourceCode { white-space: pre-wrap; }
+      pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+      }
+      pre.numberSource code
+        { counter-reset: source-line 0; }
+      pre.numberSource code > span
+        { position: relative; left: -4em; counter-increment: source-line; }
+      pre.numberSource code > span > a:first-child::before
+        { content: counter(source-line);
+          position: relative; left: -1em; text-align: right; vertical-align: baseline;
+          border: none; display: inline-block;
+          -webkit-touch-callout: none; -webkit-user-select: none;
+          -khtml-user-select: none; -moz-user-select: none;
+          -ms-user-select: none; user-select: none;
+          padding: 0 4px; width: 4em;
+        }
+      pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+      div.sourceCode
+        {   }
+      @media screen {
+      pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+      }
+    </style>
+
+    <style>
+      body.hypothesis-enabled #quarto-embed-header {
+        padding-right: 36px;
+      }
+
+      #quarto-embed-header {
+        height: 3em;
+        width: 100%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-bottom: solid 1px;
+      }
+
+      #quarto-embed-header h6 {
+        font-size: 1.1em;
+        padding-top: 0.6em;
+        margin-left: 1em;
+        margin-right: 1em;
+        font-weight: 400;
+      }
+
+      #quarto-embed-header a.quarto-back-link,
+      #quarto-embed-header a.quarto-download-embed {
+        font-size: 0.8em;
+        margin-top: 1em;
+        margin-bottom: 1em;
+        margin-left: 1em;
+        margin-right: 1em;
+      }
+
+      .quarto-back-container {
+        padding-left: 0.5em;
+        display: flex;
+      }
+
+      .headroom {
+          will-change: transform;
+          transition: transform 200ms linear;
+      }
+
+      .headroom--pinned {
+          transform: translateY(0%);
+      }
+
+      .headroom--unpinned {
+          transform: translateY(-100%);
+      }      
+    </style>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.5.1/jquery.min.js" integrity="sha512-bLT0Qm9VnAYZDflyKcBaQ2gg0hSYNQrJ8RilYldYQ1FxQYoCLtUjuuRuZo+fjqhx/qtq/1itJ0C2ejDxltZVFg==" crossorigin="anonymous"></script><script>
+    window.document.addEventListener("DOMContentLoaded", function () {
+
+      var header = window.document.querySelector("#quarto-embed-header");
+      const titleBannerEl = window.document.querySelector("body > #title-block-header");
+      if (titleBannerEl) {
+        titleBannerEl.style.paddingTop = header.clientHeight + "px";
+      }
+      const contentEl = window.document.getElementById('quarto-content');
+      for (const child of contentEl.children) {
+        child.style.paddingTop = header.clientHeight + "px";
+        child.style.marginTop = "1em";
+      }
+
+      // Use the article root if the `back` call doesn't work. This isn't perfect
+      // but should typically work
+      window.quartoBackToArticle = () => {
+        var currentUrl = window.location.href;
+        window.history.back();
+        setTimeout(() => {
+            // if location was not changed in 100 ms, then there is no history back
+            if(currentUrl === window.location.href){              
+                // redirect to site root
+                window.location.href = '/';
+            }
+        }, 100);
+      }
+
+      const headroom = new window.Headroom(header, {
+        tolerance: 5,
+        onPin: function () {
+        },
+        onUnpin: function () {
+        },
+      });
+      headroom.init();
+    });
+    </script>
+
+    
+<script src="../../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../../">
+<link href="../../../assets/gu-logo.png" rel="icon" type="image/png">
+<script src="../../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../../site_libs/quarto-html/quarto-syntax-highlighting-37eea08aefeeee20ff55810ff984fec1.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../../site_libs/bootstrap/bootstrap-c1fac2584b48ed01fb6e278e36375074.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+     <script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>  <script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.6/require.min.js" integrity="sha512-c3Nl8+7g4LMSTdrm621y7kf9v3SDPnhxLNhcjFJbKECVnmZHTdo+IRO05sNLTH/D3vA6u1X32ehoLC7WFVdheg==" crossorigin="anonymous"></script>
+
+<script type="application/javascript">define('jquery', [],function() {return window.jQuery;})</script>  
+      </head>
+
+  <body class="floating nav-fixed quarto-notebook quarto-light">
+    <div id="quarto-embed-header" class="headroom fixed-top bg-primary">
+      
+      <a onclick="window.quartoBackToArticle(); return false;" class="btn btn-primary quarto-back-link"><i class="bi bi-caret-left"></i> Back to Article</a>
+      <h6><i class="bi bi-journal-code"></i> Dimensionality Reduction for Family Policy Variables</h6>
+
+            <a href="../../../technical-details/unsupervised-learning/dimensionality-reduction/dim-red-policy.ipynb" class="btn btn-primary quarto-download-embed" download="dim-red-policy.ipynb">Download Notebook</a>
+          </div>
+
+     <div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../../../index.html">
+    <span class="navbar-title">DSAN-5000: Project</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../../index.html"> 
+<span class="menu-text">Home</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../../report/report.html"> 
+<span class="menu-text">Report</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-data-preparation" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Data Preparation</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-data-preparation">    
+        <li>
+    <a class="dropdown-item" href="../../../technical-details/data-collection/main.html">
+ <span class="dropdown-text">Data Collection</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../technical-details/data-cleaning/main.html">
+ <span class="dropdown-text">Data Cleaning</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-unsupervised-learning" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Unsupervised Learning</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-unsupervised-learning">    
+        <li>
+    <a class="dropdown-item" href="../../../technical-details/unsupervised-learning/dimensionality-reduction/main.html">
+ <span class="dropdown-text">Dimensionality Reduction</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../technical-details/unsupervised-learning/clustering/main.html">
+ <span class="dropdown-text">Clustering</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" href="../../../technical-details/supervised-learning/main.html"> 
+<span class="menu-text">Supervised Learning</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-logs" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Logs</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-logs">    
+        <li>
+    <a class="dropdown-item" href="../../../technical-details/llm-usage-log.html">
+ <span class="dropdown-text">LLM Usage Log</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../technical-details/progress-log.html">
+ <span class="dropdown-text">Progress Log</span></a>
+  </li>  
+    </ul>
+  </li>
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#data-pre-processing" id="toc-data-pre-processing" class="nav-link active" data-scroll-target="#data-pre-processing">Data Pre-processing</a></li>
+  <li><a href="#pca" id="toc-pca" class="nav-link" data-scroll-target="#pca">PCA</a></li>
+  <li><a href="#t-sne" id="toc-t-sne" class="nav-link" data-scroll-target="#t-sne">T-SNE</a></li>
+  </ul>
+</nav>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">      <header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Dimensionality Reduction for Family Policy Variables</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>     <div id="1ac5932a" class="cell markdown">
+
+</div>
+<div id="95797d24" class="cell markdown">
+<section id="data-pre-processing" class="level2">
+<h2 class="anchored" data-anchor-id="data-pre-processing">Data Pre-processing</h2>
+</section>
+</div>
+<div class="cell-container"><div class="cell-decorator"><pre>In [21]:</pre></div><div id="6b8cc477" class="cell" data-execution_count="21">
+<div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="co">#Load family policy data</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>policy_df <span class="op">=</span> pd.read_csv(<span class="st">"../../../data/processed-data/policy/policy_merged.csv"</span>)</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="co">#Keep only values on which to perform PCA and T-SNE</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>countries <span class="op">=</span> policy_df[<span class="st">'country'</span>] <span class="co">#store all countries for later</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>policy_df <span class="op">=</span> policy_df.drop([<span class="st">'country'</span>,<span class="st">'ISO2'</span>,<span class="st">'ISO3'</span>, <span class="st">'Unnamed: 0'</span>], axis<span class="op">=</span><span class="dv">1</span>)</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>display(policy_df)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-quarto-postprocess="true" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">mtlv_min_amt</th>
+<th data-quarto-table-cell-role="th">mtlv_pdr</th>
+<th data-quarto-table-cell-role="th">mtlv_pre_max_dur</th>
+<th data-quarto-table-cell-role="th">mtlv_ten_any</th>
+<th data-quarto-table-cell-role="th">mtlv_tencont_months</th>
+<th data-quarto-table-cell-role="th">gvt_subsidized</th>
+<th data-quarto-table-cell-role="th">paid_paternity</th>
+<th data-quarto-table-cell-role="th">dismissal_prohibited</th>
+<th data-quarto-table-cell-role="th">dadstoo</th>
+<th data-quarto-table-cell-role="th">maternal_part</th>
+<th data-quarto-table-cell-role="th">maternal_dom</th>
+<th data-quarto-table-cell-role="th">maternal_ag</th>
+<th data-quarto-table-cell-role="th">maternal_self</th>
+<th data-quarto-table-cell-role="th">mat_bfeed_6mon</th>
+<th data-quarto-table-cell-role="th">breastfeed_duration</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">0</td>
+<td>100.0</td>
+<td>12.8</td>
+<td>4.3</td>
+<td>1.0</td>
+<td>-0.0</td>
+<td>0.0</td>
+<td>14.0</td>
+<td>0.0</td>
+<td>1.0</td>
+<td>1.0</td>
+<td>1.0</td>
+<td>1.0</td>
+<td>0.0</td>
+<td>1.0</td>
+<td>1.0</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">1</td>
+<td>50.0</td>
+<td>52.0</td>
+<td>NaN</td>
+<td>1.0</td>
+<td>-0.0</td>
+<td>1.0</td>
+<td>3.0</td>
+<td>1.0</td>
+<td>1.0</td>
+<td>1.0</td>
+<td>0.0</td>
+<td>1.0</td>
+<td>1.0</td>
+<td>1.0</td>
+<td>1.0</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">2</td>
+<td>100.0</td>
+<td>14.0</td>
+<td>6.0</td>
+<td>1.0</td>
+<td>-0.7</td>
+<td>1.0</td>
+<td>3.0</td>
+<td>0.0</td>
+<td>1.0</td>
+<td>1.0</td>
+<td>1.0</td>
+<td>1.0</td>
+<td>0.0</td>
+<td>0.0</td>
+<td>0.0</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">3</td>
+<td>100.0</td>
+<td>6.0</td>
+<td>4.0</td>
+<td>1.0</td>
+<td>-3.0</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>1.0</td>
+<td>1.0</td>
+<td>1.0</td>
+<td>1.0</td>
+<td>1.0</td>
+<td>1.0</td>
+<td>1.0</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">4</td>
+<td>100.0</td>
+<td>12.9</td>
+<td>4.3</td>
+<td>1.0</td>
+<td>-6.0</td>
+<td>1.0</td>
+<td>1.0</td>
+<td>1.0</td>
+<td>1.0</td>
+<td>1.0</td>
+<td>1.0</td>
+<td>1.0</td>
+<td>1.0</td>
+<td>1.0</td>
+<td>1.0</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">188</td>
+<td>100.0</td>
+<td>26.0</td>
+<td>6.0</td>
+<td>1.0</td>
+<td>-0.0</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>1.0</td>
+<td>1.0</td>
+<td>1.0</td>
+<td>1.0</td>
+<td>1.0</td>
+<td>1.0</td>
+<td>1.0</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">189</td>
+<td>100.0</td>
+<td>26.0</td>
+<td>8.6</td>
+<td>1.0</td>
+<td>-6.0</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>1.0</td>
+<td>1.0</td>
+<td>1.0</td>
+<td>1.0</td>
+<td>0.0</td>
+<td>1.0</td>
+<td>1.0</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">190</td>
+<td>100.0</td>
+<td>10.0</td>
+<td>NaN</td>
+<td>1.0</td>
+<td>-0.0</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>0.0</td>
+<td>1.0</td>
+<td>0.0</td>
+<td>1.0</td>
+<td>0.0</td>
+<td>0.0</td>
+<td>0.0</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">191</td>
+<td>100.0</td>
+<td>17.1</td>
+<td>NaN</td>
+<td>0.0</td>
+<td>-24.0</td>
+<td>0.0</td>
+<td>0.0</td>
+<td>1.0</td>
+<td>1.0</td>
+<td>1.0</td>
+<td>0.0</td>
+<td>1.0</td>
+<td>1.0</td>
+<td>1.0</td>
+<td>1.0</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">192</td>
+<td>100.0</td>
+<td>14.0</td>
+<td>6.4</td>
+<td>0.0</td>
+<td>-12.0</td>
+<td>0.0</td>
+<td>0.0</td>
+<td>1.0</td>
+<td>0.0</td>
+<td>1.0</td>
+<td>1.0</td>
+<td>1.0</td>
+<td>0.0</td>
+<td>1.0</td>
+<td>1.0</td>
+</tr>
+</tbody>
+</table>
+
+<p>193 rows × 15 columns</p>
+</div>
+</div>
+</div></div>
+<div class="cell-container"><div class="cell-decorator"><pre>In [22]:</pre></div><div id="0b50a9c7" class="cell" data-execution_count="22">
+<div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co">#Count the number of missing values</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(policy_df.isnull().<span class="bu">sum</span>().<span class="bu">sum</span>()) <span class="co">#total missing values, 346</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"</span><span class="ch">\n</span><span class="st">"</span>, policy_df.isnull().<span class="bu">sum</span>()) <span class="co">#missing values per column</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="co">#print("\n", attributes.isnull().sum(axis=1)) #missing values per row</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>346
+
+ mtlv_min_amt            14
+mtlv_pdr                10
+mtlv_pre_max_dur        43
+mtlv_ten_any            10
+mtlv_tencont_months     10
+gvt_subsidized          40
+paid_paternity          40
+dismissal_prohibited    40
+dadstoo                 20
+maternal_part           20
+maternal_dom            19
+maternal_ag             20
+maternal_self           22
+mat_bfeed_6mon          19
+breastfeed_duration     19
+dtype: int64</code></pre>
+</div>
+</div></div>
+<div id="d5e0c4bf" class="cell markdown">
+<p>Impute all numerical missing values, which includes both continuous and binary variables.</p>
+<p>Because dropping rows which contain NaN values would shrink the data set too much, rows with NaN values will be filled with estimates based on trends from 5 most similar rows.</p>
+</div>
+<div class="cell-container"><div class="cell-decorator"><pre>In [23]:</pre></div><div id="4ea0af5c" class="cell" data-execution_count="23">
+<div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co">#Impute missing values (np.nan) since neither standardization nor PCA can be conducted below with np.nan values in data</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.impute <span class="im">import</span> KNNImputer</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>imputer <span class="op">=</span> KNNImputer(n_neighbors<span class="op">=</span><span class="dv">5</span>)  <span class="co">#create imputer object that will fill np.nan with an estimate based on the 5 most similar countries</span></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>imputer.fit(policy_df) <span class="co">#fit the imputer to the policy data</span></span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>imputer.set_output(transform<span class="op">=</span><span class="st">"pandas"</span>)</span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>policy_df <span class="op">=</span> imputer.transform(policy_df) <span class="co">#impute the policy data</span></span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>display(policy_df.head())</span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">len</span>(policy_df))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-quarto-postprocess="true" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">mtlv_min_amt</th>
+<th data-quarto-table-cell-role="th">mtlv_pdr</th>
+<th data-quarto-table-cell-role="th">mtlv_pre_max_dur</th>
+<th data-quarto-table-cell-role="th">mtlv_ten_any</th>
+<th data-quarto-table-cell-role="th">mtlv_tencont_months</th>
+<th data-quarto-table-cell-role="th">gvt_subsidized</th>
+<th data-quarto-table-cell-role="th">paid_paternity</th>
+<th data-quarto-table-cell-role="th">dismissal_prohibited</th>
+<th data-quarto-table-cell-role="th">dadstoo</th>
+<th data-quarto-table-cell-role="th">maternal_part</th>
+<th data-quarto-table-cell-role="th">maternal_dom</th>
+<th data-quarto-table-cell-role="th">maternal_ag</th>
+<th data-quarto-table-cell-role="th">maternal_self</th>
+<th data-quarto-table-cell-role="th">mat_bfeed_6mon</th>
+<th data-quarto-table-cell-role="th">breastfeed_duration</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">0</td>
+<td>100.0</td>
+<td>12.8</td>
+<td>4.3</td>
+<td>1.0</td>
+<td>-0.0</td>
+<td>0.0</td>
+<td>14.0</td>
+<td>0.0</td>
+<td>1.0</td>
+<td>1.0</td>
+<td>1.0</td>
+<td>1.0</td>
+<td>0.0</td>
+<td>1.0</td>
+<td>1.0</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">1</td>
+<td>50.0</td>
+<td>52.0</td>
+<td>7.4</td>
+<td>1.0</td>
+<td>-0.0</td>
+<td>1.0</td>
+<td>3.0</td>
+<td>1.0</td>
+<td>1.0</td>
+<td>1.0</td>
+<td>0.0</td>
+<td>1.0</td>
+<td>1.0</td>
+<td>1.0</td>
+<td>1.0</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">2</td>
+<td>100.0</td>
+<td>14.0</td>
+<td>6.0</td>
+<td>1.0</td>
+<td>-0.7</td>
+<td>1.0</td>
+<td>3.0</td>
+<td>0.0</td>
+<td>1.0</td>
+<td>1.0</td>
+<td>1.0</td>
+<td>1.0</td>
+<td>0.0</td>
+<td>0.0</td>
+<td>0.0</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">3</td>
+<td>100.0</td>
+<td>6.0</td>
+<td>4.0</td>
+<td>1.0</td>
+<td>-3.0</td>
+<td>0.6</td>
+<td>24.0</td>
+<td>0.8</td>
+<td>1.0</td>
+<td>1.0</td>
+<td>1.0</td>
+<td>1.0</td>
+<td>1.0</td>
+<td>1.0</td>
+<td>1.0</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">4</td>
+<td>100.0</td>
+<td>12.9</td>
+<td>4.3</td>
+<td>1.0</td>
+<td>-6.0</td>
+<td>1.0</td>
+<td>1.0</td>
+<td>1.0</td>
+<td>1.0</td>
+<td>1.0</td>
+<td>1.0</td>
+<td>1.0</td>
+<td>1.0</td>
+<td>1.0</td>
+<td>1.0</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>193</code></pre>
+</div>
+</div></div>
+<div class="cell-container"><div class="cell-decorator"><pre>In [24]:</pre></div><div id="a6697ea1" class="cell" data-execution_count="24">
+<div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="co">#Count the number of missing values</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(policy_df.isnull().<span class="bu">sum</span>().<span class="bu">sum</span>()) <span class="co">#total missing values, 0</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"</span><span class="ch">\n</span><span class="st">"</span>, policy_df.isnull().<span class="bu">sum</span>()) <span class="co">#missing values per column</span></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a><span class="co">#print("\n", attributes.isnull().sum(axis=1)) #missing values per row</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>0
+
+ mtlv_min_amt            0
+mtlv_pdr                0
+mtlv_pre_max_dur        0
+mtlv_ten_any            0
+mtlv_tencont_months     0
+gvt_subsidized          0
+paid_paternity          0
+dismissal_prohibited    0
+dadstoo                 0
+maternal_part           0
+maternal_dom            0
+maternal_ag             0
+maternal_self           0
+mat_bfeed_6mon          0
+breastfeed_duration     0
+dtype: int64</code></pre>
+</div>
+</div></div>
+<div id="78b0aeb7" class="cell markdown">
+<p>After imputing the missing values in all the numerical variables, we will round the binary variables before standardizing.</p>
+</div>
+<div class="cell-container"><div class="cell-decorator"><pre>In [25]:</pre></div><div id="ffafd379" class="cell" data-execution_count="25">
+<div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="co">#Round imputed binary values into 0 or 1 based on imputed value</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>binary_cols <span class="op">=</span> [<span class="st">'mtlv_ten_any'</span>, <span class="st">'gvt_subsidized'</span>, <span class="st">'dismissal_prohibited'</span>, <span class="st">'dadstoo'</span>, <span class="st">'maternal_part'</span>, <span class="st">'maternal_ag'</span>, <span class="st">'maternal_dom'</span>, <span class="st">'maternal_self'</span>, <span class="st">'mat_bfeed_6mon'</span>, <span class="st">'breastfeed_duration'</span>] </span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>policy_df[binary_cols] <span class="op">=</span> policy_df[binary_cols].<span class="bu">round</span>().astype(<span class="bu">int</span>)</span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>display(policy_df.head())</span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">len</span>(policy_df))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-quarto-postprocess="true" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">mtlv_min_amt</th>
+<th data-quarto-table-cell-role="th">mtlv_pdr</th>
+<th data-quarto-table-cell-role="th">mtlv_pre_max_dur</th>
+<th data-quarto-table-cell-role="th">mtlv_ten_any</th>
+<th data-quarto-table-cell-role="th">mtlv_tencont_months</th>
+<th data-quarto-table-cell-role="th">gvt_subsidized</th>
+<th data-quarto-table-cell-role="th">paid_paternity</th>
+<th data-quarto-table-cell-role="th">dismissal_prohibited</th>
+<th data-quarto-table-cell-role="th">dadstoo</th>
+<th data-quarto-table-cell-role="th">maternal_part</th>
+<th data-quarto-table-cell-role="th">maternal_dom</th>
+<th data-quarto-table-cell-role="th">maternal_ag</th>
+<th data-quarto-table-cell-role="th">maternal_self</th>
+<th data-quarto-table-cell-role="th">mat_bfeed_6mon</th>
+<th data-quarto-table-cell-role="th">breastfeed_duration</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">0</td>
+<td>100.0</td>
+<td>12.8</td>
+<td>4.3</td>
+<td>1</td>
+<td>-0.0</td>
+<td>0</td>
+<td>14.0</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">1</td>
+<td>50.0</td>
+<td>52.0</td>
+<td>7.4</td>
+<td>1</td>
+<td>-0.0</td>
+<td>1</td>
+<td>3.0</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">2</td>
+<td>100.0</td>
+<td>14.0</td>
+<td>6.0</td>
+<td>1</td>
+<td>-0.7</td>
+<td>1</td>
+<td>3.0</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">3</td>
+<td>100.0</td>
+<td>6.0</td>
+<td>4.0</td>
+<td>1</td>
+<td>-3.0</td>
+<td>1</td>
+<td>24.0</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">4</td>
+<td>100.0</td>
+<td>12.9</td>
+<td>4.3</td>
+<td>1</td>
+<td>-6.0</td>
+<td>1</td>
+<td>1.0</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>193</code></pre>
+</div>
+</div></div>
+<div id="4a7bfdeb" class="cell markdown">
+<p>The data needs to be normalized now.</p>
+<p>When normalizing data, only normalize continuous variables. We will normalize binary variables as well - though we note that this will result in amplifying if a country has a policy that is rare among all countries in the dataset. For instance if only 5 countries have a policy, while others do not, these 5 countries will receive a very high z-score for their rarity in having this policy.</p>
+<p>However, this may be favorable for our project since it will help us group together countries that may be unique in both having a rare policy. Since the policies we chose are all specific to family leave, this effect should help us detect connections between countries more easily.</p>
+</div>
+<div class="cell-container"><div class="cell-decorator"><pre>In [6]:</pre></div><div id="07ed1227" class="cell">
+<div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="co">#Normalize data</span></span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.preprocessing <span class="im">import</span> StandardScaler</span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>scaler <span class="op">=</span> StandardScaler()</span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>policy_scaled<span class="op">=</span> scaler.fit_transform(policy_df)</span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a>policy_scaled_df <span class="op">=</span> pd.DataFrame(</span>
+<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a>    policy_scaled, </span>
+<span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a>    columns<span class="op">=</span>policy_df.columns, <span class="co"># to keep original column names</span></span>
+<span id="cb10-11"><a href="#cb10-11" aria-hidden="true" tabindex="-1"></a>    index<span class="op">=</span>policy_df.index <span class="co">#to keep original row indices (Countries)</span></span>
+<span id="cb10-12"><a href="#cb10-12" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb10-13"><a href="#cb10-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-14"><a href="#cb10-14" aria-hidden="true" tabindex="-1"></a>display(policy_scaled_df.head())</span>
+<span id="cb10-15"><a href="#cb10-15" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">len</span>(policy_scaled_df))</span>
+<span id="cb10-16"><a href="#cb10-16" aria-hidden="true" tabindex="-1"></a></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-quarto-postprocess="true" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">mtlv_min_amt</th>
+<th data-quarto-table-cell-role="th">mtlv_pdr</th>
+<th data-quarto-table-cell-role="th">mtlv_pre_max_dur</th>
+<th data-quarto-table-cell-role="th">mtlv_ten_any</th>
+<th data-quarto-table-cell-role="th">mtlv_tencont_months</th>
+<th data-quarto-table-cell-role="th">gvt_subsidized</th>
+<th data-quarto-table-cell-role="th">paid_paternity</th>
+<th data-quarto-table-cell-role="th">dismissal_prohibited</th>
+<th data-quarto-table-cell-role="th">dadstoo</th>
+<th data-quarto-table-cell-role="th">maternal_part</th>
+<th data-quarto-table-cell-role="th">maternal_dom</th>
+<th data-quarto-table-cell-role="th">maternal_ag</th>
+<th data-quarto-table-cell-role="th">maternal_self</th>
+<th data-quarto-table-cell-role="th">mat_bfeed_6mon</th>
+<th data-quarto-table-cell-role="th">breastfeed_duration</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">0</td>
+<td>0.573845</td>
+<td>-0.234233</td>
+<td>-0.777442</td>
+<td>0.382342</td>
+<td>0.803078</td>
+<td>-1.047772</td>
+<td>0.399819</td>
+<td>-2.019640</td>
+<td>0.887151</td>
+<td>0.20795</td>
+<td>0.411943</td>
+<td>0.320713</td>
+<td>-1.115431</td>
+<td>0.519362</td>
+<td>0.543417</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">1</td>
+<td>-2.124005</td>
+<td>5.790905</td>
+<td>0.751328</td>
+<td>0.382342</td>
+<td>0.803078</td>
+<td>0.954406</td>
+<td>-0.272244</td>
+<td>0.495138</td>
+<td>0.887151</td>
+<td>0.20795</td>
+<td>-2.427521</td>
+<td>0.320713</td>
+<td>0.896515</td>
+<td>0.519362</td>
+<td>0.543417</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">2</td>
+<td>0.573845</td>
+<td>-0.049790</td>
+<td>0.060916</td>
+<td>0.382342</td>
+<td>0.711168</td>
+<td>0.954406</td>
+<td>-0.272244</td>
+<td>-2.019640</td>
+<td>0.887151</td>
+<td>0.20795</td>
+<td>0.411943</td>
+<td>0.320713</td>
+<td>-1.115431</td>
+<td>-1.925439</td>
+<td>-1.840207</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">3</td>
+<td>0.573845</td>
+<td>-1.279410</td>
+<td>-0.925388</td>
+<td>0.382342</td>
+<td>0.409179</td>
+<td>0.954406</td>
+<td>1.010786</td>
+<td>0.495138</td>
+<td>0.887151</td>
+<td>0.20795</td>
+<td>0.411943</td>
+<td>0.320713</td>
+<td>0.896515</td>
+<td>0.519362</td>
+<td>0.543417</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">4</td>
+<td>0.573845</td>
+<td>-0.218863</td>
+<td>-0.777442</td>
+<td>0.382342</td>
+<td>0.015280</td>
+<td>0.954406</td>
+<td>-0.394437</td>
+<td>0.495138</td>
+<td>0.887151</td>
+<td>0.20795</td>
+<td>0.411943</td>
+<td>0.320713</td>
+<td>0.896515</td>
+<td>0.519362</td>
+<td>0.543417</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>193</code></pre>
+</div>
+</div></div>
+<div id="874e87a3" class="cell markdown">
+<section id="pca" class="level2">
+<h2 class="anchored" data-anchor-id="pca">PCA</h2>
+</section>
+</div>
+<div class="cell-container"><div class="cell-decorator"><pre>In [27]:</pre></div><div id="2f66bd88" class="cell" data-execution_count="27">
+<div class="sourceCode cell-code" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="co"># CONDUCT PCA</span></span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.decomposition <span class="im">import</span> PCA</span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>pca <span class="op">=</span> PCA() <span class="co">#create PCA object</span></span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>pca_result <span class="op">=</span> pca.fit_transform(policy_scaled_df) <span class="co">#conduct pca on the normalized and imputed data</span></span>
+<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(pca.explained_variance_ratio_)</span>
+<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a><span class="co">#print(pca_result)</span></span>
+<span id="cb12-8"><a href="#cb12-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-9"><a href="#cb12-9" aria-hidden="true" tabindex="-1"></a><span class="co">#store results from PCA into df</span></span>
+<span id="cb12-10"><a href="#cb12-10" aria-hidden="true" tabindex="-1"></a>pca_df <span class="op">=</span> pd.DataFrame(data<span class="op">=</span>pca_result) <span class="co">#how much each country "varies" on PC1, PC2, PC3, PC4, etc.</span></span>
+<span id="cb12-11"><a href="#cb12-11" aria-hidden="true" tabindex="-1"></a>pca_df <span class="op">=</span> pd.concat([countries,pca_df],axis<span class="op">=</span><span class="dv">1</span>) <span class="co">#add back country names</span></span>
+<span id="cb12-12"><a href="#cb12-12" aria-hidden="true" tabindex="-1"></a>display(pca_df)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[0.24366596 0.11523452 0.09627489 0.09073219 0.07119969 0.06412898
+ 0.06132809 0.04996105 0.04381476 0.0397621  0.03810915 0.03318103
+ 0.02653958 0.02053638 0.00553164]</code></pre>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-quarto-postprocess="true" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">country</th>
+<th data-quarto-table-cell-role="th">0</th>
+<th data-quarto-table-cell-role="th">1</th>
+<th data-quarto-table-cell-role="th">2</th>
+<th data-quarto-table-cell-role="th">3</th>
+<th data-quarto-table-cell-role="th">4</th>
+<th data-quarto-table-cell-role="th">5</th>
+<th data-quarto-table-cell-role="th">6</th>
+<th data-quarto-table-cell-role="th">7</th>
+<th data-quarto-table-cell-role="th">8</th>
+<th data-quarto-table-cell-role="th">9</th>
+<th data-quarto-table-cell-role="th">10</th>
+<th data-quarto-table-cell-role="th">11</th>
+<th data-quarto-table-cell-role="th">12</th>
+<th data-quarto-table-cell-role="th">13</th>
+<th data-quarto-table-cell-role="th">14</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">0</td>
+<td>Afghanistan</td>
+<td>-0.506262</td>
+<td>1.529665</td>
+<td>1.129762</td>
+<td>0.614780</td>
+<td>-0.800512</td>
+<td>-0.178370</td>
+<td>1.019277</td>
+<td>0.063425</td>
+<td>0.994743</td>
+<td>-0.596202</td>
+<td>1.474963</td>
+<td>-0.069750</td>
+<td>-0.691830</td>
+<td>-0.233966</td>
+<td>0.059900</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">1</td>
+<td>Albania</td>
+<td>2.111323</td>
+<td>0.302293</td>
+<td>-3.732119</td>
+<td>-2.395180</td>
+<td>-2.011324</td>
+<td>-0.539538</td>
+<td>-0.412295</td>
+<td>-1.897300</td>
+<td>3.399854</td>
+<td>1.058047</td>
+<td>-1.654795</td>
+<td>-0.991871</td>
+<td>0.289340</td>
+<td>0.094251</td>
+<td>-0.111285</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">2</td>
+<td>Algeria</td>
+<td>-1.161071</td>
+<td>-1.426942</td>
+<td>0.171344</td>
+<td>0.170779</td>
+<td>-0.718556</td>
+<td>-0.859725</td>
+<td>2.328798</td>
+<td>-0.884751</td>
+<td>0.328497</td>
+<td>-1.114885</td>
+<td>1.530264</td>
+<td>0.201005</td>
+<td>0.782830</td>
+<td>0.491859</td>
+<td>0.006593</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">3</td>
+<td>Andorra</td>
+<td>1.391074</td>
+<td>0.300316</td>
+<td>0.265539</td>
+<td>2.011875</td>
+<td>0.362859</td>
+<td>0.218948</td>
+<td>0.296860</td>
+<td>0.416190</td>
+<td>-0.567002</td>
+<td>-0.775576</td>
+<td>-0.186979</td>
+<td>-0.294068</td>
+<td>0.169414</td>
+<td>-0.350780</td>
+<td>-0.070197</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">4</td>
+<td>Angola</td>
+<td>1.424810</td>
+<td>0.173393</td>
+<td>-0.067875</td>
+<td>0.797995</td>
+<td>0.725322</td>
+<td>0.302035</td>
+<td>-0.126082</td>
+<td>-0.624783</td>
+<td>-0.168017</td>
+<td>-0.928566</td>
+<td>0.044714</td>
+<td>-0.282844</td>
+<td>0.117952</td>
+<td>-0.436743</td>
+<td>0.095071</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">188</td>
+<td>Venezuela</td>
+<td>2.083106</td>
+<td>0.282421</td>
+<td>-0.983741</td>
+<td>-0.254307</td>
+<td>0.315381</td>
+<td>-0.447671</td>
+<td>0.459654</td>
+<td>-1.175944</td>
+<td>0.684838</td>
+<td>-0.221590</td>
+<td>-0.168884</td>
+<td>0.096928</td>
+<td>-0.304503</td>
+<td>-0.322082</td>
+<td>0.050384</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">189</td>
+<td>Vietnam</td>
+<td>0.166191</td>
+<td>0.950365</td>
+<td>-0.060128</td>
+<td>-1.615294</td>
+<td>-0.527529</td>
+<td>-0.528147</td>
+<td>0.844268</td>
+<td>-0.164377</td>
+<td>1.607220</td>
+<td>0.490171</td>
+<td>2.317325</td>
+<td>0.009210</td>
+<td>-0.824232</td>
+<td>0.016526</td>
+<td>0.058877</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">190</td>
+<td>Yemen</td>
+<td>-3.655346</td>
+<td>-0.724585</td>
+<td>0.826529</td>
+<td>-0.208239</td>
+<td>-0.184767</td>
+<td>-0.237527</td>
+<td>2.060738</td>
+<td>-0.029655</td>
+<td>1.235313</td>
+<td>-0.437471</td>
+<td>-0.587449</td>
+<td>-1.326852</td>
+<td>0.356662</td>
+<td>0.294345</td>
+<td>-0.023490</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">191</td>
+<td>Zambia</td>
+<td>-0.271221</td>
+<td>-0.246256</td>
+<td>-0.612222</td>
+<td>0.022130</td>
+<td>1.375744</td>
+<td>0.592656</td>
+<td>-1.986094</td>
+<td>0.054181</td>
+<td>1.397739</td>
+<td>1.134142</td>
+<td>0.415042</td>
+<td>-2.393088</td>
+<td>-0.015298</td>
+<td>-0.480037</td>
+<td>0.036493</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">192</td>
+<td>Zimbabwe</td>
+<td>-0.382312</td>
+<td>0.465344</td>
+<td>1.399697</td>
+<td>-0.879742</td>
+<td>0.871574</td>
+<td>0.226186</td>
+<td>-0.787949</td>
+<td>0.277090</td>
+<td>0.248638</td>
+<td>0.962548</td>
+<td>0.154535</td>
+<td>0.770827</td>
+<td>-0.104707</td>
+<td>-0.023704</td>
+<td>0.104113</td>
+</tr>
+</tbody>
+</table>
+
+<p>193 rows × 16 columns</p>
+</div>
+</div>
+</div></div>
+<div id="2385cc32" class="cell markdown">
+<p>Based on the explained variance ratio output, we can see that PC1 accounts for almost 25% of the variance between countries. As for the remaining variance between countries, PC2 accounts for around 11.7%, PC3 accounts for about 9.5% and PC4 accounts for about 8.8%. The first 7 principal componenets account for the majority of the variation between countries (about 75% of the variation between all countries).</p>
+<p>Given these results, we can interpret this to mean that there is not really one principal component that best represents the variation between all the countries, as the ratio of explained variance is relatively low for each principal component. If we tried to use just the first principal componenet to capture information about how the countries vary given these variables, we would only see 20% of the variance between countries, ignoring a majority. This means that the dataset is very heterogeneous, implying that the variables that represent different aspects of family leave policy are highly variable. Each variable seems to be acting as an independent feature that doesn’t co-vary with others listed in this dataset. This makes sense given that policies go through long, tedious processes to be passed and thus may differ vastly from one another even if they are trying to manage a similar sphere of policy like family leave.</p>
+</div>
+<div class="cell-container"><div class="cell-decorator"><pre>In [28]:</pre></div><div id="cbdee379" class="cell" data-execution_count="28">
+<div class="sourceCode cell-code" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="co">#Visualizing the reduced dimensional data</span></span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a><span class="co">#This is not a very accurate representation of the data because the first 2 components only account for about 35% of the variance between countries.</span></span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a><span class="co">#LLM suggested code below to visualize the first 2 principal components from PCA analysis</span></span>
+<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> plotly.express <span class="im">as</span> px</span>
+<span id="cb14-7"><a href="#cb14-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-8"><a href="#cb14-8" aria-hidden="true" tabindex="-1"></a>fig <span class="op">=</span> px.scatter(</span>
+<span id="cb14-9"><a href="#cb14-9" aria-hidden="true" tabindex="-1"></a>    pca_df, </span>
+<span id="cb14-10"><a href="#cb14-10" aria-hidden="true" tabindex="-1"></a>    x<span class="op">=</span><span class="dv">0</span>, <span class="co">#PC1</span></span>
+<span id="cb14-11"><a href="#cb14-11" aria-hidden="true" tabindex="-1"></a>    y<span class="op">=</span><span class="dv">1</span>, <span class="co">#PC2</span></span>
+<span id="cb14-12"><a href="#cb14-12" aria-hidden="true" tabindex="-1"></a>    hover_name<span class="op">=</span><span class="st">'country'</span>,</span>
+<span id="cb14-13"><a href="#cb14-13" aria-hidden="true" tabindex="-1"></a>    title<span class="op">=</span><span class="st">'Interactive PCA Map: Family Policy Clusters'</span>,</span>
+<span id="cb14-14"><a href="#cb14-14" aria-hidden="true" tabindex="-1"></a>    width<span class="op">=</span><span class="dv">1000</span>,</span>
+<span id="cb14-15"><a href="#cb14-15" aria-hidden="true" tabindex="-1"></a>    height<span class="op">=</span><span class="dv">800</span></span>
+<span id="cb14-16"><a href="#cb14-16" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb14-17"><a href="#cb14-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-18"><a href="#cb14-18" aria-hidden="true" tabindex="-1"></a><span class="co"># Add axis lines at 0,0</span></span>
+<span id="cb14-19"><a href="#cb14-19" aria-hidden="true" tabindex="-1"></a>fig.add_vline(x<span class="op">=</span><span class="dv">0</span>, line_width<span class="op">=</span><span class="dv">1</span>)</span>
+<span id="cb14-20"><a href="#cb14-20" aria-hidden="true" tabindex="-1"></a>fig.add_hline(y<span class="op">=</span><span class="dv">0</span>, line_width<span class="op">=</span><span class="dv">1</span>)</span>
+<span id="cb14-21"><a href="#cb14-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-22"><a href="#cb14-22" aria-hidden="true" tabindex="-1"></a><span class="co"># Update axis labels with variance info</span></span>
+<span id="cb14-23"><a href="#cb14-23" aria-hidden="true" tabindex="-1"></a>var_pc1 <span class="op">=</span> pca.explained_variance_ratio_[<span class="dv">0</span>] <span class="op">*</span> <span class="dv">100</span></span>
+<span id="cb14-24"><a href="#cb14-24" aria-hidden="true" tabindex="-1"></a>var_pc2 <span class="op">=</span> pca.explained_variance_ratio_[<span class="dv">1</span>] <span class="op">*</span> <span class="dv">100</span></span>
+<span id="cb14-25"><a href="#cb14-25" aria-hidden="true" tabindex="-1"></a>fig.update_xaxes(title_text<span class="op">=</span><span class="ss">f'PC1 (</span><span class="sc">{</span>var_pc1<span class="sc">:.1f}</span><span class="ss">%)'</span>)</span>
+<span id="cb14-26"><a href="#cb14-26" aria-hidden="true" tabindex="-1"></a>fig.update_yaxes(title_text<span class="op">=</span><span class="ss">f'PC2 (</span><span class="sc">{</span>var_pc2<span class="sc">:.1f}</span><span class="ss">%)'</span>)</span>
+<span id="cb14-27"><a href="#cb14-27" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-28"><a href="#cb14-28" aria-hidden="true" tabindex="-1"></a>fig.show()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<pre><code>Unable to display output for mime type(s): application/vnd.plotly.v1+json</code></pre>
+</div>
+</div></div>
+<div id="79a7fa81" class="cell markdown">
+<p>Countries that are geographically close tend to group at least somewhat close together on the reduced dimensionality graph from PCA. - Oceanic Islands: Papua New Guinea, Tonga, Nauru - Interestingly, United States of America is in the middle of these groups though it’s not geographically proximal. - They are far from others and grouped together. - Caribbean: Trinidad, Jamacia, Antigua, Grenada, St.&nbsp;Kitts and Navis, Barbados - They follow a diagonal but are in the same region on the reduced dimensions graph - Middle East: Qatar, Saudi Arabia, United Arab Emirates, Bahrain - Interestingly, Yemen and Oman are close geographically to these countries but are further from this cluster on their own. - Western Europe: Denmark, Finland, United Kingdom.</p>
+<p>Of course this isn’t perfect. Some countries that are not geographically close are shown close together on the graph. This applies to the following pairs of countries: - Brunei and Bangladesh - Dominica and Pakistan</p>
+<p>Or the other way aroud, where some countries are geographically close but not on the graph: - Japan and South Korea - Vietnam, Malaysia, and the Philippines - Iraq and Iran</p>
+<p>Many countries are grouped together in the main data cloud. Here, the countries are more difficult to parse out in geographic similarity.</p>
+<p>Overall, we can see that it varies whether geographically close countries are shown to be grouped together in the PCA reduced dimensionality view. However, there are at least a few patterns where these countries are close in the graph. Although the first two principal componenets of the policy variables only account for about 35% of the variation between countries, we can still see discernible groups of countries emerge. This may indicate that family policy is likely not determined entirely by physical location.</p>
+</div>
+<div class="cell-container"><div class="cell-decorator"><pre>In [29]:</pre></div><div id="1d9cd4cb" class="cell" data-execution_count="29">
+<div class="sourceCode cell-code" id="cb16"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="co">#Checking the loadings to see what variables make up each principal component</span></span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a><span class="co">#Create dataframe of loadings</span></span>
+<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a>variables <span class="op">=</span> [<span class="st">"mtlv_min_amt"</span>,<span class="st">"mtlv_pdr"</span>,<span class="st">"mtlv_pre_max_dur"</span>,<span class="st">"mtlv_ten_any"</span>,<span class="st">"mtlv_tencont_months"</span>,<span class="st">"gvt_subsidized"</span>,<span class="st">"paid_paternity"</span>,<span class="st">"dismissal_prohibited"</span>,<span class="st">"dadstoo"</span>,<span class="st">"maternal_part"</span>,<span class="st">"maternal_dom"</span>,<span class="st">"maternal_ag"</span>,<span class="st">"maternal_self"</span>,<span class="st">"mat_bfeed_6mon"</span>,<span class="st">"breastfeed_duration"</span>]</span>
+<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a><span class="co">#Recommended by LLM to be able to create df of loadings from pca results</span></span>
+<span id="cb16-7"><a href="#cb16-7" aria-hidden="true" tabindex="-1"></a>loadings_df <span class="op">=</span> pd.DataFrame(</span>
+<span id="cb16-8"><a href="#cb16-8" aria-hidden="true" tabindex="-1"></a>    pca.components_.T, <span class="co">#transpose since PCA object will output the components with PC values as rows rather than columns</span></span>
+<span id="cb16-9"><a href="#cb16-9" aria-hidden="true" tabindex="-1"></a>    columns<span class="op">=</span>[<span class="ss">f"PC</span><span class="sc">{</span>i<span class="op">+</span><span class="dv">1</span><span class="sc">}</span><span class="ss">"</span> <span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(<span class="bu">len</span>(variables))], </span>
+<span id="cb16-10"><a href="#cb16-10" aria-hidden="true" tabindex="-1"></a>    index<span class="op">=</span>variables </span>
+<span id="cb16-11"><a href="#cb16-11" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb16-12"><a href="#cb16-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-13"><a href="#cb16-13" aria-hidden="true" tabindex="-1"></a>display(loadings_df.head())</span>
+<span id="cb16-14"><a href="#cb16-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-15"><a href="#cb16-15" aria-hidden="true" tabindex="-1"></a><span class="co">#Visualize loadings with heatmap to read more easily</span></span>
+<span id="cb16-16"><a href="#cb16-16" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> seaborn <span class="im">as</span> sns</span>
+<span id="cb16-17"><a href="#cb16-17" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb16-18"><a href="#cb16-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-19"><a href="#cb16-19" aria-hidden="true" tabindex="-1"></a>plt.figure(figsize<span class="op">=</span>(<span class="dv">10</span>, <span class="dv">8</span>))</span>
+<span id="cb16-20"><a href="#cb16-20" aria-hidden="true" tabindex="-1"></a>sns.heatmap(loadings_df, cmap<span class="op">=</span><span class="st">'coolwarm'</span>, center<span class="op">=</span><span class="dv">0</span>, annot<span class="op">=</span><span class="va">True</span>, fmt<span class="op">=</span><span class="st">".2f"</span>)</span>
+<span id="cb16-21"><a href="#cb16-21" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-quarto-postprocess="true" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">PC1</th>
+<th data-quarto-table-cell-role="th">PC2</th>
+<th data-quarto-table-cell-role="th">PC3</th>
+<th data-quarto-table-cell-role="th">PC4</th>
+<th data-quarto-table-cell-role="th">PC5</th>
+<th data-quarto-table-cell-role="th">PC6</th>
+<th data-quarto-table-cell-role="th">PC7</th>
+<th data-quarto-table-cell-role="th">PC8</th>
+<th data-quarto-table-cell-role="th">PC9</th>
+<th data-quarto-table-cell-role="th">PC10</th>
+<th data-quarto-table-cell-role="th">PC11</th>
+<th data-quarto-table-cell-role="th">PC12</th>
+<th data-quarto-table-cell-role="th">PC13</th>
+<th data-quarto-table-cell-role="th">PC14</th>
+<th data-quarto-table-cell-role="th">PC15</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">mtlv_min_amt</td>
+<td>0.002640</td>
+<td>0.024501</td>
+<td>0.099850</td>
+<td>0.225270</td>
+<td>0.808823</td>
+<td>-0.176850</td>
+<td>0.358573</td>
+<td>-0.047899</td>
+<td>0.204191</td>
+<td>0.099740</td>
+<td>0.187883</td>
+<td>0.069210</td>
+<td>-0.154252</td>
+<td>-0.058787</td>
+<td>0.057920</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">mtlv_pdr</td>
+<td>0.220191</td>
+<td>-0.065859</td>
+<td>-0.390411</td>
+<td>-0.322301</td>
+<td>-0.123077</td>
+<td>-0.145795</td>
+<td>-0.033797</td>
+<td>-0.323272</td>
+<td>0.640688</td>
+<td>0.168871</td>
+<td>-0.072261</td>
+<td>0.256569</td>
+<td>-0.195575</td>
+<td>0.005092</td>
+<td>0.022485</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">mtlv_pre_max_dur</td>
+<td>0.183417</td>
+<td>-0.089028</td>
+<td>-0.201101</td>
+<td>-0.533522</td>
+<td>0.054966</td>
+<td>-0.193361</td>
+<td>0.217200</td>
+<td>0.324612</td>
+<td>-0.324739</td>
+<td>0.445913</td>
+<td>0.292141</td>
+<td>-0.152862</td>
+<td>0.060851</td>
+<td>0.136979</td>
+<td>-0.070094</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">mtlv_ten_any</td>
+<td>0.146105</td>
+<td>-0.014371</td>
+<td>-0.138918</td>
+<td>-0.103900</td>
+<td>-0.035605</td>
+<td>0.789851</td>
+<td>0.521784</td>
+<td>0.071341</td>
+<td>0.062120</td>
+<td>-0.147053</td>
+<td>0.015494</td>
+<td>-0.028511</td>
+<td>-0.124324</td>
+<td>-0.062131</td>
+<td>0.004501</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">mtlv_tencont_months</td>
+<td>0.071062</td>
+<td>0.405297</td>
+<td>0.053634</td>
+<td>0.029895</td>
+<td>-0.251514</td>
+<td>-0.369243</td>
+<td>0.592599</td>
+<td>-0.246756</td>
+<td>-0.219917</td>
+<td>-0.022204</td>
+<td>-0.393689</td>
+<td>-0.019154</td>
+<td>-0.097547</td>
+<td>-0.017158</td>
+<td>-0.035032</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div class="">
+<figure class="figure">
+<p class=""><img src="dim-red-policy_files/figure-html/cell-10-output-2.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+</div></div>
+<div id="9f9138ad" class="cell markdown">
+<p>PC1: As we can see from the loadings of PC1, there is no one variable that dominates this dimension. Nearly every variable contributes relatively equally to the variation between countries meaning that primary way that countries differ from each other in family policy is in the comprehensiveness of them. Countries that tend to have one subset of these family policies tend to have others. However, maternity leave minimum wage replacement (mtlv_min_amt = 0.04) has the lowest loading for PC1. This suggests that the minimum maternity leave wage replacement rate is likely not correlated with these other variables that represent comprehensive family policy coverage, but rather operates independently.</p>
+<p>In fact, if we look at PC5, minimum maternity leave wage replacement rate dominates this dimension with a loading of 0.82, meaning it likely varies independently from most other variables. In the same dimension, there are just a few variables that have moderately negative loadings, suggesting that whether a country offers paternity leave (-0.27) or has tenure requirements for maternity leave eligibility (-0.25) negatively correlates with the generosity of their minimum maternity leave wage replacement rate. This means countries that offer higher minimum wage replacement for maternity leave users tend to not offer paternity leave nor have tenure requirements for maternity leave.</p>
+<p>PC2: In PC2, which accounts for about 11.7% of the variation between all countries, there are three variables that are the biggest drivers of this component: breastfeed_duration (0.55), mat_bfeed_6mon (0.51), mtlv_tencont_months (0.43). This suggests that policies focusing on breastfeeding breaks operates as a separate dimension of family policy. The same applies for the length of tenure requirement for maternity leave eligibility.</p>
+<p>At the same time, the moderate negative loadings, from maternal_self (-0.29) and maternal_ag (-0.24) tell us that breastfeeding and length of tenure requirements for maternity leave eligibility are moderately negatively correlated with whether countries are likely to offer maternity leave benefits to self-employed or agricultural workers. This means that countries that focus on breastfeeding and setting shorter tenure requirements for maternity leave unfortunately tend not to cover self-employed or agricultural workers.</p>
+<p>PC3: PC3 has its highest positive loadings from maternal_part (0.42), maternal_dom (0.31), maternal_ag (0.51) and its highest negative loadings from gvt_subsidized (-0.35). This suggests that countries that do not government subsidize their maternity leave benefits also tend to extend their maternity leave protections to more vulnerable workers such as those working part-time, in domestic occupations, or in agricultural occupations. This gives us insight that while broader protections for maternal leave can be extended to these less traditional working roles, they are likely financed by entities other than the government (i.e.&nbsp;employers).</p>
+<p>PC4: PC4 offers intresting insights about the difference in countries’ focus on mothers and fathers in their family policies. Countries that tend to offer longer maternity leave both overall and in the amount allocated before birth (mtlv_pdr = 0.50, mtlv_pre_max_dur = 0.51), also tend not to offer paid paternity leave nor policies that are designed to split responsibility for child rearing between mothers and fathers. This suggests a pattern among countries there is little consideration for fathers’ participation in child rearing even for countries who offer longer maternity leave. This could be interpreted to imply that countries who offer longer maternity leave do so in relation to their lack of expectation for fathers’ contribution to child rearing. On the other hand, it also suggests that countries that offer shorter maternity leave lengths are likely to do so in relation to the expectation that fathers have a more involved contribution to child-rearing.</p>
+<p>PC6: In PC6, we can see that whether a country has tenure requirements for their maternity leave (mtlv_ten_any = 0.87) operates relatively independently of other variables. This implies that eligibility barriers are independent other generosity of family policy.</p>
+<p>Overall, the loadings show us that family policy is made up of distinct dimensions rather than one index of generosity. It is more nuanced than whether or not a country is offering enough leave for child-rearing, and the difference in loadings among the principal components that make up the majority of the variance tells us how these variables contribute to the difference between countries.</p>
+</div>
+<div id="9780c2d7" class="cell markdown">
+<section id="t-sne" class="level2">
+<h2 class="anchored" data-anchor-id="t-sne">T-SNE</h2>
+<p>Using t-SNE, we can see the relationship between countries given these variables. This approach is also dimensionality reduction but is a non-linear approach which means that relationships (which may not always be linear) are preserved better than with PCA which takes a linear approach. T-SNE prioritizes local relationships between countries rather than trying to break down the data “cloud” into its various dimensions.</p>
+</section>
+</div>
+<div class="cell-container"><div class="cell-decorator"><pre>In [34]:</pre></div><div id="1d6eebdc" class="cell" data-execution_count="34">
+<div class="sourceCode cell-code" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.manifold <span class="im">import</span> TSNE</span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a><span class="co">#Perform t-sne on the normalized and imputed dataframe</span></span>
+<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a>tsne <span class="op">=</span> TSNE(n_components <span class="op">=</span> <span class="dv">2</span>, perplexity<span class="op">=</span><span class="dv">10</span>, random_state<span class="op">=</span><span class="dv">42</span>) </span>
+<span id="cb17-6"><a href="#cb17-6" aria-hidden="true" tabindex="-1"></a>tsne_result <span class="op">=</span> tsne.fit_transform(policy_scaled_df) </span>
+<span id="cb17-7"><a href="#cb17-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-8"><a href="#cb17-8" aria-hidden="true" tabindex="-1"></a><span class="co">#Store results from TSNE into df</span></span>
+<span id="cb17-9"><a href="#cb17-9" aria-hidden="true" tabindex="-1"></a>tsne_df <span class="op">=</span> pd.DataFrame(tsne_result)</span>
+<span id="cb17-10"><a href="#cb17-10" aria-hidden="true" tabindex="-1"></a>tsne_df <span class="op">=</span> tsne_df.rename(columns <span class="op">=</span> {<span class="dv">0</span>:<span class="st">"dim_1"</span>,<span class="dv">1</span>:<span class="st">"dim_2"</span>})</span>
+<span id="cb17-11"><a href="#cb17-11" aria-hidden="true" tabindex="-1"></a>family_policy_tsne <span class="op">=</span> pd.concat([countries,tsne_df],axis<span class="op">=</span><span class="dv">1</span>) </span>
+<span id="cb17-12"><a href="#cb17-12" aria-hidden="true" tabindex="-1"></a>display(family_policy_tsne.head())</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-quarto-postprocess="true" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">country</th>
+<th data-quarto-table-cell-role="th">dim_1</th>
+<th data-quarto-table-cell-role="th">dim_2</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">0</td>
+<td>Afghanistan</td>
+<td>-12.520932</td>
+<td>-3.864703</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">1</td>
+<td>Albania</td>
+<td>38.222260</td>
+<td>13.840334</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">2</td>
+<td>Algeria</td>
+<td>-28.340803</td>
+<td>20.796391</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">3</td>
+<td>Andorra</td>
+<td>16.946642</td>
+<td>4.139315</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">4</td>
+<td>Angola</td>
+<td>22.625095</td>
+<td>7.938114</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div></div>
+<div class="cell-container"><div class="cell-decorator"><pre>In [35]:</pre></div><div id="644a02ee" class="cell" data-execution_count="35">
+<div class="sourceCode cell-code" id="cb18"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> tsne_df[<span class="st">'dim_1'</span>]</span>
+<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a>y <span class="op">=</span> tsne_df[<span class="st">'dim_2'</span>]</span>
+<span id="cb18-5"><a href="#cb18-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-6"><a href="#cb18-6" aria-hidden="true" tabindex="-1"></a>plt.figure(figsize<span class="op">=</span>(<span class="dv">10</span>, <span class="dv">8</span>))</span>
+<span id="cb18-7"><a href="#cb18-7" aria-hidden="true" tabindex="-1"></a>plt.scatter(x,y,alpha<span class="op">=</span><span class="fl">0.7</span>)</span>
+<span id="cb18-8"><a href="#cb18-8" aria-hidden="true" tabindex="-1"></a>plt.title(label<span class="op">=</span><span class="st">"Similarity in parental leave policy by country"</span>)</span>
+<span id="cb18-9"><a href="#cb18-9" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> i,txt <span class="kw">in</span> <span class="bu">enumerate</span>(countries):</span>
+<span id="cb18-10"><a href="#cb18-10" aria-hidden="true" tabindex="-1"></a>    plt.text(x[i],y[i],txt)</span>
+<span id="cb18-11"><a href="#cb18-11" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<div class="">
+<figure class="figure">
+<p class=""><img src="dim-red-policy_files/figure-html/cell-12-output-1.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+</div></div>
+<div class="cell-container"><div class="cell-decorator"><pre>In [36]:</pre></div><div id="ba324ecb" class="cell" data-execution_count="36">
+<div class="sourceCode cell-code" id="cb19"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> plotly.express <span class="im">as</span> px</span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a>fig <span class="op">=</span> px.scatter(tsne_df,</span>
+<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a>                 x <span class="op">=</span> tsne_df[<span class="st">'dim_1'</span>],</span>
+<span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a>                 y <span class="op">=</span> tsne_df[<span class="st">'dim_2'</span>], </span>
+<span id="cb19-6"><a href="#cb19-6" aria-hidden="true" tabindex="-1"></a>                 title<span class="op">=</span><span class="st">"T-SNE Dimensionality Reduction: Family Leave Policy by Country"</span>,</span>
+<span id="cb19-7"><a href="#cb19-7" aria-hidden="true" tabindex="-1"></a>                 hover_name<span class="op">=</span>family_policy_tsne[<span class="st">'country'</span>]</span>
+<span id="cb19-8"><a href="#cb19-8" aria-hidden="true" tabindex="-1"></a>                )</span>
+<span id="cb19-9"><a href="#cb19-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-10"><a href="#cb19-10" aria-hidden="true" tabindex="-1"></a>fig.show()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<pre><code>Unable to display output for mime type(s): application/vnd.plotly.v1+json</code></pre>
+</div>
+</div></div>
+<div id="a2c9535a" class="cell markdown">
+<p>The results of the T-SNE dimensionality reduction gives us very similar results as the PCA, especially when looking for countries being grouped together by similar geographic proxmimity. - Oceanic Islands: Papua New Guinea, Tonga, Nauru - Interestingly, United States of America is in the middle of these groups though it’s not geographically proximal. - They are far from others and grouped together. - Caribbean: Trinidad, Jamacia, Antigua, Grenada, St.&nbsp;Kitts and Navis, Barbados - Middle East: Qatar, Saudi Arabia, United Arab Emirates, Bahrain - Interestingly, Yemen and Oman are close geographically to these countries but are further from this cluster on their own. - Western Europe: Finland, United Kingdom.</p>
+<p>Of course this isn’t perfect. Some countries that are not geographically close are shown close together on the graph. This applies to the following pairs of countries: - Japan, Congo - France, Mongolia</p>
+<p>Or the other way aroud, where some countries are geographically close but not on the graph: - Japan and South Korea - Iraq and Iran</p>
+<p>A similar conclusion can be drawn from the T-SNE results which show us that geographically proximal countries are grouped together soemtimes, but it varies. Again, with these mixed results, we see that countries are similar in family policy not solely based on geographic proximity.</p>
+</div>
+
+
+     </main> <!-- /main -->  <script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+        const codeEl = trigger.previousElementSibling.cloneNode(true);
+        for (const childEl of codeEl.children) {
+          if (isCodeAnnotation(childEl)) {
+            childEl.remove();
+          }
+        }
+        return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>  </div> <!-- /content --> 
+  
+</body></html>

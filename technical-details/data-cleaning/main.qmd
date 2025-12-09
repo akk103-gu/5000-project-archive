@@ -1,0 +1,17 @@
+# Data Cleaning
+
+We performed data cleaning in three stages.
+
+
+{{< embed policy-data-cleaning.ipynb >}}
+
+
+TEST THIS IS SEPARATION THE NEXT SHOULD BE CODE FROM THE ATTITUDES CLEANING CODE
+
+{{< embed wvs-wave7-cleaning.ipynb >}}
+
+## FINAL MERGE
+
+TEST THE NEXT SHOULD BE FINAL MERGE
+
+{{< embed final-merge.ipynb >}}

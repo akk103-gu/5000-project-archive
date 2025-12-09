@@ -136,37 +136,51 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span class="menu-text">Report</span></a>
   </li>  
   <li class="nav-item dropdown ">
-    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-technical-details" role="link" data-bs-toggle="dropdown" aria-expanded="false">
- <span class="menu-text">Technical details</span>
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-data-preparation" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Data Preparation</span>
     </a>
-    <ul class="dropdown-menu" aria-labelledby="nav-menu-technical-details">    
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-data-preparation">    
         <li>
     <a class="dropdown-item" href="../../technical-details/data-collection/main.html">
- <span class="dropdown-text">Data-collection</span></a>
+ <span class="dropdown-text">Data Collection</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../../technical-details/data-cleaning/main.html">
- <span class="dropdown-text">Data-cleaning</span></a>
+ <span class="dropdown-text">Data Cleaning</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-unsupervised-learning" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Unsupervised Learning</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-unsupervised-learning">    
+        <li>
+    <a class="dropdown-item" href="../../technical-details/unsupervised-learning/dimensionality-reduction/main.html">
+ <span class="dropdown-text">Dimensionality Reduction</span></a>
   </li>  
         <li>
-    <a class="dropdown-item" href="../../technical-details/eda/main.html">
- <span class="dropdown-text">Exploratory Data Analysis</span></a>
+    <a class="dropdown-item" href="../../technical-details/unsupervised-learning/clustering/main.html">
+ <span class="dropdown-text">Clustering</span></a>
   </li>  
-        <li>
-    <a class="dropdown-item" href="../../technical-details/unsupervised-learning/main.html">
- <span class="dropdown-text">Unsupervised Learning</span></a>
+    </ul>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" href="../../technical-details/supervised-learning/main.html"> 
+<span class="menu-text">Supervised Learning</span></a>
   </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-logs" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Logs</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-logs">    
         <li>
-    <a class="dropdown-item" href="../../technical-details/supervised-learning/main.html">
- <span class="dropdown-text">Supervised Learning</span></a>
+    <a class="dropdown-item" href="../../technical-details/llm-usage-log.html">
+ <span class="dropdown-text">LLM Usage Log</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../../technical-details/progress-log.html">
  <span class="dropdown-text">Progress Log</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../../technical-details/llm-usage-log.html">
- <span class="dropdown-text">LLM usage Log</span></a>
   </li>  
     </ul>
   </li>
@@ -191,6 +205,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#multiclass-classification" id="toc-multiclass-classification" class="nav-link" data-scroll-target="#multiclass-classification"><strong>Multiclass classification</strong></a></li>
   <li><a href="#feature-importance-analysis" id="toc-feature-importance-analysis" class="nav-link" data-scroll-target="#feature-importance-analysis"><strong>Feature Importance Analysis</strong></a></li>
   <li><a href="#confusion-matrices" id="toc-confusion-matrices" class="nav-link" data-scroll-target="#confusion-matrices"><strong>Confusion Matrices</strong></a></li>
+  <li><a href="#conclusion" id="toc-conclusion" class="nav-link" data-scroll-target="#conclusion"><strong>Conclusion</strong></a></li>
   </ul>
 </nav>
     </div>
@@ -223,12 +238,30 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Importing the PCA loadings and appending to the merged data set</span></span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>attributes <span class="op">=</span> pd.read_csv(<span class="st">'../../data/processed-data/merged/policy_attitudes.csv'</span>)</span>
-<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>attributes_pca <span class="op">=</span> pd.read_csv(<span class="st">'../../data/processed-data/attitudes/attitudes_pca.csv'</span>)</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>attributes <span class="op">=</span> pd.read_csv(<span class="st">'../../data/processed-data/policy/policy_merged.csv'</span>)</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>attributes_pca <span class="op">=</span> pd.read_csv(<span class="st">'../../data/transformed-data/attitudes/attitudes_pca.csv'</span>)</span>
 <span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>attributes_pca <span class="op">=</span> attributes_pca[[<span class="st">"country"</span>,<span class="st">"0"</span>,<span class="st">"1"</span>,<span class="st">"2"</span>]]</span>
-<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>attributes_pca <span class="op">=</span> attributes_pca.rename(columns<span class="op">=</span>{<span class="st">"country"</span>:<span class="st">"ISO3"</span>})</span>
-<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>attributes <span class="op">=</span> pd.concat([attributes_pca,attributes], join <span class="op">=</span> <span class="st">"outer"</span>,axis <span class="op">=</span> <span class="dv">1</span>)</span>
-<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>display(attributes.head())</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>attributes <span class="op">=</span> pd.merge(attributes_pca,attributes, on <span class="op">=</span> <span class="st">'country'</span>, how <span class="op">=</span> <span class="st">'left'</span>)</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>policy_features <span class="op">=</span> [</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Continuous (5)</span></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>    <span class="st">'mtlv_min_amt'</span>, <span class="st">'mtlv_pdr'</span>, <span class="st">'mtlv_pre_max_dur'</span>, </span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>    <span class="st">'mtlv_tencont_months'</span>, <span class="st">'paid_paternity'</span>,</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Binary (10)</span></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>    <span class="st">'mtlv_ten_any'</span>, <span class="st">'gvt_subsidized'</span>, <span class="st">'dismissal_prohibited'</span>,</span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>    <span class="st">'dadstoo'</span>, <span class="st">'maternal_part'</span>, <span class="st">'maternal_ag'</span>, <span class="st">'maternal_dom'</span>, </span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>    <span class="st">'maternal_self'</span>, <span class="st">'mat_bfeed_6mon'</span>, <span class="st">'breastfeed_duration'</span></span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>]</span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.impute <span class="im">import</span> KNNImputer</span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a><span class="co"># Imputing missing values and rounding to </span></span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>imputer <span class="op">=</span> KNNImputer(n_neighbors<span class="op">=</span><span class="dv">5</span>)</span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>imputer.set_output(transform<span class="op">=</span><span class="st">"pandas"</span>)</span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a>attributes[policy_features] <span class="op">=</span> imputer.fit_transform(attributes[policy_features]) </span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a>binary_cols <span class="op">=</span> [<span class="st">'mtlv_ten_any'</span>, <span class="st">'gvt_subsidized'</span>, <span class="st">'dismissal_prohibited'</span>, <span class="st">'dadstoo'</span>, <span class="st">'maternal_part'</span>, <span class="st">'maternal_ag'</span>, <span class="st">'maternal_dom'</span>, <span class="st">'maternal_self'</span>, <span class="st">'mat_bfeed_6mon'</span>, <span class="st">'breastfeed_duration'</span>] </span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a>attributes[binary_cols] <span class="op">=</span> attributes[binary_cols].<span class="bu">round</span>().astype(<span class="bu">int</span>)</span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a>display(attributes.head())</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-display">
 <div>
 
@@ -237,16 +270,16 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <thead>
 <tr class="header">
 <th data-quarto-table-cell-role="th"></th>
-<th data-quarto-table-cell-role="th">ISO3</th>
+<th data-quarto-table-cell-role="th">country</th>
 <th data-quarto-table-cell-role="th">0</th>
 <th data-quarto-table-cell-role="th">1</th>
 <th data-quarto-table-cell-role="th">2</th>
 <th data-quarto-table-cell-role="th">Unnamed: 0</th>
+<th data-quarto-table-cell-role="th">ISO2</th>
 <th data-quarto-table-cell-role="th">ISO3</th>
-<th data-quarto-table-cell-role="th">political_leader</th>
-<th data-quarto-table-cell-role="th">university_edu</th>
-<th data-quarto-table-cell-role="th">business_leader</th>
-<th data-quarto-table-cell-role="th">housewife_fulfilling</th>
+<th data-quarto-table-cell-role="th">mtlv_min_amt</th>
+<th data-quarto-table-cell-role="th">mtlv_pdr</th>
+<th data-quarto-table-cell-role="th">mtlv_pre_max_dur</th>
 <th data-quarto-table-cell-role="th">...</th>
 <th data-quarto-table-cell-role="th">gvt_subsidized</th>
 <th data-quarto-table-cell-role="th">paid_paternity</th>
@@ -263,20 +296,20 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <tbody>
 <tr class="odd">
 <td data-quarto-table-cell-role="th">0</td>
+<td>Andorra</td>
+<td>3.443477</td>
+<td>0.363747</td>
+<td>-0.265726</td>
+<td>3.0</td>
+<td>AD</td>
 <td>AND</td>
-<td>3.480713</td>
-<td>0.374157</td>
-<td>-0.300692</td>
-<td>0</td>
-<td>AND</td>
-<td>0.886454</td>
-<td>0.974104</td>
-<td>0.855578</td>
-<td>0.553785</td>
+<td>100.0</td>
+<td>6.00</td>
+<td>4.0</td>
 <td>...</td>
 <td>0</td>
-<td>2.8</td>
-<td>0</td>
+<td>0.6</td>
+<td>1</td>
 <td>1</td>
 <td>1</td>
 <td>1</td>
@@ -287,16 +320,16 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tr>
 <tr class="even">
 <td data-quarto-table-cell-role="th">1</td>
+<td>Argentina</td>
+<td>2.433772</td>
+<td>-0.032363</td>
+<td>-0.637723</td>
+<td>6.0</td>
+<td>AR</td>
 <td>ARG</td>
-<td>2.461247</td>
-<td>-0.042837</td>
-<td>-0.627731</td>
-<td>1</td>
-<td>ARG</td>
-<td>0.804586</td>
-<td>0.864407</td>
-<td>0.823529</td>
-<td>0.498504</td>
+<td>100.0</td>
+<td>12.90</td>
+<td>6.4</td>
 <td>...</td>
 <td>1</td>
 <td>2.0</td>
@@ -311,16 +344,16 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tr>
 <tr class="odd">
 <td data-quarto-table-cell-role="th">2</td>
+<td>Armenia</td>
+<td>-0.145428</td>
+<td>0.994323</td>
+<td>-1.189919</td>
+<td>7.0</td>
+<td>AM</td>
 <td>ARM</td>
-<td>-0.138712</td>
-<td>0.954293</td>
-<td>-1.182447</td>
-<td>2</td>
-<td>ARM</td>
-<td>0.525756</td>
-<td>0.817661</td>
-<td>0.569092</td>
-<td>0.461161</td>
+<td>100.0</td>
+<td>20.00</td>
+<td>10.0</td>
 <td>...</td>
 <td>1</td>
 <td>7.0</td>
@@ -335,56 +368,56 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tr>
 <tr class="even">
 <td data-quarto-table-cell-role="th">3</td>
-<td>AUL</td>
-<td>3.366748</td>
-<td>0.322907</td>
-<td>0.838018</td>
-<td>3</td>
-<td>AUL</td>
-<td>0.891340</td>
-<td>0.974076</td>
-<td>0.909542</td>
-<td>0.346939</td>
+<td>Australia</td>
+<td>3.330420</td>
+<td>0.287138</td>
+<td>0.858224</td>
+<td>8.0</td>
+<td>AU</td>
+<td>AUS</td>
+<td>86.0</td>
+<td>12.38</td>
+<td>7.0</td>
 <td>...</td>
 <td>1</td>
-<td>9.4</td>
+<td>0.0</td>
+<td>1</td>
 <td>1</td>
 <td>1</td>
 <td>1</td>
 <td>1</td>
 <td>1</td>
 <td>0</td>
-<td>1</td>
-<td>1</td>
+<td>0</td>
 </tr>
 <tr class="odd">
 <td data-quarto-table-cell-role="th">4</td>
-<td>BNG</td>
-<td>-2.363262</td>
-<td>2.083120</td>
-<td>-0.184975</td>
-<td>4</td>
-<td>BNG</td>
-<td>0.384167</td>
-<td>0.571667</td>
-<td>0.335000</td>
-<td>0.425000</td>
+<td>Bangladesh</td>
+<td>-2.363602</td>
+<td>2.072103</td>
+<td>-0.131093</td>
+<td>13.0</td>
+<td>BD</td>
+<td>BGD</td>
+<td>100.0</td>
+<td>16.00</td>
+<td>8.0</td>
 <td>...</td>
 <td>0</td>
-<td>0.6</td>
+<td>0.0</td>
 <td>0</td>
 <td>0</td>
 <td>1</td>
-<td>1</td>
-<td>1</td>
 <td>0</td>
 <td>1</td>
-<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
 </tr>
 </tbody>
 </table>
 
-<p>5 rows × 34 columns</p>
+<p>5 rows × 22 columns</p>
 </div>
 </div>
 </div>
@@ -434,7 +467,7 @@ Categories (3, object): ['conservative' &lt; 'moderate' &lt; 'progressive']</cod
 <span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Feature matrix shape:"</span>, feature_matrix.shape)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>Feature matrix shape: (66, 15)</code></pre>
+<pre><code>Feature matrix shape: (65, 15)</code></pre>
 </div>
 </div>
 <section id="regression-using-k-fold-cross-validation" class="level3">
@@ -442,7 +475,7 @@ Categories (3, object): ['conservative' &lt; 'moderate' &lt; 'progressive']</cod
 <p>Given the small sample size, the train/test split method is not ideal since any loss of data could compromise our work. K-Fold cross validation creates multiple variations of the train/test split, such that each data point is used in both the training and the test process. This allows us to look at the data from multiple angles and reduces the probability of noise in the test set compromising the accuracy of the model, or outliers biasing the test set.</p>
 <p>Some methods may prove more or less stable than others, so we’ll begin by selecting the most reliable model. We’ll be comparing four variations of K-Fold Cross Validation: - Linear - Ridge - Lasso - Random forest</p>
 <p>The following code also experiments with PC2 and PC3 as regression targets.</p>
-<div id="1361bebe" class="cell" data-execution_count="5">
+<div id="1361bebe" class="cell" data-execution_count="4">
 <div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Regression</span></span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.preprocessing <span class="im">import</span> StandardScaler</span>
 <span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.model_selection <span class="im">import</span> KFold</span>
@@ -494,165 +527,190 @@ Categories (3, object): ['conservative' &lt; 'moderate' &lt; 'progressive']</cod
 <span id="cb7-49"><a href="#cb7-49" aria-hidden="true" tabindex="-1"></a>        scores <span class="op">=</span> cross_val_score(pipeline, feature_matrix, pc_target, cv<span class="op">=</span>cv_reg, scoring<span class="op">=</span><span class="st">'r2'</span>)</span>
 <span id="cb7-50"><a href="#cb7-50" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span>model_name<span class="sc">}</span><span class="ss">: Mean R² = </span><span class="sc">{</span>scores<span class="sc">.</span>mean()<span class="sc">:.3f}</span><span class="ss"> ± </span><span class="sc">{</span>scores<span class="sc">.</span>std()<span class="sc">:.3f}</span><span class="ss">"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>R² scores for each fold: [-1.03809189  0.19058679  0.6978025   0.46489643  0.0233703 ]
-Mean R²: 0.068
-Std R²: 0.599
+<pre><code>R² scores for each fold: [ 0.52255082 -0.29867812 -0.25712747  0.27107548 -0.001581  ]
+Mean R²: 0.047
+Std R²: 0.313
 
 === PC1 Results ===
-Linear: Mean R² = 0.025 ± 0.651
-Ridge: Mean R² = 0.068 ± 0.599
-Lasso: Mean R² = 0.210 ± 0.371
-Random Forest: Mean R² = 0.395 ± 0.242
+Linear: Mean R² = -0.015 ± 0.389
+Ridge: Mean R² = 0.047 ± 0.313
+Linear: Mean R² = -0.015 ± 0.389
+Ridge: Mean R² = 0.047 ± 0.313
+Lasso: Mean R² = 0.160 ± 0.165
+Lasso: Mean R² = 0.160 ± 0.165
+Random Forest: Mean R² = 0.044 ± 0.329
 
 === PC2 Results ===
-Linear: Mean R² = -1.819 ± 1.954
-Ridge: Mean R² = -1.437 ± 1.374
-Lasso: Mean R² = -0.459 ± 0.489
-Random Forest: Mean R² = 0.395 ± 0.242
+Linear: Mean R² = -0.943 ± 0.384
+Ridge: Mean R² = -0.790 ± 0.283
+Lasso: Mean R² = -0.214 ± 0.113
+Random Forest: Mean R² = 0.044 ± 0.329
 
 === PC2 Results ===
-Linear: Mean R² = -1.819 ± 1.954
-Ridge: Mean R² = -1.437 ± 1.374
-Lasso: Mean R² = -0.459 ± 0.489
-Random Forest: Mean R² = -0.420 ± 0.646
+Linear: Mean R² = -0.943 ± 0.384
+Ridge: Mean R² = -0.790 ± 0.283
+Lasso: Mean R² = -0.214 ± 0.113
+Random Forest: Mean R² = -0.368 ± 0.639
 
 === PC3 Results ===
-Linear: Mean R² = -1.131 ± 1.377
-Ridge: Mean R² = -0.961 ± 1.230
-Lasso: Mean R² = -0.239 ± 0.347
-Random Forest: Mean R² = -0.420 ± 0.646
+Linear: Mean R² = -0.852 ± 0.838
+Ridge: Mean R² = -0.810 ± 0.831
+Lasso: Mean R² = -0.608 ± 0.670
+Random Forest: Mean R² = -0.368 ± 0.639
 
 === PC3 Results ===
-Linear: Mean R² = -1.131 ± 1.377
-Ridge: Mean R² = -0.961 ± 1.230
-Lasso: Mean R² = -0.239 ± 0.347
-Random Forest: Mean R² = -0.000 ± 0.311
-Random Forest: Mean R² = -0.000 ± 0.311</code></pre>
+Linear: Mean R² = -0.852 ± 0.838
+Ridge: Mean R² = -0.810 ± 0.831
+Lasso: Mean R² = -0.608 ± 0.670
+Random Forest: Mean R² = -0.488 ± 0.350
+Random Forest: Mean R² = -0.488 ± 0.350</code></pre>
 </div>
 </div>
-<p>Family leave policy was able to significantly predict the primary dimension of attitudes (PC1), but show no meaningful relationship with the secondary dimensions PC2 and PC3.</p>
-<p>Out of the four models, the random forest model had the highest explained variance, and showed that policy variables could predict around 40% of cross-country variation in attitudes. Each “tree” in the forest chooses a randomly selected subset of features, and samples the country data with replacement to create small variations between the trees.This allows the model to simulate the diversity that would exist in a much larger data set. If we were to train the model on every policy variable and every country simultaneously, we would likely end up with an over-fitted model.</p>
+<p>Family leave policy had a limited ability to predict the primary dimensions for our data on attitudes towards women (PC1, specifically).</p>
+<p>Of the four models, Lasso performed the best, indicating an explained variance of 0.16. The variance between folds was high (0.165), with marginal significance (p = 0.09). This is a reasonable finding given the nature of attitudes and prejudices, which cannot be reduced to the result of a subset of policy. Classification tasks are, as we will see, somewhat better suited to this analysis.</p>
 </section>
 <section id="binary-classification" class="level3">
 <h3 class="anchored" data-anchor-id="binary-classification"><strong>Binary classification</strong></h3>
 <p>We will now use binary classification to identify countries as either “conservative” or “progressive” in their attitudes towards women based on maternity leave policy data.</p>
-<p>Above, we created a split in the PC1 data along the median which classifies a country as either “conservative” or “progressive”. Here, we use the StratifiedKFold package from the SciKit Learn library in order to conduct binary classification using policy data as the input.</p>
-<p>The StratifiedKFold setup is similar to KFold, but with one caveat. Stratified KFold ensures that each “fold” (that is, each random sample of the data used for training) has an equal proportion of conservative to progressive countries. We know that the data is split 50/50 down the middle, so using KFold (which selects countries regardless of their classification) would introduce unecessary noise.</p>
+<p>Above, we created a median split in the PC1 data, classifying countries as either “conservative” or “progressive”. Here, we use the StratifiedKFold package from the SciKit Learn library in order to conduct binary classification using policy data as the input. Stratified KFold ensures that each “fold” (that is, each random sample of the data used for training) has an equal proportion of conservative to progressive countries. We know that the data is split 50/50 down the middle, so using KFold (which selects countries regardless of their classification) would introduce unecessary noise.</p>
 <p>Like the first regression, we’ll test multiple models in order to find the one best suited to our task.</p>
-<div id="c01807b0" class="cell" data-execution_count="8">
+<div id="c01807b0" class="cell" data-execution_count="5">
 <div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.preprocessing <span class="im">import</span> StandardScaler</span>
 <span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.model_selection <span class="im">import</span> StratifiedKFold</span>
 <span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.pipeline <span class="im">import</span> Pipeline</span>
 <span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.linear_model <span class="im">import</span> LogisticRegression</span>
-<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.ensemble <span class="im">import</span> RandomForestClassifier</span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.ensemble <span class="im">import</span> RandomForestClassifier, HistGradientBoostingClassifier</span>
 <span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.model_selection <span class="im">import</span> cross_validate</span>
 <span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.metrics <span class="im">import</span> make_scorer, precision_score, recall_score, f1_score</span>
 <span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a>cv_clf <span class="op">=</span> StratifiedKFold(n_splits <span class="op">=</span> <span class="dv">5</span>, shuffle <span class="op">=</span> <span class="va">True</span>, random_state <span class="op">=</span> <span class="dv">42</span>)</span>
 <span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a>clf_models <span class="op">=</span> {</span>
-<span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a>    <span class="st">'Logistic Regression'</span>: LogisticRegression(max_iter<span class="op">=</span><span class="dv">1000</span>),</span>
-<span id="cb9-13"><a href="#cb9-13" aria-hidden="true" tabindex="-1"></a>    <span class="st">'Ridge Logistic'</span>: LogisticRegression(penalty<span class="op">=</span><span class="st">'l2'</span>, C<span class="op">=</span><span class="fl">1.0</span>, max_iter<span class="op">=</span><span class="dv">1000</span>),</span>
+<span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a>    <span class="st">'Logistic Regression'</span>: LogisticRegression(penalty<span class="op">=</span><span class="va">None</span>, max_iter<span class="op">=</span><span class="dv">1000</span>),</span>
+<span id="cb9-13"><a href="#cb9-13" aria-hidden="true" tabindex="-1"></a>    <span class="st">'Ridge Logistic'</span>: LogisticRegression(penalty<span class="op">=</span><span class="st">'l2'</span>, C<span class="op">=</span><span class="fl">0.1</span>, max_iter<span class="op">=</span><span class="dv">1000</span>),</span>
 <span id="cb9-14"><a href="#cb9-14" aria-hidden="true" tabindex="-1"></a>    <span class="st">'Lasso Logistic'</span>: LogisticRegression(penalty<span class="op">=</span><span class="st">'l1'</span>, solver<span class="op">=</span><span class="st">'saga'</span>, C<span class="op">=</span><span class="fl">1.0</span>, max_iter<span class="op">=</span><span class="dv">1000</span>),</span>
-<span id="cb9-15"><a href="#cb9-15" aria-hidden="true" tabindex="-1"></a>    <span class="st">'Random Forest'</span>: RandomForestClassifier(n_estimators<span class="op">=</span><span class="dv">100</span>, random_state<span class="op">=</span><span class="dv">42</span>)</span>
-<span id="cb9-16"><a href="#cb9-16" aria-hidden="true" tabindex="-1"></a>}</span>
-<span id="cb9-17"><a href="#cb9-17" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-18"><a href="#cb9-18" aria-hidden="true" tabindex="-1"></a><span class="co"># Define scorers that specify 'progressive' as the positive class</span></span>
-<span id="cb9-19"><a href="#cb9-19" aria-hidden="true" tabindex="-1"></a>scorers <span class="op">=</span> {</span>
-<span id="cb9-20"><a href="#cb9-20" aria-hidden="true" tabindex="-1"></a>    <span class="st">'accuracy'</span>: <span class="st">'accuracy'</span>,</span>
-<span id="cb9-21"><a href="#cb9-21" aria-hidden="true" tabindex="-1"></a>    <span class="st">'precision'</span>: make_scorer(precision_score, pos_label<span class="op">=</span><span class="st">'progressive'</span>),</span>
-<span id="cb9-22"><a href="#cb9-22" aria-hidden="true" tabindex="-1"></a>    <span class="st">'recall'</span>: make_scorer(recall_score, pos_label<span class="op">=</span><span class="st">'progressive'</span>),</span>
-<span id="cb9-23"><a href="#cb9-23" aria-hidden="true" tabindex="-1"></a>    <span class="st">'f1'</span>: make_scorer(f1_score, pos_label<span class="op">=</span><span class="st">'progressive'</span>),</span>
-<span id="cb9-24"><a href="#cb9-24" aria-hidden="true" tabindex="-1"></a>    <span class="st">'roc_auc'</span>: <span class="st">'roc_auc'</span></span>
-<span id="cb9-25"><a href="#cb9-25" aria-hidden="true" tabindex="-1"></a>}</span>
-<span id="cb9-26"><a href="#cb9-26" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-27"><a href="#cb9-27" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"=== Binary Classification Results ===</span><span class="ch">\n</span><span class="st">"</span>)</span>
-<span id="cb9-28"><a href="#cb9-28" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-29"><a href="#cb9-29" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> name, model <span class="kw">in</span> clf_models.items():</span>
-<span id="cb9-30"><a href="#cb9-30" aria-hidden="true" tabindex="-1"></a>    pipeline <span class="op">=</span> Pipeline([(<span class="st">'scaler'</span>, StandardScaler()), (<span class="st">'model'</span>, model)])</span>
-<span id="cb9-31"><a href="#cb9-31" aria-hidden="true" tabindex="-1"></a>    </span>
-<span id="cb9-32"><a href="#cb9-32" aria-hidden="true" tabindex="-1"></a>    cv_results <span class="op">=</span> cross_validate(</span>
-<span id="cb9-33"><a href="#cb9-33" aria-hidden="true" tabindex="-1"></a>        pipeline,</span>
-<span id="cb9-34"><a href="#cb9-34" aria-hidden="true" tabindex="-1"></a>        feature_matrix,</span>
-<span id="cb9-35"><a href="#cb9-35" aria-hidden="true" tabindex="-1"></a>        pc1_binary,</span>
-<span id="cb9-36"><a href="#cb9-36" aria-hidden="true" tabindex="-1"></a>        cv<span class="op">=</span>cv_clf,</span>
-<span id="cb9-37"><a href="#cb9-37" aria-hidden="true" tabindex="-1"></a>        scoring<span class="op">=</span>scorers  <span class="co"># Use custom scorers</span></span>
-<span id="cb9-38"><a href="#cb9-38" aria-hidden="true" tabindex="-1"></a>    )</span>
-<span id="cb9-39"><a href="#cb9-39" aria-hidden="true" tabindex="-1"></a>    </span>
-<span id="cb9-40"><a href="#cb9-40" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span>name<span class="sc">}</span><span class="ss">:"</span>)</span>
-<span id="cb9-41"><a href="#cb9-41" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"  Accuracy:  </span><span class="sc">{</span>cv_results[<span class="st">'test_accuracy'</span>]<span class="sc">.</span>mean()<span class="sc">:.3f}</span><span class="ss"> ± </span><span class="sc">{</span>cv_results[<span class="st">'test_accuracy'</span>]<span class="sc">.</span>std()<span class="sc">:.3f}</span><span class="ss">"</span>)</span>
-<span id="cb9-42"><a href="#cb9-42" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"  Precision: </span><span class="sc">{</span>cv_results[<span class="st">'test_precision'</span>]<span class="sc">.</span>mean()<span class="sc">:.3f}</span><span class="ss"> ± </span><span class="sc">{</span>cv_results[<span class="st">'test_precision'</span>]<span class="sc">.</span>std()<span class="sc">:.3f}</span><span class="ss">"</span>)</span>
-<span id="cb9-43"><a href="#cb9-43" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"  Recall:    </span><span class="sc">{</span>cv_results[<span class="st">'test_recall'</span>]<span class="sc">.</span>mean()<span class="sc">:.3f}</span><span class="ss"> ± </span><span class="sc">{</span>cv_results[<span class="st">'test_recall'</span>]<span class="sc">.</span>std()<span class="sc">:.3f}</span><span class="ss">"</span>)</span>
-<span id="cb9-44"><a href="#cb9-44" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"  F1:        </span><span class="sc">{</span>cv_results[<span class="st">'test_f1'</span>]<span class="sc">.</span>mean()<span class="sc">:.3f}</span><span class="ss"> ± </span><span class="sc">{</span>cv_results[<span class="st">'test_f1'</span>]<span class="sc">.</span>std()<span class="sc">:.3f}</span><span class="ss">"</span>)</span>
-<span id="cb9-45"><a href="#cb9-45" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"  ROC-AUC:   </span><span class="sc">{</span>cv_results[<span class="st">'test_roc_auc'</span>]<span class="sc">.</span>mean()<span class="sc">:.3f}</span><span class="ss"> ± </span><span class="sc">{</span>cv_results[<span class="st">'test_roc_auc'</span>]<span class="sc">.</span>std()<span class="sc">:.3f}</span><span class="ch">\n</span><span class="ss">"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb9-15"><a href="#cb9-15" aria-hidden="true" tabindex="-1"></a>    <span class="st">'Random Forest'</span>: RandomForestClassifier(n_estimators<span class="op">=</span><span class="dv">100</span>, random_state<span class="op">=</span><span class="dv">42</span>),</span>
+<span id="cb9-16"><a href="#cb9-16" aria-hidden="true" tabindex="-1"></a>    <span class="st">'Hist Gradient Boosting'</span>: HistGradientBoostingClassifier(random_state<span class="op">=</span><span class="dv">42</span>, max_iter<span class="op">=</span><span class="dv">100</span>)</span>
+<span id="cb9-17"><a href="#cb9-17" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb9-18"><a href="#cb9-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-19"><a href="#cb9-19" aria-hidden="true" tabindex="-1"></a><span class="co"># Define scorers that specify 'progressive' as the positive class</span></span>
+<span id="cb9-20"><a href="#cb9-20" aria-hidden="true" tabindex="-1"></a>scorers <span class="op">=</span> {</span>
+<span id="cb9-21"><a href="#cb9-21" aria-hidden="true" tabindex="-1"></a>    <span class="st">'accuracy'</span>: <span class="st">'accuracy'</span>,</span>
+<span id="cb9-22"><a href="#cb9-22" aria-hidden="true" tabindex="-1"></a>    <span class="st">'precision'</span>: make_scorer(precision_score, pos_label<span class="op">=</span><span class="st">'progressive'</span>),</span>
+<span id="cb9-23"><a href="#cb9-23" aria-hidden="true" tabindex="-1"></a>    <span class="st">'recall'</span>: make_scorer(recall_score, pos_label<span class="op">=</span><span class="st">'progressive'</span>),</span>
+<span id="cb9-24"><a href="#cb9-24" aria-hidden="true" tabindex="-1"></a>    <span class="st">'f1'</span>: make_scorer(f1_score, pos_label<span class="op">=</span><span class="st">'progressive'</span>),</span>
+<span id="cb9-25"><a href="#cb9-25" aria-hidden="true" tabindex="-1"></a>    <span class="st">'roc_auc'</span>: <span class="st">'roc_auc'</span></span>
+<span id="cb9-26"><a href="#cb9-26" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb9-27"><a href="#cb9-27" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-28"><a href="#cb9-28" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"=== Binary Classification Results ===</span><span class="ch">\n</span><span class="st">"</span>)</span>
+<span id="cb9-29"><a href="#cb9-29" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-30"><a href="#cb9-30" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> name, model <span class="kw">in</span> clf_models.items():</span>
+<span id="cb9-31"><a href="#cb9-31" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Hist Gradient Boosting handles NaN natively and doesn't need scaling</span></span>
+<span id="cb9-32"><a href="#cb9-32" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> name <span class="op">==</span> <span class="st">'Hist Gradient Boosting'</span>:</span>
+<span id="cb9-33"><a href="#cb9-33" aria-hidden="true" tabindex="-1"></a>        cv_results <span class="op">=</span> cross_validate(</span>
+<span id="cb9-34"><a href="#cb9-34" aria-hidden="true" tabindex="-1"></a>            model,</span>
+<span id="cb9-35"><a href="#cb9-35" aria-hidden="true" tabindex="-1"></a>            feature_matrix,</span>
+<span id="cb9-36"><a href="#cb9-36" aria-hidden="true" tabindex="-1"></a>            pc1_binary,</span>
+<span id="cb9-37"><a href="#cb9-37" aria-hidden="true" tabindex="-1"></a>            cv<span class="op">=</span>cv_clf,</span>
+<span id="cb9-38"><a href="#cb9-38" aria-hidden="true" tabindex="-1"></a>            scoring<span class="op">=</span>scorers</span>
+<span id="cb9-39"><a href="#cb9-39" aria-hidden="true" tabindex="-1"></a>        )</span>
+<span id="cb9-40"><a href="#cb9-40" aria-hidden="true" tabindex="-1"></a>    <span class="cf">else</span>:</span>
+<span id="cb9-41"><a href="#cb9-41" aria-hidden="true" tabindex="-1"></a>        pipeline <span class="op">=</span> Pipeline([(<span class="st">'scaler'</span>, StandardScaler()), (<span class="st">'model'</span>, model)])</span>
+<span id="cb9-42"><a href="#cb9-42" aria-hidden="true" tabindex="-1"></a>        cv_results <span class="op">=</span> cross_validate(</span>
+<span id="cb9-43"><a href="#cb9-43" aria-hidden="true" tabindex="-1"></a>            pipeline,</span>
+<span id="cb9-44"><a href="#cb9-44" aria-hidden="true" tabindex="-1"></a>            feature_matrix,</span>
+<span id="cb9-45"><a href="#cb9-45" aria-hidden="true" tabindex="-1"></a>            pc1_binary,</span>
+<span id="cb9-46"><a href="#cb9-46" aria-hidden="true" tabindex="-1"></a>            cv<span class="op">=</span>cv_clf,</span>
+<span id="cb9-47"><a href="#cb9-47" aria-hidden="true" tabindex="-1"></a>            scoring<span class="op">=</span>scorers</span>
+<span id="cb9-48"><a href="#cb9-48" aria-hidden="true" tabindex="-1"></a>        )</span>
+<span id="cb9-49"><a href="#cb9-49" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb9-50"><a href="#cb9-50" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span>name<span class="sc">}</span><span class="ss">:"</span>)</span>
+<span id="cb9-51"><a href="#cb9-51" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"  Accuracy:  </span><span class="sc">{</span>cv_results[<span class="st">'test_accuracy'</span>]<span class="sc">.</span>mean()<span class="sc">:.3f}</span><span class="ss"> ± </span><span class="sc">{</span>cv_results[<span class="st">'test_accuracy'</span>]<span class="sc">.</span>std()<span class="sc">:.3f}</span><span class="ss">"</span>)</span>
+<span id="cb9-52"><a href="#cb9-52" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"  Precision: </span><span class="sc">{</span>cv_results[<span class="st">'test_precision'</span>]<span class="sc">.</span>mean()<span class="sc">:.3f}</span><span class="ss"> ± </span><span class="sc">{</span>cv_results[<span class="st">'test_precision'</span>]<span class="sc">.</span>std()<span class="sc">:.3f}</span><span class="ss">"</span>)</span>
+<span id="cb9-53"><a href="#cb9-53" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"  Recall:    </span><span class="sc">{</span>cv_results[<span class="st">'test_recall'</span>]<span class="sc">.</span>mean()<span class="sc">:.3f}</span><span class="ss"> ± </span><span class="sc">{</span>cv_results[<span class="st">'test_recall'</span>]<span class="sc">.</span>std()<span class="sc">:.3f}</span><span class="ss">"</span>)</span>
+<span id="cb9-54"><a href="#cb9-54" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"  F1:        </span><span class="sc">{</span>cv_results[<span class="st">'test_f1'</span>]<span class="sc">.</span>mean()<span class="sc">:.3f}</span><span class="ss"> ± </span><span class="sc">{</span>cv_results[<span class="st">'test_f1'</span>]<span class="sc">.</span>std()<span class="sc">:.3f}</span><span class="ss">"</span>)</span>
+<span id="cb9-55"><a href="#cb9-55" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"  ROC-AUC:   </span><span class="sc">{</span>cv_results[<span class="st">'test_roc_auc'</span>]<span class="sc">.</span>mean()<span class="sc">:.3f}</span><span class="ss"> ± </span><span class="sc">{</span>cv_results[<span class="st">'test_roc_auc'</span>]<span class="sc">.</span>std()<span class="sc">:.3f}</span><span class="ch">\n</span><span class="ss">"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>=== Binary Classification Results ===
 
 Logistic Regression:
-  Accuracy:  0.622 ± 0.039
-  Precision: 0.628 ± 0.041
-  Recall:    0.648 ± 0.205
-  F1:        0.613 ± 0.111
-  ROC-AUC:   0.708 ± 0.054
+  Accuracy:  0.662 ± 0.151
+  Precision: 0.668 ± 0.150
+  Recall:    0.695 ± 0.158
+  F1:        0.671 ± 0.133
+  ROC-AUC:   0.700 ± 0.157
 
 Logistic Regression:
-  Accuracy:  0.622 ± 0.039
-  Precision: 0.628 ± 0.041
-  Recall:    0.648 ± 0.205
-  F1:        0.613 ± 0.111
-  ROC-AUC:   0.708 ± 0.054
+  Accuracy:  0.662 ± 0.151
+  Precision: 0.668 ± 0.150
+  Recall:    0.695 ± 0.158
+  F1:        0.671 ± 0.133
+  ROC-AUC:   0.700 ± 0.157
 
 Ridge Logistic:
-  Accuracy:  0.622 ± 0.039
-  Precision: 0.628 ± 0.041
-  Recall:    0.648 ± 0.205
-  F1:        0.613 ± 0.111
-  ROC-AUC:   0.708 ± 0.054
+  Accuracy:  0.677 ± 0.075
+  Precision: 0.661 ± 0.099
+  Recall:    0.757 ± 0.148
+  F1:        0.693 ± 0.075
+  ROC-AUC:   0.752 ± 0.121
 
 Lasso Logistic:
-  Accuracy:  0.667 ± 0.032
-  Precision: 0.646 ± 0.040
-  Recall:    0.767 ± 0.143
-  F1:        0.692 ± 0.047
-  ROC-AUC:   0.750 ± 0.057
+  Accuracy:  0.662 ± 0.104
+  Precision: 0.643 ± 0.129
+  Recall:    0.719 ± 0.161
+  F1:        0.671 ± 0.116
+  ROC-AUC:   0.771 ± 0.129
 
 Ridge Logistic:
-  Accuracy:  0.622 ± 0.039
-  Precision: 0.628 ± 0.041
-  Recall:    0.648 ± 0.205
-  F1:        0.613 ± 0.111
-  ROC-AUC:   0.708 ± 0.054
+  Accuracy:  0.677 ± 0.075
+  Precision: 0.661 ± 0.099
+  Recall:    0.757 ± 0.148
+  F1:        0.693 ± 0.075
+  ROC-AUC:   0.752 ± 0.121
 
 Lasso Logistic:
-  Accuracy:  0.667 ± 0.032
-  Precision: 0.646 ± 0.040
-  Recall:    0.767 ± 0.143
-  F1:        0.692 ± 0.047
-  ROC-AUC:   0.750 ± 0.057
+  Accuracy:  0.662 ± 0.104
+  Precision: 0.643 ± 0.129
+  Recall:    0.719 ± 0.161
+  F1:        0.671 ± 0.116
+  ROC-AUC:   0.771 ± 0.129
 
 Random Forest:
-  Accuracy:  0.729 ± 0.110
-  Precision: 0.725 ± 0.138
-  Recall:    0.767 ± 0.169
-  F1:        0.734 ± 0.117
-  ROC-AUC:   0.836 ± 0.065
+  Accuracy:  0.662 ± 0.078
+  Precision: 0.645 ± 0.028
+  Recall:    0.738 ± 0.275
+  F1:        0.656 ± 0.142
+  ROC-AUC:   0.743 ± 0.064
 
 Random Forest:
-  Accuracy:  0.729 ± 0.110
-  Precision: 0.725 ± 0.138
-  Recall:    0.767 ± 0.169
-  F1:        0.734 ± 0.117
-  ROC-AUC:   0.836 ± 0.065
+  Accuracy:  0.662 ± 0.078
+  Precision: 0.645 ± 0.028
+  Recall:    0.738 ± 0.275
+  F1:        0.656 ± 0.142
+  ROC-AUC:   0.743 ± 0.064
+
+Hist Gradient Boosting:
+  Accuracy:  0.631 ± 0.090
+  Precision: 0.607 ± 0.071
+  Recall:    0.657 ± 0.188
+  F1:        0.624 ± 0.130
+  ROC-AUC:   0.693 ± 0.080
+
+Hist Gradient Boosting:
+  Accuracy:  0.631 ± 0.090
+  Precision: 0.607 ± 0.071
+  Recall:    0.657 ± 0.188
+  F1:        0.624 ± 0.130
+  ROC-AUC:   0.693 ± 0.080
 </code></pre>
 </div>
 </div>
-<p>The random forest model, like the regression task, ended up creating the most accurate model overall. The key output is the ROC-AUC, which gives the probability that the model accurately ranks a given country as progressive, or conservative. More specifically, the ROC-AUC gives the probability that between two countries, the model can accurately distinguish which of the two is conservative and which one is progressive. The model had an accuracy of 0.73 and an ROC-AUC of 0.836, which indicates that the model was making informed judgements, rather than random guesses. This finding is quite notable, given the small size of our data set.</p>
-<p>Thus, it’s possible to train the model in such a way that a country can be accurately classified as more progressive or conservative based on the generosity of its parental leave policy.</p>
+<p>The Ridge Logistic method output an ROC-AUC value of 0.771 ± 0.129. The ROC-AUC gives the probability that a model given one conservative and one progressive country, can accurately determine which of the two is conservative and which one is progressive. An ROC-AUC above 0.5 indicates the model was making informed judgements, rather than random guesses. This finding is quite notable, given the small size of our data set. It is possible to train a model to accurately classify a country as more progressive or conservative based on the generosity of its parental leave policy, though improvements can likely be made.</p>
 </section>
 <section id="multiclass-classification" class="level3">
 <h3 class="anchored" data-anchor-id="multiclass-classification"><strong>Multiclass classification</strong></h3>
 <p>The process is quite similar to binary classification. Instead of predicting between two values in a binary variable, we want to classify countries into three tiers: conservative, moderate, and progressive.</p>
-<div id="d688aee7" class="cell" data-execution_count="9">
+<div id="d688aee7" class="cell" data-execution_count="6">
 <div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> warnings</span>
 <span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>warnings.filterwarnings(<span class="st">'ignore'</span>)</span>
 <span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -665,8 +723,8 @@ Random Forest:
 <span id="cb11-10"><a href="#cb11-10" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb11-11"><a href="#cb11-11" aria-hidden="true" tabindex="-1"></a><span class="co"># Same models work for multiclass</span></span>
 <span id="cb11-12"><a href="#cb11-12" aria-hidden="true" tabindex="-1"></a>multiclass_models <span class="op">=</span> {</span>
-<span id="cb11-13"><a href="#cb11-13" aria-hidden="true" tabindex="-1"></a>    <span class="st">'Logistic Regression'</span>: LogisticRegression(max_iter<span class="op">=</span><span class="dv">1000</span>, multi_class<span class="op">=</span><span class="st">'multinomial'</span>),</span>
-<span id="cb11-14"><a href="#cb11-14" aria-hidden="true" tabindex="-1"></a>    <span class="st">'Ridge Logistic'</span>: LogisticRegression(penalty<span class="op">=</span><span class="st">'l2'</span>, C<span class="op">=</span><span class="fl">1.0</span>, max_iter<span class="op">=</span><span class="dv">1000</span>, multi_class<span class="op">=</span><span class="st">'multinomial'</span>),</span>
+<span id="cb11-13"><a href="#cb11-13" aria-hidden="true" tabindex="-1"></a>    <span class="st">'Logistic Regression'</span>: LogisticRegression(penalty<span class="op">=</span><span class="va">None</span>, max_iter<span class="op">=</span><span class="dv">1000</span>, multi_class<span class="op">=</span><span class="st">'multinomial'</span>),</span>
+<span id="cb11-14"><a href="#cb11-14" aria-hidden="true" tabindex="-1"></a>    <span class="st">'Ridge Logistic'</span>: LogisticRegression(penalty<span class="op">=</span><span class="st">'l2'</span>, C<span class="op">=</span><span class="fl">0.1</span>, max_iter<span class="op">=</span><span class="dv">1000</span>, multi_class<span class="op">=</span><span class="st">'multinomial'</span>),</span>
 <span id="cb11-15"><a href="#cb11-15" aria-hidden="true" tabindex="-1"></a>    <span class="st">'Lasso Logistic'</span>: LogisticRegression(penalty<span class="op">=</span><span class="st">'l1'</span>, solver<span class="op">=</span><span class="st">'saga'</span>, C<span class="op">=</span><span class="fl">1.0</span>, max_iter<span class="op">=</span><span class="dv">1000</span>, multi_class<span class="op">=</span><span class="st">'multinomial'</span>),</span>
 <span id="cb11-16"><a href="#cb11-16" aria-hidden="true" tabindex="-1"></a>    <span class="st">'Random Forest'</span>: RandomForestClassifier(n_estimators<span class="op">=</span><span class="dv">100</span>, random_state<span class="op">=</span><span class="dv">42</span>)</span>
 <span id="cb11-17"><a href="#cb11-17" aria-hidden="true" tabindex="-1"></a>}</span>
@@ -703,99 +761,104 @@ Random Forest:
 <pre><code>=== Multiclass Classification Results ===
 
 Logistic Regression:
-  Accuracy:  0.563 ± 0.122
-  Precision: 0.584 ± 0.123
-  Recall:    0.563 ± 0.122
-  F1:        0.566 ± 0.123
-  ROC-AUC:   0.671 ± 0.141
+  Accuracy:  0.415 ± 0.062
+  Precision: 0.418 ± 0.119
+  Recall:    0.415 ± 0.062
+  F1:        0.396 ± 0.093
+  ROC-AUC:   0.533 ± 0.069
 
 Logistic Regression:
-  Accuracy:  0.563 ± 0.122
-  Precision: 0.584 ± 0.123
-  Recall:    0.563 ± 0.122
-  F1:        0.566 ± 0.123
-  ROC-AUC:   0.671 ± 0.141
+  Accuracy:  0.415 ± 0.062
+  Precision: 0.418 ± 0.119
+  Recall:    0.415 ± 0.062
+  F1:        0.396 ± 0.093
+  ROC-AUC:   0.533 ± 0.069
 
 Ridge Logistic:
-  Accuracy:  0.563 ± 0.122
-  Precision: 0.584 ± 0.123
-  Recall:    0.563 ± 0.122
-  F1:        0.566 ± 0.123
-  ROC-AUC:   0.671 ± 0.141
+  Accuracy:  0.431 ± 0.092
+  Precision: 0.411 ± 0.122
+  Recall:    0.431 ± 0.092
+  F1:        0.401 ± 0.107
+  ROC-AUC:   0.538 ± 0.139
+
+Lasso Logistic:
+  Accuracy:  0.369 ± 0.058
+  Precision: 0.339 ± 0.109
+  Recall:    0.369 ± 0.058
+  F1:        0.341 ± 0.089
+  ROC-AUC:   0.523 ± 0.092
 
 Ridge Logistic:
-  Accuracy:  0.563 ± 0.122
-  Precision: 0.584 ± 0.123
-  Recall:    0.563 ± 0.122
-  F1:        0.566 ± 0.123
-  ROC-AUC:   0.671 ± 0.141
+  Accuracy:  0.431 ± 0.092
+  Precision: 0.411 ± 0.122
+  Recall:    0.431 ± 0.092
+  F1:        0.401 ± 0.107
+  ROC-AUC:   0.538 ± 0.139
 
 Lasso Logistic:
-  Accuracy:  0.591 ± 0.164
-  Precision: 0.630 ± 0.159
-  Recall:    0.591 ± 0.164
-  F1:        0.590 ± 0.164
-  ROC-AUC:   0.705 ± 0.118
-
-Lasso Logistic:
-  Accuracy:  0.591 ± 0.164
-  Precision: 0.630 ± 0.159
-  Recall:    0.591 ± 0.164
-  F1:        0.590 ± 0.164
-  ROC-AUC:   0.705 ± 0.118
+  Accuracy:  0.369 ± 0.058
+  Precision: 0.339 ± 0.109
+  Recall:    0.369 ± 0.058
+  F1:        0.341 ± 0.089
+  ROC-AUC:   0.523 ± 0.092
 
 Random Forest:
-  Accuracy:  0.577 ± 0.206
-  Precision: 0.603 ± 0.243
-  Recall:    0.577 ± 0.206
-  F1:        0.569 ± 0.220
-  ROC-AUC:   0.754 ± 0.078
+  Accuracy:  0.323 ± 0.075
+  Precision: 0.305 ± 0.101
+  Recall:    0.323 ± 0.075
+  F1:        0.306 ± 0.085
+  ROC-AUC:   0.528 ± 0.044
 
 Random Forest:
-  Accuracy:  0.577 ± 0.206
-  Precision: 0.603 ± 0.243
-  Recall:    0.577 ± 0.206
-  F1:        0.569 ± 0.220
-  ROC-AUC:   0.754 ± 0.078
+  Accuracy:  0.323 ± 0.075
+  Precision: 0.305 ± 0.101
+  Recall:    0.323 ± 0.075
+  F1:        0.306 ± 0.085
+  ROC-AUC:   0.528 ± 0.044
 </code></pre>
 </div>
 </div>
-<p>Like the binary classification, the random forest method yielded the most confident and stable model. Based on the ROC-AUC, Between three countries, one conservative, one moderate, and one progressive, the model was accurately able to predict their position 75.4% of the time. Of course, this task is more complex than a binary classification, so the model is less confident than the binary model. However, the model’s predictions are consistently more accurate than random guessing.</p>
+<p>The model for the multiclass classification were much weaker than the binary classification model. Between three countries, one conservative, one moderate, and one progressive, the Ridge Logistic model was accurately able to predict their position 53.8% of the time, with p-value of 0.24. Essentially, this means the model’s predictions are no more accurate than random guessing.</p>
 </section>
 <section id="feature-importance-analysis" class="level3">
 <h3 class="anchored" data-anchor-id="feature-importance-analysis"><strong>Feature Importance Analysis</strong></h3>
-<p>Now that we’ve identified Random Forest as our best-performing model, we can examine which policy features are most important for predicting attitudes. Feature importance scores reveal which policies have the strongest relationship with progressive vs.&nbsp;conservative attitudes toward women.</p>
-<div id="a1195b9c" class="cell" data-execution_count="10">
+<p>While the multiclass classification task yielded results indistinguishable from random guessing, the binary classification successfully distinguished progressive from conservative countries (ROC-AUC ≈ 0.77). This suggests that policies can predict the <em>direction</em> of attitudes (progressive vs.&nbsp;conservative) but not fine-grained distinctions (moderate vs.&nbsp;extremes).</p>
+<p>We now examine which policy features are most important for this binary classification task. Feature importance scores reveal which policies have the strongest relationship with progressive vs.&nbsp;conservative attitudes toward women.</p>
+<div id="a1195b9c" class="cell" data-execution_count="11">
 <div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
 <span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.preprocessing <span class="im">import</span> StandardScaler</span>
-<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.ensemble <span class="im">import</span> RandomForestClassifier</span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.linear_model <span class="im">import</span> LogisticRegression</span>
 <span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a><span class="co"># Standardize features</span></span>
 <span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a>scaler <span class="op">=</span> StandardScaler()</span>
 <span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a>X_scaled <span class="op">=</span> scaler.fit_transform(feature_matrix)</span>
 <span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb13-9"><a href="#cb13-9" aria-hidden="true" tabindex="-1"></a><span class="co"># Fit Random Forest on full dataset to extract feature importances</span></span>
-<span id="cb13-10"><a href="#cb13-10" aria-hidden="true" tabindex="-1"></a>rf_model <span class="op">=</span> RandomForestClassifier(n_estimators<span class="op">=</span><span class="dv">100</span>, random_state<span class="op">=</span><span class="dv">42</span>)</span>
-<span id="cb13-11"><a href="#cb13-11" aria-hidden="true" tabindex="-1"></a>rf_model.fit(X_scaled, pc1_binary)</span>
+<span id="cb13-9"><a href="#cb13-9" aria-hidden="true" tabindex="-1"></a><span class="co"># Fit Ridge Logistic Regression on full dataset to extract coefficients</span></span>
+<span id="cb13-10"><a href="#cb13-10" aria-hidden="true" tabindex="-1"></a>ridge_model <span class="op">=</span> LogisticRegression(penalty<span class="op">=</span><span class="st">'l2'</span>, C<span class="op">=</span><span class="fl">0.1</span>, max_iter<span class="op">=</span><span class="dv">1000</span>)</span>
+<span id="cb13-11"><a href="#cb13-11" aria-hidden="true" tabindex="-1"></a>ridge_model.fit(X_scaled, pc1_binary)</span>
 <span id="cb13-12"><a href="#cb13-12" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb13-13"><a href="#cb13-13" aria-hidden="true" tabindex="-1"></a><span class="co"># Extract feature importances</span></span>
-<span id="cb13-14"><a href="#cb13-14" aria-hidden="true" tabindex="-1"></a>importance_df <span class="op">=</span> pd.DataFrame({</span>
+<span id="cb13-13"><a href="#cb13-13" aria-hidden="true" tabindex="-1"></a><span class="co"># Extract coefficients (positive = predicts progressive, negative = predicts conservative)</span></span>
+<span id="cb13-14"><a href="#cb13-14" aria-hidden="true" tabindex="-1"></a>coef_df <span class="op">=</span> pd.DataFrame({</span>
 <span id="cb13-15"><a href="#cb13-15" aria-hidden="true" tabindex="-1"></a>    <span class="st">'Feature'</span>: policy_features,</span>
-<span id="cb13-16"><a href="#cb13-16" aria-hidden="true" tabindex="-1"></a>    <span class="st">'Importance'</span>: rf_model.feature_importances_</span>
-<span id="cb13-17"><a href="#cb13-17" aria-hidden="true" tabindex="-1"></a>}).sort_values(<span class="st">'Importance'</span>, ascending<span class="op">=</span><span class="va">False</span>)</span>
+<span id="cb13-16"><a href="#cb13-16" aria-hidden="true" tabindex="-1"></a>    <span class="st">'Coefficient'</span>: ridge_model.coef_[<span class="dv">0</span>]</span>
+<span id="cb13-17"><a href="#cb13-17" aria-hidden="true" tabindex="-1"></a>}).sort_values(<span class="st">'Coefficient'</span>, key<span class="op">=</span><span class="bu">abs</span>, ascending<span class="op">=</span><span class="va">False</span>)</span>
 <span id="cb13-18"><a href="#cb13-18" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb13-19"><a href="#cb13-19" aria-hidden="true" tabindex="-1"></a><span class="co"># Visualize</span></span>
 <span id="cb13-20"><a href="#cb13-20" aria-hidden="true" tabindex="-1"></a>plt.figure(figsize<span class="op">=</span>(<span class="dv">10</span>, <span class="dv">8</span>))</span>
-<span id="cb13-21"><a href="#cb13-21" aria-hidden="true" tabindex="-1"></a>plt.barh(importance_df[<span class="st">'Feature'</span>], importance_df[<span class="st">'Importance'</span>])</span>
-<span id="cb13-22"><a href="#cb13-22" aria-hidden="true" tabindex="-1"></a>plt.xlabel(<span class="st">'Importance Score'</span>)</span>
-<span id="cb13-23"><a href="#cb13-23" aria-hidden="true" tabindex="-1"></a>plt.title(<span class="st">'Feature Importance: Which Policies Best Predict Attitudes Toward Women?'</span>)</span>
-<span id="cb13-24"><a href="#cb13-24" aria-hidden="true" tabindex="-1"></a>plt.gca().invert_yaxis()</span>
-<span id="cb13-25"><a href="#cb13-25" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()</span>
-<span id="cb13-26"><a href="#cb13-26" aria-hidden="true" tabindex="-1"></a>plt.show()</span>
-<span id="cb13-27"><a href="#cb13-27" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb13-28"><a href="#cb13-28" aria-hidden="true" tabindex="-1"></a><span class="co"># Display top 5 most important features</span></span>
-<span id="cb13-29"><a href="#cb13-29" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"</span><span class="ch">\n</span><span class="st">Top 5 Most Important Policy Features:"</span>)</span>
-<span id="cb13-30"><a href="#cb13-30" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(importance_df.head())</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb13-21"><a href="#cb13-21" aria-hidden="true" tabindex="-1"></a>colors <span class="op">=</span> [<span class="st">'green'</span> <span class="cf">if</span> c <span class="op">&gt;</span> <span class="dv">0</span> <span class="cf">else</span> <span class="st">'red'</span> <span class="cf">for</span> c <span class="kw">in</span> coef_df[<span class="st">'Coefficient'</span>]]</span>
+<span id="cb13-22"><a href="#cb13-22" aria-hidden="true" tabindex="-1"></a>plt.barh(coef_df[<span class="st">'Feature'</span>], coef_df[<span class="st">'Coefficient'</span>], color<span class="op">=</span>colors)</span>
+<span id="cb13-23"><a href="#cb13-23" aria-hidden="true" tabindex="-1"></a>plt.xlabel(<span class="st">'Coefficient (← Conservative | Progressive →)'</span>)</span>
+<span id="cb13-24"><a href="#cb13-24" aria-hidden="true" tabindex="-1"></a>plt.title(<span class="st">'Policy Features Predicting Attitudes: Ridge Logistic Regression'</span>)</span>
+<span id="cb13-25"><a href="#cb13-25" aria-hidden="true" tabindex="-1"></a>plt.axvline(x<span class="op">=</span><span class="dv">0</span>, color<span class="op">=</span><span class="st">'black'</span>, linestyle<span class="op">=</span><span class="st">'--'</span>, linewidth<span class="op">=</span><span class="fl">0.8</span>)</span>
+<span id="cb13-26"><a href="#cb13-26" aria-hidden="true" tabindex="-1"></a>plt.gca().invert_yaxis()</span>
+<span id="cb13-27"><a href="#cb13-27" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()</span>
+<span id="cb13-28"><a href="#cb13-28" aria-hidden="true" tabindex="-1"></a>plt.show()</span>
+<span id="cb13-29"><a href="#cb13-29" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-30"><a href="#cb13-30" aria-hidden="true" tabindex="-1"></a><span class="co"># Display features by influence</span></span>
+<span id="cb13-31"><a href="#cb13-31" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"</span><span class="ch">\n</span><span class="st">Top Features Predicting PROGRESSIVE Attitudes:"</span>)</span>
+<span id="cb13-32"><a href="#cb13-32" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(coef_df[coef_df[<span class="st">'Coefficient'</span>] <span class="op">&gt;</span> <span class="dv">0</span>].head())</span>
+<span id="cb13-33"><a href="#cb13-33" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"</span><span class="ch">\n</span><span class="st">Top Features Predicting CONSERVATIVE Attitudes:"</span>)</span>
+<span id="cb13-34"><a href="#cb13-34" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(coef_df[coef_df[<span class="st">'Coefficient'</span>] <span class="op">&lt;</span> <span class="dv">0</span>].head())</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-display">
 <div>
 <figure class="figure">
@@ -805,88 +868,86 @@ Random Forest:
 </div>
 <div class="cell-output cell-output-stdout">
 <pre><code>
-Top 5 Most Important Policy Features:
-               Feature  Importance
-4       paid_paternity    0.173089
-2     mtlv_pre_max_dur    0.171742
-1             mtlv_pdr    0.150862
-3  mtlv_tencont_months    0.136119
-8              dadstoo    0.090178</code></pre>
+Top Features Predicting PROGRESSIVE Attitudes:
+                 Feature  Coefficient
+8                dadstoo     0.480915
+12         maternal_self     0.362957
+7   dismissal_prohibited     0.297970
+6         gvt_subsidized     0.173346
+13        mat_bfeed_6mon     0.148192
+
+Top Features Predicting CONSERVATIVE Attitudes:
+             Feature  Coefficient
+2   mtlv_pre_max_dur    -0.217866
+5       mtlv_ten_any    -0.158780
+10       maternal_ag    -0.004588</code></pre>
 </div>
 </div>
-<p>Among the top features were provisions for paid paternity leave, duration of leave, and whether or not fathers were expected to split responsibilities with the mother during the leave period. This indicates that one of the biggest predictors of positive attitudes towards women, right alongside the length and pay of maternity leave, was actually creating opportunities for the father to participate in the child rearing process.</p>
-<p>mtlv_pre_max_dur represents the maximum length of leave a mother can take before giving birth. This perhaps signals that countries with provisions for pre-birth leave value both the natal period and the health of the mother during pregnancy.</p>
-<p>mtlv_tencont_moths represents the number of months required for a mother to work at a company in order to be eligible for leave. As discussed in the literature review, generous leave policies can sometimes make women a target for discrimination during the hiring process, as the employer has to calculate the potential losses that come with compensating a worker on leave. Fewer months required for eligibility may indicate greater trust in the viability of female employees.</p>
+<p>The Ridge Logistic Regression coefficients reveal which policies are most strongly associated with progressive vs.&nbsp;conservative attitudes. Positive coefficients (green bars) indicate policies that predict more progressive attitudes, while negative coefficients (red bars) predict more conservative attitudes.</p>
+<p>Key insights from the model: - <strong>Positive coefficients</strong> show policies associated with gender-progressive countries. The policy feature most indicative of progressive attitudes was dadstoo, which represents whether or not social provisions are provided to encourage both mothers and fathers to participate in the child rearing process. paid_paternity was also positively correlated with progressive attitudes, indicating a strong relationship between progressive attitudes and the father’s freedom to care for a child. maternal_self, which represents mothers classified as self-employed, indicates that progressive countries are more willing to provide small producers, entrepreneurs, and family businesses with protections typically reserved for workers in large private or public firms. - <strong>Negative coefficients</strong> show policies associated with gender-conservative countries. mtlv_max_pre_dur represents the length of leave afforded to mothers before giving birth. Somewhat counterintuitively, it seems that greater length of leave is associated with less progressive attitudes.</p>
+<p>Note that these are correlational patterns in cross-national data, not causal effects. The coefficients show which policies co-occur with certain attitude profiles, which could reflect cultural values that shape both policy design and public opinion. Additionally, the size of the data set limits the overall power of these findings, and likely contributed to the more counterintuitive findings.</p>
 </section>
 <section id="confusion-matrices" class="level3">
 <h3 class="anchored" data-anchor-id="confusion-matrices"><strong>Confusion Matrices</strong></h3>
-<p>While ROC-AUC tells us overall classification performance, confusion matrices show us exactly where the model makes mistakes. For binary classification, we can see how many conservative countries were misclassified as progressive (false positives) and vice versa (false negatives). For multiclass, we can identify which attitude groups are most commonly confused with each other.</p>
-<div id="e9ba4d20" class="cell">
+<p>While ROC-AUC tells us overall classification performance, confusion matrices show us exactly where the model makes mistakes. For binary classification, we can see how many conservative countries were misclassified as progressive (false positives) and vice versa (false negatives).</p>
+<div id="e9ba4d20" class="cell" data-execution_count="13">
 <div class="sourceCode cell-code" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> seaborn <span class="im">as</span> sns</span>
 <span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.metrics <span class="im">import</span> confusion_matrix</span>
 <span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.model_selection <span class="im">import</span> cross_val_predict</span>
-<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a><span class="co"># Binary Classification Confusion Matrix</span></span>
-<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"=== BINARY CLASSIFICATION: Confusion Matrix ===</span><span class="ch">\n</span><span class="st">"</span>)</span>
-<span id="cb15-7"><a href="#cb15-7" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb15-8"><a href="#cb15-8" aria-hidden="true" tabindex="-1"></a><span class="co"># Get predictions using cross-validation</span></span>
-<span id="cb15-9"><a href="#cb15-9" aria-hidden="true" tabindex="-1"></a>rf_binary <span class="op">=</span> RandomForestClassifier(n_estimators<span class="op">=</span><span class="dv">100</span>, random_state<span class="op">=</span><span class="dv">42</span>)</span>
-<span id="cb15-10"><a href="#cb15-10" aria-hidden="true" tabindex="-1"></a>y_pred_binary <span class="op">=</span> cross_val_predict(rf_binary, X_scaled, pc1_binary, cv<span class="op">=</span>cv_clf)</span>
-<span id="cb15-11"><a href="#cb15-11" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb15-12"><a href="#cb15-12" aria-hidden="true" tabindex="-1"></a><span class="co"># Create confusion matrix</span></span>
-<span id="cb15-13"><a href="#cb15-13" aria-hidden="true" tabindex="-1"></a>cm_binary <span class="op">=</span> confusion_matrix(pc1_binary, y_pred_binary)</span>
-<span id="cb15-14"><a href="#cb15-14" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb15-15"><a href="#cb15-15" aria-hidden="true" tabindex="-1"></a><span class="co"># Visualize</span></span>
-<span id="cb15-16"><a href="#cb15-16" aria-hidden="true" tabindex="-1"></a>plt.figure(figsize<span class="op">=</span>(<span class="dv">8</span>, <span class="dv">6</span>))</span>
-<span id="cb15-17"><a href="#cb15-17" aria-hidden="true" tabindex="-1"></a>sns.heatmap(cm_binary, annot<span class="op">=</span><span class="va">True</span>, fmt<span class="op">=</span><span class="st">'d'</span>, cmap<span class="op">=</span><span class="st">'Blues'</span>, </span>
-<span id="cb15-18"><a href="#cb15-18" aria-hidden="true" tabindex="-1"></a>            xticklabels<span class="op">=</span>[<span class="st">'Conservative'</span>, <span class="st">'Progressive'</span>],</span>
-<span id="cb15-19"><a href="#cb15-19" aria-hidden="true" tabindex="-1"></a>            yticklabels<span class="op">=</span>[<span class="st">'Conservative'</span>, <span class="st">'Progressive'</span>])</span>
-<span id="cb15-20"><a href="#cb15-20" aria-hidden="true" tabindex="-1"></a>plt.title(<span class="st">'Binary Classification: Random Forest Confusion Matrix'</span>)</span>
-<span id="cb15-21"><a href="#cb15-21" aria-hidden="true" tabindex="-1"></a>plt.ylabel(<span class="st">'True Label'</span>)</span>
-<span id="cb15-22"><a href="#cb15-22" aria-hidden="true" tabindex="-1"></a>plt.xlabel(<span class="st">'Predicted Label'</span>)</span>
-<span id="cb15-23"><a href="#cb15-23" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()</span>
-<span id="cb15-24"><a href="#cb15-24" aria-hidden="true" tabindex="-1"></a>plt.show()</span>
-<span id="cb15-25"><a href="#cb15-25" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb15-26"><a href="#cb15-26" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"</span><span class="ch">\n</span><span class="ss">True Negatives (Conservative → Conservative): </span><span class="sc">{</span>cm_binary[<span class="dv">0</span>,<span class="dv">0</span>]<span class="sc">}</span><span class="ss">"</span>)</span>
-<span id="cb15-27"><a href="#cb15-27" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"False Positives (Conservative → Progressive): </span><span class="sc">{</span>cm_binary[<span class="dv">0</span>,<span class="dv">1</span>]<span class="sc">}</span><span class="ss">"</span>)</span>
-<span id="cb15-28"><a href="#cb15-28" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"False Negatives (Progressive → Conservative): </span><span class="sc">{</span>cm_binary[<span class="dv">1</span>,<span class="dv">0</span>]<span class="sc">}</span><span class="ss">"</span>)</span>
-<span id="cb15-29"><a href="#cb15-29" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"True Positives (Progressive → Progressive): </span><span class="sc">{</span>cm_binary[<span class="dv">1</span>,<span class="dv">1</span>]<span class="sc">}</span><span class="ss">"</span>)</span>
-<span id="cb15-30"><a href="#cb15-30" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"</span><span class="ch">\n</span><span class="ss">Accuracy: </span><span class="sc">{</span>(cm_binary[<span class="dv">0</span>,<span class="dv">0</span>] <span class="op">+</span> cm_binary[<span class="dv">1</span>,<span class="dv">1</span>]) <span class="op">/</span> cm_binary<span class="sc">.</span><span class="bu">sum</span>()<span class="sc">:.2%}</span><span class="ss">"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.linear_model <span class="im">import</span> LogisticRegression</span>
+<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a><span class="co"># Binary Classification Confusion Matrix</span></span>
+<span id="cb15-7"><a href="#cb15-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"=== BINARY CLASSIFICATION: Confusion Matrix ===</span><span class="ch">\n</span><span class="st">"</span>)</span>
+<span id="cb15-8"><a href="#cb15-8" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb15-9"><a href="#cb15-9" aria-hidden="true" tabindex="-1"></a><span class="co"># Get predictions using cross-validation with Ridge Logistic Regression</span></span>
+<span id="cb15-10"><a href="#cb15-10" aria-hidden="true" tabindex="-1"></a>ridge_binary <span class="op">=</span> LogisticRegression(penalty<span class="op">=</span><span class="st">'l2'</span>, C<span class="op">=</span><span class="fl">0.1</span>, max_iter<span class="op">=</span><span class="dv">1000</span>)</span>
+<span id="cb15-11"><a href="#cb15-11" aria-hidden="true" tabindex="-1"></a>y_pred_binary <span class="op">=</span> cross_val_predict(ridge_binary, X_scaled, pc1_binary, cv<span class="op">=</span>cv_clf)</span>
+<span id="cb15-12"><a href="#cb15-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-13"><a href="#cb15-13" aria-hidden="true" tabindex="-1"></a><span class="co"># Create confusion matrix</span></span>
+<span id="cb15-14"><a href="#cb15-14" aria-hidden="true" tabindex="-1"></a>cm_binary <span class="op">=</span> confusion_matrix(pc1_binary, y_pred_binary)</span>
+<span id="cb15-15"><a href="#cb15-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-16"><a href="#cb15-16" aria-hidden="true" tabindex="-1"></a><span class="co"># Visualize</span></span>
+<span id="cb15-17"><a href="#cb15-17" aria-hidden="true" tabindex="-1"></a>plt.figure(figsize<span class="op">=</span>(<span class="dv">8</span>, <span class="dv">6</span>))</span>
+<span id="cb15-18"><a href="#cb15-18" aria-hidden="true" tabindex="-1"></a>sns.heatmap(cm_binary, annot<span class="op">=</span><span class="va">True</span>, fmt<span class="op">=</span><span class="st">'d'</span>, cmap<span class="op">=</span><span class="st">'Blues'</span>, </span>
+<span id="cb15-19"><a href="#cb15-19" aria-hidden="true" tabindex="-1"></a>            xticklabels<span class="op">=</span>[<span class="st">'Conservative'</span>, <span class="st">'Progressive'</span>],</span>
+<span id="cb15-20"><a href="#cb15-20" aria-hidden="true" tabindex="-1"></a>            yticklabels<span class="op">=</span>[<span class="st">'Conservative'</span>, <span class="st">'Progressive'</span>])</span>
+<span id="cb15-21"><a href="#cb15-21" aria-hidden="true" tabindex="-1"></a>plt.title(<span class="st">'Binary Classification: Ridge Logistic Regression Confusion Matrix'</span>)</span>
+<span id="cb15-22"><a href="#cb15-22" aria-hidden="true" tabindex="-1"></a>plt.ylabel(<span class="st">'True Label'</span>)</span>
+<span id="cb15-23"><a href="#cb15-23" aria-hidden="true" tabindex="-1"></a>plt.xlabel(<span class="st">'Predicted Label'</span>)</span>
+<span id="cb15-24"><a href="#cb15-24" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()</span>
+<span id="cb15-25"><a href="#cb15-25" aria-hidden="true" tabindex="-1"></a>plt.show()</span>
+<span id="cb15-26"><a href="#cb15-26" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-27"><a href="#cb15-27" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"</span><span class="ch">\n</span><span class="ss">True Negatives (Conservative → Conservative): </span><span class="sc">{</span>cm_binary[<span class="dv">0</span>,<span class="dv">0</span>]<span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb15-28"><a href="#cb15-28" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"False Positives (Conservative → Progressive): </span><span class="sc">{</span>cm_binary[<span class="dv">0</span>,<span class="dv">1</span>]<span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb15-29"><a href="#cb15-29" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"False Negatives (Progressive → Conservative): </span><span class="sc">{</span>cm_binary[<span class="dv">1</span>,<span class="dv">0</span>]<span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb15-30"><a href="#cb15-30" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"True Positives (Progressive → Progressive): </span><span class="sc">{</span>cm_binary[<span class="dv">1</span>,<span class="dv">1</span>]<span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb15-31"><a href="#cb15-31" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"</span><span class="ch">\n</span><span class="ss">Accuracy: </span><span class="sc">{</span>(cm_binary[<span class="dv">0</span>,<span class="dv">0</span>] <span class="op">+</span> cm_binary[<span class="dv">1</span>,<span class="dv">1</span>]) <span class="op">/</span> cm_binary<span class="sc">.</span><span class="bu">sum</span>()<span class="sc">:.2%}</span><span class="ss">"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>=== BINARY CLASSIFICATION: Confusion Matrix ===
+</code></pre>
 </div>
-<div id="a56c0cfa" class="cell">
-<div class="sourceCode cell-code" id="cb16"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Multiclass Classification Confusion Matrix</span></span>
-<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"</span><span class="ch">\n</span><span class="st">=== MULTICLASS CLASSIFICATION: Confusion Matrix ===</span><span class="ch">\n</span><span class="st">"</span>)</span>
-<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Get predictions using cross-validation</span></span>
-<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a>rf_multi <span class="op">=</span> RandomForestClassifier(n_estimators<span class="op">=</span><span class="dv">100</span>, random_state<span class="op">=</span><span class="dv">42</span>)</span>
-<span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a>y_pred_multi <span class="op">=</span> cross_val_predict(rf_multi, X_scaled, pc1_tertiles, cv<span class="op">=</span>cv_clf)</span>
-<span id="cb16-7"><a href="#cb16-7" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb16-8"><a href="#cb16-8" aria-hidden="true" tabindex="-1"></a><span class="co"># Create confusion matrix</span></span>
-<span id="cb16-9"><a href="#cb16-9" aria-hidden="true" tabindex="-1"></a>cm_multi <span class="op">=</span> confusion_matrix(pc1_tertiles, y_pred_multi)</span>
-<span id="cb16-10"><a href="#cb16-10" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb16-11"><a href="#cb16-11" aria-hidden="true" tabindex="-1"></a><span class="co"># Visualize</span></span>
-<span id="cb16-12"><a href="#cb16-12" aria-hidden="true" tabindex="-1"></a>plt.figure(figsize<span class="op">=</span>(<span class="dv">10</span>, <span class="dv">8</span>))</span>
-<span id="cb16-13"><a href="#cb16-13" aria-hidden="true" tabindex="-1"></a>sns.heatmap(cm_multi, annot<span class="op">=</span><span class="va">True</span>, fmt<span class="op">=</span><span class="st">'d'</span>, cmap<span class="op">=</span><span class="st">'Greens'</span>,</span>
-<span id="cb16-14"><a href="#cb16-14" aria-hidden="true" tabindex="-1"></a>            xticklabels<span class="op">=</span>[<span class="st">'Conservative'</span>, <span class="st">'Moderate'</span>, <span class="st">'Progressive'</span>],</span>
-<span id="cb16-15"><a href="#cb16-15" aria-hidden="true" tabindex="-1"></a>            yticklabels<span class="op">=</span>[<span class="st">'Conservative'</span>, <span class="st">'Moderate'</span>, <span class="st">'Progressive'</span>])</span>
-<span id="cb16-16"><a href="#cb16-16" aria-hidden="true" tabindex="-1"></a>plt.title(<span class="st">'Multiclass Classification: Random Forest Confusion Matrix'</span>)</span>
-<span id="cb16-17"><a href="#cb16-17" aria-hidden="true" tabindex="-1"></a>plt.ylabel(<span class="st">'True Label'</span>)</span>
-<span id="cb16-18"><a href="#cb16-18" aria-hidden="true" tabindex="-1"></a>plt.xlabel(<span class="st">'Predicted Label'</span>)</span>
-<span id="cb16-19"><a href="#cb16-19" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()</span>
-<span id="cb16-20"><a href="#cb16-20" aria-hidden="true" tabindex="-1"></a>plt.show()</span>
-<span id="cb16-21"><a href="#cb16-21" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb16-22"><a href="#cb16-22" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"</span><span class="ch">\n</span><span class="ss">Diagonal (Correct Classifications): </span><span class="sc">{</span>cm_multi<span class="sc">.</span>diagonal()<span class="sc">}</span><span class="ss">"</span>)</span>
-<span id="cb16-23"><a href="#cb16-23" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Total Correct: </span><span class="sc">{</span>cm_multi<span class="sc">.</span>diagonal()<span class="sc">.</span><span class="bu">sum</span>()<span class="sc">}</span><span class="ss"> / </span><span class="sc">{</span>cm_multi<span class="sc">.</span><span class="bu">sum</span>()<span class="sc">}</span><span class="ss">"</span>)</span>
-<span id="cb16-24"><a href="#cb16-24" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Accuracy: </span><span class="sc">{</span>cm_multi<span class="sc">.</span>diagonal()<span class="sc">.</span><span class="bu">sum</span>() <span class="op">/</span> cm_multi<span class="sc">.</span><span class="bu">sum</span>()<span class="sc">:.2%}</span><span class="ss">"</span>)</span>
-<span id="cb16-25"><a href="#cb16-25" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb16-26"><a href="#cb16-26" aria-hidden="true" tabindex="-1"></a><span class="co"># Identify most common misclassifications</span></span>
-<span id="cb16-27"><a href="#cb16-27" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"</span><span class="ch">\n</span><span class="st">Most Common Misclassifications:"</span>)</span>
-<span id="cb16-28"><a href="#cb16-28" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">3</span>):</span>
-<span id="cb16-29"><a href="#cb16-29" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> j <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">3</span>):</span>
-<span id="cb16-30"><a href="#cb16-30" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> i <span class="op">!=</span> j <span class="kw">and</span> cm_multi[i,j] <span class="op">&gt;</span> <span class="dv">0</span>:</span>
-<span id="cb16-31"><a href="#cb16-31" aria-hidden="true" tabindex="-1"></a>            labels <span class="op">=</span> [<span class="st">'Conservative'</span>, <span class="st">'Moderate'</span>, <span class="st">'Progressive'</span>]</span>
-<span id="cb16-32"><a href="#cb16-32" aria-hidden="true" tabindex="-1"></a>            <span class="bu">print</span>(<span class="ss">f"  </span><span class="sc">{</span>labels[i]<span class="sc">}</span><span class="ss"> → </span><span class="sc">{</span>labels[j]<span class="sc">}</span><span class="ss">: </span><span class="sc">{</span>cm_multi[i,j]<span class="sc">}</span><span class="ss"> countries"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="supervised-learning_files/figure-html/cell-9-output-2.png" class="img-fluid figure-img"></p>
+</figure>
 </div>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+True Negatives (Conservative → Conservative): 21
+False Positives (Conservative → Progressive): 12
+False Negatives (Progressive → Conservative): 8
+True Positives (Progressive → Progressive): 24
+
+Accuracy: 69.23%</code></pre>
+</div>
+</div>
+</section>
+<section id="conclusion" class="level3">
+<h3 class="anchored" data-anchor-id="conclusion"><strong>Conclusion</strong></h3>
+<p>We were able to develop a model which could somewhat reliably classify a country as progressive or conservative in its attitudes towards women based on that country’s specific maternal leave policies. The standard regression using policy features to predict a continuous variable for attitudes (PC1) indicates a small but significant effect size (R² = 0.16, p = 0.09). This means that the policies a country prioritizes has some relationship with the shared social attitudes among their citizens, but also that the reasons behind human beliefs are complex, and cannot be reduced to the result of a single factor, such as policy.</p>
+<p>The binary paradigm performed reasonably well, and was able to use policy features to distinguish between progressive and conservative countries approximately 77% of the time. A confusion matrix found that in a thousand trials, the model was able to accurately classify countries about 69.2% of the time.This speaks to the usefulness of the binary model, and its possible utility for policy makers interested in promoting more positive attitudes towards women in their countries.</p>
 
 
 </section>

@@ -136,37 +136,51 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span class="menu-text">Report</span></a>
   </li>  
   <li class="nav-item dropdown ">
-    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-technical-details" role="link" data-bs-toggle="dropdown" aria-expanded="false">
- <span class="menu-text">Technical details</span>
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-data-preparation" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Data Preparation</span>
     </a>
-    <ul class="dropdown-menu" aria-labelledby="nav-menu-technical-details">    
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-data-preparation">    
         <li>
     <a class="dropdown-item" href="../../../technical-details/data-collection/main.html">
- <span class="dropdown-text">Data-collection</span></a>
+ <span class="dropdown-text">Data Collection</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../../../technical-details/data-cleaning/main.html">
- <span class="dropdown-text">Data-cleaning</span></a>
+ <span class="dropdown-text">Data Cleaning</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-unsupervised-learning" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Unsupervised Learning</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-unsupervised-learning">    
+        <li>
+    <a class="dropdown-item" href="../../../technical-details/unsupervised-learning/dimensionality-reduction/main.html">
+ <span class="dropdown-text">Dimensionality Reduction</span></a>
   </li>  
         <li>
-    <a class="dropdown-item" href="../../../technical-details/eda/main.html">
- <span class="dropdown-text">Exploratory Data Analysis</span></a>
+    <a class="dropdown-item" href="../../../technical-details/unsupervised-learning/clustering/main.html">
+ <span class="dropdown-text">Clustering</span></a>
   </li>  
-        <li>
-    <a class="dropdown-item" href="../../../technical-details/unsupervised-learning/main.html">
- <span class="dropdown-text">Unsupervised Learning</span></a>
+    </ul>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" href="../../../technical-details/supervised-learning/main.html"> 
+<span class="menu-text">Supervised Learning</span></a>
   </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-logs" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Logs</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-logs">    
         <li>
-    <a class="dropdown-item" href="../../../technical-details/supervised-learning/main.html">
- <span class="dropdown-text">Supervised Learning</span></a>
+    <a class="dropdown-item" href="../../../technical-details/llm-usage-log.html">
+ <span class="dropdown-text">LLM Usage Log</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../../../technical-details/progress-log.html">
  <span class="dropdown-text">Progress Log</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../../../technical-details/llm-usage-log.html">
- <span class="dropdown-text">LLM usage Log</span></a>
   </li>  
     </ul>
   </li>
@@ -218,7 +232,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="data-pre-processing" class="level3">
 <h3 class="anchored" data-anchor-id="data-pre-processing">Data Pre-processing</h3>
 <p>Steps for procesing data: - Read in data, which has missing values - Impute mising values, round binary values to 0 or 1 - Standardize all numerical values including binary</p>
-<div id="5065f9f2" class="cell" data-execution_count="83">
+<div id="5065f9f2" class="cell" data-execution_count="1">
 <div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -551,7 +565,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <p>Now since we still have some missing data, we will impute those values. We are imputing signifiicantly less number of values than if we were trying to keep all 193 countries.</p>
-<div id="a95cb136" class="cell" data-execution_count="84">
+<div id="a95cb136" class="cell" data-execution_count="2">
 <div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co">#Count the number of missing values</span></span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(attributes.isnull().<span class="bu">sum</span>().<span class="bu">sum</span>()) <span class="co">#total missing values, 589</span></span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"</span><span class="ch">\n</span><span class="st">"</span>, attributes.isnull().<span class="bu">sum</span>()) <span class="co">#missing values per column</span></span>
@@ -589,7 +603,7 @@ dtype: int64</code></pre>
 </div>
 </div>
 <p>In every column, there are about 15-25 missing values which means that there are 15-25 countries that don’t have policy data that overlaps with attitudes data. We will impute these values rather than drop these rows since doing so would decrease our already small dataset too much.</p>
-<div id="3018ae2d" class="cell" data-execution_count="85">
+<div id="3018ae2d" class="cell" data-execution_count="3">
 <div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co">#Impute missing data to keep as many rows as possible</span></span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="co">#Impute with 5 nearest neighbors</span></span>
@@ -767,7 +781,7 @@ dtype: int64</code></pre>
 </div>
 </div>
 <p>Round the binary values to be 0 or 1 before standardizing.</p>
-<div id="c1944f93" class="cell" data-execution_count="86">
+<div id="c1944f93" class="cell" data-execution_count="4">
 <div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="co">#Round imputed binary values into 0 or 1 based on imputed value</span></span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>binary_cols <span class="op">=</span> [<span class="st">'mtlv_ten_any'</span>, <span class="st">'gvt_subsidized'</span>, <span class="st">'dismissal_prohibited'</span>, <span class="st">'dadstoo'</span>, <span class="st">'maternal_part'</span>, <span class="st">'maternal_ag'</span>, <span class="st">'maternal_dom'</span>, <span class="st">'maternal_self'</span>, <span class="st">'mat_bfeed_6mon'</span>, <span class="st">'breastfeed_duration'</span>] </span>
 <span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>attributes[binary_cols] <span class="op">=</span> attributes[binary_cols].<span class="bu">round</span>().astype(<span class="bu">int</span>)</span>
@@ -937,7 +951,7 @@ dtype: int64</code></pre>
 </div>
 </div>
 <p>Now there is no missing data because we imputed. Next we standardize all the columns, including the binary values.</p>
-<div id="19696a04" class="cell" data-execution_count="87">
+<div id="19696a04" class="cell" data-execution_count="5">
 <div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(attributes.isnull().<span class="bu">sum</span>().<span class="bu">sum</span>()) <span class="co">#total missing values, 589</span></span>
 <span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"</span><span class="ch">\n</span><span class="st">"</span>, attributes.isnull().<span class="bu">sum</span>()) <span class="co">#missing values per column</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
@@ -972,7 +986,7 @@ breastfeed_duration        0
 dtype: int64</code></pre>
 </div>
 </div>
-<div id="12378424" class="cell" data-execution_count="88">
+<div id="12378424" class="cell" data-execution_count="6">
 <div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.preprocessing <span class="im">import</span> StandardScaler</span>
 <span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>scaler <span class="op">=</span> StandardScaler()</span>
@@ -1151,7 +1165,7 @@ dtype: int64</code></pre>
 </section>
 <section id="pca-on-the-merged-dataset" class="level2">
 <h2 class="anchored" data-anchor-id="pca-on-the-merged-dataset">PCA on the merged dataset</h2>
-<div id="39459e2c" class="cell" data-execution_count="89">
+<div id="39459e2c" class="cell" data-execution_count="7">
 <div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.decomposition <span class="im">import</span> PCA</span>
 <span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a><span class="co"># For demonstration, we'll print ALL 10 components and compare each to the first.</span></span>
 <span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>pca <span class="op">=</span> PCA() <span class="co">#create the PCA object</span></span>
@@ -1476,7 +1490,7 @@ dtype: int64</code></pre>
 </div>
 </div>
 <p>PC1 contributes to about 25% of the variance between countries, and PC2 contributes to about 11%, which is similar to the result we got when looking only at the policy. It seems like the addition of the policy variables introduces much more variation between countries that is difficult to capture in lower dimensions.</p>
-<div id="ee07a53d" class="cell" data-execution_count="78">
+<div id="ee07a53d" class="cell" data-execution_count="13">
 <div class="sourceCode cell-code" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="co">#Checking the loadings to determine whether we can use PC1 to represent attitudes towards women (recommended by LLM)</span></span>
 <span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a><span class="co">#Create dataframe of loadings</span></span>
 <span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>loadings_df <span class="op">=</span> pd.DataFrame(</span>
@@ -1535,9 +1549,9 @@ dtype: int64</code></pre>
 <td>9.790864e-03</td>
 <td>-5.170874e-02</td>
 <td>-6.003368e-02</td>
-<td>-0.077673</td>
-<td>-2.543376e-02</td>
-<td>-0.018701</td>
+<td>-7.767254e-02</td>
+<td>-0.025434</td>
+<td>-1.870104e-02</td>
 <td>...</td>
 <td>-1.530170e-01</td>
 <td>-1.423110e-01</td>
@@ -1559,9 +1573,9 @@ dtype: int64</code></pre>
 <td>-1.021978e-01</td>
 <td>-1.417756e-01</td>
 <td>-2.032123e-02</td>
-<td>-0.093043</td>
-<td>-3.210732e-02</td>
-<td>0.029023</td>
+<td>-9.304349e-02</td>
+<td>-0.032107</td>
+<td>2.902270e-02</td>
 <td>...</td>
 <td>-2.358173e-01</td>
 <td>-1.157751e-01</td>
@@ -1572,7 +1586,7 @@ dtype: int64</code></pre>
 <td>-2.217704e-01</td>
 <td>2.091227e-03</td>
 <td>1.149741e-01</td>
-<td>-4.293655e-17</td>
+<td>-8.253887e-17</td>
 </tr>
 <tr class="odd">
 <td data-quarto-table-cell-role="th">business_leader</td>
@@ -1583,9 +1597,9 @@ dtype: int64</code></pre>
 <td>-1.438863e-02</td>
 <td>-1.694227e-02</td>
 <td>-9.194395e-02</td>
-<td>-0.071352</td>
-<td>-3.216405e-02</td>
-<td>-0.058188</td>
+<td>-7.135158e-02</td>
+<td>-0.032164</td>
+<td>-5.818813e-02</td>
 <td>...</td>
 <td>-1.706639e-01</td>
 <td>-1.325450e-01</td>
@@ -1596,7 +1610,7 @@ dtype: int64</code></pre>
 <td>2.066631e-01</td>
 <td>-4.092981e-01</td>
 <td>-6.657617e-01</td>
-<td>-3.192468e-17</td>
+<td>1.550571e-17</td>
 </tr>
 <tr class="even">
 <td data-quarto-table-cell-role="th">housewife_fulfilling</td>
@@ -1607,9 +1621,9 @@ dtype: int64</code></pre>
 <td>-2.373531e-01</td>
 <td>-1.833046e-01</td>
 <td>-2.727694e-02</td>
-<td>0.027716</td>
-<td>5.396779e-01</td>
-<td>0.461983</td>
+<td>2.771571e-02</td>
+<td>0.539678</td>
+<td>4.619832e-01</td>
 <td>...</td>
 <td>1.791181e-01</td>
 <td>-3.313945e-02</td>
@@ -1620,7 +1634,7 @@ dtype: int64</code></pre>
 <td>1.098932e-01</td>
 <td>-1.089299e-02</td>
 <td>-2.769794e-02</td>
-<td>-1.440313e-17</td>
+<td>1.338351e-17</td>
 </tr>
 <tr class="odd">
 <td data-quarto-table-cell-role="th">jobs_scarce_2</td>
@@ -1631,9 +1645,9 @@ dtype: int64</code></pre>
 <td>-1.272328e-02</td>
 <td>-7.205179e-02</td>
 <td>-1.036470e-01</td>
-<td>-0.035307</td>
-<td>8.041917e-02</td>
-<td>-0.031924</td>
+<td>-3.530666e-02</td>
+<td>0.080419</td>
+<td>-3.192419e-02</td>
 <td>...</td>
 <td>1.474106e-02</td>
 <td>-3.216159e-02</td>
@@ -1644,7 +1658,7 @@ dtype: int64</code></pre>
 <td>-3.376752e-01</td>
 <td>7.059397e-01</td>
 <td>-1.569054e-01</td>
-<td>3.049854e-17</td>
+<td>-1.560996e-17</td>
 </tr>
 <tr class="even">
 <td data-quarto-table-cell-role="th">income_problem</td>
@@ -1655,9 +1669,9 @@ dtype: int64</code></pre>
 <td>-3.095202e-02</td>
 <td>-1.797672e-01</td>
 <td>1.524811e-02</td>
-<td>0.006386</td>
-<td>-5.914588e-02</td>
-<td>-0.249574</td>
+<td>6.385936e-03</td>
+<td>-0.059146</td>
+<td>-2.495738e-01</td>
 <td>...</td>
 <td>6.404702e-01</td>
 <td>2.152302e-01</td>
@@ -1668,7 +1682,7 @@ dtype: int64</code></pre>
 <td>-3.888320e-02</td>
 <td>-1.504386e-01</td>
 <td>4.601329e-02</td>
-<td>6.925705e-17</td>
+<td>-8.147311e-18</td>
 </tr>
 <tr class="odd">
 <td data-quarto-table-cell-role="th">womens_movement</td>
@@ -1679,9 +1693,9 @@ dtype: int64</code></pre>
 <td>4.884818e-01</td>
 <td>3.010869e-01</td>
 <td>-1.234144e-01</td>
-<td>0.015349</td>
-<td>1.025456e-01</td>
-<td>-0.238115</td>
+<td>1.534858e-02</td>
+<td>0.102546</td>
+<td>-2.381154e-01</td>
 <td>...</td>
 <td>-4.016574e-02</td>
 <td>-1.746842e-01</td>
@@ -1692,7 +1706,7 @@ dtype: int64</code></pre>
 <td>-2.641748e-02</td>
 <td>2.825529e-02</td>
 <td>3.064760e-03</td>
-<td>-3.862743e-17</td>
+<td>-1.499477e-17</td>
 </tr>
 <tr class="even">
 <td data-quarto-table-cell-role="th">womens_group_R</td>
@@ -1703,9 +1717,9 @@ dtype: int64</code></pre>
 <td>8.314654e-02</td>
 <td>1.888985e-01</td>
 <td>-2.492075e-01</td>
-<td>0.064494</td>
-<td>-4.986322e-02</td>
-<td>-0.050554</td>
+<td>6.449369e-02</td>
+<td>-0.049863</td>
+<td>-5.055449e-02</td>
 <td>...</td>
 <td>1.068608e-01</td>
 <td>-7.110677e-02</td>
@@ -1716,7 +1730,7 @@ dtype: int64</code></pre>
 <td>-5.667379e-02</td>
 <td>-9.583910e-02</td>
 <td>4.142853e-02</td>
-<td>3.180769e-17</td>
+<td>2.693192e-17</td>
 </tr>
 <tr class="odd">
 <td data-quarto-table-cell-role="th">wife_violence</td>
@@ -1727,9 +1741,9 @@ dtype: int64</code></pre>
 <td>1.606049e-01</td>
 <td>-1.811307e-01</td>
 <td>-3.007343e-02</td>
-<td>-0.019551</td>
-<td>-2.010654e-01</td>
-<td>0.259911</td>
+<td>-1.955113e-02</td>
+<td>-0.201065</td>
+<td>2.599108e-01</td>
 <td>...</td>
 <td>-2.421473e-01</td>
 <td>4.137523e-01</td>
@@ -1740,7 +1754,7 @@ dtype: int64</code></pre>
 <td>-5.822619e-02</td>
 <td>9.739587e-03</td>
 <td>-4.974171e-02</td>
-<td>7.064151e-17</td>
+<td>-3.837036e-17</td>
 </tr>
 <tr class="even">
 <td data-quarto-table-cell-role="th">political_opportunities</td>
@@ -1751,9 +1765,9 @@ dtype: int64</code></pre>
 <td>8.865119e-02</td>
 <td>-5.878414e-02</td>
 <td>-6.412622e-02</td>
-<td>-0.145353</td>
-<td>-2.753722e-01</td>
-<td>0.085169</td>
+<td>-1.453529e-01</td>
+<td>-0.275372</td>
+<td>8.516928e-02</td>
 <td>...</td>
 <td>2.334953e-01</td>
 <td>1.384360e-01</td>
@@ -1764,7 +1778,7 @@ dtype: int64</code></pre>
 <td>-1.202172e-02</td>
 <td>4.904830e-02</td>
 <td>-4.049789e-02</td>
-<td>-4.202109e-17</td>
+<td>6.780809e-17</td>
 </tr>
 <tr class="odd">
 <td data-quarto-table-cell-role="th">women_democracy</td>
@@ -1775,9 +1789,9 @@ dtype: int64</code></pre>
 <td>2.741375e-01</td>
 <td>-2.832817e-02</td>
 <td>1.249661e-01</td>
-<td>-0.156670</td>
-<td>1.523041e-01</td>
-<td>0.284101</td>
+<td>-1.566702e-01</td>
+<td>0.152304</td>
+<td>2.841009e-01</td>
 <td>...</td>
 <td>1.043675e-01</td>
 <td>-3.989123e-01</td>
@@ -1788,7 +1802,7 @@ dtype: int64</code></pre>
 <td>4.310680e-02</td>
 <td>-1.148613e-02</td>
 <td>-2.474075e-02</td>
-<td>-1.181364e-17</td>
+<td>3.654852e-17</td>
 </tr>
 <tr class="even">
 <td data-quarto-table-cell-role="th">mtlv_min_amt</td>
@@ -1799,9 +1813,9 @@ dtype: int64</code></pre>
 <td>2.457731e-01</td>
 <td>-6.316863e-02</td>
 <td>4.774769e-01</td>
-<td>-0.169257</td>
-<td>-3.049062e-01</td>
-<td>0.332086</td>
+<td>-1.692572e-01</td>
+<td>-0.304906</td>
+<td>3.320864e-01</td>
 <td>...</td>
 <td>9.517978e-02</td>
 <td>-6.075909e-02</td>
@@ -1812,7 +1826,7 @@ dtype: int64</code></pre>
 <td>5.485937e-02</td>
 <td>2.939124e-02</td>
 <td>-3.214359e-02</td>
-<td>1.236972e-16</td>
+<td>1.394982e-17</td>
 </tr>
 <tr class="odd">
 <td data-quarto-table-cell-role="th">mtlv_pdr</td>
@@ -1823,9 +1837,9 @@ dtype: int64</code></pre>
 <td>5.380433e-02</td>
 <td>2.778895e-01</td>
 <td>3.269853e-01</td>
-<td>-0.181365</td>
-<td>1.560159e-01</td>
-<td>0.166847</td>
+<td>-1.813648e-01</td>
+<td>0.156016</td>
+<td>1.668471e-01</td>
 <td>...</td>
 <td>-9.384555e-02</td>
 <td>1.333673e-01</td>
@@ -1836,7 +1850,7 @@ dtype: int64</code></pre>
 <td>-3.665499e-02</td>
 <td>-1.519004e-02</td>
 <td>2.118222e-02</td>
-<td>-1.687156e-17</td>
+<td>-1.028537e-16</td>
 </tr>
 <tr class="even">
 <td data-quarto-table-cell-role="th">mtlv_pre_max_dur</td>
@@ -1847,9 +1861,9 @@ dtype: int64</code></pre>
 <td>-6.391137e-02</td>
 <td>-2.329783e-01</td>
 <td>2.350843e-02</td>
-<td>0.083975</td>
-<td>3.454115e-01</td>
-<td>-0.217079</td>
+<td>8.397450e-02</td>
+<td>0.345412</td>
+<td>-2.170794e-01</td>
 <td>...</td>
 <td>-1.838636e-01</td>
 <td>-2.085231e-01</td>
@@ -1860,7 +1874,7 @@ dtype: int64</code></pre>
 <td>-1.384149e-01</td>
 <td>-5.640645e-02</td>
 <td>-1.655047e-02</td>
-<td>6.940204e-17</td>
+<td>1.475435e-17</td>
 </tr>
 <tr class="odd">
 <td data-quarto-table-cell-role="th">mtlv_ten_any</td>
@@ -1871,9 +1885,9 @@ dtype: int64</code></pre>
 <td>6.528627e-02</td>
 <td>1.935224e-02</td>
 <td>2.053346e-01</td>
-<td>0.349215</td>
-<td>-2.407335e-01</td>
-<td>-0.148023</td>
+<td>3.492153e-01</td>
+<td>-0.240733</td>
+<td>-1.480234e-01</td>
 <td>...</td>
 <td>-4.813879e-02</td>
 <td>-2.184453e-01</td>
@@ -1884,7 +1898,7 @@ dtype: int64</code></pre>
 <td>-1.874940e-02</td>
 <td>2.112217e-01</td>
 <td>-2.702374e-02</td>
-<td>-2.957741e-17</td>
+<td>-8.582930e-17</td>
 </tr>
 <tr class="even">
 <td data-quarto-table-cell-role="th">mtlv_tencont_months</td>
@@ -1895,9 +1909,9 @@ dtype: int64</code></pre>
 <td>4.512930e-01</td>
 <td>-3.312474e-01</td>
 <td>1.190859e-01</td>
-<td>0.135061</td>
-<td>1.619476e-01</td>
-<td>-0.238258</td>
+<td>1.350612e-01</td>
+<td>0.161948</td>
+<td>-2.382581e-01</td>
 <td>...</td>
 <td>1.364453e-01</td>
 <td>-3.444034e-02</td>
@@ -1908,7 +1922,7 @@ dtype: int64</code></pre>
 <td>8.816050e-02</td>
 <td>-6.323669e-02</td>
 <td>-1.331450e-02</td>
-<td>-6.518088e-17</td>
+<td>6.147423e-17</td>
 </tr>
 <tr class="odd">
 <td data-quarto-table-cell-role="th">gvt_subsidized</td>
@@ -1919,9 +1933,9 @@ dtype: int64</code></pre>
 <td>-1.708958e-01</td>
 <td>3.814168e-02</td>
 <td>1.019256e-02</td>
-<td>-0.107169</td>
-<td>1.412425e-01</td>
-<td>-0.158552</td>
+<td>-1.071690e-01</td>
+<td>0.141242</td>
+<td>-1.585521e-01</td>
 <td>...</td>
 <td>2.391685e-01</td>
 <td>1.910388e-01</td>
@@ -1932,7 +1946,7 @@ dtype: int64</code></pre>
 <td>8.079037e-02</td>
 <td>1.665412e-02</td>
 <td>7.782737e-03</td>
-<td>-5.165400e-17</td>
+<td>-1.917977e-17</td>
 </tr>
 <tr class="even">
 <td data-quarto-table-cell-role="th">paid_paternity</td>
@@ -1943,9 +1957,9 @@ dtype: int64</code></pre>
 <td>-2.837728e-01</td>
 <td>5.404524e-01</td>
 <td>1.892281e-01</td>
-<td>-0.042887</td>
-<td>-5.387353e-02</td>
-<td>-0.079735</td>
+<td>-4.288719e-02</td>
+<td>-0.053874</td>
+<td>-7.973549e-02</td>
 <td>...</td>
 <td>1.813837e-01</td>
 <td>-1.018876e-01</td>
@@ -1956,7 +1970,7 @@ dtype: int64</code></pre>
 <td>5.878975e-02</td>
 <td>2.388945e-02</td>
 <td>-2.546818e-02</td>
-<td>1.895132e-17</td>
+<td>4.272336e-17</td>
 </tr>
 <tr class="odd">
 <td data-quarto-table-cell-role="th">dismissal_prohibited</td>
@@ -1967,9 +1981,9 @@ dtype: int64</code></pre>
 <td>2.871041e-02</td>
 <td>6.271168e-02</td>
 <td>2.648144e-01</td>
-<td>-0.004670</td>
-<td>1.351575e-01</td>
-<td>-0.249670</td>
+<td>-4.670425e-03</td>
+<td>0.135157</td>
+<td>-2.496695e-01</td>
 <td>...</td>
 <td>-3.148659e-01</td>
 <td>4.364824e-01</td>
@@ -1980,7 +1994,7 @@ dtype: int64</code></pre>
 <td>-5.103560e-03</td>
 <td>-1.227656e-01</td>
 <td>2.595387e-02</td>
-<td>-3.672028e-17</td>
+<td>4.214293e-17</td>
 </tr>
 <tr class="even">
 <td data-quarto-table-cell-role="th">dadstoo</td>
@@ -1991,9 +2005,9 @@ dtype: int64</code></pre>
 <td>-7.683527e-02</td>
 <td>3.146947e-01</td>
 <td>-4.557246e-02</td>
-<td>0.183775</td>
-<td>5.081033e-02</td>
-<td>0.114273</td>
+<td>1.837750e-01</td>
+<td>0.050810</td>
+<td>1.142732e-01</td>
 <td>...</td>
 <td>-8.699019e-02</td>
 <td>-7.750293e-03</td>
@@ -2004,30 +2018,30 @@ dtype: int64</code></pre>
 <td>-9.483053e-02</td>
 <td>-4.266016e-02</td>
 <td>8.616063e-03</td>
-<td>3.912336e-17</td>
+<td>7.109944e-17</td>
 </tr>
 <tr class="odd">
 <td data-quarto-table-cell-role="th">maternal_part</td>
-<td>-1.012029e-30</td>
-<td>-2.784969e-24</td>
-<td>-1.188969e-21</td>
-<td>4.656034e-20</td>
-<td>-2.940898e-18</td>
-<td>-6.742382e-19</td>
-<td>4.878910e-19</td>
+<td>2.335725e-30</td>
+<td>6.427563e-24</td>
+<td>2.743861e-21</td>
+<td>-1.074144e-19</td>
+<td>6.789816e-18</td>
+<td>1.555152e-18</td>
+<td>-1.138412e-18</td>
+<td>2.775558e-17</td>
 <td>0.000000</td>
 <td>1.110223e-16</td>
-<td>0.000000</td>
 <td>...</td>
-<td>-1.110223e-16</td>
+<td>-1.387779e-16</td>
+<td>1.665335e-16</td>
+<td>-1.665335e-16</td>
+<td>1.110223e-16</td>
 <td>2.775558e-17</td>
-<td>-5.551115e-17</td>
-<td>-2.775558e-17</td>
-<td>2.775558e-17</td>
-<td>-3.053113e-16</td>
-<td>-4.163336e-17</td>
-<td>-5.551115e-17</td>
-<td>-3.252607e-18</td>
+<td>-9.714451e-17</td>
+<td>9.020562e-17</td>
+<td>1.318390e-16</td>
+<td>8.023096e-18</td>
 <td>1.000000e+00</td>
 </tr>
 <tr class="even">
@@ -2039,9 +2053,9 @@ dtype: int64</code></pre>
 <td>2.698496e-01</td>
 <td>1.901030e-01</td>
 <td>-3.126239e-01</td>
-<td>0.542281</td>
-<td>7.133144e-02</td>
-<td>0.343600</td>
+<td>5.422811e-01</td>
+<td>0.071331</td>
+<td>3.436000e-01</td>
 <td>...</td>
 <td>6.863470e-02</td>
 <td>2.549465e-01</td>
@@ -2052,7 +2066,7 @@ dtype: int64</code></pre>
 <td>2.574341e-02</td>
 <td>-5.025068e-02</td>
 <td>2.844566e-02</td>
-<td>4.839525e-17</td>
+<td>-4.718661e-17</td>
 </tr>
 <tr class="odd">
 <td data-quarto-table-cell-role="th">maternal_ag</td>
@@ -2063,9 +2077,9 @@ dtype: int64</code></pre>
 <td>-2.368529e-01</td>
 <td>-2.209099e-01</td>
 <td>-2.233405e-01</td>
-<td>0.036897</td>
-<td>-3.186436e-01</td>
-<td>0.022142</td>
+<td>3.689728e-02</td>
+<td>-0.318644</td>
+<td>2.214213e-02</td>
 <td>...</td>
 <td>-1.571152e-01</td>
 <td>-3.357968e-02</td>
@@ -2076,7 +2090,7 @@ dtype: int64</code></pre>
 <td>5.835191e-02</td>
 <td>-3.034670e-03</td>
 <td>2.030827e-03</td>
-<td>4.879119e-18</td>
+<td>-2.776018e-17</td>
 </tr>
 <tr class="even">
 <td data-quarto-table-cell-role="th">maternal_self</td>
@@ -2087,9 +2101,9 @@ dtype: int64</code></pre>
 <td>-2.147782e-01</td>
 <td>-8.551114e-02</td>
 <td>1.441296e-01</td>
-<td>0.436142</td>
-<td>-2.370365e-01</td>
-<td>0.076479</td>
+<td>4.361418e-01</td>
+<td>-0.237037</td>
+<td>7.647897e-02</td>
 <td>...</td>
 <td>7.666538e-02</td>
 <td>-2.764062e-01</td>
@@ -2100,7 +2114,7 @@ dtype: int64</code></pre>
 <td>5.714045e-02</td>
 <td>-1.012725e-01</td>
 <td>-1.141322e-03</td>
-<td>-1.050816e-17</td>
+<td>1.008478e-16</td>
 </tr>
 <tr class="odd">
 <td data-quarto-table-cell-role="th">mat_bfeed_6mon</td>
@@ -2111,9 +2125,9 @@ dtype: int64</code></pre>
 <td>7.114328e-02</td>
 <td>6.574355e-02</td>
 <td>-3.612856e-01</td>
-<td>-0.300641</td>
-<td>-6.057443e-02</td>
-<td>-0.023518</td>
+<td>-3.006406e-01</td>
+<td>-0.060574</td>
+<td>-2.351761e-02</td>
 <td>...</td>
 <td>-2.245110e-02</td>
 <td>-3.986499e-02</td>
@@ -2124,7 +2138,7 @@ dtype: int64</code></pre>
 <td>5.664880e-01</td>
 <td>2.817099e-01</td>
 <td>-5.485674e-02</td>
-<td>7.405023e-17</td>
+<td>-7.184830e-17</td>
 </tr>
 <tr class="even">
 <td data-quarto-table-cell-role="th">breastfeed_duration</td>
@@ -2135,9 +2149,9 @@ dtype: int64</code></pre>
 <td>7.471951e-02</td>
 <td>6.126463e-02</td>
 <td>-2.810899e-01</td>
-<td>-0.309472</td>
-<td>-1.124203e-01</td>
-<td>0.090267</td>
+<td>-3.094724e-01</td>
+<td>-0.112420</td>
+<td>9.026733e-02</td>
 <td>...</td>
 <td>8.410189e-02</td>
 <td>-1.408117e-01</td>
@@ -2148,7 +2162,7 @@ dtype: int64</code></pre>
 <td>-5.654789e-01</td>
 <td>-3.414258e-01</td>
 <td>7.367379e-02</td>
-<td>-4.654575e-17</td>
+<td>1.322651e-16</td>
 </tr>
 </tbody>
 </table>
@@ -2170,7 +2184,7 @@ dtype: int64</code></pre>
 </section>
 <section id="t-sne" class="level2">
 <h2 class="anchored" data-anchor-id="t-sne">T-SNE</h2>
-<div id="8a343c52" class="cell" data-execution_count="96">
+<div id="8a343c52" class="cell" data-execution_count="14">
 <div class="sourceCode cell-code" id="cb16"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.manifold <span class="im">import</span> TSNE</span>
 <span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>tsne <span class="op">=</span> TSNE(n_components <span class="op">=</span> <span class="dv">2</span>, perplexity<span class="op">=</span><span class="dv">5</span>, random_state <span class="op">=</span> <span class="dv">42</span>)</span>
 <span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>attributes_tsne <span class="op">=</span> tsne.fit_transform(attributes_standardized) </span>
@@ -2197,32 +2211,32 @@ dtype: int64</code></pre>
 <tr class="odd">
 <td data-quarto-table-cell-role="th">0</td>
 <td>Andorra</td>
-<td>22.849030</td>
-<td>37.357037</td>
+<td>8.152523</td>
+<td>-39.069233</td>
 </tr>
 <tr class="even">
 <td data-quarto-table-cell-role="th">1</td>
 <td>Argentina</td>
-<td>12.657248</td>
-<td>16.339764</td>
+<td>10.684295</td>
+<td>-16.459461</td>
 </tr>
 <tr class="odd">
 <td data-quarto-table-cell-role="th">2</td>
 <td>Armenia</td>
-<td>-31.073812</td>
-<td>-0.740267</td>
+<td>-18.317858</td>
+<td>-2.001475</td>
 </tr>
 <tr class="even">
 <td data-quarto-table-cell-role="th">3</td>
 <td>Australia</td>
-<td>10.035035</td>
-<td>38.274242</td>
+<td>12.475834</td>
+<td>-29.350815</td>
 </tr>
 <tr class="odd">
 <td data-quarto-table-cell-role="th">4</td>
 <td>Bangladesh</td>
-<td>6.953403</td>
-<td>-34.233295</td>
+<td>9.492039</td>
+<td>32.450405</td>
 </tr>
 </tbody>
 </table>
@@ -2230,7 +2244,7 @@ dtype: int64</code></pre>
 </div>
 </div>
 </div>
-<div id="f9d7c83f" class="cell" data-execution_count="97">
+<div id="f9d7c83f" class="cell" data-execution_count="15">
 <div class="sourceCode cell-code" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
 <span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>colors <span class="op">=</span> np.random.rand(<span class="dv">65</span>)</span>
@@ -2252,7 +2266,7 @@ dtype: int64</code></pre>
 </div>
 </div>
 </div>
-<div id="7e72a466" class="cell" data-execution_count="98">
+<div id="7e72a466" class="cell" data-execution_count="16">
 <div class="sourceCode cell-code" id="cb18"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> plotly.express <span class="im">as</span> px</span>
 <span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a>fig <span class="op">=</span> px.scatter(attributes_tsne,</span>
@@ -2268,7 +2282,7 @@ dtype: int64</code></pre>
 <pre><code>Unable to display output for mime type(s): application/vnd.plotly.v1+json</code></pre>
 </div>
 </div>
-<div id="1afc9569" class="cell" data-execution_count="99">
+<div id="1afc9569" class="cell" data-execution_count="12">
 <div class="sourceCode cell-code" id="cb20"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="co">#Export T-SNE results to csv</span></span>
 <span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a>attributes_tsne.to_csv(<span class="st">"../../../data/transformed-data/merged/merged-tsne.csv"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>

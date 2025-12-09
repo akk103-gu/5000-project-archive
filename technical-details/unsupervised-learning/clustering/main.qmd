@@ -1,0 +1,22 @@
+# EDA via Unsupervised Learning
+
+## Clustering
+
+We conducted both dimensionality reduction and clustering for exploratory data analysis. We did this for the merged dataset this time.
+
+Why?
+
+What do we hope to see?
+
+Overview of methods (consider adding this into the individual notebooks)
+
+Notes for each notebook:   
+- Go back and add to summary of results in each notebook?
+- Review dimensionality reduction and clustering requirements and add explanations to notebooks
+
+
+### Family Policy and Attitudes Towards Women
+
+TEST THE NEXT SHOULD BE FINAL MERGE
+
+{{< embed clustering.ipynb >}}

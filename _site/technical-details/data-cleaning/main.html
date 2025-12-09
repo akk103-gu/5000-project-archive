@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>Data Cleaning – DSAN-5000: Project</title>
+<title>main – DSAN-5000: Project</title>
 <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -23,7 +23,7 @@ ul.task-list li input[type="checkbox"] {
 </style>
 
 
-<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.5.1/jquery.min.js" integrity="sha512-bLT0Qm9VnAYZDflyKcBaQ2gg0hSYNQrJ8RilYldYQ1FxQYoCLtUjuuRuZo+fjqhx/qtq/1itJ0C2ejDxltZVFg==" crossorigin="anonymous"></script><script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
 <script src="../../site_libs/quarto-nav/headroom.min.js"></script>
 <script src="../../site_libs/clipboard/clipboard.min.js"></script>
 <script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
@@ -68,6 +68,9 @@ ul.task-list li input[type="checkbox"] {
     "search-label": "Search"
   }
 }</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.6/require.min.js" integrity="sha512-c3Nl8+7g4LMSTdrm621y7kf9v3SDPnhxLNhcjFJbKECVnmZHTdo+IRO05sNLTH/D3vA6u1X32ehoLC7WFVdheg==" crossorigin="anonymous"></script>
+
+<script type="application/javascript">define('jquery', [],function() {return window.jQuery;})</script>
 
 
 </head>
@@ -98,37 +101,51 @@ ul.task-list li input[type="checkbox"] {
 <span class="menu-text">Report</span></a>
   </li>  
   <li class="nav-item dropdown ">
-    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-technical-details" role="link" data-bs-toggle="dropdown" aria-expanded="false">
- <span class="menu-text">Technical details</span>
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-data-preparation" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Data Preparation</span>
     </a>
-    <ul class="dropdown-menu" aria-labelledby="nav-menu-technical-details">    
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-data-preparation">    
         <li>
     <a class="dropdown-item" href="../../technical-details/data-collection/main.html">
- <span class="dropdown-text">Data-collection</span></a>
+ <span class="dropdown-text">Data Collection</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../../technical-details/data-cleaning/main.html">
- <span class="dropdown-text">Data-cleaning</span></a>
+ <span class="dropdown-text">Data Cleaning</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-unsupervised-learning" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Unsupervised Learning</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-unsupervised-learning">    
+        <li>
+    <a class="dropdown-item" href="../../technical-details/unsupervised-learning/dimensionality-reduction/main.html">
+ <span class="dropdown-text">Dimensionality Reduction</span></a>
   </li>  
         <li>
-    <a class="dropdown-item" href="../../technical-details/eda/main.html">
- <span class="dropdown-text">Exploratory Data Analysis</span></a>
+    <a class="dropdown-item" href="../../technical-details/unsupervised-learning/clustering/main.html">
+ <span class="dropdown-text">Clustering</span></a>
   </li>  
-        <li>
-    <a class="dropdown-item" href="../../technical-details/unsupervised-learning/main.html">
- <span class="dropdown-text">Unsupervised Learning</span></a>
+    </ul>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" href="../../technical-details/supervised-learning/main.html"> 
+<span class="menu-text">Supervised Learning</span></a>
   </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-logs" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Logs</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-logs">    
         <li>
-    <a class="dropdown-item" href="../../technical-details/supervised-learning/main.html">
- <span class="dropdown-text">Supervised Learning</span></a>
+    <a class="dropdown-item" href="../../technical-details/llm-usage-log.html">
+ <span class="dropdown-text">LLM Usage Log</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../../technical-details/progress-log.html">
  <span class="dropdown-text">Progress Log</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../../technical-details/llm-usage-log.html">
- <span class="dropdown-text">LLM usage Log</span></a>
   </li>  
     </ul>
   </li>
@@ -148,129 +165,3136 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#instructions" id="toc-instructions" class="nav-link active" data-scroll-target="#instructions">Instructions</a>
+  <li><a href="#data-cleaning" id="toc-data-cleaning" class="nav-link active" data-scroll-target="#data-cleaning">Data Cleaning</a>
   <ul class="collapse">
-  <li><a href="#suggested-page-structure" id="toc-suggested-page-structure" class="nav-link" data-scroll-target="#suggested-page-structure">Suggested page structure</a></li>
-  <li><a href="#general-comments" id="toc-general-comments" class="nav-link" data-scroll-target="#general-comments">General comments:</a></li>
-  <li><a href="#what-to-address" id="toc-what-to-address" class="nav-link" data-scroll-target="#what-to-address">What to address</a></li>
+  <li><a href="#cleaning-prospered-data" id="toc-cleaning-prospered-data" class="nav-link" data-scroll-target="#cleaning-prospered-data">Cleaning PROSPERED Data</a>
+  <ul class="collapse">
+  <li><a href="#merging-prospered-with-world-bank-dataset" id="toc-merging-prospered-with-world-bank-dataset" class="nav-link" data-scroll-target="#merging-prospered-with-world-bank-dataset">Merging Prospered with World Bank dataset</a></li>
+  <li><a href="#merging-prospered-and-world-bank-with-world-policy-center" id="toc-merging-prospered-and-world-bank-with-world-policy-center" class="nav-link" data-scroll-target="#merging-prospered-and-world-bank-with-world-policy-center">Merging Prospered and World Bank with World Policy Center</a></li>
   </ul></li>
-  <li><a href="#code" id="toc-code" class="nav-link" data-scroll-target="#code">Code</a></li>
-  <li><a href="#data-cleaning-overview" id="toc-data-cleaning-overview" class="nav-link" data-scroll-target="#data-cleaning-overview">Data Cleaning Overview</a></li>
+  <li><a href="#final-merge" id="toc-final-merge" class="nav-link" data-scroll-target="#final-merge">FINAL MERGE</a></li>
+  </ul></li>
   </ul>
-</nav>
+<div class="quarto-alternate-notebooks"><h2>Notebooks</h2><ul><li><a href="policy-data-cleaning-preview.html"><i class="bi bi-journal-code"></i>Cleaning PROSPERED Data</a></li><li><a href="final-merge-preview.html"><i class="bi bi-journal-code"></i>Merging the policy and attitudes data together into one large dataset</a></li><li><a href="wvs-wave7-cleaning-preview.html"><i class="bi bi-journal-code"></i>wvs-wave7-cleaning.ipynb</a></li></ul></div></nav>
     </div>
 <!-- main -->
-<main class="content" id="quarto-document-content">
+<main class="content" id="quarto-document-content"><header id="title-block-header" class="quarto-title-block"></header>
 
-<header id="title-block-header" class="quarto-title-block default">
-<div class="quarto-title">
-<h1 class="title">Data Cleaning</h1>
+
+
+
+<section id="data-cleaning" class="level1">
+<h1>Data Cleaning</h1>
+<p>We performed data cleaning in three stages.</p>
+<section id="cleaning-prospered-data" class="level2 quarto-embed-nb-cell">
+<h2 class="anchored" data-anchor-id="cleaning-prospered-data">Cleaning PROSPERED Data</h2>
+<div id="1931316d" class="cell" data-execution_count="2">
+<div class="cell-output cell-output-display">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-quarto-postprocess="true" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">country</th>
+<th data-quarto-table-cell-role="th">ISO2</th>
+<th data-quarto-table-cell-role="th">ISO3</th>
+<th data-quarto-table-cell-role="th">mtlv_any1995</th>
+<th data-quarto-table-cell-role="th">mtlv_any1996</th>
+<th data-quarto-table-cell-role="th">mtlv_any1997</th>
+<th data-quarto-table-cell-role="th">mtlv_any1998</th>
+<th data-quarto-table-cell-role="th">mtlv_any1999</th>
+<th data-quarto-table-cell-role="th">mtlv_any2000</th>
+<th data-quarto-table-cell-role="th">mtlv_any2001</th>
+<th data-quarto-table-cell-role="th">...</th>
+<th data-quarto-table-cell-role="th">mtlv_tencont_months2007</th>
+<th data-quarto-table-cell-role="th">mtlv_tencont_months2008</th>
+<th data-quarto-table-cell-role="th">mtlv_tencont_months2009</th>
+<th data-quarto-table-cell-role="th">mtlv_tencont_months2010</th>
+<th data-quarto-table-cell-role="th">mtlv_tencont_months2011</th>
+<th data-quarto-table-cell-role="th">mtlv_tencont_months2012</th>
+<th data-quarto-table-cell-role="th">mtlv_tencont_months2013</th>
+<th data-quarto-table-cell-role="th">mtlv_tencont_months2014</th>
+<th data-quarto-table-cell-role="th">mtlv_tencont_months2015</th>
+<th data-quarto-table-cell-role="th">mtlv_tencont_months2016</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">0</td>
+<td>Afghanistan</td>
+<td>AF</td>
+<td>AFG</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>...</td>
+<td>0.0</td>
+<td>0.0</td>
+<td>0.0</td>
+<td>0.0</td>
+<td>0.0</td>
+<td>0.0</td>
+<td>0.0</td>
+<td>0.0</td>
+<td>0.0</td>
+<td>0.0</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">1</td>
+<td>Albania</td>
+<td>AL</td>
+<td>ALB</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>...</td>
+<td>0.0</td>
+<td>0.0</td>
+<td>0.0</td>
+<td>0.0</td>
+<td>0.0</td>
+<td>0.0</td>
+<td>0.0</td>
+<td>0.0</td>
+<td>0.0</td>
+<td>0.0</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">2</td>
+<td>Algeria</td>
+<td>DZ</td>
+<td>DZA</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>...</td>
+<td>0.7</td>
+<td>0.7</td>
+<td>0.7</td>
+<td>0.7</td>
+<td>0.7</td>
+<td>0.7</td>
+<td>0.7</td>
+<td>0.7</td>
+<td>0.7</td>
+<td>0.7</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">3</td>
+<td>Andorra</td>
+<td>AD</td>
+<td>AND</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>...</td>
+<td>3.0</td>
+<td>3.0</td>
+<td>3.0</td>
+<td>3.0</td>
+<td>3.0</td>
+<td>3.0</td>
+<td>3.0</td>
+<td>3.0</td>
+<td>3.0</td>
+<td>3.0</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">4</td>
+<td>Angola</td>
+<td>AO</td>
+<td>AGO</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>...</td>
+<td>0.0</td>
+<td>0.0</td>
+<td>0.0</td>
+<td>0.0</td>
+<td>6.0</td>
+<td>6.0</td>
+<td>6.0</td>
+<td>6.0</td>
+<td>6.0</td>
+<td>6.0</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">188</td>
+<td>Venezuela</td>
+<td>VE</td>
+<td>VEN</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>...</td>
+<td>0.0</td>
+<td>0.0</td>
+<td>0.0</td>
+<td>0.0</td>
+<td>0.0</td>
+<td>0.0</td>
+<td>0.0</td>
+<td>0.0</td>
+<td>0.0</td>
+<td>0.0</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">189</td>
+<td>Vietnam</td>
+<td>VN</td>
+<td>VNM</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>...</td>
+<td>6.0</td>
+<td>6.0</td>
+<td>6.0</td>
+<td>6.0</td>
+<td>6.0</td>
+<td>6.0</td>
+<td>6.0</td>
+<td>6.0</td>
+<td>6.0</td>
+<td>6.0</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">190</td>
+<td>Yemen</td>
+<td>YE</td>
+<td>YEM</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>...</td>
+<td>0.0</td>
+<td>0.0</td>
+<td>0.0</td>
+<td>0.0</td>
+<td>0.0</td>
+<td>0.0</td>
+<td>0.0</td>
+<td>0.0</td>
+<td>0.0</td>
+<td>0.0</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">191</td>
+<td>Zambia</td>
+<td>ZM</td>
+<td>ZMB</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>...</td>
+<td>24.0</td>
+<td>24.0</td>
+<td>24.0</td>
+<td>24.0</td>
+<td>24.0</td>
+<td>24.0</td>
+<td>24.0</td>
+<td>24.0</td>
+<td>24.0</td>
+<td>24.0</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">192</td>
+<td>Zimbabwe</td>
+<td>ZW</td>
+<td>ZWE</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>...</td>
+<td>12.0</td>
+<td>12.0</td>
+<td>12.0</td>
+<td>12.0</td>
+<td>12.0</td>
+<td>12.0</td>
+<td>12.0</td>
+<td>12.0</td>
+<td>12.0</td>
+<td>12.0</td>
+</tr>
+</tbody>
+</table>
+
+<p>193 rows × 267 columns</p>
 </div>
+</div>
+</div>
+<div id="374de0e7" class="cell" data-execution_count="3">
+<div class="cell-output cell-output-display">
+<div>
 
 
+<table class="dataframe caption-top table table-sm table-striped small" data-quarto-postprocess="true" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th">variable</th>
+<th data-quarto-table-cell-role="th">country</th>
+<th data-quarto-table-cell-role="th">year</th>
+<th data-quarto-table-cell-role="th">ISO2</th>
+<th data-quarto-table-cell-role="th">ISO3</th>
+<th data-quarto-table-cell-role="th">mtlv_min_amt</th>
+<th data-quarto-table-cell-role="th">mtlv_pdr</th>
+<th data-quarto-table-cell-role="th">mtlv_pre_max_dur</th>
+<th data-quarto-table-cell-role="th">mtlv_ten_any</th>
+<th data-quarto-table-cell-role="th">mtlv_tencont_months</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">0</td>
+<td>Afghanistan</td>
+<td>1995</td>
+<td>AF</td>
+<td>AFG</td>
+<td>100.0</td>
+<td>12.8</td>
+<td>4.3</td>
+<td>0.0</td>
+<td>0.0</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">1</td>
+<td>Afghanistan</td>
+<td>1996</td>
+<td>AF</td>
+<td>AFG</td>
+<td>100.0</td>
+<td>12.8</td>
+<td>4.3</td>
+<td>0.0</td>
+<td>0.0</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">2</td>
+<td>Afghanistan</td>
+<td>1997</td>
+<td>AF</td>
+<td>AFG</td>
+<td>100.0</td>
+<td>12.8</td>
+<td>4.3</td>
+<td>0.0</td>
+<td>0.0</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">3</td>
+<td>Afghanistan</td>
+<td>1998</td>
+<td>AF</td>
+<td>AFG</td>
+<td>100.0</td>
+<td>12.8</td>
+<td>4.3</td>
+<td>0.0</td>
+<td>0.0</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">4</td>
+<td>Afghanistan</td>
+<td>1999</td>
+<td>AF</td>
+<td>AFG</td>
+<td>100.0</td>
+<td>12.8</td>
+<td>4.3</td>
+<td>0.0</td>
+<td>0.0</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">4241</td>
+<td>Zimbabwe</td>
+<td>2012</td>
+<td>ZW</td>
+<td>ZWE</td>
+<td>100.0</td>
+<td>14.0</td>
+<td>6.4</td>
+<td>1.0</td>
+<td>12.0</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">4242</td>
+<td>Zimbabwe</td>
+<td>2013</td>
+<td>ZW</td>
+<td>ZWE</td>
+<td>100.0</td>
+<td>14.0</td>
+<td>6.4</td>
+<td>1.0</td>
+<td>12.0</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">4243</td>
+<td>Zimbabwe</td>
+<td>2014</td>
+<td>ZW</td>
+<td>ZWE</td>
+<td>100.0</td>
+<td>14.0</td>
+<td>6.4</td>
+<td>1.0</td>
+<td>12.0</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">4244</td>
+<td>Zimbabwe</td>
+<td>2015</td>
+<td>ZW</td>
+<td>ZWE</td>
+<td>100.0</td>
+<td>14.0</td>
+<td>6.4</td>
+<td>1.0</td>
+<td>12.0</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">4245</td>
+<td>Zimbabwe</td>
+<td>2016</td>
+<td>ZW</td>
+<td>ZWE</td>
+<td>100.0</td>
+<td>14.0</td>
+<td>6.4</td>
+<td>1.0</td>
+<td>12.0</td>
+</tr>
+</tbody>
+</table>
 
-<div class="quarto-title-meta">
-
-    
-  
-    
-  </div>
-  
-
-
-</header>
+<p>4246 rows × 9 columns</p>
+</div>
+</div>
+</div>
+<div id="5710e683" class="cell" data-execution_count="4">
+<div class="cell-output cell-output-display">
+<div>
 
 
-<!-- After digesting the instructions, you can delete this cell, these are assignment instructions and do not need to be included in your final submission.  -->
-<section id="instructions" class="level1">
-<h1>Instructions</h1>
-<p><code>Note</code>: You should remove these instructions once you have read and understood them. They should not be included in your final submission.</p>
-<p><code>Remember:</code> Exactly what do you on this page will be specific you your project and data. Some things might “make more sense” on other pages, depending on your workflow, for example, you might feel that normalization and scaling should be included in a later section, dealing with machine learning, rather than here, that is totally fine. Organize your project in the way that makes the most sense to you.</p>
-<section id="suggested-page-structure" class="level2">
-<h2 class="anchored" data-anchor-id="suggested-page-structure">Suggested page structure</h2>
-<p>Here’s one suggested structure for organizing your technical pages. You can adjust this as needed:</p>
-<p><code>Audience</code>:Remember that these are written for a technical audience. Assume they have completed the DSAN program, but would appreciate refreshers of the important concepts.</p>
-<ul>
-<li><strong>Introduction and Motivation:</strong> Briefly outline your plan. What are you doing on this page, and why? Provide context and explain the goals of your analysis.</li>
-<li><strong>Overview of Methods:</strong> Give a concise explanation of the methods used. For example, if using K-Means clustering, describe what it is, how it works, the inputs and outputs, and key hyperparameters.</li>
-<li><strong>Code:</strong> Include the code you used to implement your workflow.</li>
-<li><strong>Summary and Interpretation of Results:</strong> Summarize your findings, interpret the results, and discuss their technical implications.</li>
-</ul>
+<table class="dataframe caption-top table table-sm table-striped small" data-quarto-postprocess="true" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th">variable</th>
+<th data-quarto-table-cell-role="th">country</th>
+<th data-quarto-table-cell-role="th">year</th>
+<th data-quarto-table-cell-role="th">ISO2</th>
+<th data-quarto-table-cell-role="th">ISO3</th>
+<th data-quarto-table-cell-role="th">mtlv_min_amt</th>
+<th data-quarto-table-cell-role="th">mtlv_pdr</th>
+<th data-quarto-table-cell-role="th">mtlv_pre_max_dur</th>
+<th data-quarto-table-cell-role="th">mtlv_ten_any</th>
+<th data-quarto-table-cell-role="th">mtlv_tencont_months</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">21</td>
+<td>Afghanistan</td>
+<td>2016</td>
+<td>AF</td>
+<td>AFG</td>
+<td>100.0</td>
+<td>12.8</td>
+<td>4.3</td>
+<td>0.0</td>
+<td>0.0</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">43</td>
+<td>Albania</td>
+<td>2016</td>
+<td>AL</td>
+<td>ALB</td>
+<td>50.0</td>
+<td>52.0</td>
+<td>999.0</td>
+<td>0.0</td>
+<td>0.0</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">65</td>
+<td>Algeria</td>
+<td>2016</td>
+<td>DZ</td>
+<td>DZA</td>
+<td>100.0</td>
+<td>14.0</td>
+<td>6.0</td>
+<td>0.0</td>
+<td>0.7</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">87</td>
+<td>Andorra</td>
+<td>2016</td>
+<td>AD</td>
+<td>AND</td>
+<td>100.0</td>
+<td>6.0</td>
+<td>4.0</td>
+<td>0.0</td>
+<td>3.0</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">109</td>
+<td>Angola</td>
+<td>2016</td>
+<td>AO</td>
+<td>AGO</td>
+<td>100.0</td>
+<td>12.9</td>
+<td>4.3</td>
+<td>0.0</td>
+<td>6.0</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">4157</td>
+<td>Venezuela</td>
+<td>2016</td>
+<td>VE</td>
+<td>VEN</td>
+<td>100.0</td>
+<td>26.0</td>
+<td>6.0</td>
+<td>0.0</td>
+<td>0.0</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">4179</td>
+<td>Vietnam</td>
+<td>2016</td>
+<td>VN</td>
+<td>VNM</td>
+<td>100.0</td>
+<td>26.0</td>
+<td>8.6</td>
+<td>0.0</td>
+<td>6.0</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">4201</td>
+<td>Yemen</td>
+<td>2016</td>
+<td>YE</td>
+<td>YEM</td>
+<td>100.0</td>
+<td>10.0</td>
+<td>999.0</td>
+<td>0.0</td>
+<td>0.0</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">4223</td>
+<td>Zambia</td>
+<td>2016</td>
+<td>ZM</td>
+<td>ZMB</td>
+<td>100.0</td>
+<td>17.1</td>
+<td>999.0</td>
+<td>1.0</td>
+<td>24.0</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">4245</td>
+<td>Zimbabwe</td>
+<td>2016</td>
+<td>ZW</td>
+<td>ZWE</td>
+<td>100.0</td>
+<td>14.0</td>
+<td>6.4</td>
+<td>1.0</td>
+<td>12.0</td>
+</tr>
+</tbody>
+</table>
+
+<p>193 rows × 9 columns</p>
+</div>
+</div>
+</div>
+<div id="6bb21089" class="cell" data-execution_count="5">
+<div class="cell-output cell-output-stdout">
+<pre><code>variable
+country                 object
+year                     int64
+ISO2                    object
+ISO3                    object
+mtlv_min_amt           float64
+mtlv_pdr               float64
+mtlv_pre_max_dur       float64
+mtlv_ten_any           float64
+mtlv_tencont_months    float64
+dtype: object</code></pre>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-quarto-postprocess="true" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th">variable</th>
+<th data-quarto-table-cell-role="th">country</th>
+<th data-quarto-table-cell-role="th">year</th>
+<th data-quarto-table-cell-role="th">ISO2</th>
+<th data-quarto-table-cell-role="th">ISO3</th>
+<th data-quarto-table-cell-role="th">mtlv_min_amt</th>
+<th data-quarto-table-cell-role="th">mtlv_pdr</th>
+<th data-quarto-table-cell-role="th">mtlv_pre_max_dur</th>
+<th data-quarto-table-cell-role="th">mtlv_ten_any</th>
+<th data-quarto-table-cell-role="th">mtlv_tencont_months</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">21</td>
+<td>Afghanistan</td>
+<td>2016</td>
+<td>AF</td>
+<td>AFG</td>
+<td>100.0</td>
+<td>12.8</td>
+<td>4.3</td>
+<td>1.0</td>
+<td>-0.0</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">43</td>
+<td>Albania</td>
+<td>2016</td>
+<td>AL</td>
+<td>ALB</td>
+<td>50.0</td>
+<td>52.0</td>
+<td>NaN</td>
+<td>1.0</td>
+<td>-0.0</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">65</td>
+<td>Algeria</td>
+<td>2016</td>
+<td>DZ</td>
+<td>DZA</td>
+<td>100.0</td>
+<td>14.0</td>
+<td>6.0</td>
+<td>1.0</td>
+<td>-0.7</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">87</td>
+<td>Andorra</td>
+<td>2016</td>
+<td>AD</td>
+<td>AND</td>
+<td>100.0</td>
+<td>6.0</td>
+<td>4.0</td>
+<td>1.0</td>
+<td>-3.0</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">109</td>
+<td>Angola</td>
+<td>2016</td>
+<td>AO</td>
+<td>AGO</td>
+<td>100.0</td>
+<td>12.9</td>
+<td>4.3</td>
+<td>1.0</td>
+<td>-6.0</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">4157</td>
+<td>Venezuela</td>
+<td>2016</td>
+<td>VE</td>
+<td>VEN</td>
+<td>100.0</td>
+<td>26.0</td>
+<td>6.0</td>
+<td>1.0</td>
+<td>-0.0</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">4179</td>
+<td>Vietnam</td>
+<td>2016</td>
+<td>VN</td>
+<td>VNM</td>
+<td>100.0</td>
+<td>26.0</td>
+<td>8.6</td>
+<td>1.0</td>
+<td>-6.0</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">4201</td>
+<td>Yemen</td>
+<td>2016</td>
+<td>YE</td>
+<td>YEM</td>
+<td>100.0</td>
+<td>10.0</td>
+<td>NaN</td>
+<td>1.0</td>
+<td>-0.0</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">4223</td>
+<td>Zambia</td>
+<td>2016</td>
+<td>ZM</td>
+<td>ZMB</td>
+<td>100.0</td>
+<td>17.1</td>
+<td>NaN</td>
+<td>0.0</td>
+<td>-24.0</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">4245</td>
+<td>Zimbabwe</td>
+<td>2016</td>
+<td>ZW</td>
+<td>ZWE</td>
+<td>100.0</td>
+<td>14.0</td>
+<td>6.4</td>
+<td>0.0</td>
+<td>-12.0</td>
+</tr>
+</tbody>
+</table>
+
+<p>193 rows × 9 columns</p>
+</div>
+</div>
+</div>
+<section id="merging-prospered-with-world-bank-dataset" class="level3">
+<h3 class="anchored" data-anchor-id="merging-prospered-with-world-bank-dataset">Merging Prospered with World Bank dataset</h3>
+<div id="d9c481f8" class="cell" data-execution_count="8">
+<div class="cell-output cell-output-display">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-quarto-postprocess="true" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">country</th>
+<th data-quarto-table-cell-role="th">ISO2</th>
+<th data-quarto-table-cell-role="th">ISO3</th>
+<th data-quarto-table-cell-role="th">mtlv_min_amt</th>
+<th data-quarto-table-cell-role="th">mtlv_pdr</th>
+<th data-quarto-table-cell-role="th">mtlv_pre_max_dur</th>
+<th data-quarto-table-cell-role="th">mtlv_ten_any</th>
+<th data-quarto-table-cell-role="th">mtlv_tencont_months</th>
+<th data-quarto-table-cell-role="th">gvt_subsidized</th>
+<th data-quarto-table-cell-role="th">paid_paternity</th>
+<th data-quarto-table-cell-role="th">dismissal_prohibited</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">0</td>
+<td>Afghanistan</td>
+<td>AF</td>
+<td>AFG</td>
+<td>100.0</td>
+<td>12.8</td>
+<td>4.3</td>
+<td>1.0</td>
+<td>-0.0</td>
+<td>0.0</td>
+<td>14.0</td>
+<td>0.0</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">1</td>
+<td>Albania</td>
+<td>AL</td>
+<td>ALB</td>
+<td>50.0</td>
+<td>52.0</td>
+<td>NaN</td>
+<td>1.0</td>
+<td>-0.0</td>
+<td>1.0</td>
+<td>3.0</td>
+<td>1.0</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">2</td>
+<td>Algeria</td>
+<td>DZ</td>
+<td>DZA</td>
+<td>100.0</td>
+<td>14.0</td>
+<td>6.0</td>
+<td>1.0</td>
+<td>-0.7</td>
+<td>1.0</td>
+<td>3.0</td>
+<td>0.0</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">3</td>
+<td>Andorra</td>
+<td>AD</td>
+<td>AND</td>
+<td>100.0</td>
+<td>6.0</td>
+<td>4.0</td>
+<td>1.0</td>
+<td>-3.0</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">4</td>
+<td>Angola</td>
+<td>AO</td>
+<td>AGO</td>
+<td>100.0</td>
+<td>12.9</td>
+<td>4.3</td>
+<td>1.0</td>
+<td>-6.0</td>
+<td>1.0</td>
+<td>1.0</td>
+<td>1.0</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">188</td>
+<td>Venezuela</td>
+<td>VE</td>
+<td>VEN</td>
+<td>100.0</td>
+<td>26.0</td>
+<td>6.0</td>
+<td>1.0</td>
+<td>-0.0</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">189</td>
+<td>Vietnam</td>
+<td>VN</td>
+<td>VNM</td>
+<td>100.0</td>
+<td>26.0</td>
+<td>8.6</td>
+<td>1.0</td>
+<td>-6.0</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">190</td>
+<td>Yemen</td>
+<td>YE</td>
+<td>YEM</td>
+<td>100.0</td>
+<td>10.0</td>
+<td>NaN</td>
+<td>1.0</td>
+<td>-0.0</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">191</td>
+<td>Zambia</td>
+<td>ZM</td>
+<td>ZMB</td>
+<td>100.0</td>
+<td>17.1</td>
+<td>NaN</td>
+<td>0.0</td>
+<td>-24.0</td>
+<td>0.0</td>
+<td>0.0</td>
+<td>1.0</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">192</td>
+<td>Zimbabwe</td>
+<td>ZW</td>
+<td>ZWE</td>
+<td>100.0</td>
+<td>14.0</td>
+<td>6.4</td>
+<td>0.0</td>
+<td>-12.0</td>
+<td>0.0</td>
+<td>0.0</td>
+<td>1.0</td>
+</tr>
+</tbody>
+</table>
+
+<p>193 rows × 11 columns</p>
+</div>
+</div>
+</div>
 </section>
-<section id="general-comments" class="level2">
-<h2 class="anchored" data-anchor-id="general-comments">General comments:</h2>
-<ul>
-<li><strong>Iterative Process</strong>: Data cleaning is often not a one-time process. As your analysis progresses, you may need to revisit the cleaning phase, and re-run the code, to adjust to new insights or requirements.</li>
-<li><strong>Clarity and Reproducibility</strong>: Ensure your documentation is clear and thorough. Others should be able to follow your steps and achieve the same results.</li>
-<li><strong>Visualizations</strong>: Use before-and-after visualizations to illustrate the impact of your cleaning steps, making the process more intuitive and transparent.</li>
-</ul>
-<p>By the end of this phase, your cleaned data should be well-documented and ready for further stages, such as <strong>Exploratory Data Analysis (EDA)</strong> and <strong>Machine Learning</strong>.</p>
+<section id="merging-prospered-and-world-bank-with-world-policy-center" class="level3">
+<h3 class="anchored" data-anchor-id="merging-prospered-and-world-bank-with-world-policy-center">Merging Prospered and World Bank with World Policy Center</h3>
+<div id="bc123265" class="cell" data-execution_count="9">
+<div class="cell-output cell-output-display">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-quarto-postprocess="true" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">country</th>
+<th data-quarto-table-cell-role="th">ISO2</th>
+<th data-quarto-table-cell-role="th">ISO3</th>
+<th data-quarto-table-cell-role="th">mtlv_min_amt</th>
+<th data-quarto-table-cell-role="th">mtlv_pdr</th>
+<th data-quarto-table-cell-role="th">mtlv_pre_max_dur</th>
+<th data-quarto-table-cell-role="th">mtlv_ten_any</th>
+<th data-quarto-table-cell-role="th">mtlv_tencont_months</th>
+<th data-quarto-table-cell-role="th">gvt_subsidized</th>
+<th data-quarto-table-cell-role="th">paid_paternity</th>
+<th data-quarto-table-cell-role="th">dismissal_prohibited</th>
+<th data-quarto-table-cell-role="th">dadstoo</th>
+<th data-quarto-table-cell-role="th">maternal_part</th>
+<th data-quarto-table-cell-role="th">maternal_dom</th>
+<th data-quarto-table-cell-role="th">maternal_ag</th>
+<th data-quarto-table-cell-role="th">maternal_self</th>
+<th data-quarto-table-cell-role="th">mat_bfeed_6mon</th>
+<th data-quarto-table-cell-role="th">breastfeed_duration</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">0</td>
+<td>Afghanistan</td>
+<td>AF</td>
+<td>AFG</td>
+<td>100.0</td>
+<td>12.8</td>
+<td>4.3</td>
+<td>1.0</td>
+<td>-0.0</td>
+<td>0.0</td>
+<td>14.0</td>
+<td>0.0</td>
+<td>1.0</td>
+<td>1.0</td>
+<td>1.0</td>
+<td>1.0</td>
+<td>0.0</td>
+<td>1.0</td>
+<td>1.0</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">1</td>
+<td>Albania</td>
+<td>AL</td>
+<td>ALB</td>
+<td>50.0</td>
+<td>52.0</td>
+<td>NaN</td>
+<td>1.0</td>
+<td>-0.0</td>
+<td>1.0</td>
+<td>3.0</td>
+<td>1.0</td>
+<td>1.0</td>
+<td>1.0</td>
+<td>0.0</td>
+<td>1.0</td>
+<td>1.0</td>
+<td>1.0</td>
+<td>1.0</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">2</td>
+<td>Algeria</td>
+<td>DZ</td>
+<td>DZA</td>
+<td>100.0</td>
+<td>14.0</td>
+<td>6.0</td>
+<td>1.0</td>
+<td>-0.7</td>
+<td>1.0</td>
+<td>3.0</td>
+<td>0.0</td>
+<td>1.0</td>
+<td>1.0</td>
+<td>1.0</td>
+<td>1.0</td>
+<td>0.0</td>
+<td>0.0</td>
+<td>0.0</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">3</td>
+<td>Andorra</td>
+<td>AD</td>
+<td>AND</td>
+<td>100.0</td>
+<td>6.0</td>
+<td>4.0</td>
+<td>1.0</td>
+<td>-3.0</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>1.0</td>
+<td>1.0</td>
+<td>1.0</td>
+<td>1.0</td>
+<td>1.0</td>
+<td>1.0</td>
+<td>1.0</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">4</td>
+<td>Angola</td>
+<td>AO</td>
+<td>AGO</td>
+<td>100.0</td>
+<td>12.9</td>
+<td>4.3</td>
+<td>1.0</td>
+<td>-6.0</td>
+<td>1.0</td>
+<td>1.0</td>
+<td>1.0</td>
+<td>1.0</td>
+<td>1.0</td>
+<td>1.0</td>
+<td>1.0</td>
+<td>1.0</td>
+<td>1.0</td>
+<td>1.0</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">188</td>
+<td>Venezuela</td>
+<td>VE</td>
+<td>VEN</td>
+<td>100.0</td>
+<td>26.0</td>
+<td>6.0</td>
+<td>1.0</td>
+<td>-0.0</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>1.0</td>
+<td>1.0</td>
+<td>1.0</td>
+<td>1.0</td>
+<td>1.0</td>
+<td>1.0</td>
+<td>1.0</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">189</td>
+<td>Vietnam</td>
+<td>VN</td>
+<td>VNM</td>
+<td>100.0</td>
+<td>26.0</td>
+<td>8.6</td>
+<td>1.0</td>
+<td>-6.0</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>1.0</td>
+<td>1.0</td>
+<td>1.0</td>
+<td>1.0</td>
+<td>0.0</td>
+<td>1.0</td>
+<td>1.0</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">190</td>
+<td>Yemen</td>
+<td>YE</td>
+<td>YEM</td>
+<td>100.0</td>
+<td>10.0</td>
+<td>NaN</td>
+<td>1.0</td>
+<td>-0.0</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>0.0</td>
+<td>1.0</td>
+<td>0.0</td>
+<td>1.0</td>
+<td>0.0</td>
+<td>0.0</td>
+<td>0.0</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">191</td>
+<td>Zambia</td>
+<td>ZM</td>
+<td>ZMB</td>
+<td>100.0</td>
+<td>17.1</td>
+<td>NaN</td>
+<td>0.0</td>
+<td>-24.0</td>
+<td>0.0</td>
+<td>0.0</td>
+<td>1.0</td>
+<td>1.0</td>
+<td>1.0</td>
+<td>0.0</td>
+<td>1.0</td>
+<td>1.0</td>
+<td>1.0</td>
+<td>1.0</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">192</td>
+<td>Zimbabwe</td>
+<td>ZW</td>
+<td>ZWE</td>
+<td>100.0</td>
+<td>14.0</td>
+<td>6.4</td>
+<td>0.0</td>
+<td>-12.0</td>
+<td>0.0</td>
+<td>0.0</td>
+<td>1.0</td>
+<td>0.0</td>
+<td>1.0</td>
+<td>1.0</td>
+<td>1.0</td>
+<td>0.0</td>
+<td>1.0</td>
+<td>1.0</td>
+</tr>
+</tbody>
+</table>
+
+<p>193 rows × 18 columns</p>
+</div>
+</div>
+</div>
 </section>
-<section id="what-to-address" class="level2">
-<h2 class="anchored" data-anchor-id="what-to-address">What to address</h2>
-<p>The following is a list of some of the things you should address on this page. This list is not exhaustive, and you should use your judgment to decide what is most relevant to your project.</p>
-<p>The <strong>Data Cleaning</strong> page of your portfolio is where you document the process of transforming your raw data into a usable format. Data cleaning is essential for ensuring the quality of your analysis, and this page should serve as a clear and reproducible guide for anyone reviewing your work. It also provides transparency, allowing others to trace the steps you took to prepare your data.</p>
-<p>The following is a guide to help you get started with possible thing to address on this page .</p>
-<ul>
-<li><strong>Description of the Data Cleaning Process</strong>: Explain the steps you took to clean and preprocess the data.</li>
-<li><strong>Code Documentation</strong>: Provide the code used in the data cleaning process (link to GitHub or embed the code directly).</li>
-<li><strong>Provide examples of data before and after cleaning</strong>: e.g.&nbsp;with df.head() or df.describe()</li>
-<li><strong>Raw and Cleaned Data Links</strong>: Ensure your page links to both the original (raw) dataset and the cleaned dataset. (please keep organized and store the cleaned data in <code>data/processed-data</code>, or similar location which doesn’t get synced to GitHub)</li>
-</ul>
-<p>Possible things to include:</p>
-<p><strong>Introduction to Data Cleaning</strong>:</p>
-<ul>
-<li>Provide a brief explanation of the data cleaning phase, its importance in preparing the data for further analysis (EDA, modeling), and its iterative nature.</li>
-<li>Mention that data cleaning may need to be revisited as the project evolves and analysis goals change.</li>
-</ul>
-<p><strong>Managing Missing Data</strong>:</p>
-<ul>
-<li><strong>Identify Missing Values</strong>: Explain how you identified missing data and where it occurred.</li>
-<li><strong>Handling Missing Data</strong>: Describe how missing values were addressed (e.g., imputation, removal of rows/columns).</li>
-<li><strong>Visualize Missing Data</strong>: Include visualizations (e.g., heatmaps) showing missing values before and after handling them.</li>
-</ul>
-<p><strong>Outlier Detection and Treatment</strong>:</p>
-<ul>
-<li><strong>Identify Outliers</strong>: Describe the methods you used to detect outliers in the dataset.</li>
-<li><strong>Addressing Outliers</strong>: Explain how outliers were treated (e.g., removal, transformation, or retaining them for analysis).</li>
-<li><strong>Visualize Outliers</strong>: Use visualizations (e.g., box plots) to show how outliers were managed.</li>
-</ul>
-<p><strong>Data Type Correction and Formatting</strong>:</p>
-<ul>
-<li><strong>Review Data Types</strong>: Summarize the types of variables (numerical, categorical, date-time, etc.) and ensure they are correctly formatted.</li>
-<li><strong>Transformation</strong>: Document any transformations performed, such as converting date formats, handling categorical variables, or encoding labels.</li>
-<li><strong>Impact of Changes</strong>: Briefly explain why these changes were necessary for accurate analysis.</li>
-</ul>
-<p><strong>Normalization and Scaling</strong>:</p>
-<ul>
-<li><strong>Data Distribution Analysis</strong>: Check and discuss the distribution of numerical variables (e.g., skewness).</li>
-<li><strong>Normalization Techniques</strong>: Describe any normalization or scaling techniques used (e.g., min-max scaling, z-score normalization).</li>
-<li><strong>Before-and-After Visualizations</strong>: Provide visualizations comparing the data before and after scaling or normalization.</li>
-</ul>
-<p><strong>Subsetting the Data</strong>:</p>
-<ul>
-<li><strong>Data Filtering</strong>: Explain any subsetting or filtering of the data (e.g., selecting quantitative or qualitative columns).</li>
-<li><strong>Rationale</strong>: Justify why you chose to work with a particular subset of the data.</li>
-</ul>
+<a class="quarto-notebook-link" id="nblink-1" href="policy-data-cleaning-preview.html#73be3d69">Source: Cleaning PROSPERED Data</a></section>
+<p>TEST THIS IS SEPARATION THE NEXT SHOULD BE CODE FROM THE ATTITUDES CLEANING CODE</p>
+<div class="quarto-embed-nb-cell">
+<div id="c6b97c23" class="cell" data-execution_count="6">
+<div class="cell-output cell-output-stdout">
+<pre><code>Index(['version', 'doi', 'A_WAVE', 'A_YEAR', 'A_STUDY', 'B_COUNTRY',
+       'B_COUNTRY_ALPHA', 'C_COW_NUM', 'C_COW_ALPHA', 'D_INTERVIEW',
+       ...
+       'WVS_Polmistrust_PartyVoter', 'WVS_LR_MedianVoter',
+       'WVS_LibCon_MedianVoter', 'v2psbars', 'v2psorgs', 'v2psprbrch',
+       'v2psprlnks', 'v2psplats', 'v2xnp_client', 'v2xps_party'],
+      dtype='object', length=613)</code></pre>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-quarto-postprocess="true" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">version</th>
+<th data-quarto-table-cell-role="th">doi</th>
+<th data-quarto-table-cell-role="th">A_WAVE</th>
+<th data-quarto-table-cell-role="th">A_YEAR</th>
+<th data-quarto-table-cell-role="th">A_STUDY</th>
+<th data-quarto-table-cell-role="th">B_COUNTRY</th>
+<th data-quarto-table-cell-role="th">B_COUNTRY_ALPHA</th>
+<th data-quarto-table-cell-role="th">C_COW_NUM</th>
+<th data-quarto-table-cell-role="th">C_COW_ALPHA</th>
+<th data-quarto-table-cell-role="th">D_INTERVIEW</th>
+<th data-quarto-table-cell-role="th">...</th>
+<th data-quarto-table-cell-role="th">WVS_Polmistrust_PartyVoter</th>
+<th data-quarto-table-cell-role="th">WVS_LR_MedianVoter</th>
+<th data-quarto-table-cell-role="th">WVS_LibCon_MedianVoter</th>
+<th data-quarto-table-cell-role="th">v2psbars</th>
+<th data-quarto-table-cell-role="th">v2psorgs</th>
+<th data-quarto-table-cell-role="th">v2psprbrch</th>
+<th data-quarto-table-cell-role="th">v2psprlnks</th>
+<th data-quarto-table-cell-role="th">v2psplats</th>
+<th data-quarto-table-cell-role="th">v2xnp_client</th>
+<th data-quarto-table-cell-role="th">v2xps_party</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">0</td>
+<td>6-0-0 (2024-04-30)</td>
+<td>doi.org/10.14281/18241.24</td>
+<td>7</td>
+<td>2018</td>
+<td>2</td>
+<td>20</td>
+<td>AND</td>
+<td>232</td>
+<td>AND</td>
+<td>20070001</td>
+<td>...</td>
+<td>62.434211</td>
+<td>-999.0</td>
+<td>-999.0</td>
+<td>-999.0</td>
+<td>-999.0</td>
+<td>-999.0</td>
+<td>-999.0</td>
+<td>-999.0</td>
+<td>-999.0</td>
+<td>-999.0</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">1</td>
+<td>6-0-0 (2024-04-30)</td>
+<td>doi.org/10.14281/18241.24</td>
+<td>7</td>
+<td>2018</td>
+<td>2</td>
+<td>20</td>
+<td>AND</td>
+<td>232</td>
+<td>AND</td>
+<td>20070002</td>
+<td>...</td>
+<td>62.434211</td>
+<td>-999.0</td>
+<td>-999.0</td>
+<td>-999.0</td>
+<td>-999.0</td>
+<td>-999.0</td>
+<td>-999.0</td>
+<td>-999.0</td>
+<td>-999.0</td>
+<td>-999.0</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">2</td>
+<td>6-0-0 (2024-04-30)</td>
+<td>doi.org/10.14281/18241.24</td>
+<td>7</td>
+<td>2018</td>
+<td>2</td>
+<td>20</td>
+<td>AND</td>
+<td>232</td>
+<td>AND</td>
+<td>20070003</td>
+<td>...</td>
+<td>62.434211</td>
+<td>-999.0</td>
+<td>-999.0</td>
+<td>-999.0</td>
+<td>-999.0</td>
+<td>-999.0</td>
+<td>-999.0</td>
+<td>-999.0</td>
+<td>-999.0</td>
+<td>-999.0</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">3</td>
+<td>6-0-0 (2024-04-30)</td>
+<td>doi.org/10.14281/18241.24</td>
+<td>7</td>
+<td>2018</td>
+<td>2</td>
+<td>20</td>
+<td>AND</td>
+<td>232</td>
+<td>AND</td>
+<td>20070004</td>
+<td>...</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">4</td>
+<td>6-0-0 (2024-04-30)</td>
+<td>doi.org/10.14281/18241.24</td>
+<td>7</td>
+<td>2018</td>
+<td>2</td>
+<td>20</td>
+<td>AND</td>
+<td>232</td>
+<td>AND</td>
+<td>20070005</td>
+<td>...</td>
+<td>66.964286</td>
+<td>-999.0</td>
+<td>-999.0</td>
+<td>-999.0</td>
+<td>-999.0</td>
+<td>-999.0</td>
+<td>-999.0</td>
+<td>-999.0</td>
+<td>-999.0</td>
+<td>-999.0</td>
+</tr>
+</tbody>
+</table>
+
+<p>5 rows × 613 columns</p>
+</div>
+</div>
+</div>
+<div id="f204464b" class="cell" data-execution_count="7">
+<div class="cell-output cell-output-display">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-quarto-postprocess="true" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">ISO3</th>
+<th data-quarto-table-cell-role="th">political_leader</th>
+<th data-quarto-table-cell-role="th">university_edu</th>
+<th data-quarto-table-cell-role="th">business_leader</th>
+<th data-quarto-table-cell-role="th">housewife_fulfilling</th>
+<th data-quarto-table-cell-role="th">jobs_scarce</th>
+<th data-quarto-table-cell-role="th">jobs_scarce_2</th>
+<th data-quarto-table-cell-role="th">income_problem</th>
+<th data-quarto-table-cell-role="th">womens_movement</th>
+<th data-quarto-table-cell-role="th">womens_group_R</th>
+<th data-quarto-table-cell-role="th">wife_violence</th>
+<th data-quarto-table-cell-role="th">political_opportunities</th>
+<th data-quarto-table-cell-role="th">women_democracy</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">0</td>
+<td>AND</td>
+<td>3</td>
+<td>3</td>
+<td>3</td>
+<td>3</td>
+<td>4</td>
+<td>2</td>
+<td>3</td>
+<td>2</td>
+<td>0</td>
+<td>1</td>
+<td>3</td>
+<td>6</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">1</td>
+<td>AND</td>
+<td>3</td>
+<td>3</td>
+<td>3</td>
+<td>3</td>
+<td>4</td>
+<td>2</td>
+<td>4</td>
+<td>3</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>10</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">2</td>
+<td>AND</td>
+<td>3</td>
+<td>3</td>
+<td>3</td>
+<td>-2</td>
+<td>4</td>
+<td>2</td>
+<td>2</td>
+<td>2</td>
+<td>0</td>
+<td>1</td>
+<td>2</td>
+<td>10</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">3</td>
+<td>AND</td>
+<td>4</td>
+<td>4</td>
+<td>4</td>
+<td>4</td>
+<td>4</td>
+<td>2</td>
+<td>4</td>
+<td>3</td>
+<td>0</td>
+<td>1</td>
+<td>3</td>
+<td>9</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">4</td>
+<td>AND</td>
+<td>3</td>
+<td>3</td>
+<td>3</td>
+<td>2</td>
+<td>4</td>
+<td>2</td>
+<td>4</td>
+<td>3</td>
+<td>0</td>
+<td>1</td>
+<td>2</td>
+<td>7</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">97215</td>
+<td>ZWE</td>
+<td>1</td>
+<td>3</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>3</td>
+<td>2</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">97216</td>
+<td>ZWE</td>
+<td>1</td>
+<td>4</td>
+<td>4</td>
+<td>4</td>
+<td>5</td>
+<td>2</td>
+<td>1</td>
+<td>3</td>
+<td>1</td>
+<td>1</td>
+<td>4</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">97217</td>
+<td>ZWE</td>
+<td>3</td>
+<td>3</td>
+<td>2</td>
+<td>3</td>
+<td>4</td>
+<td>2</td>
+<td>2</td>
+<td>2</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>10</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">97218</td>
+<td>ZWE</td>
+<td>3</td>
+<td>3</td>
+<td>3</td>
+<td>3</td>
+<td>4</td>
+<td>2</td>
+<td>2</td>
+<td>2</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>10</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">97219</td>
+<td>ZWE</td>
+<td>3</td>
+<td>3</td>
+<td>3</td>
+<td>3</td>
+<td>2</td>
+<td>1</td>
+<td>1</td>
+<td>3</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>10</td>
+</tr>
+</tbody>
+</table>
+
+<p>97220 rows × 13 columns</p>
+</div>
+</div>
+</div>
+<div id="7b90e01c" class="cell">
+<div class="cell-output cell-output-stdout">
+<pre><code>Codes missing from map: ['MAR']</code></pre>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-quarto-postprocess="true" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">ISO3</th>
+<th data-quarto-table-cell-role="th">political_leader</th>
+<th data-quarto-table-cell-role="th">university_edu</th>
+<th data-quarto-table-cell-role="th">business_leader</th>
+<th data-quarto-table-cell-role="th">housewife_fulfilling</th>
+<th data-quarto-table-cell-role="th">jobs_scarce</th>
+<th data-quarto-table-cell-role="th">jobs_scarce_2</th>
+<th data-quarto-table-cell-role="th">income_problem</th>
+<th data-quarto-table-cell-role="th">womens_movement</th>
+<th data-quarto-table-cell-role="th">womens_group_R</th>
+<th data-quarto-table-cell-role="th">wife_violence</th>
+<th data-quarto-table-cell-role="th">political_opportunities</th>
+<th data-quarto-table-cell-role="th">women_democracy</th>
+<th data-quarto-table-cell-role="th">country</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">0</td>
+<td>AND</td>
+<td>3</td>
+<td>3</td>
+<td>3</td>
+<td>3</td>
+<td>4</td>
+<td>2</td>
+<td>3</td>
+<td>2</td>
+<td>0</td>
+<td>1</td>
+<td>3</td>
+<td>6</td>
+<td>Andorra</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">1</td>
+<td>AND</td>
+<td>3</td>
+<td>3</td>
+<td>3</td>
+<td>3</td>
+<td>4</td>
+<td>2</td>
+<td>4</td>
+<td>3</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>10</td>
+<td>Andorra</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">2</td>
+<td>AND</td>
+<td>3</td>
+<td>3</td>
+<td>3</td>
+<td>-2</td>
+<td>4</td>
+<td>2</td>
+<td>2</td>
+<td>2</td>
+<td>0</td>
+<td>1</td>
+<td>2</td>
+<td>10</td>
+<td>Andorra</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">3</td>
+<td>AND</td>
+<td>4</td>
+<td>4</td>
+<td>4</td>
+<td>4</td>
+<td>4</td>
+<td>2</td>
+<td>4</td>
+<td>3</td>
+<td>0</td>
+<td>1</td>
+<td>3</td>
+<td>9</td>
+<td>Andorra</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">4</td>
+<td>AND</td>
+<td>3</td>
+<td>3</td>
+<td>3</td>
+<td>2</td>
+<td>4</td>
+<td>2</td>
+<td>4</td>
+<td>3</td>
+<td>0</td>
+<td>1</td>
+<td>2</td>
+<td>7</td>
+<td>Andorra</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">97215</td>
+<td>ZWE</td>
+<td>1</td>
+<td>3</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>3</td>
+<td>2</td>
+<td>Zimbabwe</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">97216</td>
+<td>ZWE</td>
+<td>1</td>
+<td>4</td>
+<td>4</td>
+<td>4</td>
+<td>5</td>
+<td>2</td>
+<td>1</td>
+<td>3</td>
+<td>1</td>
+<td>1</td>
+<td>4</td>
+<td>1</td>
+<td>Zimbabwe</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">97217</td>
+<td>ZWE</td>
+<td>3</td>
+<td>3</td>
+<td>2</td>
+<td>3</td>
+<td>4</td>
+<td>2</td>
+<td>2</td>
+<td>2</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>10</td>
+<td>Zimbabwe</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">97218</td>
+<td>ZWE</td>
+<td>3</td>
+<td>3</td>
+<td>3</td>
+<td>3</td>
+<td>4</td>
+<td>2</td>
+<td>2</td>
+<td>2</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>10</td>
+<td>Zimbabwe</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">97219</td>
+<td>ZWE</td>
+<td>3</td>
+<td>3</td>
+<td>3</td>
+<td>3</td>
+<td>2</td>
+<td>1</td>
+<td>1</td>
+<td>3</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>10</td>
+<td>Zimbabwe</td>
+</tr>
+</tbody>
+</table>
+
+<p>97220 rows × 14 columns</p>
+</div>
+</div>
+</div>
+<div id="cf887645" class="cell" data-execution_count="9">
+<div class="cell-output cell-output-display">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-quarto-postprocess="true" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">political_leader</th>
+<th data-quarto-table-cell-role="th">university_edu</th>
+<th data-quarto-table-cell-role="th">business_leader</th>
+<th data-quarto-table-cell-role="th">housewife_fulfilling</th>
+<th data-quarto-table-cell-role="th">jobs_scarce</th>
+<th data-quarto-table-cell-role="th">jobs_scarce_2</th>
+<th data-quarto-table-cell-role="th">income_problem</th>
+<th data-quarto-table-cell-role="th">womens_movement</th>
+<th data-quarto-table-cell-role="th">womens_group_R</th>
+<th data-quarto-table-cell-role="th">wife_violence</th>
+<th data-quarto-table-cell-role="th">political_opportunities</th>
+<th data-quarto-table-cell-role="th">women_democracy</th>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">country</th>
+<th data-quarto-table-cell-role="th">ISO3</th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">Andorra</td>
+<td data-quarto-table-cell-role="th">AND</td>
+<td>0.113546</td>
+<td>0.025896</td>
+<td>0.144422</td>
+<td>0.446215</td>
+<td>0.024900</td>
+<td>0.024900</td>
+<td>0.142430</td>
+<td>0.697211</td>
+<td>0.035857</td>
+<td>0.014940</td>
+<td>0.674303</td>
+<td>0.936255</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">Argentina</td>
+<td data-quarto-table-cell-role="th">ARG</td>
+<td>0.195414</td>
+<td>0.135593</td>
+<td>0.176471</td>
+<td>0.501496</td>
+<td>0.119641</td>
+<td>0.119641</td>
+<td>0.175474</td>
+<td>0.409771</td>
+<td>0.063809</td>
+<td>0.044865</td>
+<td>0.810568</td>
+<td>0.881356</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">Armenia</td>
+<td data-quarto-table-cell-role="th">ARM</td>
+<td>0.474244</td>
+<td>0.182339</td>
+<td>0.430908</td>
+<td>0.538839</td>
+<td>0.542927</td>
+<td>0.542927</td>
+<td>0.450531</td>
+<td>0.358136</td>
+<td>0.032706</td>
+<td>0.010630</td>
+<td>0.888798</td>
+<td>0.821750</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">Australia</td>
+<td data-quarto-table-cell-role="th">AUS</td>
+<td>0.108660</td>
+<td>0.025924</td>
+<td>0.090458</td>
+<td>0.653061</td>
+<td>0.067292</td>
+<td>0.067292</td>
+<td>0.063431</td>
+<td>0.687259</td>
+<td>0.140099</td>
+<td>0.022614</td>
+<td>0.763927</td>
+<td>0.858246</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">Bangladesh</td>
+<td data-quarto-table-cell-role="th">BGD</td>
+<td>0.615833</td>
+<td>0.428333</td>
+<td>0.665000</td>
+<td>0.575000</td>
+<td>0.760000</td>
+<td>0.760000</td>
+<td>0.587500</td>
+<td>0.649167</td>
+<td>0.092500</td>
+<td>0.014167</td>
+<td>0.703333</td>
+<td>0.931667</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">...</td>
+<td data-quarto-table-cell-role="th">...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">Uruguay</td>
+<td data-quarto-table-cell-role="th">URY</td>
+<td>0.074000</td>
+<td>0.049000</td>
+<td>0.093000</td>
+<td>0.559000</td>
+<td>0.130000</td>
+<td>0.130000</td>
+<td>0.217000</td>
+<td>0.698000</td>
+<td>0.158000</td>
+<td>0.040000</td>
+<td>0.626000</td>
+<td>0.780000</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">Uzbekistan</td>
+<td data-quarto-table-cell-role="th">UZB</td>
+<td>0.606400</td>
+<td>0.578400</td>
+<td>0.608800</td>
+<td>0.571200</td>
+<td>0.721600</td>
+<td>0.721600</td>
+<td>0.556800</td>
+<td>0.670400</td>
+<td>0.136000</td>
+<td>0.126400</td>
+<td>0.730400</td>
+<td>0.560800</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">Venezuela</td>
+<td data-quarto-table-cell-role="th">VEN</td>
+<td>0.257983</td>
+<td>0.178992</td>
+<td>0.196639</td>
+<td>0.664706</td>
+<td>0.211765</td>
+<td>0.211765</td>
+<td>0.414286</td>
+<td>0.523529</td>
+<td>0.038655</td>
+<td>0.055462</td>
+<td>0.647059</td>
+<td>0.752941</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">Vietnam</td>
+<td data-quarto-table-cell-role="th">VNM</td>
+<td>0.551667</td>
+<td>0.276667</td>
+<td>0.415000</td>
+<td>0.627500</td>
+<td>0.520000</td>
+<td>0.520000</td>
+<td>0.470833</td>
+<td>0.896667</td>
+<td>0.175833</td>
+<td>0.135833</td>
+<td>0.802500</td>
+<td>0.873333</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">Zimbabwe</td>
+<td data-quarto-table-cell-role="th">ZWE</td>
+<td>0.443621</td>
+<td>0.142387</td>
+<td>0.303704</td>
+<td>0.525926</td>
+<td>0.445267</td>
+<td>0.445267</td>
+<td>0.674897</td>
+<td>0.679012</td>
+<td>0.212346</td>
+<td>0.088066</td>
+<td>0.785185</td>
+<td>0.758025</td>
+</tr>
+</tbody>
+</table>
+
+<p>65 rows × 12 columns</p>
+</div>
+</div>
+</div>
+<div id="68eacb3a" class="cell" data-execution_count="10">
+<div class="cell-output cell-output-display">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-quarto-postprocess="true" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">political_leader</th>
+<th data-quarto-table-cell-role="th">university_edu</th>
+<th data-quarto-table-cell-role="th">business_leader</th>
+<th data-quarto-table-cell-role="th">housewife_fulfilling</th>
+<th data-quarto-table-cell-role="th">jobs_scarce</th>
+<th data-quarto-table-cell-role="th">jobs_scarce_2</th>
+<th data-quarto-table-cell-role="th">income_problem</th>
+<th data-quarto-table-cell-role="th">womens_movement</th>
+<th data-quarto-table-cell-role="th">womens_group_R</th>
+<th data-quarto-table-cell-role="th">wife_violence</th>
+<th data-quarto-table-cell-role="th">political_opportunities</th>
+<th data-quarto-table-cell-role="th">women_democracy</th>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">country</th>
+<th data-quarto-table-cell-role="th">ISO3</th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">Andorra</td>
+<td data-quarto-table-cell-role="th">AND</td>
+<td>0.886454</td>
+<td>0.974104</td>
+<td>0.855578</td>
+<td>0.553785</td>
+<td>0.975100</td>
+<td>0.975100</td>
+<td>0.857570</td>
+<td>0.697211</td>
+<td>0.035857</td>
+<td>0.985060</td>
+<td>0.674303</td>
+<td>0.936255</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">Argentina</td>
+<td data-quarto-table-cell-role="th">ARG</td>
+<td>0.804586</td>
+<td>0.864407</td>
+<td>0.823529</td>
+<td>0.498504</td>
+<td>0.880359</td>
+<td>0.880359</td>
+<td>0.824526</td>
+<td>0.409771</td>
+<td>0.063809</td>
+<td>0.955135</td>
+<td>0.810568</td>
+<td>0.881356</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">Armenia</td>
+<td data-quarto-table-cell-role="th">ARM</td>
+<td>0.525756</td>
+<td>0.817661</td>
+<td>0.569092</td>
+<td>0.461161</td>
+<td>0.457073</td>
+<td>0.457073</td>
+<td>0.549469</td>
+<td>0.358136</td>
+<td>0.032706</td>
+<td>0.989370</td>
+<td>0.888798</td>
+<td>0.821750</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">Australia</td>
+<td data-quarto-table-cell-role="th">AUS</td>
+<td>0.891340</td>
+<td>0.974076</td>
+<td>0.909542</td>
+<td>0.346939</td>
+<td>0.932708</td>
+<td>0.932708</td>
+<td>0.936569</td>
+<td>0.687259</td>
+<td>0.140099</td>
+<td>0.977386</td>
+<td>0.763927</td>
+<td>0.858246</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">Bangladesh</td>
+<td data-quarto-table-cell-role="th">BGD</td>
+<td>0.384167</td>
+<td>0.571667</td>
+<td>0.335000</td>
+<td>0.425000</td>
+<td>0.240000</td>
+<td>0.240000</td>
+<td>0.412500</td>
+<td>0.649167</td>
+<td>0.092500</td>
+<td>0.985833</td>
+<td>0.703333</td>
+<td>0.931667</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">...</td>
+<td data-quarto-table-cell-role="th">...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">Uruguay</td>
+<td data-quarto-table-cell-role="th">URY</td>
+<td>0.926000</td>
+<td>0.951000</td>
+<td>0.907000</td>
+<td>0.441000</td>
+<td>0.870000</td>
+<td>0.870000</td>
+<td>0.783000</td>
+<td>0.698000</td>
+<td>0.158000</td>
+<td>0.960000</td>
+<td>0.626000</td>
+<td>0.780000</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">Uzbekistan</td>
+<td data-quarto-table-cell-role="th">UZB</td>
+<td>0.393600</td>
+<td>0.421600</td>
+<td>0.391200</td>
+<td>0.428800</td>
+<td>0.278400</td>
+<td>0.278400</td>
+<td>0.443200</td>
+<td>0.670400</td>
+<td>0.136000</td>
+<td>0.873600</td>
+<td>0.730400</td>
+<td>0.560800</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">Venezuela</td>
+<td data-quarto-table-cell-role="th">VEN</td>
+<td>0.742017</td>
+<td>0.821008</td>
+<td>0.803361</td>
+<td>0.335294</td>
+<td>0.788235</td>
+<td>0.788235</td>
+<td>0.585714</td>
+<td>0.523529</td>
+<td>0.038655</td>
+<td>0.944538</td>
+<td>0.647059</td>
+<td>0.752941</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">Vietnam</td>
+<td data-quarto-table-cell-role="th">VNM</td>
+<td>0.448333</td>
+<td>0.723333</td>
+<td>0.585000</td>
+<td>0.372500</td>
+<td>0.480000</td>
+<td>0.480000</td>
+<td>0.529167</td>
+<td>0.896667</td>
+<td>0.175833</td>
+<td>0.864167</td>
+<td>0.802500</td>
+<td>0.873333</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">Zimbabwe</td>
+<td data-quarto-table-cell-role="th">ZWE</td>
+<td>0.556379</td>
+<td>0.857613</td>
+<td>0.696296</td>
+<td>0.474074</td>
+<td>0.554733</td>
+<td>0.554733</td>
+<td>0.325103</td>
+<td>0.679012</td>
+<td>0.212346</td>
+<td>0.911934</td>
+<td>0.785185</td>
+<td>0.758025</td>
+</tr>
+</tbody>
+</table>
+
+<p>65 rows × 12 columns</p>
+</div>
+</div>
+</div>
+<a class="quarto-notebook-link" id="nblink-2" href="wvs-wave7-cleaning-preview.html#c6b97c23">Source: wvs-wave7-cleaning.ipynb</a></div>
+<section id="final-merge" class="level2">
+<h2 class="anchored" data-anchor-id="final-merge">FINAL MERGE</h2>
+<p>TEST THE NEXT SHOULD BE FINAL MERGE</p>
+<div class="quarto-embed-nb-cell">
+<section id="merging-the-policy-and-attitudes-data-together-into-one-large-dataset" class="level3">
+<h3 class="anchored" data-anchor-id="merging-the-policy-and-attitudes-data-together-into-one-large-dataset">Merging the policy and attitudes data together into one large dataset</h3>
+<div id="e2bd5eb9" class="cell" data-execution_count="16">
+<div class="cell-output cell-output-display">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-quarto-postprocess="true" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">country</th>
+<th data-quarto-table-cell-role="th">ISO2</th>
+<th data-quarto-table-cell-role="th">ISO3</th>
+<th data-quarto-table-cell-role="th">mtlv_min_amt</th>
+<th data-quarto-table-cell-role="th">mtlv_pdr</th>
+<th data-quarto-table-cell-role="th">mtlv_pre_max_dur</th>
+<th data-quarto-table-cell-role="th">mtlv_ten_any</th>
+<th data-quarto-table-cell-role="th">mtlv_tencont_months</th>
+<th data-quarto-table-cell-role="th">gvt_subsidized</th>
+<th data-quarto-table-cell-role="th">paid_paternity</th>
+<th data-quarto-table-cell-role="th">dismissal_prohibited</th>
+<th data-quarto-table-cell-role="th">dadstoo</th>
+<th data-quarto-table-cell-role="th">maternal_part</th>
+<th data-quarto-table-cell-role="th">maternal_dom</th>
+<th data-quarto-table-cell-role="th">maternal_ag</th>
+<th data-quarto-table-cell-role="th">maternal_self</th>
+<th data-quarto-table-cell-role="th">mat_bfeed_6mon</th>
+<th data-quarto-table-cell-role="th">breastfeed_duration</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">0</td>
+<td>Afghanistan</td>
+<td>AF</td>
+<td>AFG</td>
+<td>100.0</td>
+<td>12.8</td>
+<td>4.3</td>
+<td>1.0</td>
+<td>-0.0</td>
+<td>0.0</td>
+<td>14.0</td>
+<td>0.0</td>
+<td>1.0</td>
+<td>1.0</td>
+<td>1.0</td>
+<td>1.0</td>
+<td>0.0</td>
+<td>1.0</td>
+<td>1.0</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">1</td>
+<td>Albania</td>
+<td>AL</td>
+<td>ALB</td>
+<td>50.0</td>
+<td>52.0</td>
+<td>NaN</td>
+<td>1.0</td>
+<td>-0.0</td>
+<td>1.0</td>
+<td>3.0</td>
+<td>1.0</td>
+<td>1.0</td>
+<td>1.0</td>
+<td>0.0</td>
+<td>1.0</td>
+<td>1.0</td>
+<td>1.0</td>
+<td>1.0</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">2</td>
+<td>Algeria</td>
+<td>DZ</td>
+<td>DZA</td>
+<td>100.0</td>
+<td>14.0</td>
+<td>6.0</td>
+<td>1.0</td>
+<td>-0.7</td>
+<td>1.0</td>
+<td>3.0</td>
+<td>0.0</td>
+<td>1.0</td>
+<td>1.0</td>
+<td>1.0</td>
+<td>1.0</td>
+<td>0.0</td>
+<td>0.0</td>
+<td>0.0</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">3</td>
+<td>Andorra</td>
+<td>AD</td>
+<td>AND</td>
+<td>100.0</td>
+<td>6.0</td>
+<td>4.0</td>
+<td>1.0</td>
+<td>-3.0</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>1.0</td>
+<td>1.0</td>
+<td>1.0</td>
+<td>1.0</td>
+<td>1.0</td>
+<td>1.0</td>
+<td>1.0</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">4</td>
+<td>Angola</td>
+<td>AO</td>
+<td>AGO</td>
+<td>100.0</td>
+<td>12.9</td>
+<td>4.3</td>
+<td>1.0</td>
+<td>-6.0</td>
+<td>1.0</td>
+<td>1.0</td>
+<td>1.0</td>
+<td>1.0</td>
+<td>1.0</td>
+<td>1.0</td>
+<td>1.0</td>
+<td>1.0</td>
+<td>1.0</td>
+<td>1.0</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-quarto-postprocess="true" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">country</th>
+<th data-quarto-table-cell-role="th">ISO3</th>
+<th data-quarto-table-cell-role="th">political_leader</th>
+<th data-quarto-table-cell-role="th">university_edu</th>
+<th data-quarto-table-cell-role="th">business_leader</th>
+<th data-quarto-table-cell-role="th">housewife_fulfilling</th>
+<th data-quarto-table-cell-role="th">jobs_scarce</th>
+<th data-quarto-table-cell-role="th">jobs_scarce_2</th>
+<th data-quarto-table-cell-role="th">income_problem</th>
+<th data-quarto-table-cell-role="th">womens_movement</th>
+<th data-quarto-table-cell-role="th">womens_group_R</th>
+<th data-quarto-table-cell-role="th">wife_violence</th>
+<th data-quarto-table-cell-role="th">political_opportunities</th>
+<th data-quarto-table-cell-role="th">women_democracy</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">0</td>
+<td>Andorra</td>
+<td>AND</td>
+<td>0.886454</td>
+<td>0.974104</td>
+<td>0.855578</td>
+<td>0.553785</td>
+<td>0.975100</td>
+<td>0.975100</td>
+<td>0.857570</td>
+<td>0.697211</td>
+<td>0.035857</td>
+<td>0.985060</td>
+<td>0.674303</td>
+<td>0.936255</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">1</td>
+<td>Argentina</td>
+<td>ARG</td>
+<td>0.804586</td>
+<td>0.864407</td>
+<td>0.823529</td>
+<td>0.498504</td>
+<td>0.880359</td>
+<td>0.880359</td>
+<td>0.824526</td>
+<td>0.409771</td>
+<td>0.063809</td>
+<td>0.955135</td>
+<td>0.810568</td>
+<td>0.881356</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">2</td>
+<td>Armenia</td>
+<td>ARM</td>
+<td>0.525756</td>
+<td>0.817661</td>
+<td>0.569092</td>
+<td>0.461161</td>
+<td>0.457073</td>
+<td>0.457073</td>
+<td>0.549469</td>
+<td>0.358136</td>
+<td>0.032706</td>
+<td>0.989370</td>
+<td>0.888798</td>
+<td>0.821750</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">3</td>
+<td>Australia</td>
+<td>AUS</td>
+<td>0.891340</td>
+<td>0.974076</td>
+<td>0.909542</td>
+<td>0.346939</td>
+<td>0.932708</td>
+<td>0.932708</td>
+<td>0.936569</td>
+<td>0.687259</td>
+<td>0.140099</td>
+<td>0.977386</td>
+<td>0.763927</td>
+<td>0.858246</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">4</td>
+<td>Bangladesh</td>
+<td>BGD</td>
+<td>0.384167</td>
+<td>0.571667</td>
+<td>0.335000</td>
+<td>0.425000</td>
+<td>0.240000</td>
+<td>0.240000</td>
+<td>0.412500</td>
+<td>0.649167</td>
+<td>0.092500</td>
+<td>0.985833</td>
+<td>0.703333</td>
+<td>0.931667</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<p>We needed to ensure that when merging the datasets contained codes and names referring to the same country.</p>
+<div id="e00c056d" class="cell" data-execution_count="17">
+<div class="cell-output cell-output-display">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-quarto-postprocess="true" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">country</th>
+<th data-quarto-table-cell-role="th">ISO2</th>
+<th data-quarto-table-cell-role="th">ISO3</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">0</td>
+<td>Afghanistan</td>
+<td>AF</td>
+<td>AFG</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">1</td>
+<td>Albania</td>
+<td>AL</td>
+<td>ALB</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">2</td>
+<td>Algeria</td>
+<td>DZ</td>
+<td>DZA</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">3</td>
+<td>Andorra</td>
+<td>AD</td>
+<td>AND</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">4</td>
+<td>Angola</td>
+<td>AO</td>
+<td>AGO</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">188</td>
+<td>Venezuela</td>
+<td>VE</td>
+<td>VEN</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">189</td>
+<td>Vietnam</td>
+<td>VN</td>
+<td>VNM</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">190</td>
+<td>Yemen</td>
+<td>YE</td>
+<td>YEM</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">191</td>
+<td>Zambia</td>
+<td>ZM</td>
+<td>ZMB</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">192</td>
+<td>Zimbabwe</td>
+<td>ZW</td>
+<td>ZWE</td>
+</tr>
+</tbody>
+</table>
+
+<p>193 rows × 3 columns</p>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-quarto-postprocess="true" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">country</th>
+<th data-quarto-table-cell-role="th">ISO3</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">0</td>
+<td>Andorra</td>
+<td>AND</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">1</td>
+<td>Argentina</td>
+<td>ARG</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">2</td>
+<td>Armenia</td>
+<td>ARM</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">3</td>
+<td>Australia</td>
+<td>AUS</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">4</td>
+<td>Bangladesh</td>
+<td>BGD</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">...</td>
+<td>...</td>
+<td>...</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">60</td>
+<td>Uruguay</td>
+<td>URY</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">61</td>
+<td>Uzbekistan</td>
+<td>UZB</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">62</td>
+<td>Venezuela</td>
+<td>VEN</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">63</td>
+<td>Vietnam</td>
+<td>VNM</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">64</td>
+<td>Zimbabwe</td>
+<td>ZWE</td>
+</tr>
+</tbody>
+</table>
+
+<p>65 rows × 2 columns</p>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-quarto-postprocess="true" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">country</th>
+<th data-quarto-table-cell-role="th">ISO3</th>
+<th data-quarto-table-cell-role="th">ISO2</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">0</td>
+<td>Andorra</td>
+<td>AND</td>
+<td>AD</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">1</td>
+<td>Argentina</td>
+<td>ARG</td>
+<td>AR</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">2</td>
+<td>Armenia</td>
+<td>ARM</td>
+<td>AM</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">3</td>
+<td>Australia</td>
+<td>AUS</td>
+<td>AU</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">4</td>
+<td>Bangladesh</td>
+<td>BGD</td>
+<td>BD</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">60</td>
+<td>Uruguay</td>
+<td>URY</td>
+<td>UY</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">61</td>
+<td>Uzbekistan</td>
+<td>UZB</td>
+<td>UZ</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">62</td>
+<td>Venezuela</td>
+<td>VEN</td>
+<td>VE</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">63</td>
+<td>Vietnam</td>
+<td>VNM</td>
+<td>VN</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">64</td>
+<td>Zimbabwe</td>
+<td>ZWE</td>
+<td>ZW</td>
+</tr>
+</tbody>
+</table>
+
+<p>65 rows × 3 columns</p>
+</div>
+</div>
+</div>
+<div id="fc0efed2" class="cell" data-execution_count="3">
+<div class="cell-output cell-output-display">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-quarto-postprocess="true" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">country</th>
+<th data-quarto-table-cell-role="th">ISO3</th>
+<th data-quarto-table-cell-role="th">political_leader</th>
+<th data-quarto-table-cell-role="th">university_edu</th>
+<th data-quarto-table-cell-role="th">business_leader</th>
+<th data-quarto-table-cell-role="th">housewife_fulfilling</th>
+<th data-quarto-table-cell-role="th">jobs_scarce_2</th>
+<th data-quarto-table-cell-role="th">income_problem</th>
+<th data-quarto-table-cell-role="th">womens_movement</th>
+<th data-quarto-table-cell-role="th">womens_group_R</th>
+<th data-quarto-table-cell-role="th">wife_violence</th>
+<th data-quarto-table-cell-role="th">political_opportunities</th>
+<th data-quarto-table-cell-role="th">women_democracy</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">0</td>
+<td>Andorra</td>
+<td>AND</td>
+<td>0.886454</td>
+<td>0.974104</td>
+<td>0.855578</td>
+<td>0.553785</td>
+<td>0.975100</td>
+<td>0.857570</td>
+<td>0.697211</td>
+<td>0.035857</td>
+<td>0.985060</td>
+<td>0.674303</td>
+<td>0.936255</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">1</td>
+<td>Argentina</td>
+<td>ARG</td>
+<td>0.804586</td>
+<td>0.864407</td>
+<td>0.823529</td>
+<td>0.498504</td>
+<td>0.880359</td>
+<td>0.824526</td>
+<td>0.409771</td>
+<td>0.063809</td>
+<td>0.955135</td>
+<td>0.810568</td>
+<td>0.881356</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">2</td>
+<td>Armenia</td>
+<td>ARM</td>
+<td>0.525756</td>
+<td>0.817661</td>
+<td>0.569092</td>
+<td>0.461161</td>
+<td>0.457073</td>
+<td>0.549469</td>
+<td>0.358136</td>
+<td>0.032706</td>
+<td>0.989370</td>
+<td>0.888798</td>
+<td>0.821750</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">3</td>
+<td>Australia</td>
+<td>AUS</td>
+<td>0.891340</td>
+<td>0.974076</td>
+<td>0.909542</td>
+<td>0.346939</td>
+<td>0.932708</td>
+<td>0.936569</td>
+<td>0.687259</td>
+<td>0.140099</td>
+<td>0.977386</td>
+<td>0.763927</td>
+<td>0.858246</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">4</td>
+<td>Bangladesh</td>
+<td>BGD</td>
+<td>0.384167</td>
+<td>0.571667</td>
+<td>0.335000</td>
+<td>0.425000</td>
+<td>0.240000</td>
+<td>0.412500</td>
+<td>0.649167</td>
+<td>0.092500</td>
+<td>0.985833</td>
+<td>0.703333</td>
+<td>0.931667</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<div id="1e2c690d" class="cell" data-execution_count="4">
+<div class="cell-output cell-output-display">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-quarto-postprocess="true" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">country</th>
+<th data-quarto-table-cell-role="th">ISO3</th>
+<th data-quarto-table-cell-role="th">political_leader</th>
+<th data-quarto-table-cell-role="th">university_edu</th>
+<th data-quarto-table-cell-role="th">business_leader</th>
+<th data-quarto-table-cell-role="th">housewife_fulfilling</th>
+<th data-quarto-table-cell-role="th">jobs_scarce_2</th>
+<th data-quarto-table-cell-role="th">income_problem</th>
+<th data-quarto-table-cell-role="th">womens_movement</th>
+<th data-quarto-table-cell-role="th">womens_group_R</th>
+<th data-quarto-table-cell-role="th">...</th>
+<th data-quarto-table-cell-role="th">gvt_subsidized</th>
+<th data-quarto-table-cell-role="th">paid_paternity</th>
+<th data-quarto-table-cell-role="th">dismissal_prohibited</th>
+<th data-quarto-table-cell-role="th">dadstoo</th>
+<th data-quarto-table-cell-role="th">maternal_part</th>
+<th data-quarto-table-cell-role="th">maternal_dom</th>
+<th data-quarto-table-cell-role="th">maternal_ag</th>
+<th data-quarto-table-cell-role="th">maternal_self</th>
+<th data-quarto-table-cell-role="th">mat_bfeed_6mon</th>
+<th data-quarto-table-cell-role="th">breastfeed_duration</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">0</td>
+<td>Andorra</td>
+<td>AND</td>
+<td>0.886454</td>
+<td>0.974104</td>
+<td>0.855578</td>
+<td>0.553785</td>
+<td>0.975100</td>
+<td>0.857570</td>
+<td>0.697211</td>
+<td>0.035857</td>
+<td>...</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>1.0</td>
+<td>1.0</td>
+<td>1.0</td>
+<td>1.0</td>
+<td>1.0</td>
+<td>1.0</td>
+<td>1.0</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">1</td>
+<td>Argentina</td>
+<td>ARG</td>
+<td>0.804586</td>
+<td>0.864407</td>
+<td>0.823529</td>
+<td>0.498504</td>
+<td>0.880359</td>
+<td>0.824526</td>
+<td>0.409771</td>
+<td>0.063809</td>
+<td>...</td>
+<td>1.0</td>
+<td>2.0</td>
+<td>1.0</td>
+<td>1.0</td>
+<td>1.0</td>
+<td>1.0</td>
+<td>1.0</td>
+<td>0.0</td>
+<td>1.0</td>
+<td>1.0</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">2</td>
+<td>Armenia</td>
+<td>ARM</td>
+<td>0.525756</td>
+<td>0.817661</td>
+<td>0.569092</td>
+<td>0.461161</td>
+<td>0.457073</td>
+<td>0.549469</td>
+<td>0.358136</td>
+<td>0.032706</td>
+<td>...</td>
+<td>1.0</td>
+<td>7.0</td>
+<td>1.0</td>
+<td>1.0</td>
+<td>1.0</td>
+<td>1.0</td>
+<td>1.0</td>
+<td>1.0</td>
+<td>1.0</td>
+<td>1.0</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">3</td>
+<td>Australia</td>
+<td>AUS</td>
+<td>0.891340</td>
+<td>0.974076</td>
+<td>0.909542</td>
+<td>0.346939</td>
+<td>0.932708</td>
+<td>0.936569</td>
+<td>0.687259</td>
+<td>0.140099</td>
+<td>...</td>
+<td>1.0</td>
+<td>0.0</td>
+<td>1.0</td>
+<td>1.0</td>
+<td>1.0</td>
+<td>1.0</td>
+<td>1.0</td>
+<td>1.0</td>
+<td>0.0</td>
+<td>0.0</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">4</td>
+<td>Bangladesh</td>
+<td>BGD</td>
+<td>0.384167</td>
+<td>0.571667</td>
+<td>0.335000</td>
+<td>0.425000</td>
+<td>0.240000</td>
+<td>0.412500</td>
+<td>0.649167</td>
+<td>0.092500</td>
+<td>...</td>
+<td>0.0</td>
+<td>0.0</td>
+<td>0.0</td>
+<td>0.0</td>
+<td>1.0</td>
+<td>0.0</td>
+<td>1.0</td>
+<td>0.0</td>
+<td>0.0</td>
+<td>0.0</td>
+</tr>
+</tbody>
+</table>
+
+<p>5 rows × 29 columns</p>
+</div>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>65</code></pre>
+</div>
+</div>
 </section>
-</section>
-<section id="code" class="level1">
-<h1>Code</h1>
-<p>Provide the source code used for this section of the project here.</p>
-<p>If you’re using a package for code organization, you can import it at this point. However, make sure that the <strong>actual workflow steps</strong>—including data processing, analysis, and other key tasks—are conducted and clearly demonstrated on this page. The goal is to show the technical flow of your project, highlighting how the code is executed to achieve your results.</p>
-<p>If relevant, link to additional documentation or external references that explain any complex components. This section should give readers a clear view of how the project is implemented from a technical perspective.</p>
-<p>Remember, this page is a technical narrative, NOT just a notebook with a collection of code cells, include in-line Prose, to describe what is going on.</p>
-</section>
-<section id="data-cleaning-overview" class="level1">
-<h1>Data Cleaning Overview</h1>
-<p>We performed data cleaning in three stages. Click below to view the detailed code and outputs for each stage:</p>
+<section id="limitation" class="level3">
+<h3 class="anchored" data-anchor-id="limitation">Limitation</h3>
+<p>There is a lack of consistency between the datasets and it’s difficult to get enough data for enough countries. Given the time constraint and for the purposes of learning - we considered two approaches:</p>
 <ol type="1">
-<li><a href="../../technical-details/data-cleaning/policy-data-cleaning.html">Policy Data Cleaning</a></li>
-<li><a href="../../technical-details/data-cleaning/wvs-wave7-cleaning.html">Attitudes Data Cleaning</a></li>
-<li><a href="../../technical-details/data-cleaning/final-merge.html">Final Merging Process</a></li>
+<li>Impute the missing data to keep all 193 countries</li>
+<li>Drop rows where there is missing data from the WVS, dropping the number of countries down to 65. Then impute any missing data.</li>
 </ol>
+<p>If we imputed: Since neither are ideal, we decided to go with the option that would give us more data to work with in the rest of the analysis. In an ideal world, we would find data for the missing countries on their attitudes towards women rather than imputing so many data points. Given this decision we recognize that the unsupervised and supervised learning results will be a reflection of data that is heavily imputed. Thus we are very likely to see results that are not reflective of true, real-world data. However, the results can still give us an idea of what the results may be especially given that the imputation method is specifically designed to find values that are most “likely” given other closely related rows in the dataset.</p>
+<p>Since we dropped rows with missing data from WVS: Since neither are ideal, we decided to go with the option that would help preserve the true data that we were able to collect for this project. We reocgnize that this is a limitation of the project and that later analyses will be done on a small data set.</p>
+</section>
+<a class="quarto-notebook-link" id="nblink-3" href="final-merge-preview.html#c30da5e1">Source: Merging the policy and attitudes data together into one large dataset</a></div>
 
 
+</section>
 </section>
 
 </main> <!-- /main -->
