@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
     <meta charset="utf-8">
-    <meta name="generator" content="quarto-1.7.32">
+    <meta name="generator" content="quarto-1.8.21">
 
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -106,7 +106,7 @@
       }      
     </style>
 
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.5.1/jquery.min.js" integrity="sha512-bLT0Qm9VnAYZDflyKcBaQ2gg0hSYNQrJ8RilYldYQ1FxQYoCLtUjuuRuZo+fjqhx/qtq/1itJ0C2ejDxltZVFg==" crossorigin="anonymous"></script><script>
+    <script src="https://cdn.jsdelivr.net/npm/jquery@3.5.1/dist/jquery.min.js" integrity="sha384-ZvpUoO/+PpLXR1lu4jmpXWu80pZlYUAfxl5NsBMWOEPSjUn/6Z/hRTt8+pR6L4N2" crossorigin="anonymous"></script><script>
     window.document.addEventListener("DOMContentLoaded", function () {
 
       var header = window.document.querySelector("#quarto-embed-header");
@@ -156,14 +156,15 @@
 <link href="../../../assets/gu-logo.png" rel="icon" type="image/png">
 <script src="../../../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../../site_libs/quarto-html/axe/axe-check.js" type="module"></script>
 <script src="../../../site_libs/quarto-html/popper.min.js"></script>
 <script src="../../../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../../../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../../../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../../../site_libs/quarto-html/quarto-syntax-highlighting-37eea08aefeeee20ff55810ff984fec1.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="../../../site_libs/quarto-html/quarto-syntax-highlighting-ea1d7ac60288e0f1efdbc993fd8432ae.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../../site_libs/bootstrap/bootstrap-c1fac2584b48ed01fb6e278e36375074.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../../../site_libs/bootstrap/bootstrap-e31584831b205ffbb2d98406f31c2a5b.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
      <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -190,7 +191,7 @@
     "search-submit-button-title": "Submit",
     "search-label": "Search"
   }
-}</script>  <script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.6/require.min.js" integrity="sha512-c3Nl8+7g4LMSTdrm621y7kf9v3SDPnhxLNhcjFJbKECVnmZHTdo+IRO05sNLTH/D3vA6u1X32ehoLC7WFVdheg==" crossorigin="anonymous"></script>
+}</script>  <script src="https://cdn.jsdelivr.net/npm/requirejs@2.3.6/require.min.js" integrity="sha384-c9c+LnTbwQ3aujuU7ULEPVvgLs+Fn6fJUvIGTsuu1ZcCf11fiEubah0ttpca4ntM sha384-6V1/AdqZRWk1KAlWbKBlGhN7VG4iE/yAZcO6NZPMF8od0vukrvr0tg4qY6NSrItx" crossorigin="anonymous"></script>
 
 <script type="application/javascript">define('jquery', [],function() {return window.jQuery;})</script>  
       </head>
@@ -209,6 +210,8 @@
     <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
+    <a href="../../../index.html" class="navbar-brand navbar-brand-logo">
+    </a>
     <a class="navbar-brand" href="../../../index.html">
     <span class="navbar-title">DSAN-5000: Project</span>
     </a>
@@ -327,7 +330,7 @@
 </section>
 </div>
 <div class="cell-container"><div class="cell-decorator"><pre>In [21]:</pre></div><div id="6b8cc477" class="cell" data-execution_count="21">
-<div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="co">#Load family policy data</span></span>
@@ -336,12 +339,12 @@
 <span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="co">#Keep only values on which to perform PCA and T-SNE</span></span>
 <span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>countries <span class="op">=</span> policy_df[<span class="st">'country'</span>] <span class="co">#store all countries for later</span></span>
 <span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>policy_df <span class="op">=</span> policy_df.drop([<span class="st">'country'</span>,<span class="st">'ISO2'</span>,<span class="st">'ISO3'</span>, <span class="st">'Unnamed: 0'</span>], axis<span class="op">=</span><span class="dv">1</span>)</span>
-<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>display(policy_df)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>display(policy_df)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display">
 <div>
 
 
-<table class="dataframe caption-top table table-sm table-striped small" data-quarto-postprocess="true" data-border="1">
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
 <thead>
 <tr class="header">
 <th data-quarto-table-cell-role="th"></th>
@@ -364,7 +367,7 @@
 </thead>
 <tbody>
 <tr class="odd">
-<td data-quarto-table-cell-role="th">0</td>
+<th data-quarto-table-cell-role="th">0</th>
 <td>100.0</td>
 <td>12.8</td>
 <td>4.3</td>
@@ -382,7 +385,7 @@
 <td>1.0</td>
 </tr>
 <tr class="even">
-<td data-quarto-table-cell-role="th">1</td>
+<th data-quarto-table-cell-role="th">1</th>
 <td>50.0</td>
 <td>52.0</td>
 <td>NaN</td>
@@ -400,7 +403,7 @@
 <td>1.0</td>
 </tr>
 <tr class="odd">
-<td data-quarto-table-cell-role="th">2</td>
+<th data-quarto-table-cell-role="th">2</th>
 <td>100.0</td>
 <td>14.0</td>
 <td>6.0</td>
@@ -418,7 +421,7 @@
 <td>0.0</td>
 </tr>
 <tr class="even">
-<td data-quarto-table-cell-role="th">3</td>
+<th data-quarto-table-cell-role="th">3</th>
 <td>100.0</td>
 <td>6.0</td>
 <td>4.0</td>
@@ -436,7 +439,7 @@
 <td>1.0</td>
 </tr>
 <tr class="odd">
-<td data-quarto-table-cell-role="th">4</td>
+<th data-quarto-table-cell-role="th">4</th>
 <td>100.0</td>
 <td>12.9</td>
 <td>4.3</td>
@@ -454,7 +457,7 @@
 <td>1.0</td>
 </tr>
 <tr class="even">
-<td data-quarto-table-cell-role="th">...</td>
+<th data-quarto-table-cell-role="th">...</th>
 <td>...</td>
 <td>...</td>
 <td>...</td>
@@ -472,7 +475,7 @@
 <td>...</td>
 </tr>
 <tr class="odd">
-<td data-quarto-table-cell-role="th">188</td>
+<th data-quarto-table-cell-role="th">188</th>
 <td>100.0</td>
 <td>26.0</td>
 <td>6.0</td>
@@ -490,7 +493,7 @@
 <td>1.0</td>
 </tr>
 <tr class="even">
-<td data-quarto-table-cell-role="th">189</td>
+<th data-quarto-table-cell-role="th">189</th>
 <td>100.0</td>
 <td>26.0</td>
 <td>8.6</td>
@@ -508,7 +511,7 @@
 <td>1.0</td>
 </tr>
 <tr class="odd">
-<td data-quarto-table-cell-role="th">190</td>
+<th data-quarto-table-cell-role="th">190</th>
 <td>100.0</td>
 <td>10.0</td>
 <td>NaN</td>
@@ -526,7 +529,7 @@
 <td>0.0</td>
 </tr>
 <tr class="even">
-<td data-quarto-table-cell-role="th">191</td>
+<th data-quarto-table-cell-role="th">191</th>
 <td>100.0</td>
 <td>17.1</td>
 <td>NaN</td>
@@ -544,7 +547,7 @@
 <td>1.0</td>
 </tr>
 <tr class="odd">
-<td data-quarto-table-cell-role="th">192</td>
+<th data-quarto-table-cell-role="th">192</th>
 <td>100.0</td>
 <td>14.0</td>
 <td>6.4</td>
@@ -569,10 +572,10 @@
 </div>
 </div></div>
 <div class="cell-container"><div class="cell-decorator"><pre>In [22]:</pre></div><div id="0b50a9c7" class="cell" data-execution_count="22">
-<div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co">#Count the number of missing values</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co">#Count the number of missing values</span></span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(policy_df.isnull().<span class="bu">sum</span>().<span class="bu">sum</span>()) <span class="co">#total missing values, 346</span></span>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"</span><span class="ch">\n</span><span class="st">"</span>, policy_df.isnull().<span class="bu">sum</span>()) <span class="co">#missing values per column</span></span>
-<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="co">#print("\n", attributes.isnull().sum(axis=1)) #missing values per row</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="co">#print("\n", attributes.isnull().sum(axis=1)) #missing values per row</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>346
 
@@ -599,7 +602,7 @@ dtype: int64</code></pre>
 <p>Because dropping rows which contain NaN values would shrink the data set too much, rows with NaN values will be filled with estimates based on trends from 5 most similar rows.</p>
 </div>
 <div class="cell-container"><div class="cell-decorator"><pre>In [23]:</pre></div><div id="4ea0af5c" class="cell" data-execution_count="23">
-<div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co">#Impute missing values (np.nan) since neither standardization nor PCA can be conducted below with np.nan values in data</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co">#Impute missing values (np.nan) since neither standardization nor PCA can be conducted below with np.nan values in data</span></span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.impute <span class="im">import</span> KNNImputer</span>
 <span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>imputer <span class="op">=</span> KNNImputer(n_neighbors<span class="op">=</span><span class="dv">5</span>)  <span class="co">#create imputer object that will fill np.nan with an estimate based on the 5 most similar countries</span></span>
@@ -608,12 +611,12 @@ dtype: int64</code></pre>
 <span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>policy_df <span class="op">=</span> imputer.transform(policy_df) <span class="co">#impute the policy data</span></span>
 <span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>display(policy_df.head())</span>
-<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">len</span>(policy_df))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">len</span>(policy_df))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display">
 <div>
 
 
-<table class="dataframe caption-top table table-sm table-striped small" data-quarto-postprocess="true" data-border="1">
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
 <thead>
 <tr class="header">
 <th data-quarto-table-cell-role="th"></th>
@@ -636,7 +639,7 @@ dtype: int64</code></pre>
 </thead>
 <tbody>
 <tr class="odd">
-<td data-quarto-table-cell-role="th">0</td>
+<th data-quarto-table-cell-role="th">0</th>
 <td>100.0</td>
 <td>12.8</td>
 <td>4.3</td>
@@ -654,7 +657,7 @@ dtype: int64</code></pre>
 <td>1.0</td>
 </tr>
 <tr class="even">
-<td data-quarto-table-cell-role="th">1</td>
+<th data-quarto-table-cell-role="th">1</th>
 <td>50.0</td>
 <td>52.0</td>
 <td>7.4</td>
@@ -672,7 +675,7 @@ dtype: int64</code></pre>
 <td>1.0</td>
 </tr>
 <tr class="odd">
-<td data-quarto-table-cell-role="th">2</td>
+<th data-quarto-table-cell-role="th">2</th>
 <td>100.0</td>
 <td>14.0</td>
 <td>6.0</td>
@@ -690,7 +693,7 @@ dtype: int64</code></pre>
 <td>0.0</td>
 </tr>
 <tr class="even">
-<td data-quarto-table-cell-role="th">3</td>
+<th data-quarto-table-cell-role="th">3</th>
 <td>100.0</td>
 <td>6.0</td>
 <td>4.0</td>
@@ -708,7 +711,7 @@ dtype: int64</code></pre>
 <td>1.0</td>
 </tr>
 <tr class="odd">
-<td data-quarto-table-cell-role="th">4</td>
+<th data-quarto-table-cell-role="th">4</th>
 <td>100.0</td>
 <td>12.9</td>
 <td>4.3</td>
@@ -735,10 +738,10 @@ dtype: int64</code></pre>
 </div>
 </div></div>
 <div class="cell-container"><div class="cell-decorator"><pre>In [24]:</pre></div><div id="a6697ea1" class="cell" data-execution_count="24">
-<div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="co">#Count the number of missing values</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="co">#Count the number of missing values</span></span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(policy_df.isnull().<span class="bu">sum</span>().<span class="bu">sum</span>()) <span class="co">#total missing values, 0</span></span>
 <span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"</span><span class="ch">\n</span><span class="st">"</span>, policy_df.isnull().<span class="bu">sum</span>()) <span class="co">#missing values per column</span></span>
-<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a><span class="co">#print("\n", attributes.isnull().sum(axis=1)) #missing values per row</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a><span class="co">#print("\n", attributes.isnull().sum(axis=1)) #missing values per row</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>0
 
@@ -764,17 +767,17 @@ dtype: int64</code></pre>
 <p>After imputing the missing values in all the numerical variables, we will round the binary variables before standardizing.</p>
 </div>
 <div class="cell-container"><div class="cell-decorator"><pre>In [25]:</pre></div><div id="ffafd379" class="cell" data-execution_count="25">
-<div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="co">#Round imputed binary values into 0 or 1 based on imputed value</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="co">#Round imputed binary values into 0 or 1 based on imputed value</span></span>
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>binary_cols <span class="op">=</span> [<span class="st">'mtlv_ten_any'</span>, <span class="st">'gvt_subsidized'</span>, <span class="st">'dismissal_prohibited'</span>, <span class="st">'dadstoo'</span>, <span class="st">'maternal_part'</span>, <span class="st">'maternal_ag'</span>, <span class="st">'maternal_dom'</span>, <span class="st">'maternal_self'</span>, <span class="st">'mat_bfeed_6mon'</span>, <span class="st">'breastfeed_duration'</span>] </span>
 <span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>policy_df[binary_cols] <span class="op">=</span> policy_df[binary_cols].<span class="bu">round</span>().astype(<span class="bu">int</span>)</span>
 <span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>display(policy_df.head())</span>
-<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">len</span>(policy_df))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">len</span>(policy_df))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display">
 <div>
 
 
-<table class="dataframe caption-top table table-sm table-striped small" data-quarto-postprocess="true" data-border="1">
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
 <thead>
 <tr class="header">
 <th data-quarto-table-cell-role="th"></th>
@@ -797,7 +800,7 @@ dtype: int64</code></pre>
 </thead>
 <tbody>
 <tr class="odd">
-<td data-quarto-table-cell-role="th">0</td>
+<th data-quarto-table-cell-role="th">0</th>
 <td>100.0</td>
 <td>12.8</td>
 <td>4.3</td>
@@ -815,7 +818,7 @@ dtype: int64</code></pre>
 <td>1</td>
 </tr>
 <tr class="even">
-<td data-quarto-table-cell-role="th">1</td>
+<th data-quarto-table-cell-role="th">1</th>
 <td>50.0</td>
 <td>52.0</td>
 <td>7.4</td>
@@ -833,7 +836,7 @@ dtype: int64</code></pre>
 <td>1</td>
 </tr>
 <tr class="odd">
-<td data-quarto-table-cell-role="th">2</td>
+<th data-quarto-table-cell-role="th">2</th>
 <td>100.0</td>
 <td>14.0</td>
 <td>6.0</td>
@@ -851,7 +854,7 @@ dtype: int64</code></pre>
 <td>0</td>
 </tr>
 <tr class="even">
-<td data-quarto-table-cell-role="th">3</td>
+<th data-quarto-table-cell-role="th">3</th>
 <td>100.0</td>
 <td>6.0</td>
 <td>4.0</td>
@@ -869,7 +872,7 @@ dtype: int64</code></pre>
 <td>1</td>
 </tr>
 <tr class="odd">
-<td data-quarto-table-cell-role="th">4</td>
+<th data-quarto-table-cell-role="th">4</th>
 <td>100.0</td>
 <td>12.9</td>
 <td>4.3</td>
@@ -901,7 +904,7 @@ dtype: int64</code></pre>
 <p>However, this may be favorable for our project since it will help us group together countries that may be unique in both having a rare policy. Since the policies we chose are all specific to family leave, this effect should help us detect connections between countries more easily.</p>
 </div>
 <div class="cell-container"><div class="cell-decorator"><pre>In [6]:</pre></div><div id="07ed1227" class="cell">
-<div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="co">#Normalize data</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="co">#Normalize data</span></span>
 <span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.preprocessing <span class="im">import</span> StandardScaler</span>
 <span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a></span>
@@ -916,12 +919,12 @@ dtype: int64</code></pre>
 <span id="cb10-13"><a href="#cb10-13" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb10-14"><a href="#cb10-14" aria-hidden="true" tabindex="-1"></a>display(policy_scaled_df.head())</span>
 <span id="cb10-15"><a href="#cb10-15" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">len</span>(policy_scaled_df))</span>
-<span id="cb10-16"><a href="#cb10-16" aria-hidden="true" tabindex="-1"></a></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb10-16"><a href="#cb10-16" aria-hidden="true" tabindex="-1"></a></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display">
 <div>
 
 
-<table class="dataframe caption-top table table-sm table-striped small" data-quarto-postprocess="true" data-border="1">
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
 <thead>
 <tr class="header">
 <th data-quarto-table-cell-role="th"></th>
@@ -944,7 +947,7 @@ dtype: int64</code></pre>
 </thead>
 <tbody>
 <tr class="odd">
-<td data-quarto-table-cell-role="th">0</td>
+<th data-quarto-table-cell-role="th">0</th>
 <td>0.573845</td>
 <td>-0.234233</td>
 <td>-0.777442</td>
@@ -962,7 +965,7 @@ dtype: int64</code></pre>
 <td>0.543417</td>
 </tr>
 <tr class="even">
-<td data-quarto-table-cell-role="th">1</td>
+<th data-quarto-table-cell-role="th">1</th>
 <td>-2.124005</td>
 <td>5.790905</td>
 <td>0.751328</td>
@@ -980,7 +983,7 @@ dtype: int64</code></pre>
 <td>0.543417</td>
 </tr>
 <tr class="odd">
-<td data-quarto-table-cell-role="th">2</td>
+<th data-quarto-table-cell-role="th">2</th>
 <td>0.573845</td>
 <td>-0.049790</td>
 <td>0.060916</td>
@@ -998,7 +1001,7 @@ dtype: int64</code></pre>
 <td>-1.840207</td>
 </tr>
 <tr class="even">
-<td data-quarto-table-cell-role="th">3</td>
+<th data-quarto-table-cell-role="th">3</th>
 <td>0.573845</td>
 <td>-1.279410</td>
 <td>-0.925388</td>
@@ -1016,7 +1019,7 @@ dtype: int64</code></pre>
 <td>0.543417</td>
 </tr>
 <tr class="odd">
-<td data-quarto-table-cell-role="th">4</td>
+<th data-quarto-table-cell-role="th">4</th>
 <td>0.573845</td>
 <td>-0.218863</td>
 <td>-0.777442</td>
@@ -1048,7 +1051,7 @@ dtype: int64</code></pre>
 </section>
 </div>
 <div class="cell-container"><div class="cell-decorator"><pre>In [27]:</pre></div><div id="2f66bd88" class="cell" data-execution_count="27">
-<div class="sourceCode cell-code" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="co"># CONDUCT PCA</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="co"># CONDUCT PCA</span></span>
 <span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.decomposition <span class="im">import</span> PCA</span>
 <span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>pca <span class="op">=</span> PCA() <span class="co">#create PCA object</span></span>
@@ -1059,7 +1062,7 @@ dtype: int64</code></pre>
 <span id="cb12-9"><a href="#cb12-9" aria-hidden="true" tabindex="-1"></a><span class="co">#store results from PCA into df</span></span>
 <span id="cb12-10"><a href="#cb12-10" aria-hidden="true" tabindex="-1"></a>pca_df <span class="op">=</span> pd.DataFrame(data<span class="op">=</span>pca_result) <span class="co">#how much each country "varies" on PC1, PC2, PC3, PC4, etc.</span></span>
 <span id="cb12-11"><a href="#cb12-11" aria-hidden="true" tabindex="-1"></a>pca_df <span class="op">=</span> pd.concat([countries,pca_df],axis<span class="op">=</span><span class="dv">1</span>) <span class="co">#add back country names</span></span>
-<span id="cb12-12"><a href="#cb12-12" aria-hidden="true" tabindex="-1"></a>display(pca_df)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb12-12"><a href="#cb12-12" aria-hidden="true" tabindex="-1"></a>display(pca_df)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[0.24366596 0.11523452 0.09627489 0.09073219 0.07119969 0.06412898
  0.06132809 0.04996105 0.04381476 0.0397621  0.03810915 0.03318103
@@ -1069,7 +1072,7 @@ dtype: int64</code></pre>
 <div>
 
 
-<table class="dataframe caption-top table table-sm table-striped small" data-quarto-postprocess="true" data-border="1">
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
 <thead>
 <tr class="header">
 <th data-quarto-table-cell-role="th"></th>
@@ -1093,7 +1096,7 @@ dtype: int64</code></pre>
 </thead>
 <tbody>
 <tr class="odd">
-<td data-quarto-table-cell-role="th">0</td>
+<th data-quarto-table-cell-role="th">0</th>
 <td>Afghanistan</td>
 <td>-0.506262</td>
 <td>1.529665</td>
@@ -1112,7 +1115,7 @@ dtype: int64</code></pre>
 <td>0.059900</td>
 </tr>
 <tr class="even">
-<td data-quarto-table-cell-role="th">1</td>
+<th data-quarto-table-cell-role="th">1</th>
 <td>Albania</td>
 <td>2.111323</td>
 <td>0.302293</td>
@@ -1131,7 +1134,7 @@ dtype: int64</code></pre>
 <td>-0.111285</td>
 </tr>
 <tr class="odd">
-<td data-quarto-table-cell-role="th">2</td>
+<th data-quarto-table-cell-role="th">2</th>
 <td>Algeria</td>
 <td>-1.161071</td>
 <td>-1.426942</td>
@@ -1150,7 +1153,7 @@ dtype: int64</code></pre>
 <td>0.006593</td>
 </tr>
 <tr class="even">
-<td data-quarto-table-cell-role="th">3</td>
+<th data-quarto-table-cell-role="th">3</th>
 <td>Andorra</td>
 <td>1.391074</td>
 <td>0.300316</td>
@@ -1169,7 +1172,7 @@ dtype: int64</code></pre>
 <td>-0.070197</td>
 </tr>
 <tr class="odd">
-<td data-quarto-table-cell-role="th">4</td>
+<th data-quarto-table-cell-role="th">4</th>
 <td>Angola</td>
 <td>1.424810</td>
 <td>0.173393</td>
@@ -1188,7 +1191,7 @@ dtype: int64</code></pre>
 <td>0.095071</td>
 </tr>
 <tr class="even">
-<td data-quarto-table-cell-role="th">...</td>
+<th data-quarto-table-cell-role="th">...</th>
 <td>...</td>
 <td>...</td>
 <td>...</td>
@@ -1207,7 +1210,7 @@ dtype: int64</code></pre>
 <td>...</td>
 </tr>
 <tr class="odd">
-<td data-quarto-table-cell-role="th">188</td>
+<th data-quarto-table-cell-role="th">188</th>
 <td>Venezuela</td>
 <td>2.083106</td>
 <td>0.282421</td>
@@ -1226,7 +1229,7 @@ dtype: int64</code></pre>
 <td>0.050384</td>
 </tr>
 <tr class="even">
-<td data-quarto-table-cell-role="th">189</td>
+<th data-quarto-table-cell-role="th">189</th>
 <td>Vietnam</td>
 <td>0.166191</td>
 <td>0.950365</td>
@@ -1245,7 +1248,7 @@ dtype: int64</code></pre>
 <td>0.058877</td>
 </tr>
 <tr class="odd">
-<td data-quarto-table-cell-role="th">190</td>
+<th data-quarto-table-cell-role="th">190</th>
 <td>Yemen</td>
 <td>-3.655346</td>
 <td>-0.724585</td>
@@ -1264,7 +1267,7 @@ dtype: int64</code></pre>
 <td>-0.023490</td>
 </tr>
 <tr class="even">
-<td data-quarto-table-cell-role="th">191</td>
+<th data-quarto-table-cell-role="th">191</th>
 <td>Zambia</td>
 <td>-0.271221</td>
 <td>-0.246256</td>
@@ -1283,7 +1286,7 @@ dtype: int64</code></pre>
 <td>0.036493</td>
 </tr>
 <tr class="odd">
-<td data-quarto-table-cell-role="th">192</td>
+<th data-quarto-table-cell-role="th">192</th>
 <td>Zimbabwe</td>
 <td>-0.382312</td>
 <td>0.465344</td>
@@ -1313,7 +1316,7 @@ dtype: int64</code></pre>
 <p>Given these results, we can interpret this to mean that there is not really one principal component that best represents the variation between all the countries, as the ratio of explained variance is relatively low for each principal component. If we tried to use just the first principal componenet to capture information about how the countries vary given these variables, we would only see 20% of the variance between countries, ignoring a majority. This means that the dataset is very heterogeneous, implying that the variables that represent different aspects of family leave policy are highly variable. Each variable seems to be acting as an independent feature that doesn’t co-vary with others listed in this dataset. This makes sense given that policies go through long, tedious processes to be passed and thus may differ vastly from one another even if they are trying to manage a similar sphere of policy like family leave.</p>
 </div>
 <div class="cell-container"><div class="cell-decorator"><pre>In [9]:</pre></div><div id="cbdee379" class="cell">
-<div class="sourceCode cell-code" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="co">#Visualizing the reduced dimensional data</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="co">#Visualizing the reduced dimensional data</span></span>
 <span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a><span class="co">#This is not a very accurate representation of the data because the first 2 components only account for about 35% of the variance between countries.</span></span>
 <span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a><span class="co">#LLM suggested code below to visualize the first 2 principal components from PCA analysis</span></span>
@@ -1343,7 +1346,7 @@ dtype: int64</code></pre>
 <span id="cb14-28"><a href="#cb14-28" aria-hidden="true" tabindex="-1"></a>fig.update_xaxes(title_text<span class="op">=</span><span class="ss">f'PC1 (</span><span class="sc">{</span>var_pc1<span class="sc">:.1f}</span><span class="ss">%)'</span>)</span>
 <span id="cb14-29"><a href="#cb14-29" aria-hidden="true" tabindex="-1"></a>fig.update_yaxes(title_text<span class="op">=</span><span class="ss">f'PC2 (</span><span class="sc">{</span>var_pc2<span class="sc">:.1f}</span><span class="ss">%)'</span>)</span>
 <span id="cb14-30"><a href="#cb14-30" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-31"><a href="#cb14-31" aria-hidden="true" tabindex="-1"></a>fig.show()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb14-31"><a href="#cb14-31" aria-hidden="true" tabindex="-1"></a>fig.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display">
 <pre><code>Unable to display output for mime type(s): application/vnd.plotly.v1+json</code></pre>
 </div>
@@ -1356,7 +1359,7 @@ dtype: int64</code></pre>
 <p>Overall, we can see that it varies whether geographically close countries are shown to be grouped together in the PCA reduced dimensionality view. However, there are at least a few patterns where these countries are close in the graph. Although the first two principal componenets of the policy variables only account for about 35% of the variation between countries, we can still see discernible groups of countries emerge. This may indicate that family policy is likely not determined entirely by physical location.</p>
 </div>
 <div class="cell-container"><div class="cell-decorator"><pre>In [29]:</pre></div><div id="1d9cd4cb" class="cell" data-execution_count="29">
-<div class="sourceCode cell-code" id="cb16"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="co">#Checking the loadings to see what variables make up each principal component</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="co">#Checking the loadings to see what variables make up each principal component</span></span>
 <span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a><span class="co">#Create dataframe of loadings</span></span>
 <span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a>variables <span class="op">=</span> [<span class="st">"mtlv_min_amt"</span>,<span class="st">"mtlv_pdr"</span>,<span class="st">"mtlv_pre_max_dur"</span>,<span class="st">"mtlv_ten_any"</span>,<span class="st">"mtlv_tencont_months"</span>,<span class="st">"gvt_subsidized"</span>,<span class="st">"paid_paternity"</span>,<span class="st">"dismissal_prohibited"</span>,<span class="st">"dadstoo"</span>,<span class="st">"maternal_part"</span>,<span class="st">"maternal_dom"</span>,<span class="st">"maternal_ag"</span>,<span class="st">"maternal_self"</span>,<span class="st">"mat_bfeed_6mon"</span>,<span class="st">"breastfeed_duration"</span>]</span>
@@ -1376,12 +1379,12 @@ dtype: int64</code></pre>
 <span id="cb16-18"><a href="#cb16-18" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb16-19"><a href="#cb16-19" aria-hidden="true" tabindex="-1"></a>plt.figure(figsize<span class="op">=</span>(<span class="dv">10</span>, <span class="dv">8</span>))</span>
 <span id="cb16-20"><a href="#cb16-20" aria-hidden="true" tabindex="-1"></a>sns.heatmap(loadings_df, cmap<span class="op">=</span><span class="st">'coolwarm'</span>, center<span class="op">=</span><span class="dv">0</span>, annot<span class="op">=</span><span class="va">True</span>, fmt<span class="op">=</span><span class="st">".2f"</span>)</span>
-<span id="cb16-21"><a href="#cb16-21" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb16-21"><a href="#cb16-21" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display">
 <div>
 
 
-<table class="dataframe caption-top table table-sm table-striped small" data-quarto-postprocess="true" data-border="1">
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
 <thead>
 <tr class="header">
 <th data-quarto-table-cell-role="th"></th>
@@ -1404,7 +1407,7 @@ dtype: int64</code></pre>
 </thead>
 <tbody>
 <tr class="odd">
-<td data-quarto-table-cell-role="th">mtlv_min_amt</td>
+<th data-quarto-table-cell-role="th">mtlv_min_amt</th>
 <td>0.002640</td>
 <td>0.024501</td>
 <td>0.099850</td>
@@ -1422,7 +1425,7 @@ dtype: int64</code></pre>
 <td>0.057920</td>
 </tr>
 <tr class="even">
-<td data-quarto-table-cell-role="th">mtlv_pdr</td>
+<th data-quarto-table-cell-role="th">mtlv_pdr</th>
 <td>0.220191</td>
 <td>-0.065859</td>
 <td>-0.390411</td>
@@ -1440,7 +1443,7 @@ dtype: int64</code></pre>
 <td>0.022485</td>
 </tr>
 <tr class="odd">
-<td data-quarto-table-cell-role="th">mtlv_pre_max_dur</td>
+<th data-quarto-table-cell-role="th">mtlv_pre_max_dur</th>
 <td>0.183417</td>
 <td>-0.089028</td>
 <td>-0.201101</td>
@@ -1458,7 +1461,7 @@ dtype: int64</code></pre>
 <td>-0.070094</td>
 </tr>
 <tr class="even">
-<td data-quarto-table-cell-role="th">mtlv_ten_any</td>
+<th data-quarto-table-cell-role="th">mtlv_ten_any</th>
 <td>0.146105</td>
 <td>-0.014371</td>
 <td>-0.138918</td>
@@ -1476,7 +1479,7 @@ dtype: int64</code></pre>
 <td>0.004501</td>
 </tr>
 <tr class="odd">
-<td data-quarto-table-cell-role="th">mtlv_tencont_months</td>
+<th data-quarto-table-cell-role="th">mtlv_tencont_months</th>
 <td>0.071062</td>
 <td>0.405297</td>
 <td>0.053634</td>
@@ -1523,7 +1526,7 @@ dtype: int64</code></pre>
 </section>
 </div>
 <div class="cell-container"><div class="cell-decorator"><pre>In [34]:</pre></div><div id="1d6eebdc" class="cell" data-execution_count="34">
-<div class="sourceCode cell-code" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.manifold <span class="im">import</span> TSNE</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.manifold <span class="im">import</span> TSNE</span>
 <span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a><span class="co">#Perform t-sne on the normalized and imputed dataframe</span></span>
@@ -1534,12 +1537,12 @@ dtype: int64</code></pre>
 <span id="cb17-9"><a href="#cb17-9" aria-hidden="true" tabindex="-1"></a>tsne_df <span class="op">=</span> pd.DataFrame(tsne_result)</span>
 <span id="cb17-10"><a href="#cb17-10" aria-hidden="true" tabindex="-1"></a>tsne_df <span class="op">=</span> tsne_df.rename(columns <span class="op">=</span> {<span class="dv">0</span>:<span class="st">"dim_1"</span>,<span class="dv">1</span>:<span class="st">"dim_2"</span>})</span>
 <span id="cb17-11"><a href="#cb17-11" aria-hidden="true" tabindex="-1"></a>family_policy_tsne <span class="op">=</span> pd.concat([countries,tsne_df],axis<span class="op">=</span><span class="dv">1</span>) </span>
-<span id="cb17-12"><a href="#cb17-12" aria-hidden="true" tabindex="-1"></a>display(family_policy_tsne.head())</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb17-12"><a href="#cb17-12" aria-hidden="true" tabindex="-1"></a>display(family_policy_tsne.head())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display">
 <div>
 
 
-<table class="dataframe caption-top table table-sm table-striped small" data-quarto-postprocess="true" data-border="1">
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
 <thead>
 <tr class="header">
 <th data-quarto-table-cell-role="th"></th>
@@ -1550,31 +1553,31 @@ dtype: int64</code></pre>
 </thead>
 <tbody>
 <tr class="odd">
-<td data-quarto-table-cell-role="th">0</td>
+<th data-quarto-table-cell-role="th">0</th>
 <td>Afghanistan</td>
 <td>-12.520932</td>
 <td>-3.864703</td>
 </tr>
 <tr class="even">
-<td data-quarto-table-cell-role="th">1</td>
+<th data-quarto-table-cell-role="th">1</th>
 <td>Albania</td>
 <td>38.222260</td>
 <td>13.840334</td>
 </tr>
 <tr class="odd">
-<td data-quarto-table-cell-role="th">2</td>
+<th data-quarto-table-cell-role="th">2</th>
 <td>Algeria</td>
 <td>-28.340803</td>
 <td>20.796391</td>
 </tr>
 <tr class="even">
-<td data-quarto-table-cell-role="th">3</td>
+<th data-quarto-table-cell-role="th">3</th>
 <td>Andorra</td>
 <td>16.946642</td>
 <td>4.139315</td>
 </tr>
 <tr class="odd">
-<td data-quarto-table-cell-role="th">4</td>
+<th data-quarto-table-cell-role="th">4</th>
 <td>Angola</td>
 <td>22.625095</td>
 <td>7.938114</td>
@@ -1586,7 +1589,7 @@ dtype: int64</code></pre>
 </div>
 </div></div>
 <div class="cell-container"><div class="cell-decorator"><pre>In [35]:</pre></div><div id="644a02ee" class="cell" data-execution_count="35">
-<div class="sourceCode cell-code" id="cb18"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
 <span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> tsne_df[<span class="st">'dim_1'</span>]</span>
 <span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a>y <span class="op">=</span> tsne_df[<span class="st">'dim_2'</span>]</span>
@@ -1596,7 +1599,7 @@ dtype: int64</code></pre>
 <span id="cb18-8"><a href="#cb18-8" aria-hidden="true" tabindex="-1"></a>plt.title(label<span class="op">=</span><span class="st">"Similarity in parental leave policy by country"</span>)</span>
 <span id="cb18-9"><a href="#cb18-9" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> i,txt <span class="kw">in</span> <span class="bu">enumerate</span>(countries):</span>
 <span id="cb18-10"><a href="#cb18-10" aria-hidden="true" tabindex="-1"></a>    plt.text(x[i],y[i],txt)</span>
-<span id="cb18-11"><a href="#cb18-11" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb18-11"><a href="#cb18-11" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display">
 <div class="">
 <figure class="figure">
@@ -1606,7 +1609,7 @@ dtype: int64</code></pre>
 </div>
 </div></div>
 <div class="cell-container"><div class="cell-decorator"><pre>In [13]:</pre></div><div id="ba324ecb" class="cell">
-<div class="sourceCode cell-code" id="cb19"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> plotly.express <span class="im">as</span> px</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> plotly.express <span class="im">as</span> px</span>
 <span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> plotly.io <span class="im">as</span> pio</span>
 <span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a>pio.renderers.default <span class="op">=</span> <span class="st">"iframe"</span></span>
@@ -1618,7 +1621,7 @@ dtype: int64</code></pre>
 <span id="cb19-10"><a href="#cb19-10" aria-hidden="true" tabindex="-1"></a>                 hover_name<span class="op">=</span>family_policy_tsne[<span class="st">'country'</span>]</span>
 <span id="cb19-11"><a href="#cb19-11" aria-hidden="true" tabindex="-1"></a>                )</span>
 <span id="cb19-12"><a href="#cb19-12" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb19-13"><a href="#cb19-13" aria-hidden="true" tabindex="-1"></a>fig.show()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb19-13"><a href="#cb19-13" aria-hidden="true" tabindex="-1"></a>fig.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display">
 <pre><code>Unable to display output for mime type(s): application/vnd.plotly.v1+json</code></pre>
 </div>

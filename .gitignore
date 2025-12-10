@@ -11,3 +11,5 @@ data\raw-data\wvs7.csv
 data/raw-data/attitudes/WVS_Cross-National_Wave_7_csv_v6_0.csv
 
 
+
+**/*.quarto_ipynb
