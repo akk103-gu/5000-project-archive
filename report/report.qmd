@@ -118,7 +118,7 @@ Our final dataset was constructed from the following sources:
 
 <p>The World Values Survey represents individual human responses, we reduced the unit of analysis to individual countries by representing each survey question as a ratio of all individuals in a country who responded "yes". "Yes" in this context means the response which best represents progressive attitudes towards women (e.g., "NO, I disagree that men make better policical leaders than women"). The PROSPERED dataset contained data only up until 2016, but we included it in our analysis for the sake of expanding the total number of policy variables.</p>
 
-After left joining each dataset to the World Values Survey by country name, the final dataset had a total of 65 countries, with 11 uniuqe "attitude" variables and 15 unique policy features. Rows entirely devoid of data were dropped, while rows with only one or two missing values were imputed using the SciKit Learn KNNImputer function in Python. *A complete data dictionary and an excerpt of the dataset can be found in the appendix section*.
+After left joining each dataset to the World Values Survey by country name, the final dataset had a total of 65 countries, with 11 uniuqe "attitude" variables and 15 unique policy features. Rows entirely devoid of data were dropped, while rows with only one or two missing values were imputed using the SciKit Learn KNNImputer function in Python. *A complete data dictionary can be found in the appendix section*.
 
 
 ## **Unsupervised learning**
@@ -192,8 +192,176 @@ Of the 26 original features, the following were found to account for the most si
 
 <p>To stablize sensitivity to the random initialization, our LLM suggested setting a value for the n_init argument in the function, which would run the algorithm with different random seeds and return the result with the lowest inertia. This produced an optimal intertia of around k=3 or 4. Looking at the silhouette scores (which tells how well-defined each cluster is), k=3 was indeed the most optimal. Finally, we applied the K-means clustering algorithim with the optimized hyperparameter. We visualized the results on the T-SNE reduced dimensions data for the sake of readability.</p>
 
+![K-means clustering](assets\clustering-cell-16-output-3.png)
+<p>The clusters did not separate cleanly, nor did any qualitative pattern emerge between the three clusters. However, this doesn't necessarily disagree with our findings in the t-SNE or PCA data. Rather, it seems that the data is too complex to reduce down into three or four categories. The initial t-SNE analysis indicates that while groups do exist, they likely cluster around specific qualities, such as region or language group.</p>
 
-![Feature selection](assets\clustering-cell-16-output-3.png)
+<p>We then implemented DBSCAN clustering, a method which calculates clusters independently, and which might pull together data points which had been marginalized in the K-means clustering process. We also implemented agglomerative clustering, which initializes each data point as its own cluster, and successively merges each point by proximity into larger and larger clusters.</p>
+
+![DBSCAN clustering](assets\clustering-cell-19-output-3.png)
+![Agglomerative model selection](assets\clustering-cell-21-output-2.png)
+![Agglomerative clustering](assets\clustering-cell-22-output-3.png)
+<p> None of the three methods produced clusters which could describe our data in an informative way. Additionally, there was little consensus between the models as to the true number of clusters and their members. Patterns such as cultural and geographical similarity are clearly at play, but these factors are likely too subtle for the model to identify, especially given the small size of our dataset.</p>
+
 ## **Supervised learning**
+<p>With principal component analysis, we were able to find core components within the World Values Survey data on attitudes towards women by country. We found that PC1 accounted for around 0.4 of the variation in the dataset, thus making it a convenient target for regression. We used various supervised learning models in order to predict a given country's cultural attitudes towards women (described by PC1) based on their family leave policies. We also ran regressions with PC2 and PC3 to see if they had any predictive value.</p>
+
+#### **Regression using K-Fold Cross Validation (CV)**
+<p>We abandoned the train/test split method in favor of K-Fold cross validation. K-Fold cross validation creates multiple variations of the train/test split, such that each data point is used in both the training and the test process at least once. This allows us to look at the data from multiple angles and reduces the probability of noise in the tiny test set compromising the accuracy of the model. We compared four K-Fold CV models -- Linear, Ridge, Lasso, and Random forest -- and selected the model which yielded the most accurate predictions.</p>
+
+=== PC1 Results ===
+Linear: Mean R² = -0.015 ± 0.389
+Ridge: Mean R² = 0.047 ± 0.313
+Lasso: Mean R² = 0.160 ± 0.165
+Random Forest: Mean R² = 0.044 ± 0.329
+
+<p>Family leave policy had a small but significant capacity to predict a country's attitudes towards women (again, defined loosely by PC1). Of the four models, Lasso performed the best, indicating an explained variance of 0.16. The variance between folds was high (0.165), with marginal significance (p = 0.09). Given the complexity of human attitudes and prejudices, we did not expect to find explanatory power in something so specific as n obscure subset of policy. That we found something at all is quite notable.</p>
+
+#### **Binary classification**
+
+![Confusion matrix, binary classification](assets\supervised-learning-cell-9-output-2.png)
+
+<p>We then trained a binary classification model to identify countries as either “conservative” or “progressive” using maternity leave policy data. The PC1 data was split along the median and transformed into a new column, labeling each country as either "progressive" or "conservative". We also used StratifiedKFold package from the SciKit Learn library, which ensures that each "fold" (each random sample of the data used for training) has an equal proportion of conservative to progressive countries. We know that the data is split 50/50 down the middle, which StratifiedKFold can simulate.</p>
+
+=== Binary Classification Results ===
+
+Logistic Regression:
+  Accuracy:  0.662 ± 0.151
+  Precision: 0.668 ± 0.150
+  Recall:    0.695 ± 0.158
+  F1:        0.671 ± 0.133
+  ROC-AUC:   0.700 ± 0.157
+
+
+Ridge Logistic:
+  Accuracy:  0.677 ± 0.075
+  Precision: 0.661 ± 0.099
+  Recall:    0.757 ± 0.148
+  F1:        0.693 ± 0.075
+  ROC-AUC:   0.752 ± 0.121
+
+Lasso Logistic:
+  Accuracy:  0.662 ± 0.104
+  Precision: 0.643 ± 0.129
+  Recall:    0.719 ± 0.161
+  F1:        0.671 ± 0.116
+  ROC-AUC:   0.771 ± 0.129
+
+Random Forest:
+  Accuracy:  0.662 ± 0.078
+  Precision: 0.645 ± 0.028
+  Recall:    0.738 ± 0.275
+  F1:        0.656 ± 0.142
+  ROC-AUC:   0.743 ± 0.064
+
+<p>The Ridge Logistic method output an ROC-AUC value of 0.771 ± 0.129. This represents the probability that, given one conservative and one progressive country, the model can accurately categorize them accordingly. An ROC-AUC above 0.5 indicates a model makes informed judgements, rather than random guesses. Thus, we demonstrate here that it is possible to train a model classify countries as more progressive or conservative based its leave policy, though improvements in its accuracy can likely be made.</p>
+
+#### **Multiclass classification**
+<p>The process is quite similar to binary classification. Instead of predicting between two values in a binary variable, we want to classify countries into three tiers: conservative, moderate, and progressive.</p>
+
+=== Multiclass Classification Results ===
+
+Logistic Regression:
+  Accuracy:  0.415 ± 0.062
+  Precision: 0.418 ± 0.119
+  Recall:    0.415 ± 0.062
+  F1:        0.396 ± 0.093
+  ROC-AUC:   0.533 ± 0.069
+
+Ridge Logistic:
+  Accuracy:  0.431 ± 0.092
+  Precision: 0.411 ± 0.122
+  Recall:    0.431 ± 0.092
+  F1:        0.401 ± 0.107
+  ROC-AUC:   0.538 ± 0.139
+
+Lasso Logistic:
+  Accuracy:  0.369 ± 0.058
+  Precision: 0.339 ± 0.109
+  Recall:    0.369 ± 0.058
+  F1:        0.341 ± 0.089
+  ROC-AUC:   0.523 ± 0.092
+
+Random Forest:
+  Accuracy:  0.323 ± 0.075
+  Precision: 0.305 ± 0.101
+  Recall:    0.323 ± 0.075
+  F1:        0.306 ± 0.085
+  ROC-AUC:   0.528 ± 0.044
+
+<p>Unfortunately, all four multiclass models proved weaker than the binary classification models. Between three countries, one conservative, one moderate, and one progressive, the Ridge Logistic model was accurately able to predict their position 53.8% of the time, with p-value of 0.24. This essentially means the model’s predictions were no more accurate than random guessing.</p>
+
+#### **Feature importance analysis**
+<p>The binary classification model was able to successfully distinguish between progressive and conservative countries with approximately 77% confidence. Feature importance scores reveal which policies had the greatest influence on the model, and which factors predict more progressive or more conservative attitudes toward women.
+
+![Feature importance, binary classification](assets\supervised-learning-cell-8-output-1.png)
+Top Features Predicting PROGRESSIVE Attitudes:
+                 Feature  Coefficient
+8                dadstoo     0.480915
+12         maternal_self     0.362957
+7   dismissal_prohibited     0.297970
+6         gvt_subsidized     0.173346
+13        mat_bfeed_6mon     0.148192
+
+Top Features Predicting CONSERVATIVE Attitudes:
+             Feature  Coefficient
+2   mtlv_pre_max_dur    -0.217866
+5       mtlv_ten_any    -0.158780
+10       maternal_ag    -0.004588
+
+<p>The policy feature most indicative of progressive attitudes was dadstoo, which represents whether or not social provisions are provided to encourage both mothers and fathers to participate in the child rearing process. paid_paternity was also positively correlated with progressive attitudes, indicating a strong relationship between progressive attitudes and the father’s freedom to care for their child. maternal_self, which represents mothers classified as self-employed, indicates that progressive countries are more willing to provide small producers, entrepreneurs, and family businesses with protections typically reserved for workers in large private or public firms.</p>
+
+<p>mtlv_max_pre_dur represents the length of leave afforded to mothers before giving birth.Somewhat counterintuitively, it seems that greater length of leave is associated with less progressive attitudes. All of these findings, including the factors which predict positive attitudes, are subject to the noise created by our small dataset.</p>
+
+<p>These findings provide an interesting point of comparison to the feature selection conducted in the unsupervised learning section. dadstoo, while essentially redundant to paid_paternity in the feature selection process, proved to have more predictive power in determining a country's attitudes towards women. maternal_self was also determined to be redundant, but here, accounts for much of the variance along PC1.</p>
 
 ## **Discussion**
+
+## **Appendix**
+#### **Data dictionary**
+**Attitudes towards women: World Values Survey (Wave 7)**
+
+| Variable name | Survey question | Units |
+|---------------|----------------|-------|
+| political_leader | Agree or disagree: Men make better political leaders than women do | percent of population who answered "disagree" |
+| university_edu | Agree or disagree: A university education is more important for a boy than for a girl | percent of population who answered "disagree" |
+| business_leader | Agree or disagree: Men make better business executives than women do | percent of population who answered "disagree" |
+| housewife_fulfilling | Agree or disagree: Being a housewife is just as fulfilling as working for pay | percent of population who answered "disagree" |
+| jobs_scarce, jobs_scarce_2 | Agree or disagree: When jobs are scarce, men should have more right to a job than women | percent of population who answered "disagree" |
+| income_problem | Agree or disagree: If a wife has a greater income than her husband, it's bound to cause problems | percent of population who answered "disagree" |
+| womens_movement | (Support or not): How much confidence do you have in the women's movement? | percent of population who expressed confidence |
+| womens_group | (Yes or no): Are you an active member of a women's group? | percent of population who responded "yes" |
+| wife_violence | (Justified, neutral, unjustified): How justifiable is it for a man to beat his wife? | percent of population who responded "unjustified" |
+| political_opportunities | (Agree or disagree) In your country, women have equal opportunities to hold political office | percent of population who responded "agree" |
+| women_democracy | (Essential, neutral, not essential/harmful to democracy): How essential to democracy is women sharing the same rights as men? | percent of population who responded "essential" |
+
+**Maternity leave policy:**
+
+*Harvard PROSPERED data:*
+
+| Variable name | Definition | Units |
+|---------------|------------|-------|
+| mtlv_min_amt | Minimum percentage of wage replacement during paid maternity leave | % of wages |
+| mtlv_pdr | Length of paid maternity leave available | Weeks |
+| mtlv_pre_max_dur | Maximum number of weeks of paid maternity leave available before birth | Weeks |
+| mtlv_ten_any | Is there a minimum period of tenure required to be eligible for leave? | 1: No, 0: Yes |
+| mtlv_tencont_months | What is the minimum tenure or contribution to social security required to be eligible for leave? | Months |
+
+*World Bank:*
+
+| Variable name | Definition | Units |
+|---------------|------------|-------|
+| gvt_subsidized | Are maternity leave expenses paid for by the government? | 0: No, 1: Yes |
+| paid_paternity | How many weeks of paid paternity leave? | Weeks |
+| dismissal_prohibited | Is dismissal of pregnant workers prohibited? | 0: No, 1: Yes |
+
+*World Policy Center Infant Caregiving:*
+
+| Variable name | Definition | Units |
+|---------------|------------|-------|
+| dadstoo | For couples, is policy designed so that during leave, responsibility for child rearing is split between the mother and the father? | 0: No, 1: Yes |
+| maternal_part | Are leave protections in place for mothers working part-time? | 0: No, 1: Yes |
+| maternal_dom | Are leave protections in place for mothers in domestic work (i.e., informal labor, household labor)? | 0: No, 1: Yes |
+| maternal_ag | Are leave protections in place for mothers in agricultural work? | 0: No, 1: Yes |
+| maternal_self | Are leave protections in place for mothers who are self-employed? | 0: No, 1: Yes |
+| mat_bfeed_6mon | Are working mothers guaranteed paid options to facilitate exclusive breastfeeding for at least 6 months? | 0: No, 1: Yes |
+| breastfeed_duration | Are mothers of infants guaranteed breastfeeding breaks at work? | 0: No, 1: Yes |
