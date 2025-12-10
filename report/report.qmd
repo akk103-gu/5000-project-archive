@@ -125,16 +125,16 @@ After left joining each dataset to the World Values Survey by country name, the 
 #### **PCA**
 <p>Before merging the World Values Survey data to the three family leave policy datasets, we conducted principal component analysis (PCA) in order to identify underlying relationships within the separate datasets. Analyzing the policy data in isolation was advantageous, as the overlap in values yielded a much larger dataset. We imputed missing values and normalized the data with the SciKit Learn Preprocessing package, as with the merged data.</p>
 
-![PCA loadings for the World Values Survey data](assets\dim-red-attitudes-cell-5-output-2.png)
+![PCA loadings for the World Values Survey data](../assets/dim-red-attitudes-cell-5-output-2.png)
 **Explained variance ratios: [0.42828235 0.16298289 0.13438113 0.07470542 0.06703717 0.05454668 0.03028711 0.02702376 0.01384284 0.00561884 0.00129182]**
 
 <p>Within the 11 attitude variables, the first six principal components account for approximately 90% of the variance between countries, with PC1 accounting for around 42.8%. While no single component dominates, PC1 is quite large and implies significant covariance between each attitude measure between countries. The majority of the attributes in PC1 follow a positive trend, and the largest loadings seem to follow a theme. business_leader, political_leader, university_edu, jobs_scarce_2, and income_problem specifically represent women’s ability to compete with men for opportunities in competitive fields (e.g., "When jobs are scarce, men have more of a right to work than women do"). </p>
 
-![PCA loadings for the policy data](assets\dim-red-policy-cell-10-output-2.png)
+![PCA loadings for the policy data](../assets/dim-red-policy-cell-10-output-2.png)
 **Explained variance ratios: [0.24366596 0.11523452 0.09627489 0.09073219 0.07119969 0.06412898 0.06132809 0.04996105 0.04381476 0.0397621  0.03810915 0.03318103 0.02653958 0.02053638 0.00553164]**
 <p>Compared to the attitude variables, the size of explained variance ratios were noticeably smaller. Thus, the meaning we could attribute to any given principal component was relatively low. However, the individual loadings of each policy feature in PC1 move along the same dimension, indicating that the variables do weakly covary. Maternity leave minimum wage replacement (mtlv_min_amt = 0.04) has the lowest loading for PC1, which suggests that the minimum maternity leave wage replacement rate is likely not correlated with ariables that represent comprehensive family policy coverage, and operates independently.</p>
 
-![PCA loadings for the merged data](assets\dim-red-merged-cell-9-output-2.png)
+![PCA loadings for the merged data](../assets/dim-red-merged-cell-9-output-2.png)
 **Explained variance ratios:[2.50775225e-01 1.12940377e-01 9.21532004e-02 7.46725984e-026.45085396e-02 6.23367951e-02 4.77239189e-02 3.92029036e-02...]**
 <p>The explanatory power of the principal components in the merged dataset is comprable to that of the policy dataset, meaning that while the variables do covary to a point, the true complexity of the dataset cannot be captured in the first few dimensions. The variables that tend to be most orthogonal to other variables are maternal_part, paid_paternity, income_problem,mtlv_pre_max_dur, university_edu, and housewife_fulfilling.</p>
 
@@ -143,19 +143,19 @@ After left joining each dataset to the World Values Survey by country name, the 
 #### **t-SNE**
 <p>We utilized t-SNE to visualize each country's similarity to other countries in terms of parental leave policy and cultural attitudes towards women. Though not strictly relevant for later sections, this revealed underlying patterns such as geographical proximity and cultural similarity, which were not explicitly recorded in each dataset.</p>
 
-![t-SNE clustering for the World Values Survey data](assets\dim-red-attitudes-cell-7-output-1.png)
+![t-SNE clustering for the World Values Survey data](../assets/dim-red-attitudes-cell-7-output-1.png)
 <p>While there are exceptions, the countries tend to cluster with their nearest geographical neighbors. Examples in the World Values Survey data include:</p>
 
 - Jordan, Iraq, Tunisia, Libya and Egypt (though Jordan and Egypt aren't directly adjacent),
 - Ukraine, Czechia (Czech Republic), Slovakia, Turkey, and the Russian Federation (Russia),
 - Hong Kong and Taiwan.
-![t-SNE clustering for the policy data](assets\dim-red-policy-cell-12-output-1.png)
+![t-SNE clustering for the policy data](../assets/dim-red-policy-cell-12-output-1.png)
 <p>When clustered by similarity in policy, we observe the same map-like quality which emerged from the World Values Survey data. A few notable clusters include:</p>
 
 - Qatar, Saudi Arabia, United Arab Emirates, and Bahrain,
 - Trinidad, Jamacia, Antigua, Grenada, St. Kitts and Navis, and Barbados,
 - The Northern European countries, such as Denmark, Iceland, Norway, and the Netherlands. 
-![t-SNE clustering for the merged data](assets\dim-red-merged-cell-11-output-1.png)
+![t-SNE clustering for the merged data](../assets/dim-red-merged-cell-11-output-1.png)
 <p>Interestingly, the connections become somewhat clearer on the merged dataset, in contrast to the effects of the merge on PCA. We see very clear connections on:
 
 - India, Bangladesh, Pakistan, and Myanmar,
@@ -168,7 +168,7 @@ After left joining each dataset to the World Values Survey by country name, the 
 #### **Clustering and feature selection**
 <p>Finally, we optimized the hyperparameters of the clustering algorithims to quantify the observed grouping behavior between countries. Our objective was to identify which variables were causing the greatest variation in the data, and to find statistical significance in the visual patterns displayed in previous steps.</p>
 
-![Feature selection](assets\clustering-cell-10-output-1.png)
+![Feature selection](../assets/clustering-cell-10-output-1.png)
 Of the 26 original features, the following were found to account for the most significant amount of variance in the dataset:
 - World Values Survey:
    - university_edu
@@ -187,19 +187,19 @@ Of the 26 original features, the following were found to account for the most si
    - breastfeed_duration
 *A complete data dictionary can be found in the Appendix section. For an in-depth explanation into the selection process, see the "Clustering" page under the "Unsupervised Learning" tab.*
 
-![Feature selection](assets\clustering-cell-15-output-1.png)
+![Feature selection](../assets/clustering-cell-15-output-1.png)
 <p>When running the k-means clustering optimization for its hyperparameters, the silhouette scores were sensitive to the randomness of the initialization point (where the k-means algorithim randomly initialized its starting centroids). This suggests that the countries do not “cluster” very cleanly into neat groups, but rather than there is a lot of variation that cannot be captured by putting countries into different buckets. This matches up with our PCA results which told us that the data cannot really be reduced into a single dimension and capture all the variation.</p>
 
 <p>To stablize sensitivity to the random initialization, our LLM suggested setting a value for the n_init argument in the function, which would run the algorithm with different random seeds and return the result with the lowest inertia. This produced an optimal intertia of around k=3 or 4. Looking at the silhouette scores (which tells how well-defined each cluster is), k=3 was indeed the most optimal. Finally, we applied the K-means clustering algorithim with the optimized hyperparameter. We visualized the results on the T-SNE reduced dimensions data for the sake of readability.</p>
 
-![K-means clustering](assets\clustering-cell-16-output-3.png)
+![K-means clustering](../assets/clustering-cell-16-output-3.png)
 <p>The clusters did not separate cleanly, nor did any qualitative pattern emerge between the three clusters. However, this doesn't necessarily disagree with our findings in the t-SNE or PCA data. Rather, it seems that the data is too complex to reduce down into three or four categories. The initial t-SNE analysis indicates that while groups do exist, they likely cluster around specific qualities, such as region or language group.</p>
 
 <p>We then implemented DBSCAN clustering, a method which calculates clusters independently, and which might pull together data points which had been marginalized in the K-means clustering process. We also implemented agglomerative clustering, which initializes each data point as its own cluster, and successively merges each point by proximity into larger and larger clusters.</p>
 
-![DBSCAN clustering](assets\clustering-cell-19-output-3.png)
-![Agglomerative model selection](assets\clustering-cell-21-output-2.png)
-![Agglomerative clustering](assets\clustering-cell-22-output-3.png)
+![DBSCAN clustering](../assets/clustering-cell-19-output-3.png)
+![Agglomerative model selection](../assets/clustering-cell-21-output-2.png)
+![Agglomerative clustering](../assets/clustering-cell-22-output-3.png)
 <p> None of the three methods produced clusters which could describe our data in an informative way. Additionally, there was little consensus between the models as to the true number of clusters and their members. Patterns such as cultural and geographical similarity are clearly at play, but these factors are likely too subtle for the model to identify, especially given the small size of our dataset.</p>
 
 ## **Supervised learning**
@@ -218,7 +218,7 @@ Random Forest: Mean R² = 0.044 ± 0.329
 
 #### **Binary classification**
 
-![Confusion matrix, binary classification](assets\supervised-learning-cell-9-output-2.png)
+![Confusion matrix, binary classification](../assets/supervised-learning-cell-9-output-2.png)
 
 <p>We then trained a binary classification model to identify countries as either “conservative” or “progressive” using maternity leave policy data. The PC1 data was split along the median and transformed into a new column, labeling each country as either "progressive" or "conservative". We also used StratifiedKFold package from the SciKit Learn library, which ensures that each "fold" (each random sample of the data used for training) has an equal proportion of conservative to progressive countries. We know that the data is split 50/50 down the middle, which StratifiedKFold can simulate.</p>
 
@@ -293,7 +293,7 @@ Random Forest:
 #### **Feature importance analysis**
 <p>The binary classification model was able to successfully distinguish between progressive and conservative countries with approximately 77% confidence. Feature importance scores reveal which policies had the greatest influence on the model, and which factors predict more progressive or more conservative attitudes toward women.
 
-![Feature importance, binary classification](assets\supervised-learning-cell-8-output-1.png)
+![Feature importance, binary classification](../assets/supervised-learning-cell-8-output-1.png)
 Top Features Predicting PROGRESSIVE Attitudes:
                  Feature  Coefficient
 8                dadstoo     0.480915
