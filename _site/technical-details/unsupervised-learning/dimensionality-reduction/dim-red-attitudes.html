@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.8.21">
+<meta name="generator" content="quarto-1.7.32">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -58,7 +58,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </style>
 
 
-<script src="https://cdn.jsdelivr.net/npm/jquery@3.5.1/dist/jquery.min.js" integrity="sha384-ZvpUoO/+PpLXR1lu4jmpXWu80pZlYUAfxl5NsBMWOEPSjUn/6Z/hRTt8+pR6L4N2" crossorigin="anonymous"></script><script src="../../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.5.1/jquery.min.js" integrity="sha512-bLT0Qm9VnAYZDflyKcBaQ2gg0hSYNQrJ8RilYldYQ1FxQYoCLtUjuuRuZo+fjqhx/qtq/1itJ0C2ejDxltZVFg==" crossorigin="anonymous"></script><script src="../../../site_libs/quarto-nav/quarto-nav.js"></script>
 <script src="../../../site_libs/quarto-nav/headroom.min.js"></script>
 <script src="../../../site_libs/clipboard/clipboard.min.js"></script>
 <script src="../../../site_libs/quarto-search/autocomplete.umd.js"></script>
@@ -68,15 +68,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../../../assets/gu-logo.png" rel="icon" type="image/png">
 <script src="../../../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
-<script src="../../../site_libs/quarto-html/axe/axe-check.js" type="module"></script>
 <script src="../../../site_libs/quarto-html/popper.min.js"></script>
 <script src="../../../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../../../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../../../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../../../site_libs/quarto-html/quarto-syntax-highlighting-ea1d7ac60288e0f1efdbc993fd8432ae.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="../../../site_libs/quarto-html/quarto-syntax-highlighting-37eea08aefeeee20ff55810ff984fec1.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../../site_libs/bootstrap/bootstrap-e31584831b205ffbb2d98406f31c2a5b.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../../../site_libs/bootstrap/bootstrap-c1fac2584b48ed01fb6e278e36375074.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -104,7 +103,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     "search-label": "Search"
   }
 }</script>
-<script src="https://cdn.jsdelivr.net/npm/requirejs@2.3.6/require.min.js" integrity="sha384-c9c+LnTbwQ3aujuU7ULEPVvgLs+Fn6fJUvIGTsuu1ZcCf11fiEubah0ttpca4ntM sha384-6V1/AdqZRWk1KAlWbKBlGhN7VG4iE/yAZcO6NZPMF8od0vukrvr0tg4qY6NSrItx" crossorigin="anonymous"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.6/require.min.js" integrity="sha512-c3Nl8+7g4LMSTdrm621y7kf9v3SDPnhxLNhcjFJbKECVnmZHTdo+IRO05sNLTH/D3vA6u1X32ehoLC7WFVdheg==" crossorigin="anonymous"></script>
 
 <script type="application/javascript">define('jquery', [],function() {return window.jQuery;})</script>
 
@@ -118,8 +117,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
-    <a href="../../../index.html" class="navbar-brand navbar-brand-logo">
-    </a>
     <a class="navbar-brand" href="../../../index.html">
     <span class="navbar-title">DSAN-5000: Project</span>
     </a>
@@ -230,7 +227,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 
 <div id="7b68dcdb" class="cell" data-execution_count="1">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
+<div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>wvs <span class="op">=</span> pd.read_csv(<span class="st">"../../../data/processed-data/attitudes/world-values-survey/wvs_clean.csv"</span>)</span>
@@ -239,12 +236,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="co">#Drop jobs_scarce from attitudes_df</span></span>
 <span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>wvs <span class="op">=</span> wvs.drop(<span class="st">'jobs_scarce'</span>, axis<span class="op">=</span><span class="dv">1</span>)</span>
 <span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>display(wvs.head())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>display(wvs.head())</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-display">
 <div>
 
 
-<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<table class="dataframe caption-top table table-sm table-striped small" data-quarto-postprocess="true" data-border="1">
 <thead>
 <tr class="header">
 <th data-quarto-table-cell-role="th"></th>
@@ -265,7 +262,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </thead>
 <tbody>
 <tr class="odd">
-<th data-quarto-table-cell-role="th">0</th>
+<td data-quarto-table-cell-role="th">0</td>
 <td>Andorra</td>
 <td>AND</td>
 <td>0.886454</td>
@@ -281,7 +278,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <td>0.936255</td>
 </tr>
 <tr class="even">
-<th data-quarto-table-cell-role="th">1</th>
+<td data-quarto-table-cell-role="th">1</td>
 <td>Argentina</td>
 <td>ARG</td>
 <td>0.804586</td>
@@ -297,7 +294,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <td>0.881356</td>
 </tr>
 <tr class="odd">
-<th data-quarto-table-cell-role="th">2</th>
+<td data-quarto-table-cell-role="th">2</td>
 <td>Armenia</td>
 <td>ARM</td>
 <td>0.525756</td>
@@ -313,7 +310,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <td>0.821750</td>
 </tr>
 <tr class="even">
-<th data-quarto-table-cell-role="th">3</th>
+<td data-quarto-table-cell-role="th">3</td>
 <td>Australia</td>
 <td>AUS</td>
 <td>0.891340</td>
@@ -329,7 +326,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <td>0.858246</td>
 </tr>
 <tr class="odd">
-<th data-quarto-table-cell-role="th">4</th>
+<td data-quarto-table-cell-role="th">4</td>
 <td>Bangladesh</td>
 <td>BGD</td>
 <td>0.384167</td>
@@ -352,7 +349,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 <p>Like the policy data, the attitudes data must also be normalized. All variables are already continuous and there are no NaN values to handle. Once normalized, we can perform PCA.</p>
 <div id="167dbd0a" class="cell" data-execution_count="2">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Keep only the numerical columns</span></span>
+<div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Keep only the numerical columns</span></span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>numerical_cols <span class="op">=</span> wvs.select_dtypes(include<span class="op">=</span>[np.number]).columns</span>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>wvs <span class="op">=</span> wvs[numerical_cols]</span>
 <span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="co">#removed jobs_scarce from above list cols_to_keep</span></span>
@@ -371,12 +368,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a>wvs_pca <span class="op">=</span> pca.fit_transform(wvs_standardized) <span class="co">#fit the PCA object to the standardized data</span></span>
 <span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(pca.explained_variance_ratio_) <span class="co">#print the explained variance for each component (all 10 in this case)</span></span>
 <span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a><span class="co">#if you reduce the countries to only those that overlap with family policy, it does not yield promising results (data is too small)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a><span class="co">#if you reduce the countries to only those that overlap with family policy, it does not yield promising results (data is too small)</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-display">
 <div>
 
 
-<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<table class="dataframe caption-top table table-sm table-striped small" data-quarto-postprocess="true" data-border="1">
 <thead>
 <tr class="header">
 <th data-quarto-table-cell-role="th"></th>
@@ -395,7 +392,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </thead>
 <tbody>
 <tr class="odd">
-<th data-quarto-table-cell-role="th">0</th>
+<td data-quarto-table-cell-role="th">0</td>
 <td>0.886454</td>
 <td>0.974104</td>
 <td>0.855578</td>
@@ -409,7 +406,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <td>0.936255</td>
 </tr>
 <tr class="even">
-<th data-quarto-table-cell-role="th">1</th>
+<td data-quarto-table-cell-role="th">1</td>
 <td>0.804586</td>
 <td>0.864407</td>
 <td>0.823529</td>
@@ -423,7 +420,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <td>0.881356</td>
 </tr>
 <tr class="odd">
-<th data-quarto-table-cell-role="th">2</th>
+<td data-quarto-table-cell-role="th">2</td>
 <td>0.525756</td>
 <td>0.817661</td>
 <td>0.569092</td>
@@ -437,7 +434,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <td>0.821750</td>
 </tr>
 <tr class="even">
-<th data-quarto-table-cell-role="th">3</th>
+<td data-quarto-table-cell-role="th">3</td>
 <td>0.891340</td>
 <td>0.974076</td>
 <td>0.909542</td>
@@ -451,7 +448,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <td>0.858246</td>
 </tr>
 <tr class="odd">
-<th data-quarto-table-cell-role="th">4</th>
+<td data-quarto-table-cell-role="th">4</td>
 <td>0.384167</td>
 <td>0.571667</td>
 <td>0.335000</td>
@@ -465,7 +462,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <td>0.931667</td>
 </tr>
 <tr class="even">
-<th data-quarto-table-cell-role="th">...</th>
+<td data-quarto-table-cell-role="th">...</td>
 <td>...</td>
 <td>...</td>
 <td>...</td>
@@ -479,7 +476,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <td>...</td>
 </tr>
 <tr class="odd">
-<th data-quarto-table-cell-role="th">60</th>
+<td data-quarto-table-cell-role="th">60</td>
 <td>0.926000</td>
 <td>0.951000</td>
 <td>0.907000</td>
@@ -493,7 +490,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <td>0.780000</td>
 </tr>
 <tr class="even">
-<th data-quarto-table-cell-role="th">61</th>
+<td data-quarto-table-cell-role="th">61</td>
 <td>0.393600</td>
 <td>0.421600</td>
 <td>0.391200</td>
@@ -507,7 +504,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <td>0.560800</td>
 </tr>
 <tr class="odd">
-<th data-quarto-table-cell-role="th">62</th>
+<td data-quarto-table-cell-role="th">62</td>
 <td>0.742017</td>
 <td>0.821008</td>
 <td>0.803361</td>
@@ -521,7 +518,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <td>0.752941</td>
 </tr>
 <tr class="even">
-<th data-quarto-table-cell-role="th">63</th>
+<td data-quarto-table-cell-role="th">63</td>
 <td>0.448333</td>
 <td>0.723333</td>
 <td>0.585000</td>
@@ -535,7 +532,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <td>0.873333</td>
 </tr>
 <tr class="odd">
-<th data-quarto-table-cell-role="th">64</th>
+<td data-quarto-table-cell-role="th">64</td>
 <td>0.556379</td>
 <td>0.857613</td>
 <td>0.696296</td>
@@ -562,18 +559,18 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>Based on the explained variance ratio output, we can see that PC1 accounts for around 42.8% of the variance between countries. As for the remaining variance between countries, PC2 accounts for around 16.3%, PC3 accounts for about 13.2% and PC4 accounts for about 7.4%. The first 6 principal componenets account for the majority (about 90% of the variation between all countries).</p>
 <p>While the variance is split widely between the principal components, PC1 is quite large, implying attitudes tend to covary by country. In other words, by country, individuals tend to either have many concurrent conservative attitudes towards women, or many concurrent progressive ones. However, given that 58% of the data is contained in the other principal components, the attributes are still quite multifaceted.</p>
 <div id="320e6bc0" class="cell" data-execution_count="3">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co">#Individual component vectors for each country</span></span>
+<div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co">#Individual component vectors for each country</span></span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>wvs_pca_df <span class="op">=</span> pd.DataFrame(wvs_pca) <span class="co">#create a dataframe of each country's vectors across all 10 components</span></span>
 <span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="co">#ie to read each row: how much does component index 0-9 account for Algeria's variance?</span></span>
 <span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>wvs_attitude_towards_women <span class="op">=</span> pd.concat([countries,wvs_pca_df],axis<span class="op">=</span><span class="dv">1</span>) <span class="co">#combine the original df with these vectors representing each country' variance in these 10 dimensions</span></span>
 <span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>display(wvs_attitude_towards_women)</span>
-<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>wvs_attitude_towards_women.to_csv(<span class="st">"../../../data/transformed-data/attitudes/attitudes_pca.csv"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>wvs_attitude_towards_women.to_csv(<span class="st">"../../../data/transformed-data/attitudes/attitudes_pca.csv"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-display">
 <div>
 
 
-<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<table class="dataframe caption-top table table-sm table-striped small" data-quarto-postprocess="true" data-border="1">
 <thead>
 <tr class="header">
 <th data-quarto-table-cell-role="th"></th>
@@ -593,7 +590,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </thead>
 <tbody>
 <tr class="odd">
-<th data-quarto-table-cell-role="th">0</th>
+<td data-quarto-table-cell-role="th">0</td>
 <td>Andorra</td>
 <td>3.443477</td>
 <td>0.363747</td>
@@ -608,7 +605,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <td>-0.132981</td>
 </tr>
 <tr class="even">
-<th data-quarto-table-cell-role="th">1</th>
+<td data-quarto-table-cell-role="th">1</td>
 <td>Argentina</td>
 <td>2.433772</td>
 <td>-0.032363</td>
@@ -623,7 +620,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <td>0.077114</td>
 </tr>
 <tr class="odd">
-<th data-quarto-table-cell-role="th">2</th>
+<td data-quarto-table-cell-role="th">2</td>
 <td>Armenia</td>
 <td>-0.145428</td>
 <td>0.994323</td>
@@ -638,7 +635,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <td>0.047162</td>
 </tr>
 <tr class="even">
-<th data-quarto-table-cell-role="th">3</th>
+<td data-quarto-table-cell-role="th">3</td>
 <td>Australia</td>
 <td>3.330420</td>
 <td>0.287138</td>
@@ -653,7 +650,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <td>-0.050903</td>
 </tr>
 <tr class="odd">
-<th data-quarto-table-cell-role="th">4</th>
+<td data-quarto-table-cell-role="th">4</td>
 <td>Bangladesh</td>
 <td>-2.363602</td>
 <td>2.072103</td>
@@ -668,7 +665,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <td>-0.270377</td>
 </tr>
 <tr class="even">
-<th data-quarto-table-cell-role="th">...</th>
+<td data-quarto-table-cell-role="th">...</td>
 <td>...</td>
 <td>...</td>
 <td>...</td>
@@ -683,7 +680,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <td>...</td>
 </tr>
 <tr class="odd">
-<th data-quarto-table-cell-role="th">60</th>
+<td data-quarto-table-cell-role="th">60</td>
 <td>Uruguay</td>
 <td>2.542848</td>
 <td>-0.760482</td>
@@ -698,7 +695,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <td>-0.215957</td>
 </tr>
 <tr class="even">
-<th data-quarto-table-cell-role="th">61</th>
+<td data-quarto-table-cell-role="th">61</td>
 <td>Uzbekistan</td>
 <td>-3.728255</td>
 <td>-0.748291</td>
@@ -713,7 +710,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <td>-0.167325</td>
 </tr>
 <tr class="odd">
-<th data-quarto-table-cell-role="th">62</th>
+<td data-quarto-table-cell-role="th">62</td>
 <td>Venezuela</td>
 <td>0.935901</td>
 <td>-0.051080</td>
@@ -728,7 +725,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <td>0.142217</td>
 </tr>
 <tr class="even">
-<th data-quarto-table-cell-role="th">63</th>
+<td data-quarto-table-cell-role="th">63</td>
 <td>Vietnam</td>
 <td>-1.134950</td>
 <td>0.421286</td>
@@ -743,7 +740,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <td>0.201963</td>
 </tr>
 <tr class="odd">
-<th data-quarto-table-cell-role="th">64</th>
+<td data-quarto-table-cell-role="th">64</td>
 <td>Zimbabwe</td>
 <td>-0.718076</td>
 <td>-0.776402</td>
@@ -765,7 +762,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <div id="983b9433" class="cell" data-execution_count="4">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co">#Checking the loadings to determine whether we can use PC1 to represent attitudes towards women (recommended by LLM)</span></span>
+<div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co">#Checking the loadings to determine whether we can use PC1 to represent attitudes towards women (recommended by LLM)</span></span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="co">#Create dataframe of loadings</span></span>
 <span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>loadings_df <span class="op">=</span> pd.DataFrame(</span>
@@ -784,12 +781,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb5-17"><a href="#cb5-17" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb5-18"><a href="#cb5-18" aria-hidden="true" tabindex="-1"></a>plt.figure(figsize<span class="op">=</span>(<span class="dv">10</span>, <span class="dv">8</span>))</span>
 <span id="cb5-19"><a href="#cb5-19" aria-hidden="true" tabindex="-1"></a>sns.heatmap(loadings_df, cmap<span class="op">=</span><span class="st">'coolwarm'</span>, center<span class="op">=</span><span class="dv">0</span>, annot<span class="op">=</span><span class="va">True</span>, fmt<span class="op">=</span><span class="st">".2f"</span>)</span>
-<span id="cb5-20"><a href="#cb5-20" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb5-20"><a href="#cb5-20" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-display">
 <div>
 
 
-<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<table class="dataframe caption-top table table-sm table-striped small" data-quarto-postprocess="true" data-border="1">
 <thead>
 <tr class="header">
 <th data-quarto-table-cell-role="th"></th>
@@ -808,7 +805,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </thead>
 <tbody>
 <tr class="odd">
-<th data-quarto-table-cell-role="th">political_leader</th>
+<td data-quarto-table-cell-role="th">political_leader</td>
 <td>0.439806</td>
 <td>-0.105894</td>
 <td>0.080050</td>
@@ -822,7 +819,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <td>-0.696435</td>
 </tr>
 <tr class="even">
-<th data-quarto-table-cell-role="th">university_edu</th>
+<td data-quarto-table-cell-role="th">university_edu</td>
 <td>0.414209</td>
 <td>-0.127810</td>
 <td>-0.132177</td>
@@ -836,7 +833,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <td>-0.116277</td>
 </tr>
 <tr class="odd">
-<th data-quarto-table-cell-role="th">business_leader</th>
+<td data-quarto-table-cell-role="th">business_leader</td>
 <td>0.431871</td>
 <td>-0.164139</td>
 <td>0.082744</td>
@@ -850,7 +847,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <td>0.697719</td>
 </tr>
 <tr class="even">
-<th data-quarto-table-cell-role="th">housewife_fulfilling</th>
+<td data-quarto-table-cell-role="th">housewife_fulfilling</td>
 <td>0.072795</td>
 <td>-0.466759</td>
 <td>-0.190466</td>
@@ -864,7 +861,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <td>0.021513</td>
 </tr>
 <tr class="odd">
-<th data-quarto-table-cell-role="th">jobs_scarce_2</th>
+<td data-quarto-table-cell-role="th">jobs_scarce_2</td>
 <td>0.429121</td>
 <td>-0.174548</td>
 <td>0.083564</td>
@@ -899,7 +896,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>Like the PCA data, we should reformat the data such that larger numbers indicate more egalitarian values, and smaller indicate more conservative values. We’ll also standardize the data, as we did with the PCA.</p>
 <p>Now, we can move on to the t-SNE processing.</p>
 <div id="890b7640" class="cell" data-execution_count="5">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.manifold <span class="im">import</span> TSNE</span>
+<div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.manifold <span class="im">import</span> TSNE</span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>tsne <span class="op">=</span> TSNE(n_components <span class="op">=</span> <span class="dv">2</span>, perplexity<span class="op">=</span><span class="dv">3</span>, random_state <span class="op">=</span> <span class="dv">42</span>)</span>
 <span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>wvs_tsne <span class="op">=</span> tsne.fit_transform(wvs_standardized) </span>
@@ -908,12 +905,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>wvs_tsne <span class="op">=</span> wvs_tsne.rename(columns <span class="op">=</span> {<span class="dv">0</span>:<span class="st">"dim_1"</span>,<span class="dv">1</span>:<span class="st">"dim_2"</span>})</span>
 <span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a>wvs_tsne <span class="op">=</span> pd.concat([countries,wvs_tsne],axis<span class="op">=</span><span class="dv">1</span>) <span class="co">#add back the country names to df</span></span>
-<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a>display(wvs_tsne.head()) </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a>display(wvs_tsne.head()) </span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-display">
 <div>
 
 
-<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<table class="dataframe caption-top table table-sm table-striped small" data-quarto-postprocess="true" data-border="1">
 <thead>
 <tr class="header">
 <th data-quarto-table-cell-role="th"></th>
@@ -924,31 +921,31 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </thead>
 <tbody>
 <tr class="odd">
-<th data-quarto-table-cell-role="th">0</th>
+<td data-quarto-table-cell-role="th">0</td>
 <td>Andorra</td>
 <td>53.353523</td>
 <td>-11.157380</td>
 </tr>
 <tr class="even">
-<th data-quarto-table-cell-role="th">1</th>
+<td data-quarto-table-cell-role="th">1</td>
 <td>Argentina</td>
 <td>33.945179</td>
 <td>-9.386570</td>
 </tr>
 <tr class="odd">
-<th data-quarto-table-cell-role="th">2</th>
+<td data-quarto-table-cell-role="th">2</td>
 <td>Armenia</td>
 <td>-10.995212</td>
 <td>4.203187</td>
 </tr>
 <tr class="even">
-<th data-quarto-table-cell-role="th">3</th>
+<td data-quarto-table-cell-role="th">3</td>
 <td>Australia</td>
 <td>58.871422</td>
 <td>-3.185488</td>
 </tr>
 <tr class="odd">
-<th data-quarto-table-cell-role="th">4</th>
+<td data-quarto-table-cell-role="th">4</td>
 <td>Bangladesh</td>
 <td>-34.663868</td>
 <td>-15.324900</td>
@@ -961,7 +958,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 <p>Finally, we’ll plot the results and search for any trends within the data.</p>
 <div id="f37dceca" class="cell" data-execution_count="6">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>colors <span class="op">=</span> np.random.rand(<span class="dv">65</span>)</span>
 <span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> wvs_tsne[<span class="st">'dim_1'</span>]</span>
@@ -973,7 +970,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a>plt.title(label<span class="op">=</span><span class="st">"Similarity in attitudes towards women by country"</span>)</span>
 <span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> i,txt <span class="kw">in</span> <span class="bu">enumerate</span>(countries):</span>
 <span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a>    plt.text(x[i],y[i],txt)</span>
-<span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-display">
 <div>
 <figure class="figure">
@@ -984,7 +981,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 <p>Looking closely at the graph, it appears that countries which share a language or a border tend to be more similar in their attitudes towards women, compared to other countries. We can see clusters formed by these geographically/linguistically connected regions: - USA/Canada/New Zealand/Australia - Russia/Ukraine/Kazakhstan/Slovakia/Turkey - Ecuador/Mexico/Guatemala/Chile - Taiwan/Hong Kong - Serbia/Romania/Lebanon - Jordan/Iraq/Egypt</p>
 <div id="22377a13" class="cell" data-execution_count="9">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> plotly.express <span class="im">as</span> px</span>
+<div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> plotly.express <span class="im">as</span> px</span>
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> plotly.io <span class="im">as</span> pio</span>
 <span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>pio.renderers.default <span class="op">=</span> <span class="st">"iframe"</span></span>
@@ -997,7 +994,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a>                )</span>
 <span id="cb8-12"><a href="#cb8-12" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb8-13"><a href="#cb8-13" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-14"><a href="#cb8-14" aria-hidden="true" tabindex="-1"></a>fig.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb8-14"><a href="#cb8-14" aria-hidden="true" tabindex="-1"></a>fig.show()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-display">
 <iframe scrolling="no" width="100%" height="545px" src="iframe_figures/figure_9.html" frameborder="0" allowfullscreen=""></iframe>
 </div>
