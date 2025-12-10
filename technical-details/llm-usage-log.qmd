@@ -23,4 +23,4 @@ LLM tools were used in the following way for the tasks below
 ## Supervised learning:
 
 * Used LLM to learn more about supervised learning methods with a small dataset.
-* Introduced concept of KFold cross-validation
+* Introduced concept of KFold cross-validation. Used as a tutor to help write most of the supervised section, including the binary/multiclass classification and feature importance analysis.

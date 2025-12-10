@@ -14,23 +14,53 @@ If you are working as a team, at the end, you can duplicate the project and add 
 
 ... etc 
 
-## Member-1:
+## Andrew Kim:
+**10/3**
+First meeting, discussed research interests and settled on something related to psychology, labor laws, and social justice. Between here and early November, had some conversations over zoom throughout the month, mostly just thinking of research topics.
+**11/13**
+This was the first day we had an agreed upon direction for the literature review. We wanted to examine the socioeconomic benefits and costs of expansions in maternity leave policy. I read and took notes on the following papers: 
+- Theory of Mandated Benefits and Evidence from Maternity Leave Policies
+- Economic Crisis and Women’s Labor Force Participation in South Korea
+- Effect of State Paid Family Leave Policies on Inequalities in Maternity Leave Usage in the United States
+- Unintended consequences of maternity leave legislation: The case of Colombia
+- Paid Childcare Leave, Fertility, and Female Labor Supply in Korea
+**11/20**
+The previous day we found several data sets which were of interest to our research question. Of the three outlined here, we used the WVS dataset and the Harvard PROSPERED dataset.
+- OECD data: useful data, but limiting ourselves to OECD countries would limit the size of our dataset too much. We pulled the OECD dataset using the OECD’s API system.
+- World Values Survey: Initially decided on using the 2010-2014 cohort to align with the now unused OECD dataset. 
+- Harvard Prospered dataset: This made it into the final dataset for policy variables.
+**11/22**
+- Conducted t-SNE analysis on the World Values Survey data, and identified clusters in the data based on geographical borders. 
+- Conducted t-SNE analysis on the OECD policy data, identifying similar geographical patterns in the data.
+**11/24**
+Meeting with Professor James
+- Discussed future directions for the project, given the small size of our dataset.
+- We agreed to find many more policy variables from surveys which contained relevant data for every country represented in the World Values Survey.
+**11/25**
+Created the final merge for the policy variables
+- Found data from the World Bank’s Women, Business, and the Law division on parenthood policy from 193 countries.
+- Found data from the World Policy Center on infant caregiving
+- Merged these two datasets to the Harvard Prospered dataset, bringing the total number of features to 15.
+- Collected findings in the data dictionary.
+**12/2**
+Took some time off from the project for Thanksgiving and in order to prepare for final exams.
+- Made slight changes to the cleaning process in order to preserve as many rows as possible, while imputing as few rows as possible.
+- Finished PCA and t-SNE for the final merged dataset (including both policy and attitudes data).
+- Learned about K-Fold cross validation as a viable method for conducting supervised learning with a small dataset.
+- Identified an R-squared value of 0.4 for the standard regression between the policy variables and PC1 of the attitudes survey – this was unfortunately the result of bad imputing practices.
+**12/4**
+Found quite high predictive power for both binary and multiclass models (ROC-AUC ~0.85 and ~0.75, respectively). Also due to irresponsible data cleaning practices.
+**12/5**
+Began organizing sources into a written literature review.
+**12/6**
+Realized my error in the data cleaning process. Once corrected, the supervised learning models yielded far less confident results. Changes were made to the writeup, and different models were selected as optimal (changed from random forests to lasso).
+**12/7**
+Worked on the literature review.
+**12/9**
+Worked on the literature review and report.
+**12/10**
+Finished the report and updated the progress log.
 
-Provide their name, a link to their "About Me" page.
-
-Also, describe a log of their project roles.
-
-**Weekly project contribution log:**
-
-
-**T: 10-15-2024** 
-
-* [x] Coordinate with team member to set up weekly meeting time 
-
-
-**M: 10-14-2024** 
-
-* [x] Do a first draft of the project landing page 
 
 
 ## Member-2
