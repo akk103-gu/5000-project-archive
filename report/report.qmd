@@ -144,19 +144,56 @@ After left joining each dataset to the World Values Survey by country name, the 
 <p>We utilized t-SNE to visualize each country's similarity to other countries in terms of parental leave policy and cultural attitudes towards women. Though not strictly relevant for later sections, this revealed underlying patterns such as geographical proximity and cultural similarity, which were not explicitly recorded in each dataset.</p>
 
 ![t-SNE clustering for the World Values Survey data](assets\dim-red-attitudes-cell-7-output-1.png)
+<p>While there are exceptions, the countries tend to cluster with their nearest geographical neighbors. Examples in the World Values Survey data include:</p>
 
+- Jordan, Iraq, Tunisia, Libya and Egypt (though Jordan and Egypt aren't directly adjacent),
+- Ukraine, Czechia (Czech Republic), Slovakia, Turkey, and the Russian Federation (Russia),
+- Hong Kong and Taiwan.
 ![t-SNE clustering for the policy data](assets\dim-red-policy-cell-12-output-1.png)
 <p>When clustered by similarity in policy, we observe the same map-like quality which emerged from the World Values Survey data. A few notable clusters include:</p>
 
-- Qatar, Saudi Arabia, United Arab Emirates, Bahrain 
-- Trinidad, Jamacia, Antigua, Grenada, St. Kitts and Navis, Barbados
+- Qatar, Saudi Arabia, United Arab Emirates, and Bahrain,
+- Trinidad, Jamacia, Antigua, Grenada, St. Kitts and Navis, and Barbados,
+- The Northern European countries, such as Denmark, Iceland, Norway, and the Netherlands. 
 ![t-SNE clustering for the merged data](assets\dim-red-merged-cell-11-output-1.png)
+<p>Interestingly, the connections become somewhat clearer on the merged dataset, in contrast to the effects of the merge on PCA. We see very clear connections on:
 
-#### **Clustering**
+- India, Bangladesh, Pakistan, and Myanmar,
+- Much of eastern Europe -- Russia, Kazakhstan, Tajikistan, Uzbekistan, Kyrgyzstan, Armenia, Ukraine, Turkey, The Czech Republic...,
+- Western Europe, as well -- Ireland, Great Britain, the Netherlands, and Andorra,
+- Thailand, Malaysia, and Singapore,
+- Guatemala, Mexico, Peru, and Argentina.
+<p>There are definite exceptions to this pattern, such as the United States falling within the Western European cluster. However, there is undeniable similarity between neighboring nations in both beliefs and concrete policy design, indicating a relationship between the two datasets, as well as underlying patterns of cultural exchange.</p>
 
-#### **Supervised learning**
+#### **Clustering and feature selection**
+<p>Finally, we optimized the hyperparameters of the clustering algorithims to quantify the observed grouping behavior between countries. Our objective was to identify which variables were causing the greatest variation in the data, and to find statistical significance in the visual patterns displayed in previous steps.</p>
 
-## **Results**
-#### **Exploratory data analysis**
+![Feature selection](assets\clustering-cell-10-output-1.png)
+Of the 26 original features, the following were found to account for the most significant amount of variance in the dataset:
+- World Values Survey:
+   - university_edu
+   - housewife_fulfilling
+   - womens_movement
+   - womens_group_R
+   - wife_violence
+   - political_opportunities
+- Policy features
+   - mtlv_min_amt
+   - mtlv_pdr
+   - mtlv_tencont_months
+   - gvt_subsidized
+   - paid_paternity
+   - maternal_ag
+   - breastfeed_duration
+*A complete data dictionary can be found in the Appendix section. For an in-depth explanation into the selection process, see the "Clustering" page under the "Unsupervised Learning" tab.*
+
+![Feature selection](assets\clustering-cell-15-output-1.png)
+<p>When running the k-means clustering optimization for its hyperparameters, the silhouette scores were sensitive to the randomness of the initialization point (where the k-means algorithim randomly initialized its starting centroids). This suggests that the countries do not “cluster” very cleanly into neat groups, but rather than there is a lot of variation that cannot be captured by putting countries into different buckets. This matches up with our PCA results which told us that the data cannot really be reduced into a single dimension and capture all the variation.</p>
+
+<p>To stablize sensitivity to the random initialization, our LLM suggested setting a value for the n_init argument in the function, which would run the algorithm with different random seeds and return the result with the lowest inertia. This produced an optimal intertia of around k=3 or 4. Looking at the silhouette scores (which tells how well-defined each cluster is), k=3 was indeed the most optimal. Finally, we applied the K-means clustering algorithim with the optimized hyperparameter. We visualized the results on the T-SNE reduced dimensions data for the sake of readability.</p>
+
+
+![Feature selection](assets\clustering-cell-16-output-3.png)
+## **Supervised learning**
 
 ## **Discussion**
