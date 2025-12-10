@@ -6,6 +6,7 @@ git pull
 
 # START FRESH
 rm -rf _site;
+rm -rf .quarto
 
 # RE-BUILD WEBSITE
 # render all files in instructions, report, and technical-details folders. NOT data folder
