@@ -1,25 +1,19 @@
-#PULL LATEST GIT UPDATES
 git pull
-
 # DEFINE PATH
-#dir1=${PWD}
+dir1=${PWD}
 
 # START FRESH
 rm -rf _site;
 
-# RE-BUILD WEBSITE
-# render all files in instructions, report, and technical-details folders. NOT data folder
+# BUILD WEBSITE
 quarto render
 
 # CLEAN UP 
-#remove any junk folders named .DS_Store from the _site folder
-cd _site
-for i in $(find  ./ -name .DS_Store); do rm $i; done; cd ../
+cd _site; for i in $(find  ./ -name .DS_Store); do rm $i; done; cd "$dir1"
 
 # SET CORRECT PERMISSIONS FOR ALL FILES 
 for i in $(find _site -type f); do chmod 644 $i; done
 for i in $(find _site -type d); do chmod 755 $i; done
-
 
 # GITHUB SYNC
 printf 'Would you like to push to GITHUB? (y/n)? '
@@ -55,10 +49,10 @@ fi
 
 
 # PUSH WEBSITE TO GU DOMAINS 
-printf 'Would you like to push to GU domains? (y/n)? '
-read answer
-if [ "$answer" != "${answer#[Yy]}" ] ;then 
-    rsync -alvr -delete -e ssh -i ~/.ssh/id_rsa _site/ danakimg@danakim.georgetown.domains:/home/danakimg/public_html/5000-project
-else
-    echo NOT PUSHING TO GU DOMAINS!
-fi
+# printf 'Would you like to push to GU domains? (y/n)? '
+# read answer
+# if [ "$answer" != "${answer#[Yy]}" ] ;then 
+#     rsync -alvr --delete _site/* jfhgeorg@gtown.reclaimhosting.com:/home/jfhgeorg/public_html/dsan-5000/
+# else
+#     echo NOT PUSHING TO GU DOMAINS!
+# fi

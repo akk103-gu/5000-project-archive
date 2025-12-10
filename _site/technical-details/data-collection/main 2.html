@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>main – DSAN-5000: Project</title>
+<title>Data Collection – DSAN-5000: Project</title>
 <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -20,7 +20,62 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
-</style>
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+  margin-bottom: 0em;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
 
 
 <script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
@@ -162,11 +217,17 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#data-collection" id="toc-data-collection" class="nav-link active" data-scroll-target="#data-collection">Data Collection</a>
+  <li><a href="#data-on-family-policy-by-country" id="toc-data-on-family-policy-by-country" class="nav-link active" data-scroll-target="#data-on-family-policy-by-country">Data on Family Policy by Country</a>
   <ul class="collapse">
-  <li><a href="#data-on-family-policy-by-country" id="toc-data-on-family-policy-by-country" class="nav-link" data-scroll-target="#data-on-family-policy-by-country">Data on Family Policy by Country</a></li>
-  <li><a href="#data-on-attitudes-towards-women-by-country" id="toc-data-on-attitudes-towards-women-by-country" class="nav-link" data-scroll-target="#data-on-attitudes-towards-women-by-country">Data on Attitudes Towards Women by Country</a></li>
+  <li><a href="#prospered-database" id="toc-prospered-database" class="nav-link" data-scroll-target="#prospered-database">PROSPERED Database</a></li>
+  <li><a href="#world-bank-group-database" id="toc-world-bank-group-database" class="nav-link" data-scroll-target="#world-bank-group-database">World Bank Group Database</a></li>
+  <li><a href="#world-policy-analysis-center-database" id="toc-world-policy-analysis-center-database" class="nav-link" data-scroll-target="#world-policy-analysis-center-database">World Policy Analysis Center Database</a></li>
   </ul></li>
+  <li><a href="#data-on-attitudes-towards-women-by-country" id="toc-data-on-attitudes-towards-women-by-country" class="nav-link" data-scroll-target="#data-on-attitudes-towards-women-by-country">Data on Attitudes Towards Women by Country</a>
+  <ul class="collapse">
+  <li><a href="#world-values-survey" id="toc-world-values-survey" class="nav-link" data-scroll-target="#world-values-survey">World Values Survey</a></li>
+  </ul></li>
+  <li><a href="#raw-data" id="toc-raw-data" class="nav-link" data-scroll-target="#raw-data">Raw Data</a></li>
   <li><a href="#data-organization" id="toc-data-organization" class="nav-link" data-scroll-target="#data-organization">Data Organization</a></li>
   <li><a href="#challenges" id="toc-challenges" class="nav-link" data-scroll-target="#challenges">Challenges</a>
   <ul class="collapse">
@@ -178,23 +239,285 @@ ul.task-list li input[type="checkbox"] {
 <div class="quarto-alternate-notebooks"><h2>Notebooks</h2><ul><li><a href="oecd-family-database/oecd-family-database-preview.html"><i class="bi bi-journal-code"></i>Using API call for family policy data</a></li></ul></div></nav>
     </div>
 <!-- main -->
-<main class="content" id="quarto-document-content"><header id="title-block-header" class="quarto-title-block"></header>
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Data Collection</h1>
+</div>
 
 
 
+<div class="quarto-title-meta">
 
-<section id="data-collection" class="level1">
-<h1>Data Collection</h1>
-<p>To collect the data for this project, we downloaded the data from relevant publicly available sources online and direcly added those files to our data folder for cleaning. We sought tabular data on different aspects of family policy and attitudes towards women.</p>
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p><strong>Ensure what’s written here allows anyone else in the future to replicate this work</strong></p>
+<p><strong>Add citations</strong></p>
+<p><strong>ADD TIME FRAME FOR EACH DATASET</strong></p>
+<p><strong>Andrew steps to obtain data</strong></p>
+<p>To answer our research question with data-driven insights, we downloaded tabular data files from publicly available sources online for machine-learning based analysis. The data we collected for analysis was primarily tabular data with different sources providing different variables of interest as we investigated our research question. For the data that was collected and analyzed for this project, we downloaded and directly added these files to our Git repository for easy access during later analyses.</p>
 <section id="data-on-family-policy-by-country" class="level2">
 <h2 class="anchored" data-anchor-id="data-on-family-policy-by-country">Data on Family Policy by Country</h2>
-<p>What information we were looking for, how we found and downloaded the data (as table?) Data format, links, etc Link to the raw data set (DO NOT SYNC DATA FOLDER TO GIT)</p>
+<p>First, we needed to find information on family policy. For our project, we defined family policy as any policy that a country has as it relates to child-rearing, including maternity leave policies and paternity leave policies if available.</p>
+<p>While reviewing the relevant literature on the topic of family policy, we came across a study that used data from the international Organisation for Economic Co-oeration and Development (OECD) Family Database to analyze what role family policy played in child subjective well-being<span class="citation" data-cites="moreno2017policy"><sup><a href="#ref-moreno2017policy" role="doc-biblioref">1</a></sup></span>. Inspired by this study’s use of OECD Family Database data, we started our project by using the OECD’s Family Databse to collect variables that represented different aspects of family policy. Although we did not end up using this data in our final analyses, it was a good exercise in utilizing the OECD Family Database API to extract the precise information we needed in the precise format necessary <a href="#api-usage">see below for further information on API usage</a>.</p>
+<p>The data we ultimately used in our analysis came from multiple sources to gain enough information on different aspects of family policy in a given country. Below we list our data sources, their variables, and values.</p>
+<p>For many of the variables below, the variables values were 0: Yes, 1: No as per typical use of binary data (where 0 means “false” or “nothing”, and 1 means “true” or “something”). However, as seen below, we inverted the order of the units so that “higher” values represented more egalitarian gender views while “lower” values represented less egalitarian gender views. This helped us standardize our variables so that all variables were had the same directionality for more intuitive interpretation when comparing all the collected variables. More information on this process is explained and illustrated in the <a href="#../data-cleaning/main.qmd">data collection section</a> of this website.</p>
+<section id="prospered-database" class="level3">
+<h3 class="anchored" data-anchor-id="prospered-database">PROSPERED Database</h3>
+<p><strong>About the Data Source</strong></p>
+<p>A research team called PROSPERED at McGill University created this dataset which originally contained variables on maternity leave. This is a publicly available dataset.</p>
+<p><strong>Steps taken to obtain data:</strong></p>
+<ol type="1">
+<li>Go to Harvard Dataverse repository for <a href="#https://dataverse.harvard.edu/dataset.xhtml?persistentId=doi:10.7910/DVN/SCZU92">PROSPERED maternity leave policy</a></li>
+<li>Cick access dataset and download the original zip file containing data</li>
+<li>Unzip folder and save the .csv file to your local device</li>
+</ol>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>Variable Name</strong></th>
+<th><strong>Definition</strong></th>
+<th><strong>Values</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>mtlv_min_amt</td>
+<td>Minimum wage replacement rate during paid maternity leave</td>
+<td>Percent of wages</td>
+</tr>
+<tr class="even">
+<td>mtlv_pdr</td>
+<td>Length of paid maternity leave available</td>
+<td>Weeks</td>
+</tr>
+<tr class="odd">
+<td>mtlv_pre_max_dur</td>
+<td>Maximum paid maternity leave available before birth</td>
+<td>Weeks</td>
+</tr>
+<tr class="even">
+<td>mtlv_ten_any</td>
+<td>Minimum period of tenure required to be eligible for maternity leave</td>
+<td>1: No 0: Yes</td>
+</tr>
+<tr class="odd">
+<td>mtlv_tencont_months</td>
+<td>Minimum tenure or contribution to social insurance fund required to be eligible for leave</td>
+<td>Months</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="world-bank-group-database" class="level3">
+<h3 class="anchored" data-anchor-id="world-bank-group-database">World Bank Group Database</h3>
+<p><strong>About the Data Source</strong></p>
+<p>A non-profit organization called World Bank Group has a variety of data on various family policies. This is data is publicly available.</p>
+<p><strong>Steps taken to obtain data:</strong> <mark>ANDREW TO UPDATE</mark>.</p>
+<ol type="1">
+<li>Go to Harvard Dataverse repository for <a href="#https://dataverse.harvard.edu/dataset.xhtml?persistentId=doi:10.7910/DVN/SCZU92">PROSPERED maternity leave policy</a></li>
+<li>Cick access dataset and download the original zip file containing data</li>
+<li>Unzip folder and save the .csv file to your local device</li>
+</ol>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>Variable Name </strong></th>
+<th><strong>Definition</strong></th>
+<th><strong>Values</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>gvt_subsidized</td>
+<td>Maternity leave expenses paid for by the government</td>
+<td>0: No 1: Yes</td>
+</tr>
+<tr class="even">
+<td>paid_paternity</td>
+<td>Length of paid paternity leave</td>
+<td>Weeks</td>
+</tr>
+<tr class="odd">
+<td>dismissal_prohibited</td>
+<td>Dismissal of pregnant employees prohibited</td>
+<td>0: No 1: Yes</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="world-policy-analysis-center-database" class="level3">
+<h3 class="anchored" data-anchor-id="world-policy-analysis-center-database">World Policy Analysis Center Database</h3>
+<p><strong>About the Data Source</strong></p>
+<p>A research center at the University of California Los Angeles (UCLA) called the World Policy Analysis center has an Infant Caregiving dataset that is publicly available and contains various data on family policy.</p>
+<p><strong>Steps taken to obtain data:</strong> <mark>ANDREW TO UPDATE</mark>.</p>
+<ol type="1">
+<li>Go to Harvard Dataverse repository for <a href="#https://dataverse.harvard.edu/dataset.xhtml?persistentId=doi:10.7910/DVN/SCZU92">PROSPERED maternity leave policy</a></li>
+<li>Cick access dataset and download the original zip file containing data</li>
+<li>Unzip folder and save the .csv file to your local device</li>
+</ol>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>Variable Name </strong></th>
+<th><strong>Definition</strong></th>
+<th><strong>Values</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>dadstoo</td>
+<td>Paid leave structured to encourage working fathers to share infant caregiving responsibilities</td>
+<td>0: No 1: Yes</td>
+</tr>
+<tr class="even">
+<td>maternal_part</td>
+<td>Part-time workers guaranteed access to maternal leave benefits</td>
+<td>0: No 1: Yes</td>
+</tr>
+<tr class="odd">
+<td>maternal_dom</td>
+<td>Domestic workers guaranteed access to maternal leave benefits (i.e., informal labor, household labor)</td>
+<td>0: No 1: Yes</td>
+</tr>
+<tr class="even">
+<td>maternal_ag</td>
+<td>Agricultural workers guaranteed access to maternal leave benefits</td>
+<td>0: No 1: Yes</td>
+</tr>
+<tr class="odd">
+<td>maternal_self</td>
+<td>Self-employed workers guaranteed access to maternal leave benefits</td>
+<td>0: No 1: Yes</td>
+</tr>
+<tr class="even">
+<td>mat_bfeed_6mon</td>
+<td>Working mothers guaranteed paid options to facilitate exclusive breastfeeding for at least 6 months after giving birth</td>
+<td>0: No 1: Yes</td>
+</tr>
+<tr class="odd">
+<td>breastfeed_duration</td>
+<td>Mothers of infants guaranteed breastfeeding breaks at work</td>
+<td>0: No 1: Yes</td>
+</tr>
+</tbody>
+</table>
+</section>
 </section>
 <section id="data-on-attitudes-towards-women-by-country" class="level2">
 <h2 class="anchored" data-anchor-id="data-on-attitudes-towards-women-by-country">Data on Attitudes Towards Women by Country</h2>
-<p>What information we were looking for, how we found and downloaded the data (as table?) Data form, links, etc Link to the raw data set (DO NOT SYNC DATA FOLDER TO GIT)</p>
-<p><strong>Ensure what’s written here allows anyone else in the future to replicate this work</strong></p>
+<p>Next, we searched for information on each country’s attitudes towards women. This information was difficult to find on a country-level aggregate representation of a country’s attitudes towards women. This makes sense given the fluid nature of “attitudes” which falls more in the category of psychology and opinions. However, we did find data that had surveyed people in different countries with a wide variety of questions, including those that probed for attitudes towards women.</p>
+<p>After sifting through these variables, we selected a handful that seemed most relevant to our research question. For each survey question, we again inverted the answers so that if respondents “agreed” it was more egalitarian and if respondents “disagreed” it was less egalitarian. Then we took the aggregate percentage of people who “agreed” with the question related to attitudes towards women for each country. In the end, we were left with a few variables that then told us for each country, how “egalitarian” that country’s attitudes were for that specific facet of attitudes towards women.</p>
+<section id="world-values-survey" class="level3">
+<h3 class="anchored" data-anchor-id="world-values-survey">World Values Survey</h3>
+<p><strong>About the Data Source</strong></p>
+<p>The World Values Survey is an international research program that aims to study social and cultural values of people in the world. They collect this data in waves of a few years at a time. The most recent data was from wave 7, spanning between 2017-2022. We used this data to tell us about each country’s overall attitudes towards women based on the latest available data.</p>
+<p><strong>Steps taken to obtain data:</strong></p>
+<ol type="1">
+<li>Go to World Values Survey <a href="#https://www.worldvaluessurvey.org/WVSContents.jsp">data and documentation tab</a></li>
+<li>Cick ‘WVS Wave 7 (2017-2022)’ and download .csv zip file of data</li>
+<li>Unzip folder and save to local device</li>
+</ol>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>Variable Name</strong></th>
+<th><strong>Survey Question</strong></th>
+<th><strong>Units</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>political_leader</td>
+<td>Agree or disagree: Men make better political leaders than women do</td>
+<td>percent of population who answered “disagree”</td>
+</tr>
+<tr class="even">
+<td>university_edu</td>
+<td>Agree or disagree: A university education is more important for a boy than for a girl</td>
+<td>percent of population who answered “disagree”</td>
+</tr>
+<tr class="odd">
+<td>business_leader</td>
+<td>Agree or disagree: Men make better business executives than women do</td>
+<td>percent of population who answered “disagree”</td>
+</tr>
+<tr class="even">
+<td>housewife_fulfilling</td>
+<td>Agree or disagree: Being a housewife is just as fulfilling as working for pay</td>
+<td>percent of population who answered “disagree”</td>
+</tr>
+<tr class="odd">
+<td>jobs_scarce, jobs_scarce_2</td>
+<td>Agree or disagree: When jobs are scarce, men should have more right to a job than womenu</td>
+<td>percent of population who answered “disagree”</td>
+</tr>
+<tr class="even">
+<td>income_problem</td>
+<td>Agree or disagree: If a wife has a greater income than her husband, it’s bound to cause problems.</td>
+<td>percent of population who answered “disagree”</td>
+</tr>
+<tr class="odd">
+<td>womens_movement</td>
+<td>(Support or not): How much confidence do you have in the women’s movement?</td>
+<td>percent of population who expressed confidence</td>
+</tr>
+<tr class="even">
+<td>womens_group</td>
+<td>(Yes or no): Are you an active member of a women’s group?</td>
+<td>percent of population who responded “yes”</td>
+</tr>
+<tr class="odd">
+<td>wife_violence</td>
+<td>(Justified, neutral, unjustified): How justifiable is it for a man to beat his wife?</td>
+<td>percent of population who responded “unjustified”</td>
+</tr>
+<tr class="even">
+<td>political_opportunities</td>
+<td>Agree or disagree: In your country, women have equal opportunities to hold political office</td>
+<td>percent of population who responded “agree”</td>
+</tr>
+<tr class="odd">
+<td>women_democracy</td>
+<td>(Essential, neutral, not essential/harmful to democracy): How essential to democracy is women sharing the same rights as men?</td>
+<td>percent of population who responded “essential”</td>
+</tr>
+</tbody>
+</table>
 </section>
+</section>
+<section id="raw-data" class="level2">
+<h2 class="anchored" data-anchor-id="raw-data">Raw Data</h2>
+<p>The raw data files can be found at this <a href="https://drive.google.com/drive/folders/1zUncApYXlcJ98Pya-1HFzhsQh1xCHtr_?usp=share_link">link</a>.</p>
 </section>
 <section id="data-organization" class="level1">
 <h1>Data Organization</h1>
@@ -206,13 +529,34 @@ ul.task-list li input[type="checkbox"] {
 <h2 class="anchored" data-anchor-id="api-usage">API Usage</h2>
 <p>To meet project requirements, we sought a source of data that we could access through an API, which we found through the OECD Family Database. Unfortunately, the data we got from this source did not overlap much with the data from the World Values Survey. When trying to merge these two datasets we ended up with around 30 rows of data which we determined was too low for the rest of our analyses. While we considered using multiple time frames to increase the number of rows we had (ie USA in 2000, USA in 2005, USA in 2010, etc.), we opted to search for more data on more countries.</p>
 <p>Since the number of countries in the world is inherently limited to 193, we knew we would not have a large dataset to work with, but could at least look for ways to increase our data set. Fortunately, we were able to find data sources with this information, although they did not have API access.</p>
-<p>Below is an example of our initial data collection with API, althoguh this is not the data we ended up using in our analyses.</p>
+<p>Below is an example of our initial data collection with API, although this is not the data we ended up using in our analyses.</p>
 </section>
 </section>
 <section id="using-api-call-for-family-policy-data" class="level1 quarto-embed-nb-cell">
 <h1>Using API call for family policy data</h1>
 <p>Below is the code we used to initially collect the data from an API before we knew that it would limit our dataset too much.</p>
+<p>INSERT INFORMATION ABOUT HOW WE OBTAINED THE API QUERIES FROM THE OECD WEBSITE</p>
 <div id="f3189ca5" class="cell" data-execution_count="4">
+<div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> requests</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> io <span class="im">import</span> StringIO</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="co">#PF2-5 - Total length paid maternity leave, total length paid paternity leave in 2010-2015</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="co"># Define API query URL (CSV with labels format)</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>url <span class="op">=</span> <span class="st">"https://sdmx.oecd.org/public/rest/data/OECD.WISE.CWB,DSD_CWB@DF_CWB,1.0/.C1_4+C1_5.?startPeriod=2010&amp;endPeriod=2015&amp;dimensionAtObservation=AllDimensions&amp;format=csvfilewithlabels"</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="co"># Fetch data</span></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>response <span class="op">=</span> requests.get(url)</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a><span class="co"># Load into pandas DataFrame</span></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>df <span class="op">=</span> pd.read_csv(StringIO(response.text))</span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a><span class="co"># Display first few rows</span></span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(df.head())</span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a><span class="co"># Export to CSV</span></span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>df.to_csv(<span class="st">'../../data/raw-data/oecd-family-database/api/leave-length.csv'</span>, index<span class="op">=</span><span class="va">False</span>) </span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>  STRUCTURE                       STRUCTURE_ID    STRUCTURE_NAME ACTION  \
 0  DATAFLOW  OECD.WISE.CWB:DSD_CWB@DF_CWB(1.0)  Child well-being      I   
@@ -253,6 +597,22 @@ ul.task-list li input[type="checkbox"] {
 </div>
 </div>
 <div id="1e4974ce" class="cell" data-execution_count="5">
+<div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co">#PF1-1 - Percentage of GDP spent on family cash benefits (which includes maternity and paternity leave) in 2010-2015 </span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Define API query URL (CSV with labels format)</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>url <span class="op">=</span> <span class="st">"https://sdmx.oecd.org/public/rest/data/OECD.ELS.SPD,DSD_SOCX_AGG@DF_PUB_FAM,1.0/.A..PT_B1GQ..C+_T.TP512.?startPeriod=2010&amp;endPeriod=2015&amp;dimensionAtObservation=AllDimensions&amp;format=csvfilewithlabels"</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a><span class="co"># Fetch data</span></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>response <span class="op">=</span> requests.get(url)</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a><span class="co"># Load into pandas DataFrame</span></span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>df <span class="op">=</span> pd.read_csv(StringIO(response.text))</span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a><span class="co"># Display first few rows</span></span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(df.head())</span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a><span class="co"># Export to CSV</span></span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a>df.to_csv(<span class="st">'../../data/raw-data/oecd-family-database/api/family-cash-benefits.csv'</span>, index<span class="op">=</span><span class="va">False</span>) </span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>  STRUCTURE                               STRUCTURE_ID  \
 0  DATAFLOW  OECD.ELS.SPD:DSD_SOCX_AGG@DF_PUB_FAM(1.0)   
@@ -298,9 +658,14 @@ ul.task-list li input[type="checkbox"] {
 <p>How we could potentially improve the data collection methods, specify what we would or could do to improve</p>
 
 
+
 </section>
 
-</main> <!-- /main -->
+<div id="quarto-appendix" class="default"><section class="quarto-appendix-contents" role="doc-bibliography" id="quarto-bibliography"><h2 class="anchored quarto-appendix-heading">References</h2><div id="refs" class="references csl-bib-body" data-entry-spacing="0" data-line-spacing="2" role="list">
+<div id="ref-moreno2017policy" class="csl-entry" role="listitem">
+<div class="csl-left-margin">1. </div><div class="csl-right-inline">Almudena Moreno Mínguez. <a href="https://doi.org/10.1007/s11205-016-1456-5">The <span>Role</span> of <span>Family</span> <span>Policy</span> in <span>Explaining</span> the <span>International</span> <span>Variation</span> in <span>Child</span> <span>Subjective</span> <span>Well</span>-<span>Being</span></a>. <em>Social Indicators Research</em> <strong>134</strong>, 1173–1194 (2017).</div>
+</div>
+</div></section></div></main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     const icon = "";
@@ -387,6 +752,11 @@ ul.task-list li input[type="checkbox"] {
           if (link.dataset.originalHref !== undefined) {
             link.href = link.dataset.originalHref;
           }
+            // target, if specified
+            link.setAttribute("target", "_blank");
+            if (link.getAttribute("rel") === null) {
+              link.setAttribute("rel", "noopener");
+            }
         }
       }
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {

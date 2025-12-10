@@ -1,26 +1,143 @@
-# Data Collection
+---
+title: "Data Collection"
+format: 
+  html:
+    link-external-newwindow: true 
+bibliography: ../../assets/references.bib
+---
 
-To collect the data for this project, we downloaded the data from relevant publicly available sources online and direcly added those files to our data folder for cleaning. We sought tabular data on different aspects of family policy and attitudes towards women.
+**Ensure what's written here allows anyone else in the future to replicate this work**
+
+**Add citations**
+
+**ADD TIME FRAME FOR EACH DATASET**
+
+**Andrew steps to obtain data**
+
+To answer our research question with data-driven insights, we downloaded tabular data files from publicly available sources online for machine-learning based analysis. The data we collected for analysis was primarily tabular data with different sources providing different variables of interest as we investigated our research question. For the data that was collected and analyzed for this project, we downloaded and directly added these files to our Git repository for easy access during later analyses.
 
 ## Data on Family Policy by Country
 
-What information we were looking for, how we found and downloaded the data (as table?)
-Data format, links, etc
-Link to the raw data set (DO NOT SYNC DATA FOLDER TO GIT)
+First, we needed to find information on family policy. For our project, we defined family policy as any policy that a country has as it relates to child-rearing, including maternity leave policies and paternity leave policies if available. 
+
+While reviewing the relevant literature on the topic of family policy, we came across a study that used data from the international Organisation for Economic Co-oeration and Development (OECD) Family Database to analyze what role family policy played in child subjective well-being [@moreno2017policy]. Inspired by this study's use of OECD Family Database data, we started our project by using the OECD's Family Databse to collect variables that represented different aspects of family policy. Although we did not end up using this data in our final analyses, it was a good exercise in utilizing the OECD Family Database API to extract the precise information we needed in the precise format necessary [see below for further information on API usage](#api-usage).
+
+The data we ultimately used in our analysis came from multiple sources to gain enough information on different aspects of family policy in a given country. Below we list our data sources, their variables, and values. 
+
+For many of the variables below, the variables values were 0: Yes, 1: No as per typical use of binary data (where 0 means "false" or "nothing", and 1 means "true" or "something"). However, as seen below, we inverted the order of the units so that "higher" values represented more egalitarian gender views while "lower" values represented less egalitarian gender views. This helped us standardize our variables so that all variables were had the same directionality for more intuitive interpretation when comparing all the collected variables. More information on this process is explained and illustrated in the [data collection section](#../data-cleaning/main.qmd) of this website.
+
+### PROSPERED Database
+
+**About the Data Source**
+
+A research team called PROSPERED at McGill University created this dataset which originally contained variables on maternity leave. This is a publicly available dataset.
+
+**Steps taken to obtain data:**
+
+1. Go to Harvard Dataverse repository for [PROSPERED maternity leave policy](#https://dataverse.harvard.edu/dataset.xhtml?persistentId=doi:10.7910/DVN/SCZU92)
+2. Cick access dataset and download the original zip file containing data
+3. Unzip folder and save the .csv file to your local device
+
+| **Variable Name** | **Definition** | **Values** |
+|---|---|---|
+| mtlv_min_amt | Minimum wage replacement rate during paid maternity leave | Percent of wages |
+| mtlv_pdr | Length of paid maternity leave available | Weeks |
+| mtlv_pre_max_dur | Maximum paid maternity leave available before birth | Weeks |
+| mtlv_ten_any | Minimum period of tenure required to be eligible for maternity leave | 1: No 0: Yes |
+| mtlv_tencont_months | Minimum tenure or contribution to social insurance fund required to be eligible for leave | Months |
+
+
+
+### World Bank Group Database
+
+**About the Data Source**
+
+A non-profit organization called World Bank Group has a variety of data on various family policies. This is data is publicly available.
+
+**Steps taken to obtain data:**
+<mark>ANDREW TO UPDATE</mark>.
+
+1. Go to Harvard Dataverse repository for [PROSPERED maternity leave policy](#https://dataverse.harvard.edu/dataset.xhtml?persistentId=doi:10.7910/DVN/SCZU92)
+2. Cick access dataset and download the original zip file containing data
+3. Unzip folder and save the .csv file to your local device
+
+| **Variable Name ** | **Definition** | **Values** |
+|---|---|---|
+| gvt_subsidized | Maternity leave expenses paid for by the government | 0: No 1: Yes |
+| paid_paternity | Length of paid paternity leave | Weeks |
+| dismissal_prohibited | Dismissal of pregnant employees prohibited | 0: No 1: Yes |
+
+
+
+### World Policy Analysis Center Database
+
+**About the Data Source**
+
+A research center at the University of California Los Angeles (UCLA) called the World Policy Analysis center has an Infant Caregiving dataset that is publicly available and contains various data on family policy.
+
+**Steps taken to obtain data:**
+<mark>ANDREW TO UPDATE</mark>.
+
+1. Go to Harvard Dataverse repository for [PROSPERED maternity leave policy](#https://dataverse.harvard.edu/dataset.xhtml?persistentId=doi:10.7910/DVN/SCZU92)
+2. Cick access dataset and download the original zip file containing data
+3. Unzip folder and save the .csv file to your local device
+
+| **Variable Name ** | **Definition** | **Values** |
+|---|---|---|
+| dadstoo | Paid leave structured to encourage working fathers to share infant caregiving responsibilities | 0: No 1: Yes |
+| maternal_part | Part-time workers guaranteed access to maternal leave benefits | 0: No 1: Yes |
+| maternal_dom | Domestic workers guaranteed access to maternal leave benefits (i.e., informal labor, household labor) | 0: No 1: Yes |
+| maternal_ag | Agricultural workers guaranteed access to maternal leave benefits | 0: No 1: Yes |
+| maternal_self | Self-employed workers guaranteed access to maternal leave benefits | 0: No 1: Yes |
+| mat_bfeed_6mon | Working mothers guaranteed paid options to facilitate exclusive breastfeeding for at least 6 months after giving birth | 0: No 1: Yes |
+| breastfeed_duration | Mothers of infants guaranteed breastfeeding breaks at work | 0: No 1: Yes |
+
+
+
+
 
 
 ## Data on Attitudes Towards Women by Country
 
-What information we were looking for, how we found and downloaded the data (as table?)
-Data form, links, etc
-Link to the raw data set (DO NOT SYNC DATA FOLDER TO GIT)
+Next, we searched for information on each country's attitudes towards women. This information was difficult to find on a country-level aggregate representation of a country's attitudes towards women. This makes sense given the fluid nature of "attitudes" which falls more in the category of psychology and opinions. However, we did find data that had surveyed people in different countries with a wide variety of questions, including those that probed for attitudes towards women. 
 
-**Ensure what's written here allows anyone else in the future to replicate this work**
+After sifting through these variables, we selected a handful that seemed most relevant to our research question. For each survey question, we again inverted the answers so that if respondents "agreed" it was more egalitarian and if respondents "disagreed" it was less egalitarian. Then we took the aggregate percentage of people who "agreed" with the question related to attitudes towards women for each country. In the end, we were left with a few variables that then told us for each country, how "egalitarian" that country's attitudes were for that specific facet of attitudes towards women.
+
+### World Values Survey
+
+**About the Data Source**
+
+The World Values Survey is an international research program that aims to study social and cultural values of people in the world. They collect this data in waves of a few years at a time. The most recent data was from wave 7, spanning between 2017-2022. We used this data to tell us about each country's overall attitudes towards women based on the latest available data.
+
+**Steps taken to obtain data:**
+
+1. Go to World Values Survey [data and documentation tab](#https://www.worldvaluessurvey.org/WVSContents.jsp)
+2. Cick 'WVS Wave 7 (2017-2022)' and download .csv zip file of data
+3. Unzip folder and save to local device
+
+| **Variable Name** | **Survey Question** | **Units** |
+|---|---|---|
+| political_leader | Agree or disagree: Men make better political leaders than women do | percent of population who answered “disagree” |
+| university_edu | Agree or disagree: A university education is more important for a boy than for a girl | percent of population who answered “disagree” |
+| business_leader | Agree or disagree: Men make better business executives than women do | percent of population who answered “disagree” |
+| housewife_fulfilling | Agree or disagree: Being a housewife is just as fulfilling as working for pay | percent of population who answered “disagree” |
+| jobs_scarce, jobs_scarce_2 | Agree or disagree: When jobs are scarce, men should have more right to a job than womenu | percent of population who answered “disagree” |
+| income_problem | Agree or disagree: If a wife has a greater income than her husband, it’s bound to cause problems. | percent of population who answered “disagree” |
+| womens_movement | (Support or not): How much confidence do you have in the women’s movement? | percent of population who expressed confidence |
+| womens_group | (Yes or no): Are you an active member of a women’s group? | percent of population who responded “yes” |
+| wife_violence | (Justified, neutral, unjustified): How justifiable is it for a man to beat his wife? | percent of population who responded “unjustified” |
+| political_opportunities | Agree or disagree: In your country, women have equal opportunities to hold political office | percent of population who responded “agree” |
+| women_democracy | (Essential, neutral, not essential/harmful to democracy): How essential to democracy is women sharing the same rights as men? | percent of population who responded “essential” |
+
+
+## Raw Data
+
+The raw data files can be found at this [link](https://drive.google.com/drive/folders/1zUncApYXlcJ98Pya-1HFzhsQh1xCHtr_?usp=share_link). 
+
 
 
 # Data Organization
 The raw data was saved separately as a copy of the direct download from our online sources in our data/raw-data folder. After cleaning the data, they were exported to the data/processed-data folder. Any other versions of the data, for instance data that was transformed through dimensionality reduction, were saved to the data/transformed-data folder.
-
 
 
 # Challenges
@@ -30,9 +147,9 @@ To meet project requirements, we sought a source of data that we could access th
 
 Since the number of countries in the world is inherently limited to 193, we knew we would not have a large dataset to work with, but could at least look for ways to increase our data set. Fortunately, we were able to find data sources with this information, although they did not have API access.
 
-Below is an example of our initial data collection with API, althoguh this is not the data we ended up using in our analyses.
+Below is an example of our initial data collection with API, although this is not the data we ended up using in our analyses.
 
-{{< embed oecd-family-database/oecd-family-database.ipynb >}}
+{{< embed oecd-family-database/oecd-family-database.ipynb echo=true >}}
 
 
 # Conclusion and Future Steps

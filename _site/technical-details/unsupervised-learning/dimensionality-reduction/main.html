@@ -1133,7 +1133,7 @@ dtype: int64</code></pre>
 </div>
 <p>Based on the explained variance ratio output, we can see that PC1 accounts for almost 25% of the variance between countries. As for the remaining variance between countries, PC2 accounts for around 11.7%, PC3 accounts for about 9.5% and PC4 accounts for about 8.8%. The first 7 principal componenets account for the majority of the variation between countries (about 75% of the variation between all countries).</p>
 <p>Given these results, we can interpret this to mean that there is not really one principal component that best represents the variation between all the countries, as the ratio of explained variance is relatively low for each principal component. If we tried to use just the first principal componenet to capture information about how the countries vary given these variables, we would only see 20% of the variance between countries, ignoring a majority. This means that the dataset is very heterogeneous, implying that the variables that represent different aspects of family leave policy are highly variable. Each variable seems to be acting as an independent feature that doesn’t co-vary with others listed in this dataset. This makes sense given that policies go through long, tedious processes to be passed and thus may differ vastly from one another even if they are trying to manage a similar sphere of policy like family leave.</p>
-<div id="cbdee379" class="cell" data-execution_count="28">
+<div id="cbdee379" class="cell">
 <div class="cell-output cell-output-display">
 <pre><code>Unable to display output for mime type(s): application/vnd.plotly.v1+json</code></pre>
 </div>
@@ -1345,7 +1345,7 @@ dtype: int64</code></pre>
 </div>
 </div>
 </div>
-<div id="ba324ecb" class="cell" data-execution_count="36">
+<div id="ba324ecb" class="cell">
 <div class="cell-output cell-output-display">
 <pre><code>Unable to display output for mime type(s): application/vnd.plotly.v1+json</code></pre>
 </div>
@@ -1976,7 +1976,7 @@ dtype: int64</code></pre>
 <h3 class="anchored" data-anchor-id="implementing-tsne"><strong>Implementing TSNE</strong></h3>
 <p>Like the PCA data, we should reformat the data such that larger numbers indicate more egalitarian values, and smaller indicate more conservative values. We’ll also standardize the data, as we did with the PCA.</p>
 <p>Now, we can move on to the t-SNE processing.</p>
-<div id="890b7640" class="cell" data-execution_count="14">
+<div id="890b7640" class="cell" data-execution_count="5">
 <div class="cell-output cell-output-display">
 <div>
 
@@ -2028,7 +2028,7 @@ dtype: int64</code></pre>
 </div>
 </div>
 <p>Finally, we’ll plot the results and search for any trends within the data.</p>
-<div id="f37dceca" class="cell" data-execution_count="15">
+<div id="f37dceca" class="cell" data-execution_count="6">
 <div class="cell-output cell-output-display">
 <div>
 <figure class="figure">
@@ -2038,9 +2038,9 @@ dtype: int64</code></pre>
 </div>
 </div>
 <p>Looking closely at the graph, it appears that countries which share a language or a border tend to be more similar in their attitudes towards women, compared to other countries. We can see clusters formed by these geographically/linguistically connected regions: - USA/Canada/New Zealand/Australia - Russia/Ukraine/Kazakhstan/Slovakia/Turkey - Ecuador/Mexico/Guatemala/Chile - Taiwan/Hong Kong - Serbia/Romania/Lebanon - Jordan/Iraq/Egypt</p>
-<div id="22377a13" class="cell" data-execution_count="16">
+<div id="22377a13" class="cell" data-execution_count="9">
 <div class="cell-output cell-output-display">
-<pre><code>Unable to display output for mime type(s): application/vnd.plotly.v1+json</code></pre>
+<iframe scrolling="no" width="100%" height="545px" src="iframe_figures/figure_9.html" frameborder="0" allowfullscreen=""></iframe>
 </div>
 </div>
 </section>
@@ -3989,7 +3989,7 @@ dtype: int64</code></pre>
 </div>
 </div>
 </div>
-<div id="7e72a466" class="cell" data-execution_count="16">
+<div id="7e72a466" class="cell">
 <div class="cell-output cell-output-display">
 <pre><code>Unable to display output for mime type(s): application/vnd.plotly.v1+json</code></pre>
 </div>
