@@ -54,7 +54,27 @@
       @media screen {
       pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
       }
-    </style>
+      /* CSS for citations */
+      div.csl-bib-body { }
+      div.csl-entry {
+        clear: both;
+        margin-bottom: 0em;
+      }
+      .hanging-indent div.csl-entry {
+        margin-left:2em;
+        text-indent:-2em;
+      }
+      div.csl-left-margin {
+        min-width:2em;
+        float:left;
+      }
+      div.csl-right-inline {
+        margin-left:2em;
+        padding-left:1em;
+      }
+      div.csl-indent {
+        margin-left: 2em;
+      }    </style>
 
     <style>
       body.hypothesis-enabled #quarto-embed-header {
@@ -294,7 +314,10 @@
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
     </div>
 <!-- main -->
-<main class="content" id="quarto-document-content"><header id="title-block-header" class="quarto-title-block"></header>    <div class="cell-container"><div class="cell-decorator"><pre>In [6]:</pre></div><div id="c6b97c23" class="cell" data-execution_count="6">
+<main class="content" id="quarto-document-content"><header id="title-block-header" class="quarto-title-block"></header>    <div id="763c5eae" class="cell markdown">
+<p>First we load the data downloaded from World Values Survey<span class="citation" data-cites="wvs-w7"><sup><a href="#ref-wvs-w7" role="doc-biblioref">1</a></sup></span> as a .csv file. We load this in as a Pandas dataframe to be able to prepare it into tidy format.</p>
+</div>
+<div class="cell-container"><div class="cell-decorator"><pre>In [6]:</pre></div><div id="c6b97c23" class="cell" data-execution_count="6">
 <div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -473,6 +496,9 @@
 </div>
 </div>
 </div></div>
+<div id="a5f17f79" class="cell markdown">
+<p>Next, we kept only the columns that were relevant for our research question according to the feature it measured (i.e.&nbsp;the survey question asked). Then we renamed these variables for easier reference while cleaning and conducting later analyses.</p>
+</div>
 <div class="cell-container"><div class="cell-decorator"><pre>In [7]:</pre></div><div id="f204464b" class="cell" data-execution_count="7">
 <div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co">#Keep certain columns</span></span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>cols_to_keep <span class="op">=</span> [</span>
@@ -717,9 +743,13 @@
 </div>
 </div>
 </div></div>
-<div class="cell-container"><div class="cell-decorator"><pre>In [1]:</pre></div><div id="7b90e01c" class="cell">
+<div id="f9d0cc9b" class="cell markdown">
+<p>We then created a new column that contained the full name of the country in addition to the ISO3 country code. This was done in order to ensure that when merging with other datasets later, we could be reasonably sure that the merge was completed accurately. Specifically, when we began cleaning and merging the data in earlier iterations, we ran into the problem of ending up with less countries than expected. When looking closer into the process, we realized that some data sets may have contained ISO3 codes that were out of date. Thus for an extra layer of accuracy, we created this new column in the attitudes dataset below so that each country must have both the same ISO3 code and country name.</p>
+<p>Gemini<span class="citation" data-cites="google_gemini_2025"><sup><a href="#ref-google_gemini_2025" role="doc-biblioref">2</a></sup></span> was used to parse through a PDF screenshot of the data dictionary provided by World Values Survey for this wave 7 data to create the dictionary that would be used to map the new column names.</p>
+</div>
+<div class="cell-container"><div class="cell-decorator"><pre>In [4]:</pre></div><div id="7b90e01c" class="cell">
 <div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co">#Create a new column that contains the full name of the country according to its ISO3 code </span></span>
-<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="co"># (taken and translated from the WVS codebook with LLM help to format code below):</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="co">#(taken and translated from the WVS codebook with LLM help to format code below):</span></span>
 <span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="co">#Create a dictionary that contains each country code and its corresponding country name as listed in WVS the codebook</span></span>
 <span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a></span>
@@ -826,7 +856,7 @@
 <span id="cb4-106"><a href="#cb4-106" aria-hidden="true" tabindex="-1"></a>wvs[<span class="st">'country'</span>] <span class="op">=</span> wvs[<span class="st">'ISO3'</span>].<span class="bu">map</span>(country_iso3)</span>
 <span id="cb4-107"><a href="#cb4-107" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb4-108"><a href="#cb4-108" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-109"><a href="#cb4-109" aria-hidden="true" tabindex="-1"></a><span class="co"># Check for any missing values (codes that weren't in the map)</span></span>
+<span id="cb4-109"><a href="#cb4-109" aria-hidden="true" tabindex="-1"></a><span class="co">#Check for any missing values (codes that weren't in the map)</span></span>
 <span id="cb4-110"><a href="#cb4-110" aria-hidden="true" tabindex="-1"></a>missing <span class="op">=</span> wvs[wvs[<span class="st">'country'</span>].isna()][<span class="st">'ISO3'</span>].unique()</span>
 <span id="cb4-111"><a href="#cb4-111" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Codes missing from map: </span><span class="sc">{</span>missing<span class="sc">}</span><span class="ss">"</span>)</span>
 <span id="cb4-112"><a href="#cb4-112" aria-hidden="true" tabindex="-1"></a></span>
@@ -1053,7 +1083,12 @@
 </div>
 </div>
 </div></div>
-<div class="cell-container"><div class="cell-decorator"><pre>In [9]:</pre></div><div id="cf887645" class="cell" data-execution_count="9">
+<div id="1fa37893" class="cell markdown">
+<p>Now we must invert the variables so that “higher” numerical values represent more “egalitarian” views, while “lower” numerical values represent less “egalitarian” views. This was done to keep all variables “pointing” the same way for easier interpretation and analysis in future steps.</p>
+<p>We also turned multi-class values in the variables to binary to simplify and quantify overall whether a given country had an egalitarian view of women according to how they answered the question. We referred to the data dictionary of the World Values Survey again to accomplish this transformation of data for our research purposes.</p>
+<p>We then aggregated and found the percentage of people who shared that view, where the number represented how egalitarian that country scored for a given question.</p>
+</div>
+<div class="cell-container"><div class="cell-decorator"><pre>In [6]:</pre></div><div id="cf887645" class="cell">
 <div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="co">#Convert into numerical representation of agree or disagree</span></span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>wvs[<span class="st">"political_leader"</span>] <span class="op">=</span> wvs[<span class="st">"political_leader"</span>].replace({<span class="fl">1.0</span>:<span class="st">"agree"</span>,<span class="fl">2.0</span>:<span class="st">"agree"</span>,<span class="fl">3.0</span>:<span class="st">"disagree"</span>,<span class="fl">4.0</span>:<span class="st">"disagree"</span>})</span>
 <span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>wvs[<span class="st">"university_edu"</span>] <span class="op">=</span> wvs[<span class="st">"university_edu"</span>].replace({<span class="fl">1.0</span>:<span class="st">"agree"</span>,<span class="fl">2.0</span>:<span class="st">"agree"</span>,<span class="fl">3.0</span>:<span class="st">"disagree"</span>,<span class="fl">4.0</span>:<span class="st">"disagree"</span>})</span>
@@ -1068,7 +1103,7 @@
 <span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a>wvs[<span class="st">"political_opportunities"</span>] <span class="op">=</span> wvs[<span class="st">"political_opportunities"</span>].replace({<span class="fl">1.0</span>:<span class="st">"agree"</span>,<span class="fl">2.0</span>:<span class="st">"agree"</span>,<span class="fl">3.0</span>:<span class="st">"disagree"</span>,<span class="fl">4.0</span>:<span class="st">"disagree"</span>})</span>
 <span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1"></a>wvs[<span class="st">"women_democracy"</span>] <span class="op">=</span> wvs[<span class="st">"women_democracy"</span>].replace({<span class="fl">0.0</span>:<span class="st">"disagree"</span>,<span class="fl">1.0</span>:<span class="st">"disagree"</span>, <span class="fl">2.0</span>:<span class="st">"disagree"</span>, <span class="fl">3.0</span>:<span class="st">"disagree"</span>, <span class="fl">4.0</span>:<span class="st">"disagree"</span>, <span class="fl">5.0</span>:<span class="st">"neither"</span>, <span class="fl">6.0</span>:<span class="st">"agree"</span>, <span class="fl">7.0</span>:<span class="st">"agree"</span>, <span class="fl">8.0</span>:<span class="st">"agree"</span>, <span class="fl">9.0</span>:<span class="st">"agree"</span>, <span class="fl">10.0</span>:<span class="st">"agree"</span>})</span>
 <span id="cb6-14"><a href="#cb6-14" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-15"><a href="#cb6-15" aria-hidden="true" tabindex="-1"></a><span class="co"># Grouping by country and taking proportion of "agrees"</span></span>
+<span id="cb6-15"><a href="#cb6-15" aria-hidden="true" tabindex="-1"></a><span class="co">#Grouping by country and taking proportion of "agrees"</span></span>
 <span id="cb6-16"><a href="#cb6-16" aria-hidden="true" tabindex="-1"></a>wvs <span class="op">=</span> wvs.groupby([<span class="st">'country'</span>, <span class="st">'ISO3'</span>]).<span class="bu">apply</span>(</span>
 <span id="cb6-17"><a href="#cb6-17" aria-hidden="true" tabindex="-1"></a>     <span class="kw">lambda</span> x: (x <span class="op">==</span> <span class="st">'agree'</span>).<span class="bu">sum</span>() <span class="op">/</span> x.count()</span>
 <span id="cb6-18"><a href="#cb6-18" aria-hidden="true" tabindex="-1"></a>).drop([<span class="st">'country'</span>, <span class="st">'ISO3'</span>], axis<span class="op">=</span><span class="dv">1</span>)</span>
@@ -1301,9 +1336,9 @@
 </div>
 </div>
 </div></div>
-<div class="cell-container"><div class="cell-decorator"><pre>In [10]:</pre></div><div id="68eacb3a" class="cell" data-execution_count="10">
-<div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="co"># "Agree" can represent egalitarian or conservative values depending on the question asked</span></span>
-<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Thus, some values should be inverted so that a higher proportion represents more egalitarian values</span></span>
+<div class="cell-container"><div class="cell-decorator"><pre>In [7]:</pre></div><div id="68eacb3a" class="cell">
+<div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="co">#"Agree" can represent egalitarian or conservative values depending on the question asked</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="co">#Thus, some values should be inverted so that a higher proportion represents more egalitarian values</span></span>
 <span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>wvs[<span class="st">"political_leader"</span>] <span class="op">=</span> <span class="dv">1</span><span class="op">-</span>wvs[<span class="st">"political_leader"</span>]</span>
 <span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>wvs[<span class="st">"university_edu"</span>] <span class="op">=</span> <span class="dv">1</span><span class="op">-</span>wvs[<span class="st">"university_edu"</span>]</span>
 <span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>wvs[<span class="st">"business_leader"</span>] <span class="op">=</span> <span class="dv">1</span><span class="op">-</span>wvs[<span class="st">"business_leader"</span>]</span>
@@ -1548,6 +1583,14 @@
 </div></div>
 
 
+<div id="refs" class="references csl-bib-body" data-entry-spacing="0" data-line-spacing="2" role="list">
+<div id="ref-wvs-w7" class="csl-entry" role="listitem">
+<div class="csl-left-margin">1. </div><div class="csl-right-inline">Haerpfer, C. <em>et al.</em> World <span>Values</span> <span>Survey</span> <span>Wave</span> 7 (2017-2022) <span>Cross</span>-<span>National</span> <span>Data</span>-<span>Set</span>. (2024) doi:<a href="https://doi.org/10.14281/18241.24">10.14281/18241.24</a>.</div>
+</div>
+<div id="ref-google_gemini_2025" class="csl-entry" role="listitem">
+<div class="csl-left-margin">2. </div><div class="csl-right-inline"><a href="https://g.co">Google. (2025)</a>.</div>
+</div>
+</div>
      </main> <!-- /main -->  <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     const icon = "";

@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.8.21">
+<meta name="generator" content="quarto-1.7.32">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -23,7 +23,7 @@ ul.task-list li input[type="checkbox"] {
 </style>
 
 
-<script src="https://cdn.jsdelivr.net/npm/jquery@3.5.1/dist/jquery.min.js" integrity="sha384-ZvpUoO/+PpLXR1lu4jmpXWu80pZlYUAfxl5NsBMWOEPSjUn/6Z/hRTt8+pR6L4N2" crossorigin="anonymous"></script><script src="../../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.5.1/jquery.min.js" integrity="sha512-bLT0Qm9VnAYZDflyKcBaQ2gg0hSYNQrJ8RilYldYQ1FxQYoCLtUjuuRuZo+fjqhx/qtq/1itJ0C2ejDxltZVFg==" crossorigin="anonymous"></script><script src="../../../site_libs/quarto-nav/quarto-nav.js"></script>
 <script src="../../../site_libs/quarto-nav/headroom.min.js"></script>
 <script src="../../../site_libs/clipboard/clipboard.min.js"></script>
 <script src="../../../site_libs/quarto-search/autocomplete.umd.js"></script>
@@ -33,15 +33,14 @@ ul.task-list li input[type="checkbox"] {
 <link href="../../../assets/gu-logo.png" rel="icon" type="image/png">
 <script src="../../../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
-<script src="../../../site_libs/quarto-html/axe/axe-check.js" type="module"></script>
 <script src="../../../site_libs/quarto-html/popper.min.js"></script>
 <script src="../../../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../../../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../../../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../../../site_libs/quarto-html/quarto-syntax-highlighting-ea1d7ac60288e0f1efdbc993fd8432ae.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="../../../site_libs/quarto-html/quarto-syntax-highlighting-37eea08aefeeee20ff55810ff984fec1.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../../site_libs/bootstrap/bootstrap-e31584831b205ffbb2d98406f31c2a5b.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../../../site_libs/bootstrap/bootstrap-c1fac2584b48ed01fb6e278e36375074.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -69,7 +68,7 @@ ul.task-list li input[type="checkbox"] {
     "search-label": "Search"
   }
 }</script>
-<script src="https://cdn.jsdelivr.net/npm/requirejs@2.3.6/require.min.js" integrity="sha384-c9c+LnTbwQ3aujuU7ULEPVvgLs+Fn6fJUvIGTsuu1ZcCf11fiEubah0ttpca4ntM sha384-6V1/AdqZRWk1KAlWbKBlGhN7VG4iE/yAZcO6NZPMF8od0vukrvr0tg4qY6NSrItx" crossorigin="anonymous"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.6/require.min.js" integrity="sha512-c3Nl8+7g4LMSTdrm621y7kf9v3SDPnhxLNhcjFJbKECVnmZHTdo+IRO05sNLTH/D3vA6u1X32ehoLC7WFVdheg==" crossorigin="anonymous"></script>
 
 <script type="application/javascript">define('jquery', [],function() {return window.jQuery;})</script>
 
@@ -83,8 +82,6 @@ ul.task-list li input[type="checkbox"] {
     <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
-    <a href="../../../index.html" class="navbar-brand navbar-brand-logo">
-    </a>
     <a class="navbar-brand" href="../../../index.html">
     <span class="navbar-title">DSAN-5000: Project</span>
     </a>
@@ -215,12 +212,12 @@ ul.task-list li input[type="checkbox"] {
 <p>Now we optimize the hyperparameters of clustering algorithims to see how/where the countries “group” together based on these variables. This will help us see if there are patterns consistent between countries.</p>
 <section id="data-pre-processing" class="level3">
 <h3 class="anchored" data-anchor-id="data-pre-processing">Data Pre-processing</h3>
-<div id="3bc6efee" class="cell" data-execution_count="11">
+<div id="3bc6efee" class="cell" data-execution_count="1">
 <div class="cell-output cell-output-display">
 <div>
 
 
-<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<table class="dataframe caption-top table table-sm table-striped small" data-quarto-postprocess="true" data-border="1">
 <thead>
 <tr class="header">
 <th data-quarto-table-cell-role="th"></th>
@@ -249,7 +246,7 @@ ul.task-list li input[type="checkbox"] {
 </thead>
 <tbody>
 <tr class="odd">
-<th data-quarto-table-cell-role="th">0</th>
+<td data-quarto-table-cell-role="th">0</td>
 <td>0</td>
 <td>Andorra</td>
 <td>AND</td>
@@ -273,7 +270,7 @@ ul.task-list li input[type="checkbox"] {
 <td>1.0</td>
 </tr>
 <tr class="even">
-<th data-quarto-table-cell-role="th">1</th>
+<td data-quarto-table-cell-role="th">1</td>
 <td>1</td>
 <td>Argentina</td>
 <td>ARG</td>
@@ -297,7 +294,7 @@ ul.task-list li input[type="checkbox"] {
 <td>1.0</td>
 </tr>
 <tr class="odd">
-<th data-quarto-table-cell-role="th">2</th>
+<td data-quarto-table-cell-role="th">2</td>
 <td>2</td>
 <td>Armenia</td>
 <td>ARM</td>
@@ -321,7 +318,7 @@ ul.task-list li input[type="checkbox"] {
 <td>1.0</td>
 </tr>
 <tr class="even">
-<th data-quarto-table-cell-role="th">3</th>
+<td data-quarto-table-cell-role="th">3</td>
 <td>3</td>
 <td>Australia</td>
 <td>AUS</td>
@@ -345,7 +342,7 @@ ul.task-list li input[type="checkbox"] {
 <td>0.0</td>
 </tr>
 <tr class="odd">
-<th data-quarto-table-cell-role="th">4</th>
+<td data-quarto-table-cell-role="th">4</td>
 <td>4</td>
 <td>Bangladesh</td>
 <td>BGD</td>
@@ -409,12 +406,12 @@ dtype: int64</code></pre>
 </div>
 </div>
 <p>Remove the extra column.</p>
-<div id="7567694d" class="cell" data-execution_count="12">
+<div id="7567694d" class="cell" data-execution_count="2">
 <div class="cell-output cell-output-display">
 <div>
 
 
-<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<table class="dataframe caption-top table table-sm table-striped small" data-quarto-postprocess="true" data-border="1">
 <thead>
 <tr class="header">
 <th data-quarto-table-cell-role="th"></th>
@@ -443,7 +440,7 @@ dtype: int64</code></pre>
 </thead>
 <tbody>
 <tr class="odd">
-<th data-quarto-table-cell-role="th">0</th>
+<td data-quarto-table-cell-role="th">0</td>
 <td>Andorra</td>
 <td>AND</td>
 <td>0.886454</td>
@@ -467,7 +464,7 @@ dtype: int64</code></pre>
 <td>1.0</td>
 </tr>
 <tr class="even">
-<th data-quarto-table-cell-role="th">1</th>
+<td data-quarto-table-cell-role="th">1</td>
 <td>Argentina</td>
 <td>ARG</td>
 <td>0.804586</td>
@@ -491,7 +488,7 @@ dtype: int64</code></pre>
 <td>1.0</td>
 </tr>
 <tr class="odd">
-<th data-quarto-table-cell-role="th">2</th>
+<td data-quarto-table-cell-role="th">2</td>
 <td>Armenia</td>
 <td>ARM</td>
 <td>0.525756</td>
@@ -515,7 +512,7 @@ dtype: int64</code></pre>
 <td>1.0</td>
 </tr>
 <tr class="even">
-<th data-quarto-table-cell-role="th">3</th>
+<td data-quarto-table-cell-role="th">3</td>
 <td>Australia</td>
 <td>AUS</td>
 <td>0.891340</td>
@@ -539,7 +536,7 @@ dtype: int64</code></pre>
 <td>0.0</td>
 </tr>
 <tr class="odd">
-<th data-quarto-table-cell-role="th">4</th>
+<td data-quarto-table-cell-role="th">4</td>
 <td>Bangladesh</td>
 <td>BGD</td>
 <td>0.384167</td>
@@ -570,7 +567,7 @@ dtype: int64</code></pre>
 </div>
 </div>
 <p>Impute missing values, round binary imputations to 0 or 1 before standardization.</p>
-<div id="8ea3eb99" class="cell" data-execution_count="13">
+<div id="8ea3eb99" class="cell" data-execution_count="3">
 <div class="cell-output cell-output-stdout">
 <pre><code>272
 
@@ -606,7 +603,7 @@ breastfeed_duration        15
 dtype: int64</code></pre>
 </div>
 </div>
-<div id="f04c161b" class="cell" data-execution_count="14">
+<div id="f04c161b" class="cell" data-execution_count="4">
 <div class="cell-output cell-output-stdout">
 <pre><code>Index(['political_leader', 'university_edu', 'business_leader',
        'housewife_fulfilling', 'jobs_scarce_2', 'income_problem',
@@ -623,7 +620,7 @@ dtype: int64</code></pre>
 <div>
 
 
-<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<table class="dataframe caption-top table table-sm table-striped small" data-quarto-postprocess="true" data-border="1">
 <thead>
 <tr class="header">
 <th data-quarto-table-cell-role="th"></th>
@@ -652,7 +649,7 @@ dtype: int64</code></pre>
 </thead>
 <tbody>
 <tr class="odd">
-<th data-quarto-table-cell-role="th">0</th>
+<td data-quarto-table-cell-role="th">0</td>
 <td>Andorra</td>
 <td>AND</td>
 <td>0.886454</td>
@@ -676,7 +673,7 @@ dtype: int64</code></pre>
 <td>1.0</td>
 </tr>
 <tr class="even">
-<th data-quarto-table-cell-role="th">1</th>
+<td data-quarto-table-cell-role="th">1</td>
 <td>Argentina</td>
 <td>ARG</td>
 <td>0.804586</td>
@@ -700,7 +697,7 @@ dtype: int64</code></pre>
 <td>1.0</td>
 </tr>
 <tr class="odd">
-<th data-quarto-table-cell-role="th">2</th>
+<td data-quarto-table-cell-role="th">2</td>
 <td>Armenia</td>
 <td>ARM</td>
 <td>0.525756</td>
@@ -724,7 +721,7 @@ dtype: int64</code></pre>
 <td>1.0</td>
 </tr>
 <tr class="even">
-<th data-quarto-table-cell-role="th">3</th>
+<td data-quarto-table-cell-role="th">3</td>
 <td>Australia</td>
 <td>AUS</td>
 <td>0.891340</td>
@@ -748,7 +745,7 @@ dtype: int64</code></pre>
 <td>0.0</td>
 </tr>
 <tr class="odd">
-<th data-quarto-table-cell-role="th">4</th>
+<td data-quarto-table-cell-role="th">4</td>
 <td>Bangladesh</td>
 <td>BGD</td>
 <td>0.384167</td>
@@ -781,12 +778,12 @@ dtype: int64</code></pre>
 <pre><code>65</code></pre>
 </div>
 </div>
-<div id="1c395673" class="cell" data-execution_count="15">
+<div id="1c395673" class="cell" data-execution_count="5">
 <div class="cell-output cell-output-display">
 <div>
 
 
-<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<table class="dataframe caption-top table table-sm table-striped small" data-quarto-postprocess="true" data-border="1">
 <thead>
 <tr class="header">
 <th data-quarto-table-cell-role="th"></th>
@@ -815,7 +812,7 @@ dtype: int64</code></pre>
 </thead>
 <tbody>
 <tr class="odd">
-<th data-quarto-table-cell-role="th">0</th>
+<td data-quarto-table-cell-role="th">0</td>
 <td>Andorra</td>
 <td>AND</td>
 <td>0.886454</td>
@@ -839,7 +836,7 @@ dtype: int64</code></pre>
 <td>1</td>
 </tr>
 <tr class="even">
-<th data-quarto-table-cell-role="th">1</th>
+<td data-quarto-table-cell-role="th">1</td>
 <td>Argentina</td>
 <td>ARG</td>
 <td>0.804586</td>
@@ -863,7 +860,7 @@ dtype: int64</code></pre>
 <td>1</td>
 </tr>
 <tr class="odd">
-<th data-quarto-table-cell-role="th">2</th>
+<td data-quarto-table-cell-role="th">2</td>
 <td>Armenia</td>
 <td>ARM</td>
 <td>0.525756</td>
@@ -887,7 +884,7 @@ dtype: int64</code></pre>
 <td>1</td>
 </tr>
 <tr class="even">
-<th data-quarto-table-cell-role="th">3</th>
+<td data-quarto-table-cell-role="th">3</td>
 <td>Australia</td>
 <td>AUS</td>
 <td>0.891340</td>
@@ -911,7 +908,7 @@ dtype: int64</code></pre>
 <td>0</td>
 </tr>
 <tr class="odd">
-<th data-quarto-table-cell-role="th">4</th>
+<td data-quarto-table-cell-role="th">4</td>
 <td>Bangladesh</td>
 <td>BGD</td>
 <td>0.384167</td>
@@ -944,7 +941,7 @@ dtype: int64</code></pre>
 <pre><code>65</code></pre>
 </div>
 </div>
-<div id="99181094" class="cell" data-execution_count="16">
+<div id="99181094" class="cell" data-execution_count="6">
 <div class="cell-output cell-output-stdout">
 <pre><code>maternal_part
 1    65
@@ -952,7 +949,7 @@ Name: count, dtype: int64</code></pre>
 </div>
 </div>
 <p>When standardizing, we apply the standardization to all the numerical values - including the binary data. This impacts our analysis as noted in the dimensionality reduction section.</p>
-<div id="4dbe5e81" class="cell" data-execution_count="17">
+<div id="4dbe5e81" class="cell" data-execution_count="7">
 <div class="cell-output cell-output-stdout">
 <pre><code>Index(['political_leader', 'university_edu', 'business_leader',
        'housewife_fulfilling', 'jobs_scarce_2', 'income_problem',
@@ -968,7 +965,7 @@ Name: count, dtype: int64</code></pre>
 <div>
 
 
-<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<table class="dataframe caption-top table table-sm table-striped small" data-quarto-postprocess="true" data-border="1">
 <thead>
 <tr class="header">
 <th data-quarto-table-cell-role="th"></th>
@@ -997,7 +994,7 @@ Name: count, dtype: int64</code></pre>
 </thead>
 <tbody>
 <tr class="odd">
-<th data-quarto-table-cell-role="th">0</th>
+<td data-quarto-table-cell-role="th">0</td>
 <td>Andorra</td>
 <td>AND</td>
 <td>1.313969</td>
@@ -1021,7 +1018,7 @@ Name: count, dtype: int64</code></pre>
 <td>0.475831</td>
 </tr>
 <tr class="even">
-<th data-quarto-table-cell-role="th">1</th>
+<td data-quarto-table-cell-role="th">1</td>
 <td>Argentina</td>
 <td>ARG</td>
 <td>0.929991</td>
@@ -1045,7 +1042,7 @@ Name: count, dtype: int64</code></pre>
 <td>0.475831</td>
 </tr>
 <tr class="odd">
-<th data-quarto-table-cell-role="th">2</th>
+<td data-quarto-table-cell-role="th">2</td>
 <td>Armenia</td>
 <td>ARM</td>
 <td>-0.377779</td>
@@ -1069,7 +1066,7 @@ Name: count, dtype: int64</code></pre>
 <td>0.475831</td>
 </tr>
 <tr class="even">
-<th data-quarto-table-cell-role="th">3</th>
+<td data-quarto-table-cell-role="th">3</td>
 <td>Australia</td>
 <td>AUS</td>
 <td>1.336886</td>
@@ -1093,7 +1090,7 @@ Name: count, dtype: int64</code></pre>
 <td>-2.101587</td>
 </tr>
 <tr class="odd">
-<th data-quarto-table-cell-role="th">4</th>
+<td data-quarto-table-cell-role="th">4</td>
 <td>Bangladesh</td>
 <td>BGD</td>
 <td>-1.041864</td>
@@ -1126,7 +1123,7 @@ Name: count, dtype: int64</code></pre>
 </section>
 <section id="feature-selection" class="level3">
 <h3 class="anchored" data-anchor-id="feature-selection">Feature Selection</h3>
-<div id="566d5ed9" class="cell" data-execution_count="19">
+<div id="566d5ed9" class="cell" data-execution_count="9">
 <div class="cell-output cell-output-display">
 <div>
 <figure class="figure">
@@ -1135,7 +1132,7 @@ Name: count, dtype: int64</code></pre>
 </div>
 </div>
 </div>
-<div id="22d62f28" class="cell" data-execution_count="20">
+<div id="22d62f28" class="cell" data-execution_count="10">
 <div class="cell-output cell-output-stdout">
 <pre><code>maternal_part
 0.0    65
@@ -1197,12 +1194,12 @@ Name: count, dtype: int64</code></pre>
 </ul></li>
 </ul>
 <p>To drop: - jobs_scarce - income_problem - dismissal_prohibited - political leader - business leader - mat_bfeed_6months - mtlv_pre_max_dur - maternal_self - maternal_dom - maternal_part - dadstoo - women_democracy - mtlv_ten_any</p>
-<div id="0ac1a0da" class="cell" data-execution_count="21">
+<div id="0ac1a0da" class="cell" data-execution_count="11">
 <div class="cell-output cell-output-display">
 <div>
 
 
-<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<table class="dataframe caption-top table table-sm table-striped small" data-quarto-postprocess="true" data-border="1">
 <thead>
 <tr class="header">
 <th data-quarto-table-cell-role="th"></th>
@@ -1226,7 +1223,7 @@ Name: count, dtype: int64</code></pre>
 </thead>
 <tbody>
 <tr class="odd">
-<th data-quarto-table-cell-role="th">0</th>
+<td data-quarto-table-cell-role="th">0</td>
 <td>Andorra</td>
 <td>AND</td>
 <td>1.407486</td>
@@ -1245,7 +1242,7 @@ Name: count, dtype: int64</code></pre>
 <td>0.475831</td>
 </tr>
 <tr class="even">
-<th data-quarto-table-cell-role="th">1</th>
+<td data-quarto-table-cell-role="th">1</td>
 <td>Argentina</td>
 <td>ARG</td>
 <td>0.649920</td>
@@ -1264,7 +1261,7 @@ Name: count, dtype: int64</code></pre>
 <td>0.475831</td>
 </tr>
 <tr class="odd">
-<th data-quarto-table-cell-role="th">2</th>
+<td data-quarto-table-cell-role="th">2</td>
 <td>Armenia</td>
 <td>ARM</td>
 <td>0.327097</td>
@@ -1283,7 +1280,7 @@ Name: count, dtype: int64</code></pre>
 <td>0.475831</td>
 </tr>
 <tr class="even">
-<th data-quarto-table-cell-role="th">3</th>
+<td data-quarto-table-cell-role="th">3</td>
 <td>Australia</td>
 <td>AUS</td>
 <td>1.407296</td>
@@ -1302,7 +1299,7 @@ Name: count, dtype: int64</code></pre>
 <td>-2.101587</td>
 </tr>
 <tr class="odd">
-<th data-quarto-table-cell-role="th">4</th>
+<td data-quarto-table-cell-role="th">4</td>
 <td>Bangladesh</td>
 <td>BGD</td>
 <td>-1.371744</td>
@@ -1321,7 +1318,7 @@ Name: count, dtype: int64</code></pre>
 <td>-2.101587</td>
 </tr>
 <tr class="even">
-<th data-quarto-table-cell-role="th">...</th>
+<td data-quarto-table-cell-role="th">...</td>
 <td>...</td>
 <td>...</td>
 <td>...</td>
@@ -1340,7 +1337,7 @@ Name: count, dtype: int64</code></pre>
 <td>...</td>
 </tr>
 <tr class="odd">
-<th data-quarto-table-cell-role="th">60</th>
+<td data-quarto-table-cell-role="th">60</td>
 <td>Uruguay</td>
 <td>URY</td>
 <td>1.247932</td>
@@ -1359,7 +1356,7 @@ Name: count, dtype: int64</code></pre>
 <td>0.475831</td>
 </tr>
 <tr class="even">
-<th data-quarto-table-cell-role="th">61</th>
+<td data-quarto-table-cell-role="th">61</td>
 <td>Uzbekistan</td>
 <td>UZB</td>
 <td>-2.408104</td>
@@ -1378,7 +1375,7 @@ Name: count, dtype: int64</code></pre>
 <td>0.475831</td>
 </tr>
 <tr class="odd">
-<th data-quarto-table-cell-role="th">62</th>
+<td data-quarto-table-cell-role="th">62</td>
 <td>Venezuela</td>
 <td>VEN</td>
 <td>0.350210</td>
@@ -1397,7 +1394,7 @@ Name: count, dtype: int64</code></pre>
 <td>0.475831</td>
 </tr>
 <tr class="even">
-<th data-quarto-table-cell-role="th">63</th>
+<td data-quarto-table-cell-role="th">63</td>
 <td>Vietnam</td>
 <td>VNM</td>
 <td>-0.324334</td>
@@ -1416,7 +1413,7 @@ Name: count, dtype: int64</code></pre>
 <td>0.475831</td>
 </tr>
 <tr class="odd">
-<th data-quarto-table-cell-role="th">64</th>
+<td data-quarto-table-cell-role="th">64</td>
 <td>Zimbabwe</td>
 <td>ZWE</td>
 <td>0.603003</td>
@@ -1441,7 +1438,7 @@ Name: count, dtype: int64</code></pre>
 </div>
 </div>
 </div>
-<div id="ddfd9d04" class="cell" data-execution_count="22">
+<div id="ddfd9d04" class="cell" data-execution_count="12">
 <div class="cell-output cell-output-display">
 <div>
 <figure class="figure">
@@ -1453,12 +1450,12 @@ Name: count, dtype: int64</code></pre>
 </section>
 <section id="clustering-k-means" class="level3">
 <h3 class="anchored" data-anchor-id="clustering-k-means">Clustering: K-means</h3>
-<div id="93b9f827" class="cell" data-execution_count="23">
+<div id="93b9f827" class="cell" data-execution_count="13">
 <div class="cell-output cell-output-display">
 <div>
 
 
-<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<table class="dataframe caption-top table table-sm table-striped small" data-quarto-postprocess="true" data-border="1">
 <thead>
 <tr class="header">
 <th data-quarto-table-cell-role="th"></th>
@@ -1479,7 +1476,7 @@ Name: count, dtype: int64</code></pre>
 </thead>
 <tbody>
 <tr class="odd">
-<th data-quarto-table-cell-role="th">0</th>
+<td data-quarto-table-cell-role="th">0</td>
 <td>1.407486</td>
 <td>1.094673</td>
 <td>0.875716</td>
@@ -1495,7 +1492,7 @@ Name: count, dtype: int64</code></pre>
 <td>0.475831</td>
 </tr>
 <tr class="even">
-<th data-quarto-table-cell-role="th">1</th>
+<td data-quarto-table-cell-role="th">1</td>
 <td>0.649920</td>
 <td>0.711374</td>
 <td>-0.921619</td>
@@ -1511,7 +1508,7 @@ Name: count, dtype: int64</code></pre>
 <td>0.475831</td>
 </tr>
 <tr class="odd">
-<th data-quarto-table-cell-role="th">2</th>
+<td data-quarto-table-cell-role="th">2</td>
 <td>0.327097</td>
 <td>0.452445</td>
 <td>-1.244487</td>
@@ -1527,7 +1524,7 @@ Name: count, dtype: int64</code></pre>
 <td>0.475831</td>
 </tr>
 <tr class="even">
-<th data-quarto-table-cell-role="th">3</th>
+<td data-quarto-table-cell-role="th">3</td>
 <td>1.407296</td>
 <td>-0.339542</td>
 <td>0.813484</td>
@@ -1543,7 +1540,7 @@ Name: count, dtype: int64</code></pre>
 <td>-2.101587</td>
 </tr>
 <tr class="odd">
-<th data-quarto-table-cell-role="th">4</th>
+<td data-quarto-table-cell-role="th">4</td>
 <td>-1.371744</td>
 <td>0.201714</td>
 <td>0.575299</td>
@@ -1559,7 +1556,7 @@ Name: count, dtype: int64</code></pre>
 <td>-2.101587</td>
 </tr>
 <tr class="even">
-<th data-quarto-table-cell-role="th">...</th>
+<td data-quarto-table-cell-role="th">...</td>
 <td>...</td>
 <td>...</td>
 <td>...</td>
@@ -1575,7 +1572,7 @@ Name: count, dtype: int64</code></pre>
 <td>...</td>
 </tr>
 <tr class="odd">
-<th data-quarto-table-cell-role="th">60</th>
+<td data-quarto-table-cell-role="th">60</td>
 <td>1.247932</td>
 <td>0.312653</td>
 <td>0.880648</td>
@@ -1591,7 +1588,7 @@ Name: count, dtype: int64</code></pre>
 <td>0.475831</td>
 </tr>
 <tr class="even">
-<th data-quarto-table-cell-role="th">61</th>
+<td data-quarto-table-cell-role="th">61</td>
 <td>-2.408104</td>
 <td>0.228062</td>
 <td>0.708068</td>
@@ -1607,7 +1604,7 @@ Name: count, dtype: int64</code></pre>
 <td>0.475831</td>
 </tr>
 <tr class="odd">
-<th data-quarto-table-cell-role="th">62</th>
+<td data-quarto-table-cell-role="th">62</td>
 <td>0.350210</td>
 <td>-0.420283</td>
 <td>-0.210298</td>
@@ -1623,7 +1620,7 @@ Name: count, dtype: int64</code></pre>
 <td>0.475831</td>
 </tr>
 <tr class="even">
-<th data-quarto-table-cell-role="th">63</th>
+<td data-quarto-table-cell-role="th">63</td>
 <td>-0.324334</td>
 <td>-0.162307</td>
 <td>2.122890</td>
@@ -1639,7 +1636,7 @@ Name: count, dtype: int64</code></pre>
 <td>0.475831</td>
 </tr>
 <tr class="odd">
-<th data-quarto-table-cell-role="th">64</th>
+<td data-quarto-table-cell-role="th">64</td>
 <td>0.603003</td>
 <td>0.541980</td>
 <td>0.761920</td>
@@ -1661,7 +1658,7 @@ Name: count, dtype: int64</code></pre>
 </div>
 </div>
 </div>
-<div id="0deaeb90" class="cell" data-execution_count="24">
+<div id="0deaeb90" class="cell" data-execution_count="14">
 <div class="cell-output cell-output-display">
 <div>
 <figure class="figure">
@@ -1675,7 +1672,7 @@ Name: count, dtype: int64</code></pre>
 <p>After doing this, we can see that the inertia (which measures internal cohesion within each cluster) flattens out around k=3 or 4. When looking at the silhouette scores (which tells how well-defined each cluster is), we can see that k=3 is the most optimal. Taking these two pieces of information, we will select k=3.</p>
 <p>Now we apply the K-means clustering algorithim with the optimal hyperparameter. In other words, when looking for the optimal number of clusters in this data set, we see there are most likely 3. Now we apply the k-means clustering algorithim to find 3 clusters.</p>
 <p>Importantly, we found the optimal hyperparameter and applied this optimal hyperparameter to find 3 clusters on the entire merged dataset with covarying features removed. Now, when we go to visualize these results, we do so on the T-SNE reduced dimensions data to better visualize the results. The groups found are based on the original non-covarying features, but the visualization is mapped onto the T-SNE reduced dimensions. If we do not map the results onto the T-SNE dimensions, we have a hard time seeing the clusters appear, since the data has so many features.</p>
-<div id="5d335c96" class="cell" data-execution_count="77">
+<div id="5d335c96" class="cell" data-execution_count="23">
 <div class="cell-output cell-output-stdout">
 <pre><code>cluster_label
 1    41
@@ -1687,7 +1684,7 @@ Name: count, dtype: int64</code></pre>
 <div>
 
 
-<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<table class="dataframe caption-top table table-sm table-striped small" data-quarto-postprocess="true" data-border="1">
 <thead>
 <tr class="header">
 <th data-quarto-table-cell-role="th"></th>
@@ -1699,43 +1696,86 @@ Name: count, dtype: int64</code></pre>
 </thead>
 <tbody>
 <tr class="odd">
-<th data-quarto-table-cell-role="th">0</th>
+<td data-quarto-table-cell-role="th">0</td>
 <td>Andorra</td>
-<td>22.849030</td>
-<td>37.357037</td>
+<td>8.152523</td>
+<td>-39.069233</td>
 <td>0</td>
 </tr>
 <tr class="even">
-<th data-quarto-table-cell-role="th">1</th>
+<td data-quarto-table-cell-role="th">1</td>
 <td>Argentina</td>
-<td>12.657248</td>
-<td>16.339764</td>
+<td>10.684295</td>
+<td>-16.459461</td>
 <td>1</td>
 </tr>
 <tr class="odd">
-<th data-quarto-table-cell-role="th">2</th>
+<td data-quarto-table-cell-role="th">2</td>
 <td>Armenia</td>
-<td>-31.073812</td>
-<td>-0.740267</td>
+<td>-18.317858</td>
+<td>-2.001475</td>
 <td>1</td>
 </tr>
 <tr class="even">
-<th data-quarto-table-cell-role="th">3</th>
+<td data-quarto-table-cell-role="th">3</td>
 <td>Australia</td>
-<td>10.035035</td>
-<td>38.274242</td>
+<td>12.475834</td>
+<td>-29.350815</td>
 <td>1</td>
 </tr>
 <tr class="odd">
-<th data-quarto-table-cell-role="th">4</th>
+<td data-quarto-table-cell-role="th">4</td>
 <td>Bangladesh</td>
-<td>6.953403</td>
-<td>-34.233295</td>
+<td>9.492039</td>
+<td>32.450405</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">60</td>
+<td>Uruguay</td>
+<td>7.210045</td>
+<td>-25.732304</td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">61</td>
+<td>Uzbekistan</td>
+<td>-12.883573</td>
+<td>12.067853</td>
+<td>0</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">62</td>
+<td>Venezuela</td>
+<td>1.503776</td>
+<td>-0.297797</td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">63</td>
+<td>Vietnam</td>
+<td>-3.739412</td>
+<td>6.773688</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">64</td>
+<td>Zimbabwe</td>
+<td>18.514389</td>
+<td>1.646855</td>
 <td>0</td>
 </tr>
 </tbody>
 </table>
 
+<p>65 rows × 4 columns</p>
 </div>
 </div>
 <div class="cell-output cell-output-display">
@@ -1746,7 +1786,7 @@ Name: count, dtype: int64</code></pre>
 </div>
 </div>
 </div>
-<div id="444b32bc" class="cell" data-execution_count="89">
+<div id="444b32bc" class="cell" data-execution_count="16">
 <div class="cell-output cell-output-display">
 <pre><code>Unable to display output for mime type(s): application/vnd.plotly.v1+json</code></pre>
 </div>
@@ -1758,12 +1798,12 @@ Name: count, dtype: int64</code></pre>
 <h2 class="anchored" data-anchor-id="dbscan-clustering">DBSCAN Clustering</h2>
 <p>Now, we apply a different algorithim to this dataset to see if and how the clusters may appear differently than the more simple k-means algorithim. Since DBSCAN looks for density rather than radius of similarity like k-means. Since the clusters in the k-means seemed to have trouble grouping together the two countries on the outermost area of the data points, DBSCAN may have better accuracy.</p>
 <p><strong>How to decide the starting range of hyperparameters to tune?</strong></p>
-<div id="c88fd392" class="cell" data-execution_count="79">
+<div id="c88fd392" class="cell" data-execution_count="17">
 <div class="cell-output cell-output-display">
 <div>
 
 
-<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<table class="dataframe caption-top table table-sm table-striped small" data-quarto-postprocess="true" data-border="1">
 <thead>
 <tr class="header">
 <th data-quarto-table-cell-role="th"></th>
@@ -1777,7 +1817,16 @@ Name: count, dtype: int64</code></pre>
 </thead>
 <tbody>
 <tr class="odd">
-<th data-quarto-table-cell-role="th">509</th>
+<td data-quarto-table-cell-role="th">487</td>
+<td>4.8</td>
+<td>23</td>
+<td>0.311454</td>
+<td>2</td>
+<td>4</td>
+<td>0.061538</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">509</td>
 <td>4.9</td>
 <td>24</td>
 <td>0.311454</td>
@@ -1785,82 +1834,73 @@ Name: count, dtype: int64</code></pre>
 <td>4</td>
 <td>0.061538</td>
 </tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">508</td>
+<td>4.9</td>
+<td>23</td>
+<td>0.311454</td>
+<td>2</td>
+<td>4</td>
+<td>0.061538</td>
+</tr>
 <tr class="even">
-<th data-quarto-table-cell-role="th">479</th>
-<td>4.8</td>
-<td>15</td>
+<td data-quarto-table-cell-role="th">507</td>
+<td>4.9</td>
+<td>22</td>
 <td>0.311454</td>
 <td>2</td>
 <td>4</td>
 <td>0.061538</td>
 </tr>
 <tr class="odd">
-<th data-quarto-table-cell-role="th">477</th>
-<td>4.8</td>
+<td data-quarto-table-cell-role="th">506</td>
+<td>4.9</td>
+<td>21</td>
+<td>0.311454</td>
+<td>2</td>
+<td>4</td>
+<td>0.061538</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">505</td>
+<td>4.9</td>
+<td>20</td>
+<td>0.311454</td>
+<td>2</td>
+<td>4</td>
+<td>0.061538</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">504</td>
+<td>4.9</td>
+<td>19</td>
+<td>0.311454</td>
+<td>2</td>
+<td>4</td>
+<td>0.061538</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">456</td>
+<td>4.7</td>
 <td>13</td>
 <td>0.311454</td>
 <td>2</td>
 <td>4</td>
 <td>0.061538</td>
 </tr>
-<tr class="even">
-<th data-quarto-table-cell-role="th">476</th>
-<td>4.8</td>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">455</td>
+<td>4.7</td>
 <td>12</td>
 <td>0.311454</td>
 <td>2</td>
 <td>4</td>
 <td>0.061538</td>
 </tr>
-<tr class="odd">
-<th data-quarto-table-cell-role="th">475</th>
-<td>4.8</td>
-<td>11</td>
-<td>0.311454</td>
-<td>2</td>
-<td>4</td>
-<td>0.061538</td>
-</tr>
 <tr class="even">
-<th data-quarto-table-cell-role="th">474</th>
-<td>4.8</td>
-<td>10</td>
-<td>0.311454</td>
-<td>2</td>
-<td>4</td>
-<td>0.061538</td>
-</tr>
-<tr class="odd">
-<th data-quarto-table-cell-role="th">473</th>
-<td>4.8</td>
-<td>9</td>
-<td>0.311454</td>
-<td>2</td>
-<td>4</td>
-<td>0.061538</td>
-</tr>
-<tr class="even">
-<th data-quarto-table-cell-role="th">472</th>
-<td>4.8</td>
-<td>8</td>
-<td>0.311454</td>
-<td>2</td>
-<td>4</td>
-<td>0.061538</td>
-</tr>
-<tr class="odd">
-<th data-quarto-table-cell-role="th">471</th>
-<td>4.8</td>
+<td data-quarto-table-cell-role="th">450</td>
+<td>4.7</td>
 <td>7</td>
-<td>0.311454</td>
-<td>2</td>
-<td>4</td>
-<td>0.061538</td>
-</tr>
-<tr class="even">
-<th data-quarto-table-cell-role="th">470</th>
-<td>4.8</td>
-<td>6</td>
 <td>0.311454</td>
 <td>2</td>
 <td>4</td>
@@ -1875,7 +1915,7 @@ Name: count, dtype: int64</code></pre>
 <div>
 
 
-<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<table class="dataframe caption-top table table-sm table-striped small" data-quarto-postprocess="true" data-border="1">
 <thead>
 <tr class="header">
 <th data-quarto-table-cell-role="th"></th>
@@ -1889,7 +1929,7 @@ Name: count, dtype: int64</code></pre>
 </thead>
 <tbody>
 <tr class="odd">
-<th data-quarto-table-cell-role="th">132</th>
+<td data-quarto-table-cell-role="th">132</td>
 <td>3.2</td>
 <td>4</td>
 <td>0.092857</td>
@@ -1898,7 +1938,7 @@ Name: count, dtype: int64</code></pre>
 <td>0.200000</td>
 </tr>
 <tr class="even">
-<th data-quarto-table-cell-role="th">52</th>
+<td data-quarto-table-cell-role="th">52</td>
 <td>2.7</td>
 <td>4</td>
 <td>-0.041128</td>
@@ -1907,7 +1947,7 @@ Name: count, dtype: int64</code></pre>
 <td>0.523077</td>
 </tr>
 <tr class="odd">
-<th data-quarto-table-cell-role="th">11</th>
+<td data-quarto-table-cell-role="th">11</td>
 <td>2.1</td>
 <td>4</td>
 <td>-0.090383</td>
@@ -1916,7 +1956,7 @@ Name: count, dtype: int64</code></pre>
 <td>0.769231</td>
 </tr>
 <tr class="even">
-<th data-quarto-table-cell-role="th">8</th>
+<td data-quarto-table-cell-role="th">8</td>
 <td>2.0</td>
 <td>4</td>
 <td>-0.100506</td>
@@ -1925,7 +1965,7 @@ Name: count, dtype: int64</code></pre>
 <td>0.800000</td>
 </tr>
 <tr class="odd">
-<th data-quarto-table-cell-role="th">16</th>
+<td data-quarto-table-cell-role="th">16</td>
 <td>2.2</td>
 <td>6</td>
 <td>-0.100686</td>
@@ -1934,7 +1974,7 @@ Name: count, dtype: int64</code></pre>
 <td>0.815385</td>
 </tr>
 <tr class="even">
-<th data-quarto-table-cell-role="th">6</th>
+<td data-quarto-table-cell-role="th">6</td>
 <td>1.9</td>
 <td>4</td>
 <td>-0.101543</td>
@@ -1943,8 +1983,8 @@ Name: count, dtype: int64</code></pre>
 <td>0.815385</td>
 </tr>
 <tr class="odd">
-<th data-quarto-table-cell-role="th">9</th>
-<td>2.0</td>
+<td data-quarto-table-cell-role="th">12</td>
+<td>2.1</td>
 <td>5</td>
 <td>-0.117790</td>
 <td>3</td>
@@ -1952,8 +1992,8 @@ Name: count, dtype: int64</code></pre>
 <td>0.815385</td>
 </tr>
 <tr class="even">
-<th data-quarto-table-cell-role="th">12</th>
-<td>2.1</td>
+<td data-quarto-table-cell-role="th">9</td>
+<td>2.0</td>
 <td>5</td>
 <td>-0.117790</td>
 <td>3</td>
@@ -1968,7 +2008,7 @@ Name: count, dtype: int64</code></pre>
 </div>
 <p>So far we’re not seeing great clusters forming, again consistent with PCA and K-means clustering results. DBSCAN is struggling to find dense well defined clusters, again supporting that the countries attitudes towads women and family policy are extremely variable.</p>
 <p>We will select eps = 3.2 and min_samples = 4 to visualize more than 1 cluster. Remember that 2 clusters = 1 labeled group, 1 group noise, so 3 clusters = 2 clusters, 1 noise group.</p>
-<div id="828fd68a" class="cell" data-execution_count="80">
+<div id="828fd68a" class="cell" data-execution_count="18">
 <div class="cell-output cell-output-stdout">
 <pre><code>cluster_label
  0    48
@@ -1980,7 +2020,7 @@ Name: count, dtype: int64</code></pre>
 <div>
 
 
-<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<table class="dataframe caption-top table table-sm table-striped small" data-quarto-postprocess="true" data-border="1">
 <thead>
 <tr class="header">
 <th data-quarto-table-cell-role="th"></th>
@@ -1993,43 +2033,43 @@ Name: count, dtype: int64</code></pre>
 </thead>
 <tbody>
 <tr class="odd">
-<th data-quarto-table-cell-role="th">0</th>
+<td data-quarto-table-cell-role="th">0</td>
 <td>0</td>
 <td>Andorra</td>
-<td>22.849030</td>
-<td>37.357037</td>
+<td>8.152523</td>
+<td>-39.069233</td>
 <td>0</td>
 </tr>
 <tr class="even">
-<th data-quarto-table-cell-role="th">1</th>
+<td data-quarto-table-cell-role="th">1</td>
 <td>1</td>
 <td>Argentina</td>
-<td>12.657248</td>
-<td>16.339764</td>
+<td>10.684295</td>
+<td>-16.459461</td>
 <td>0</td>
 </tr>
 <tr class="odd">
-<th data-quarto-table-cell-role="th">2</th>
+<td data-quarto-table-cell-role="th">2</td>
 <td>2</td>
 <td>Armenia</td>
-<td>-31.073812</td>
-<td>-0.740267</td>
+<td>-18.317858</td>
+<td>-2.001475</td>
 <td>0</td>
 </tr>
 <tr class="even">
-<th data-quarto-table-cell-role="th">3</th>
+<td data-quarto-table-cell-role="th">3</td>
 <td>3</td>
 <td>Australia</td>
-<td>10.035035</td>
-<td>38.274242</td>
+<td>12.475834</td>
+<td>-29.350815</td>
 <td>0</td>
 </tr>
 <tr class="odd">
-<th data-quarto-table-cell-role="th">4</th>
+<td data-quarto-table-cell-role="th">4</td>
 <td>4</td>
 <td>Bangladesh</td>
-<td>6.953403</td>
-<td>-34.233295</td>
+<td>9.492039</td>
+<td>32.450405</td>
 <td>1</td>
 </tr>
 </tbody>
@@ -2045,19 +2085,19 @@ Name: count, dtype: int64</code></pre>
 </div>
 </div>
 </div>
-<div id="76ba560a" class="cell" data-execution_count="88">
+<div id="76ba560a" class="cell" data-execution_count="19">
 <div class="cell-output cell-output-display">
 <pre><code>Unable to display output for mime type(s): application/vnd.plotly.v1+json</code></pre>
 </div>
 </div>
 <section id="agglomerative-clustering" class="level3">
 <h3 class="anchored" data-anchor-id="agglomerative-clustering">Agglomerative Clustering</h3>
-<div id="71199291" class="cell" data-execution_count="83">
+<div id="71199291" class="cell" data-execution_count="20">
 <div class="cell-output cell-output-display">
 <div>
 
 
-<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<table class="dataframe caption-top table table-sm table-striped small" data-quarto-postprocess="true" data-border="1">
 <thead>
 <tr class="header">
 <th data-quarto-table-cell-role="th"></th>
@@ -2069,70 +2109,70 @@ Name: count, dtype: int64</code></pre>
 </thead>
 <tbody>
 <tr class="odd">
-<th data-quarto-table-cell-role="th">2</th>
-<td>2</td>
-<td>average</td>
-<td>0.316353</td>
-<td>3.142012</td>
-</tr>
-<tr class="even">
-<th data-quarto-table-cell-role="th">3</th>
+<td data-quarto-table-cell-role="th">3</td>
 <td>2</td>
 <td>single</td>
 <td>0.316353</td>
 <td>3.142012</td>
 </tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">2</td>
+<td>2</td>
+<td>average</td>
+<td>0.316353</td>
+<td>3.142012</td>
+</tr>
 <tr class="odd">
-<th data-quarto-table-cell-role="th">7</th>
+<td data-quarto-table-cell-role="th">7</td>
 <td>3</td>
 <td>single</td>
 <td>0.291161</td>
 <td>5.161197</td>
 </tr>
 <tr class="even">
-<th data-quarto-table-cell-role="th">10</th>
+<td data-quarto-table-cell-role="th">10</td>
 <td>4</td>
 <td>average</td>
 <td>0.263991</td>
 <td>4.624085</td>
 </tr>
 <tr class="odd">
-<th data-quarto-table-cell-role="th">6</th>
+<td data-quarto-table-cell-role="th">6</td>
 <td>3</td>
 <td>average</td>
 <td>0.263245</td>
 <td>3.071257</td>
 </tr>
 <tr class="even">
-<th data-quarto-table-cell-role="th">11</th>
+<td data-quarto-table-cell-role="th">11</td>
 <td>4</td>
 <td>single</td>
 <td>0.238159</td>
 <td>4.111403</td>
 </tr>
 <tr class="odd">
-<th data-quarto-table-cell-role="th">14</th>
+<td data-quarto-table-cell-role="th">14</td>
 <td>5</td>
 <td>average</td>
 <td>0.234260</td>
 <td>5.139048</td>
 </tr>
 <tr class="even">
-<th data-quarto-table-cell-role="th">15</th>
+<td data-quarto-table-cell-role="th">15</td>
 <td>5</td>
 <td>single</td>
 <td>0.217127</td>
 <td>4.012850</td>
 </tr>
 <tr class="odd">
-<th data-quarto-table-cell-role="th">18</th>
+<td data-quarto-table-cell-role="th">18</td>
 <td>6</td>
 <td>average</td>
 <td>0.208617</td>
 <td>4.603528</td>
 </tr>
 <tr class="even">
-<th data-quarto-table-cell-role="th">19</th>
+<td data-quarto-table-cell-role="th">19</td>
 <td>6</td>
 <td>single</td>
 <td>0.208460</td>
@@ -2151,83 +2191,29 @@ Name: count, dtype: int64</code></pre>
 </div>
 </div>
 </div>
-<div id="d19e562d" class="cell" data-execution_count="84">
+<div id="d19e562d" class="cell" data-execution_count="21">
 <div class="cell-output cell-output-stdout">
 <pre><code>cluster_label
 0    44
 1    21
 Name: count, dtype: int64</code></pre>
 </div>
-<div class="cell-output cell-output-display">
-<div>
+<div class="cell-output cell-output-error">
+<div class="ansi-escaped-output">
+<pre><span class="ansi-red-fg">---------------------------------------------------------------------------</span>
+<span class="ansi-red-fg">TypeError</span>                                 Traceback (most recent call last)
+<span class="ansi-cyan-fg">Cell</span><span class="ansi-cyan-fg"> </span><span class="ansi-green-fg">In[21]</span><span class="ansi-green-fg">, line 20</span>
+<span class="ansi-green-fg">     17</span> cluster_agg[<span class="ansi-yellow-fg">'</span><span class="ansi-yellow-fg">cluster_label</span><span class="ansi-yellow-fg">'</span>] = agg_optimal.labels_
+<span class="ansi-green-fg">     19</span> <span style="color:rgb(0,135,0)">print</span>(cluster_agg[<span class="ansi-yellow-fg">'</span><span class="ansi-yellow-fg">cluster_label</span><span class="ansi-yellow-fg">'</span>].value_counts())
+<span class="ansi-green-fg">---&gt; </span><span class="ansi-green-fg">20</span> display(<span class="ansi-yellow-bg">cluster_agg</span><span class="ansi-yellow-bg">(</span><span class="ansi-yellow-bg">)</span>)
+<span class="ansi-green-fg">     22</span> <span style="font-style:italic;color:rgb(95,135,135)">#CREATING SCATTERPLOTS OF CLUSTERS WITH ONLY 2 FEATURES AT A TIME</span>
+<span class="ansi-green-fg">     23</span> plt.figure(figsize=(<span class="ansi-green-fg">10</span>, <span class="ansi-green-fg">6</span>))
 
-
-<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
-<thead>
-<tr class="header">
-<th data-quarto-table-cell-role="th"></th>
-<th data-quarto-table-cell-role="th">Unnamed: 0</th>
-<th data-quarto-table-cell-role="th">country</th>
-<th data-quarto-table-cell-role="th">dim_1</th>
-<th data-quarto-table-cell-role="th">dim_2</th>
-<th data-quarto-table-cell-role="th">cluster_label</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<th data-quarto-table-cell-role="th">0</th>
-<td>0</td>
-<td>Andorra</td>
-<td>22.849030</td>
-<td>37.357037</td>
-<td>1</td>
-</tr>
-<tr class="even">
-<th data-quarto-table-cell-role="th">1</th>
-<td>1</td>
-<td>Argentina</td>
-<td>12.657248</td>
-<td>16.339764</td>
-<td>0</td>
-</tr>
-<tr class="odd">
-<th data-quarto-table-cell-role="th">2</th>
-<td>2</td>
-<td>Armenia</td>
-<td>-31.073812</td>
-<td>-0.740267</td>
-<td>0</td>
-</tr>
-<tr class="even">
-<th data-quarto-table-cell-role="th">3</th>
-<td>3</td>
-<td>Australia</td>
-<td>10.035035</td>
-<td>38.274242</td>
-<td>0</td>
-</tr>
-<tr class="odd">
-<th data-quarto-table-cell-role="th">4</th>
-<td>4</td>
-<td>Bangladesh</td>
-<td>6.953403</td>
-<td>-34.233295</td>
-<td>1</td>
-</tr>
-</tbody>
-</table>
-
-</div>
-</div>
-<div class="cell-output cell-output-display">
-<div>
-<figure class="figure">
-<p><img src="main_files/figure-html/clustering-cell-22-output-3.png" class="img-fluid figure-img"></p>
-</figure>
+<span class="ansi-red-fg">TypeError</span>: 'DataFrame' object is not callable</pre>
 </div>
 </div>
 </div>
-<div id="ffe056b8" class="cell" data-execution_count="87">
+<div id="ffe056b8" class="cell">
 <div class="cell-output cell-output-display">
 <pre><code>Unable to display output for mime type(s): application/vnd.plotly.v1+json</code></pre>
 </div>
