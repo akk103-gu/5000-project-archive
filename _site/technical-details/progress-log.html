@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.7.32">
+<meta name="generator" content="quarto-1.8.21">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -33,14 +33,15 @@ ul.task-list li input[type="checkbox"] {
 <link href="../assets/gu-logo.png" rel="icon" type="image/png">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/axe/axe-check.js" type="module"></script>
 <script src="../site_libs/quarto-html/popper.min.js"></script>
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-37eea08aefeeee20ff55810ff984fec1.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-ea1d7ac60288e0f1efdbc993fd8432ae.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-c1fac2584b48ed01fb6e278e36375074.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-e31584831b205ffbb2d98406f31c2a5b.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -79,6 +80,8 @@ ul.task-list li input[type="checkbox"] {
     <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
+    <a href="../index.html" class="navbar-brand navbar-brand-logo">
+    </a>
     <a class="navbar-brand" href="../index.html">
     <span class="navbar-title">DSAN-5000: Project</span>
     </a>
@@ -163,7 +166,7 @@ ul.task-list li input[type="checkbox"] {
    
   <ul>
   <li><a href="#to-do" id="toc-to-do" class="nav-link active" data-scroll-target="#to-do">To-do</a></li>
-  <li><a href="#member-1" id="toc-member-1" class="nav-link" data-scroll-target="#member-1">Member-1:</a></li>
+  <li><a href="#andrew-kim" id="toc-andrew-kim" class="nav-link" data-scroll-target="#andrew-kim">Andrew Kim:</a></li>
   <li><a href="#member-2" id="toc-member-2" class="nav-link" data-scroll-target="#member-2">Member-2</a></li>
   </ul>
 </nav>
@@ -201,19 +204,9 @@ ul.task-list li input[type="checkbox"] {
 </ul>
 <p>… etc</p>
 </section>
-<section id="member-1" class="level2">
-<h2 class="anchored" data-anchor-id="member-1">Member-1:</h2>
-<p>Provide their name, a link to their “About Me” page.</p>
-<p>Also, describe a log of their project roles.</p>
-<p><strong>Weekly project contribution log:</strong></p>
-<p><strong>T: 10-15-2024</strong></p>
-<ul class="task-list">
-<li><label><input type="checkbox" checked="">Coordinate with team member to set up weekly meeting time</label></li>
-</ul>
-<p><strong>M: 10-14-2024</strong></p>
-<ul class="task-list">
-<li><label><input type="checkbox" checked="">Do a first draft of the project landing page</label></li>
-</ul>
+<section id="andrew-kim" class="level2">
+<h2 class="anchored" data-anchor-id="andrew-kim">Andrew Kim:</h2>
+<p><strong>10/3</strong> First meeting, discussed research interests and settled on something related to psychology, labor laws, and social justice. Between here and early November, had some conversations over zoom throughout the month, mostly just thinking of research topics. <strong>11/13</strong> This was the first day we had an agreed upon direction for the literature review. We wanted to examine the socioeconomic benefits and costs of expansions in maternity leave policy. I read and took notes on the following papers: - Theory of Mandated Benefits and Evidence from Maternity Leave Policies - Economic Crisis and Women’s Labor Force Participation in South Korea - Effect of State Paid Family Leave Policies on Inequalities in Maternity Leave Usage in the United States - Unintended consequences of maternity leave legislation: The case of Colombia - Paid Childcare Leave, Fertility, and Female Labor Supply in Korea <strong>11/20</strong> The previous day we found several data sets which were of interest to our research question. Of the three outlined here, we used the WVS dataset and the Harvard PROSPERED dataset. - OECD data: useful data, but limiting ourselves to OECD countries would limit the size of our dataset too much. We pulled the OECD dataset using the OECD’s API system. - World Values Survey: Initially decided on using the 2010-2014 cohort to align with the now unused OECD dataset. - Harvard Prospered dataset: This made it into the final dataset for policy variables. <strong>11/22</strong> - Conducted t-SNE analysis on the World Values Survey data, and identified clusters in the data based on geographical borders. - Conducted t-SNE analysis on the OECD policy data, identifying similar geographical patterns in the data. <strong>11/24</strong> Meeting with Professor James - Discussed future directions for the project, given the small size of our dataset. - We agreed to find many more policy variables from surveys which contained relevant data for every country represented in the World Values Survey. <strong>11/25</strong> Created the final merge for the policy variables - Found data from the World Bank’s Women, Business, and the Law division on parenthood policy from 193 countries. - Found data from the World Policy Center on infant caregiving - Merged these two datasets to the Harvard Prospered dataset, bringing the total number of features to 15. - Collected findings in the data dictionary. <strong>12/2</strong> Took some time off from the project for Thanksgiving and in order to prepare for final exams. - Made slight changes to the cleaning process in order to preserve as many rows as possible, while imputing as few rows as possible. - Finished PCA and t-SNE for the final merged dataset (including both policy and attitudes data). - Learned about K-Fold cross validation as a viable method for conducting supervised learning with a small dataset. - Identified an R-squared value of 0.4 for the standard regression between the policy variables and PC1 of the attitudes survey – this was unfortunately the result of bad imputing practices. <strong>12/4</strong> Found quite high predictive power for both binary and multiclass models (ROC-AUC ~0.85 and ~0.75, respectively). Also due to irresponsible data cleaning practices. <strong>12/5</strong> Began organizing sources into a written literature review. <strong>12/6</strong> Realized my error in the data cleaning process. Once corrected, the supervised learning models yielded far less confident results. Changes were made to the writeup, and different models were selected as optimal (changed from random forests to lasso). <strong>12/7</strong> Worked on the literature review. <strong>12/9</strong> Worked on the literature review and report. <strong>12/10</strong> Finished the report and updated the progress log.</p>
 </section>
 <section id="member-2" class="level2">
 <h2 class="anchored" data-anchor-id="member-2">Member-2</h2>
