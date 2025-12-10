@@ -218,9 +218,9 @@ Random Forest: Mean R² = 0.044 ± 0.329
 
 #### **Binary classification**
 
-![Confusion matrix, binary classification](../assets/supervised-learning-cell-9-output-2.png)
-
 <p>We then trained a binary classification model to identify countries as either “conservative” or “progressive” using maternity leave policy data. The PC1 data was split along the median and transformed into a new column, labeling each country as either "progressive" or "conservative". We also used StratifiedKFold package from the SciKit Learn library, which ensures that each "fold" (each random sample of the data used for training) has an equal proportion of conservative to progressive countries. We know that the data is split 50/50 down the middle, which StratifiedKFold can simulate.</p>
+
+![Confusion matrix, binary classification](../assets/supervised-learning-cell-9-output-2.png)
 
 === Binary Classification Results ===
 
@@ -253,7 +253,7 @@ Random Forest:
   F1:        0.656 ± 0.142
   ROC-AUC:   0.743 ± 0.064
 
-<p>The Ridge Logistic method output an ROC-AUC value of 0.771 ± 0.129. This represents the probability that, given one conservative and one progressive country, the model can accurately categorize them accordingly. An ROC-AUC above 0.5 indicates a model makes informed judgements, rather than random guesses. Thus, we demonstrate here that it is possible to train a model classify countries as more progressive or conservative based its leave policy, though improvements in its accuracy can likely be made.</p>
+<p>The Lasso Logistic method output an ROC-AUC value of 0.771 ± 0.129. This represents the probability that, given one conservative and one progressive country, the model can accurately categorize them accordingly. An ROC-AUC above 0.5 indicates a model makes informed judgements, rather than random guesses. Thus, we demonstrate here that it is possible to train a model classify countries as more progressive or conservative based its leave policy, though improvements in its accuracy can likely be made. A confusion matrix based on this model shows an overall accuracy of approximately 0.69, again indicating that our model had some predictive power.</p>
 
 #### **Multiclass classification**
 <p>The process is quite similar to binary classification. Instead of predicting between two values in a binary variable, we want to classify countries into three tiers: conservative, moderate, and progressive.</p>
@@ -315,6 +315,19 @@ Top Features Predicting CONSERVATIVE Attitudes:
 <p>These findings provide an interesting point of comparison to the feature selection conducted in the unsupervised learning section. dadstoo, while essentially redundant to paid_paternity in the feature selection process, proved to have more predictive power in determining a country's attitudes towards women. maternal_self was also determined to be redundant, but here, accounts for much of the variance along PC1.</p>
 
 ## **Discussion**
+#### **Summary and key insights**
+We identified several limited, but significant relationships between a country's maternity leave policy and local attitudes held towards women. Principal component analysis of the complete dataset including both policy variables and attitude variables found a first principal component with an explained variance ratio of 0.25. Though the true complexity of the data could not be captured in low dimensions, there appeared to be an underlying relationship between attitudes and policy. The isolated World Values Survey dataset had a first principal component with an explained variance ratio of 0.42. **These relationships are quite powerful, considering the multitude of factors which might shape policy and cultural beliefs.**
+
+Visualizations of the merged dataset using t-SNE revealed that countries which aligned most in terms of both attitudes and policy tended to share geographic borders. These findings were apparent in both the separate datasets and the merged dataset. However, K-means clustering, DBSCAN clustering, and agglomerative clustering were unable to identify small numbers of distinct, informative clusters. **Thus, while underlying dimensions, such as local culture and geopolitics appear to relate to our variables, the complexity of the relationships, combined with the limited dataset made it difficult to quantify those relationships.**
+
+We trained several models to identify relationships between a country's policy and attitudes towards women, using the principal component loadings from the World Values Survey as a proxy for attitudes. A Lasso regression using K-Fold cross validation prouced an explained variance of 0.16, with high variability (0.165) and marginal significance (p=0.09). Given just policy features, our trained binary model was able to accurately predict whether or not a country was conservative or progressive in its views towards women approximately 66% of the time. **More importantly, the binary model was able to accurately distinguish between a progressive country and a conservative country 77% of the time (ROC-AUC: 0.752 ± 0.121), which indicates informed decision making rather than random guessing.** The multiclass model, however, was unable to create predictions more accurate than random guessing.
+
+Feature selection using unsupervised and supervised methods emphasized the importance of paid paternity leave provisions. Feature importance using random forests identified dadstoo (provisions which allow the mother and father to raise a child together) and paid_paternity among the highest predictors of progressive countries. Dimensionality reduction also identified paid_paternity as highly orthogonal, meaning it had a strong influence on the general direction of the data. **The influence of paternity leave related variables across several analyses indicates that a country's attitudes towards women is actually most strongly reflected in their paternity leave policy. This finding is of interest, given the underdeveloped state of paternity leave programs, even in progressive states with complex welfare systems**  
+
+The supervised selection also identified dismissal_prohibited and maternal_self (leave provisions for self-employed mothers) as a strong predictors of progressive attitudes. Providing job protection and leave provisions to workers in small businesses may indicate higher importance towards women as workers, as these measures are typically implemented to ensure a new mother can continue to work after birth. mtlv_pre_max_dur (length of leave before delivery) was identified as highly influential in both models, though the supervised model actually identified it as a predictor of more conservative attitudes. **Though it's possible this reversal was created by a noisy model, it may indicate that countries with more patriarchal attitudes tend to value a mother's health more than her role as a worker. Removal from the workplace for health concerns would not necessarily contradict conservative values.**
+
+#### **Limitations and future directions**
+We acknowledge the limited size of our dataset, and that simulating values where necessary harmed the generalizability of our findings. The primary limiting factor was the World Values Survey, which had a total of only 66 countries. Future researchers should recreate our analyses with a more comprehensive survey of attitudes, which may necessitate an expansion of the World Values Survey. The supervised learning methods should be recreated and tested in the opposite direction, determining the ability of world attitudes to predict the state of a country's policy. Finally, future analyses could use policy variables to predict individual attitude variables, alongside the principal component values.
 
 ## **Appendix**
 #### **Data dictionary**
