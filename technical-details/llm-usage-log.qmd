@@ -15,6 +15,7 @@ LLM tools were used in the following way for the tasks below
 * Reformating text from bulleted lists into proses 
 * Proofreading
 * Text summarization for literature review 
+* Converting references into citation key format
 
 ## Code: 
 

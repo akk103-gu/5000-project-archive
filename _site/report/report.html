@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.7.32">
+<meta name="generator" content="quarto-1.8.21">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -20,7 +20,27 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
-</style>
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+  margin-bottom: 0em;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
 
 
 <script src="../site_libs/quarto-nav/quarto-nav.js"></script>
@@ -33,14 +53,15 @@ ul.task-list li input[type="checkbox"] {
 <link href="../assets/gu-logo.png" rel="icon" type="image/png">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/axe/axe-check.js" type="module"></script>
 <script src="../site_libs/quarto-html/popper.min.js"></script>
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-37eea08aefeeee20ff55810ff984fec1.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-ea1d7ac60288e0f1efdbc993fd8432ae.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-c1fac2584b48ed01fb6e278e36375074.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-e31584831b205ffbb2d98406f31c2a5b.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -79,6 +100,8 @@ ul.task-list li input[type="checkbox"] {
     <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
+    <a href="../index.html" class="navbar-brand navbar-brand-logo">
+    </a>
     <a class="navbar-brand" href="../index.html">
     <span class="navbar-title">DSAN-5000: Project</span>
     </a>
@@ -200,25 +223,25 @@ Maternity leave differs vastly between countries on dimensions such as length, w
 <section id="socioeconomic-costs-and-benefits-of-generous-family-leave-policy" class="level4">
 <h4 class="anchored" data-anchor-id="socioeconomic-costs-and-benefits-of-generous-family-leave-policy"><strong>Socioeconomic costs and benefits of generous family leave policy</strong></h4>
 <p>
-Designing effective maternity leave policy is challenging, but worthwhile: While extending leave can have unintended socioeconomic consequences, the benefits to the health and wellbeing of mothers and families are well-documented. States that invest more in early childhood education, provide more public services for families, and offer longer parental leave periods observe higher wellbeing among children, with better relationships, physical health, and soverall atisfaction with life (Minguez, 2017). A recent NBER cost-benefit analysis simulated the effects of a 4-week and 12-week long paid leave program in the United States, with conservative estimates returning around $8,000 in societal benefits for every $1,000 spent, including lower rates of mother and infant mortality (Wang et al, 2024). Families in Norway, Iceland, and Sweden who used paternity leave more liberally had a greater probability of rearing a second child (Duvander et al., 2019), and a study conducted in Korea found increased fertility rates after the implementation of a formal leave system (Halliday, Kim &amp; Lee, 2022). These findings are especially relevant to countries where declining birthrates present a real existential threat.
+Designing effective maternity leave policy is challenging, but worthwhile: While extending leave can have unintended socioeconomic consequences, the benefits to the health and wellbeing of mothers and families are well-documented. States that invest more in early childhood education, provide more public services for families, and offer longer parental leave periods observe higher wellbeing among children, with better relationships, physical health, and soverall atisfaction with life<span class="citation" data-cites="moreno2017policy"><sup><a href="#ref-moreno2017policy" role="doc-biblioref">1</a></sup></span>. A recent NBER cost-benefit analysis simulated the effects of a 4-week and 12-week long paid leave program in the United States, with conservative estimates returning around $8,000 in societal benefits for every $1,000 spent, including lower rates of mother and infant mortality<span class="citation" data-cites="wang_paid_2024"><sup><a href="#ref-wang_paid_2024" role="doc-biblioref">2</a></sup></span>. Families in Norway, Iceland, and Sweden who used paternity leave more liberally had a greater probability of rearing a second child<span class="citation" data-cites="duvander_parental_2019"><sup><a href="#ref-duvander_parental_2019" role="doc-biblioref">3</a></sup></span>, and a study conducted in Korea found increased fertility rates after the implementation of a formal leave system<span class="citation" data-cites="kim_paid_2023"><sup><a href="#ref-kim_paid_2023" role="doc-biblioref">4</a></sup></span>. These findings are especially relevant to countries where declining birthrates present a real existential threat.
 </p>
 <p>
-Extending the length of leave alone, for example, can create more problems than solutions. In Colombia, an extension of the national unpaid maternity leave period from 12 to 14 weeks preceded increases in unemployment, lower wages, and saw young working women and mothers transfer to the informal and domestic sectors (Uribe et al., 2019). In 2003, Korea introduced a paid leave system to allow young women to pursue professional work while raising a family. In practice, however, the policy mandates that the employer cover the costs, without any state subsidization. Many companies today ignore the mandate, leaving new mothers at home without pay (Li, 2014). The United States operates on a similar voluntary basis, with only 16% of private sector employees having access to paid family leave (Donovan, 2019). State-subsidized programs possibly produce similar outcomes: In 2002, the state of California implemented a family leave policy which provided 6 weeks of leave with 55% wage replacement for new mothers. As many as 75,000 young women entered the workforce, but women as a whole experienced longer and more frequent periods of unemployment (Das &amp; Polachek, 2014).
+Extending the length of leave alone, for example, can create more problems than solutions. In Colombia, an extension of the national unpaid maternity leave period from 12 to 14 weeks preceded increases in unemployment, lower wages, and saw young working women and mothers transfer to the informal and domestic sectors<span class="citation" data-cites="uribe_unintended_2019"><sup><a href="#ref-uribe_unintended_2019" role="doc-biblioref">5</a></sup></span>. In 2003, Korea introduced a paid leave system to allow young women to pursue professional work while raising a family. In practice, however, the policy mandates that the employer cover the costs, without any state subsidization. Many companies today ignore the mandate, leaving new mothers at home without pay<span class="citation" data-cites="ma_economic_2014"><sup><a href="#ref-ma_economic_2014" role="doc-biblioref">6</a></sup></span>. The United States operates on a similar voluntary basis, with only 16% of private sector employees having access to paid family leave<span class="citation" data-cites="donovan_paid_2019"><sup><a href="#ref-donovan_paid_2019" role="doc-biblioref">7</a></sup></span>. State-subsidized programs possibly produce similar outcomes: In 2002, the state of California implemented a family leave policy which provided 6 weeks of leave with 55% wage replacement for new mothers. As many as 75,000 young women entered the workforce, but women as a whole experienced longer and more frequent periods of unemployment<span class="citation" data-cites="das_california_2014"><sup><a href="#ref-das_california_2014" role="doc-biblioref">8</a></sup></span>.
 </p>
 </section>
 <section id="maternity-leave-policy-and-underlying-cultural-attitudes-and-beliefs" class="level4">
 <h4 class="anchored" data-anchor-id="maternity-leave-policy-and-underlying-cultural-attitudes-and-beliefs"><strong>Maternity leave policy and underlying cultural attitudes and beliefs</strong></h4>
 <p>
-Changes in leave policy has a similar push-and-pull effect on cultural attitudes towards women. Well-intentioned policies can backfire by encouraging discriminatory behavior among employers during the hiring process. Workplace protections for women implemented in Taiwan in the 1980s, which included mandated paid maternal leave, preceded wages and employment rates among young women, as employers began to view women of child-rearing age as financial liabilities (Lai, Zu-Cheng, &amp; Sarkar, 2016). This is common in cases where the firm is solely responsible for compensating the mother and hiring replacement workers: In Colombia, employers developed discriminatory attitudes towards female employees and job candidates for the same reasons as in Taiwan (Espino &amp; Salvador, 2016).
+Changes in leave policy has a similar push-and-pull effect on cultural attitudes towards women. Well-intentioned policies can backfire by encouraging discriminatory behavior among employers during the hiring process. Workplace protecytions for women implemented in Taiwan in the 1980s, which included mandated paid maternal leave, preceded wages and employment rates among young women, as employers began to view women of child-rearing age as financial liabilities<span class="citation" data-cites="lai_effects_2016"><sup><a href="#ref-lai_effects_2016" role="doc-biblioref">9</a></sup></span>. This is common in cases where the firm is solely responsible for compensating the mother and hiring replacement workers: In Colombia, employers developed discriminatory attitudes towards female employees and job candidates for the same reasons as in Taiwan<span class="citation" data-cites="espino_maternity_2016"><sup><a href="#ref-espino_maternity_2016" role="doc-biblioref">10</a></sup></span>.
 </p>
 <p>
-Researchers have also observed the opposite effect: one study found that countries with longer periods of mandated maternity leave had more progressive attitudes towards women’s rights, and fewer gender-heirarchal conventions in the local language (e.g., heavily gendered pronouns and derogatory language towards women) (Givati &amp; Troiano, 2012). After Korea implemented a formal leave program in 2003, public perception of salarywomen became more favorable, as financial necessity encouraged both mothers and fathers to pursue full-time professional work (Li, 2014). These are significant findings, though the mechanics behind them are yet unclear.
+Researchers have also observed the opposite effect: one study found that countries with longer periods of mandated maternity leave had more progressive attitudes towards women’s rights, and fewer gender-heirarchal conventions in the local language (e.g., heavily gendered pronouns and derogatory language towards women)<span class="citation" data-cites="givati_law_2012"><sup><a href="#ref-givati_law_2012" role="doc-biblioref">11</a></sup></span>. After Korea implemented a formal leave program in 2003, public perception of salarywomen became more favorable, as financial necessity encouraged both mothers and fathers to pursue full-time professional work<span class="citation" data-cites="ma_economic_2014"><sup><a href="#ref-ma_economic_2014" role="doc-biblioref">6</a></sup></span>. These are significant findings, though the mechanics behind them are yet unclear.
 </p>
 </section>
 <section id="leave-policy-as-a-lever-for-social-change" class="level4">
 <h4 class="anchored" data-anchor-id="leave-policy-as-a-lever-for-social-change"><strong>Leave policy as a lever for social change</strong></h4>
 <p>
-Given the potential benefits and cultural implications of a comprehensive family leave system, policy makers interested in gender equality ought to re-examine existing gaps in maternity leave policy. The U.S. lags behind other democratic/industrialized nations in formalized leave policy, with comprehensive programs existing mostly at the state level. The last federal-level family leave program was the 1993 Family Medical Leave Act, which provides 12 weeks of unpaid, job-protected leave for new mothers (Bipartisan Policy Center, 2025). Additionally, while many states, including the U.S., are exploring expansions of maternity leave, paternity leave is often neglected. Despite Europe’s reputation for building generous welfare systems, most European states do not offer compenstation for paternity leave at the same level as maternity leave (O’Brien, 2013). Expansions to limited leave policies can help families grow without needing to exit the workforce. <strong>The effects these policies have on cultural beliefs and attitudes towards gender exist, but invite further exploration.</strong>
+Given the potential benefits and cultural implications of a comprehensive family leave system, policy makers interested in gender equality ought to re-examine existing gaps in maternity leave policy. The U.S. lags behind other democratic/industrialized nations in formalized leave policy, with comprehensive programs existing mostly at the state level. The last federal-level family leave program was the 1993 Family Medical Leave Act, which provides 12 weeks of unpaid, job-protected leave for new mothers<span class="citation" data-cites="bipartisan_policy_2025"><sup><a href="#ref-bipartisan_policy_2025" role="doc-biblioref">12</a></sup></span>. Additionally, while many states, including the U.S., are exploring expansions of maternity leave, paternity leave is often neglected. Despite Europe’s reputation for building generous welfare systems, most European states do not offer compenstation for paternity leave at the same level as maternity leave<span class="citation" data-cites="obrien_fitting_2013"><sup><a href="#ref-obrien_fitting_2013" role="doc-biblioref">13</a></sup></span>. Expansions to limited leave policies can help families grow without needing to exit the workforce. <strong>The effects these policies have on cultural beliefs and attitudes towards gender exist, but invite further exploration.</strong>
 </p>
 </section>
 </section>
@@ -378,22 +401,22 @@ Family leave policy had a small but significant capacity to predict a country’
 </section>
 <section id="binary-classification" class="level4">
 <h4 class="anchored" data-anchor-id="binary-classification"><strong>Binary classification</strong></h4>
+<p>
+We then trained a binary classification model to identify countries as either “conservative” or “progressive” using maternity leave policy data. The PC1 data was split along the median and transformed into a new column, labeling each country as either “progressive” or “conservative”. We also used StratifiedKFold package from the SciKit Learn library, which ensures that each “fold” (each random sample of the data used for training) has an equal proportion of conservative to progressive countries. We know that the data is split 50/50 down the middle, which StratifiedKFold can simulate.
+</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><img src="../assets/supervised-learning-cell-9-output-2.png" class="img-fluid figure-img"></p>
 <figcaption>Confusion matrix, binary classification</figcaption>
 </figure>
 </div>
-<p>
-We then trained a binary classification model to identify countries as either “conservative” or “progressive” using maternity leave policy data. The PC1 data was split along the median and transformed into a new column, labeling each country as either “progressive” or “conservative”. We also used StratifiedKFold package from the SciKit Learn library, which ensures that each “fold” (each random sample of the data used for training) has an equal proportion of conservative to progressive countries. We know that the data is split 50/50 down the middle, which StratifiedKFold can simulate.
-</p>
 <p>=== Binary Classification Results ===</p>
 <p>Logistic Regression: Accuracy: 0.662 ± 0.151 Precision: 0.668 ± 0.150 Recall: 0.695 ± 0.158 F1: 0.671 ± 0.133 ROC-AUC: 0.700 ± 0.157</p>
 <p>Ridge Logistic: Accuracy: 0.677 ± 0.075 Precision: 0.661 ± 0.099 Recall: 0.757 ± 0.148 F1: 0.693 ± 0.075 ROC-AUC: 0.752 ± 0.121</p>
 <p>Lasso Logistic: Accuracy: 0.662 ± 0.104 Precision: 0.643 ± 0.129 Recall: 0.719 ± 0.161 F1: 0.671 ± 0.116 ROC-AUC: 0.771 ± 0.129</p>
 <p>Random Forest: Accuracy: 0.662 ± 0.078 Precision: 0.645 ± 0.028 Recall: 0.738 ± 0.275 F1: 0.656 ± 0.142 ROC-AUC: 0.743 ± 0.064</p>
 <p>
-The Ridge Logistic method output an ROC-AUC value of 0.771 ± 0.129. This represents the probability that, given one conservative and one progressive country, the model can accurately categorize them accordingly. An ROC-AUC above 0.5 indicates a model makes informed judgements, rather than random guesses. Thus, we demonstrate here that it is possible to train a model classify countries as more progressive or conservative based its leave policy, though improvements in its accuracy can likely be made.
+The Lasso Logistic method output an ROC-AUC value of 0.771 ± 0.129. This represents the probability that, given one conservative and one progressive country, the model can accurately categorize them accordingly. An ROC-AUC above 0.5 indicates a model makes informed judgements, rather than random guesses. Thus, we demonstrate here that it is possible to train a model classify countries as more progressive or conservative based its leave policy, though improvements in its accuracy can likely be made. A confusion matrix based on this model shows an overall accuracy of approximately 0.69, again indicating that our model had some predictive power.
 </p>
 </section>
 <section id="multiclass-classification" class="level4">
@@ -429,6 +452,18 @@ These findings provide an interesting point of comparison to the feature selecti
 </section>
 <section id="discussion" class="level2">
 <h2 class="anchored" data-anchor-id="discussion"><strong>Discussion</strong></h2>
+<section id="summary-and-key-insights" class="level4">
+<h4 class="anchored" data-anchor-id="summary-and-key-insights"><strong>Summary and key insights</strong></h4>
+<p>We identified several limited, but significant relationships between a country’s maternity leave policy and local attitudes held towards women. Principal component analysis of the complete dataset including both policy variables and attitude variables found a first principal component with an explained variance ratio of 0.25. Though the true complexity of the data could not be captured in low dimensions, there appeared to be an underlying relationship between attitudes and policy. The isolated World Values Survey dataset had a first principal component with an explained variance ratio of 0.42. <strong>These relationships are quite powerful, considering the multitude of factors which might shape policy and cultural beliefs.</strong></p>
+<p>Visualizations of the merged dataset using t-SNE revealed that countries which aligned most in terms of both attitudes and policy tended to share geographic borders. These findings were apparent in both the separate datasets and the merged dataset. However, K-means clustering, DBSCAN clustering, and agglomerative clustering were unable to identify small numbers of distinct, informative clusters. <strong>Thus, while underlying dimensions, such as local culture and geopolitics appear to relate to our variables, the complexity of the relationships, combined with the limited dataset made it difficult to quantify those relationships.</strong></p>
+<p>We trained several models to identify relationships between a country’s policy and attitudes towards women, using the principal component loadings from the World Values Survey as a proxy for attitudes. A Lasso regression using K-Fold cross validation prouced an explained variance of 0.16, with high variability (0.165) and marginal significance (p=0.09). Given just policy features, our trained binary model was able to accurately predict whether or not a country was conservative or progressive in its views towards women approximately 66% of the time. <strong>More importantly, the binary model was able to accurately distinguish between a progressive country and a conservative country 77% of the time (ROC-AUC: 0.752 ± 0.121), which indicates informed decision making rather than random guessing.</strong> The multiclass model, however, was unable to create predictions more accurate than random guessing.</p>
+<p>Feature selection using unsupervised and supervised methods emphasized the importance of paid paternity leave provisions. Feature importance using random forests identified dadstoo (provisions which allow the mother and father to raise a child together) and paid_paternity among the highest predictors of progressive countries. Dimensionality reduction also identified paid_paternity as highly orthogonal, meaning it had a strong influence on the general direction of the data. <strong>The influence of paternity leave related variables across several analyses indicates that a country’s attitudes towards women is actually most strongly reflected in their paternity leave policy. This finding is of interest, given the underdeveloped state of paternity leave programs, even in progressive states with complex welfare systems</strong></p>
+<p>The supervised selection also identified dismissal_prohibited and maternal_self (leave provisions for self-employed mothers) as a strong predictors of progressive attitudes. Providing job protection and leave provisions to workers in small businesses may indicate higher importance towards women as workers, as these measures are typically implemented to ensure a new mother can continue to work after birth. mtlv_pre_max_dur (length of leave before delivery) was identified as highly influential in both models, though the supervised model actually identified it as a predictor of more conservative attitudes. <strong>Though it’s possible this reversal was created by a noisy model, it may indicate that countries with more patriarchal attitudes tend to value a mother’s health more than her role as a worker. Removal from the workplace for health concerns would not necessarily contradict conservative values.</strong></p>
+</section>
+<section id="limitations-and-future-directions" class="level4">
+<h4 class="anchored" data-anchor-id="limitations-and-future-directions"><strong>Limitations and future directions</strong></h4>
+<p>We acknowledge the limited size of our dataset, and that simulating values where necessary harmed the generalizability of our findings. The primary limiting factor was the World Values Survey, which had a total of only 66 countries. Future researchers should recreate our analyses with a more comprehensive survey of attitudes, which may necessitate an expansion of the World Values Survey. The supervised learning methods should be recreated and tested in the opposite direction, determining the ability of world attitudes to predict the state of a country’s policy. Finally, future analyses could use policy variables to predict individual attitude variables, alongside the principal component values.</p>
+</section>
 </section>
 <section id="appendix" class="level2">
 <h2 class="anchored" data-anchor-id="appendix"><strong>Appendix</strong></h2>
@@ -699,10 +734,51 @@ These findings provide an interesting point of comparison to the feature selecti
 </ul>
 
 
+
 </section>
 </section>
 
-</main> <!-- /main -->
+<div id="quarto-appendix" class="default"><section class="quarto-appendix-contents" role="doc-bibliography" id="quarto-bibliography"><h2 class="anchored quarto-appendix-heading">References</h2><div id="refs" class="references csl-bib-body" data-entry-spacing="0" data-line-spacing="2" role="list">
+<div id="ref-moreno2017policy" class="csl-entry" role="listitem">
+<div class="csl-left-margin">1. </div><div class="csl-right-inline">Almudena Moreno Mínguez. <a href="https://doi.org/10.1007/s11205-016-1456-5">The <span>Role</span> of <span>Family</span> <span>Policy</span> in <span>Explaining</span> the <span>International</span> <span>Variation</span> in <span>Child</span> <span>Subjective</span> <span>Well</span>-<span>Being</span></a>. <em>Social Indicators Research</em> <strong>134</strong>, 1173–1194 (2017).</div>
+</div>
+<div id="ref-wang_paid_2024" class="csl-entry" role="listitem">
+<div class="csl-left-margin">2. </div><div class="csl-right-inline">Wang, X., Engelman, M., Crimmins, E. M. &amp; Schillinger, J. A. <em>Paid <span>Family</span> and <span>Medical</span> <span>Leave</span>: <span>A</span> <span>Cost</span>-<span>Benefit</span> <span>Analysis</span></em>. <a href="https://www.nber.org/papers/w33279">https://www.nber.org/papers/w33279</a> (2024) doi:<a href="https://doi.org/10.3386/w33279">10.3386/w33279</a>.</div>
+</div>
+<div id="ref-duvander_parental_2019" class="csl-entry" role="listitem">
+<div class="csl-left-margin">3. </div><div class="csl-right-inline">Duvander, A.-Z., Lappegård, T. &amp; Andersson, G. <a href="https://www.jstor.org/stable/26727040">Parental <span>Leave</span> <span>Policies</span> and <span>Continued</span> <span>Childbearing</span> in <span>Iceland</span>, <span>Norway</span>, and <span>Sweden</span></a>. <em>Demography</em> <strong>56</strong>, 51–68 (2019).</div>
+</div>
+<div id="ref-kim_paid_2023" class="csl-entry" role="listitem">
+<div class="csl-left-margin">4. </div><div class="csl-right-inline">Kim, K., Lee, S.-H. &amp; Halliday, T. J. <a href="https://doi.org/10.1007/s11150-022-09622-w">Paid childcare leave, fertility, and female labor supply in <span>South</span> <span>Korea</span></a>. <em>Review of Economics of the Household</em> <strong>21</strong>, 1433–1451 (2023).</div>
+</div>
+<div id="ref-uribe_unintended_2019" class="csl-entry" role="listitem">
+<div class="csl-left-margin">5. </div><div class="csl-right-inline">Uribe, A. M. T., Vargas, C. O. &amp; Bustamante, N. R. <a href="https://doi.org/10.1016/j.worlddev.2019.05.007">Unintended consequences of maternity leave legislation: <span>The</span> case of <span>Colombia</span></a>. <em>World Development</em> <strong>122</strong>, 218–232 (2019).</div>
+</div>
+<div id="ref-ma_economic_2014" class="csl-entry" role="listitem">
+<div class="csl-left-margin">6. </div><div class="csl-right-inline">Ma, L. <a href="http://www.jstor.org/stable/26350072">Economic crisis and women’s labor force return after childbirth</a>. <em>Demographic Research</em> <strong>31</strong>, 511–552 (2014).</div>
+</div>
+<div id="ref-donovan_paid_2019" class="csl-entry" role="listitem">
+<div class="csl-left-margin">7. </div><div class="csl-right-inline">Donovan, S. A. <a href="https://www.congress.gov/crs_external_products/R/PDF/R44835/R44835.13.pdf">Paid <span>Family</span> <span>Leave</span> in the <span>United</span> <span>States</span></a>. (2019).</div>
+</div>
+<div id="ref-das_california_2014" class="csl-entry" role="listitem">
+<div class="csl-left-margin">8. </div><div class="csl-right-inline">Das, T. &amp; Polachek, S. W. <a href="https://doi.org/10.1111/coep.12102">The <span>California</span> paid family leave and women’s career trajectories: <span>An</span> event study analysis</a>. <em>Contemporary Economic Policy</em> <strong>33</strong>, 618–632 (2014).</div>
+</div>
+<div id="ref-lai_effects_2016" class="csl-entry" role="listitem">
+<div class="csl-left-margin">9. </div><div class="csl-right-inline">Lai, Y.-C., Zu-Cheng, E. C. &amp; Sarkar, S. <a href="https://www.researchgate.net/publication/312608384_Effects_of_Paid_Parental_Leave_Allowance_on_Labor_Market_Outcomes_in_Taiwan">Effects of <span>Paid</span> <span>Parental</span> <span>Leave</span> <span>Allowance</span> on <span>Labor</span> <span>Market</span> <span>Outcomes</span> in <span>Taiwan</span></a>. (2016).</div>
+</div>
+<div id="ref-espino_maternity_2016" class="csl-entry" role="listitem">
+<div class="csl-left-margin">10. </div><div class="csl-right-inline">Espino, A. &amp; Salvador, S. <em>Maternity <span>Leave</span> in <span>Latin</span> <span>America</span>: <span>The</span> <span>Case</span> of <span>Uruguay</span></em>. <a href="https://idl-bnc-idrc.dspacedirect.org/items/a2d98fa0-aded-4294-81f7-0377e9480f2d">https://idl-bnc-idrc.dspacedirect.org/items/a2d98fa0-aded-4294-81f7-0377e9480f2d</a> (2016).</div>
+</div>
+<div id="ref-givati_law_2012" class="csl-entry" role="listitem">
+<div class="csl-left-margin">11. </div><div class="csl-right-inline">Givati, Y. &amp; Troiano, U. <a href="https://doi.org/10.1086/663632">Law, <span>Economics</span>, and <span>Culture</span>: <span>Theory</span> of <span>Mandated</span> <span>Benefits</span> and <span>Evidence</span> from <span>Maternity</span> <span>Leave</span> <span>Policies</span></a>. <em>The Journal of Law and Economics</em> <strong>55</strong>, 339–364 (2012).</div>
+</div>
+<div id="ref-bipartisan_policy_2025" class="csl-entry" role="listitem">
+<div class="csl-left-margin">12. </div><div class="csl-right-inline"><a href="https://bipartisanpolicy.org/explainer/state-paid-family-leave-laws-across-the-u-s/">State <span>Paid</span> <span>Family</span> <span>Leave</span> <span>Laws</span> <span>Across</span> the <span>U</span>.<span>S</span>.</a> (2025).</div>
+</div>
+<div id="ref-obrien_fitting_2013" class="csl-entry" role="listitem">
+<div class="csl-left-margin">13. </div><div class="csl-right-inline">O’Brien, M. <a href="https://doi.org/10.1108/IJSSP-05-2013-0060">Fitting fathers into work-family policies: International challenges in turbulent times</a>. <em>The International Journal of Sociology and Social Policy</em> <strong>33</strong>, 542–564 (2013).</div>
+</div>
+</div></section></div></main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     const icon = "";

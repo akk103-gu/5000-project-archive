@@ -3,17 +3,17 @@
 
 ## **Introduction**
 #### **Socioeconomic costs and benefits of generous family leave policy**
-<p>Designing effective maternity leave policy is challenging, but worthwhile: While extending leave can have unintended socioeconomic consequences, the benefits to the health and wellbeing of mothers and families are well-documented. States that invest more in early childhood education, provide more public services for families, and offer longer parental leave periods observe higher wellbeing among children, with better relationships, physical health, and soverall atisfaction with life (Minguez, 2017). A recent NBER cost-benefit analysis simulated the effects of a 4-week and 12-week long paid leave program in the United States, with conservative estimates returning around $8,000 in societal benefits for every $1,000 spent, including lower rates of mother and infant mortality (Wang et al, 2024). Families in Norway, Iceland, and Sweden who used paternity leave more liberally had a greater probability of rearing a second child (Duvander et al., 2019), and a study conducted in Korea found increased fertility rates after the implementation of a formal leave system (Halliday, Kim & Lee, 2022). These findings are especially relevant to countries where declining birthrates present a real existential threat.</p>
+<p>Designing effective maternity leave policy is challenging, but worthwhile: While extending leave can have unintended socioeconomic consequences, the benefits to the health and wellbeing of mothers and families are well-documented. States that invest more in early childhood education, provide more public services for families, and offer longer parental leave periods observe higher wellbeing among children, with better relationships, physical health, and soverall atisfaction with life [@moreno2017policy]. A recent NBER cost-benefit analysis simulated the effects of a 4-week and 12-week long paid leave program in the United States, with conservative estimates returning around $8,000 in societal benefits for every $1,000 spent, including lower rates of mother and infant mortality [@wang_paid_2024]. Families in Norway, Iceland, and Sweden who used paternity leave more liberally had a greater probability of rearing a second child [@duvander_parental_2019], and a study conducted in Korea found increased fertility rates after the implementation of a formal leave system [@kim_paid_2023]. These findings are especially relevant to countries where declining birthrates present a real existential threat.</p>
 
-<p>Extending the length of leave alone, for example, can create more problems than solutions. In Colombia, an extension of the national unpaid maternity leave period from 12 to 14 weeks preceded increases in unemployment, lower wages, and saw young working women and mothers transfer to the informal and domestic sectors (Uribe et al., 2019). In 2003, Korea introduced a paid leave system to allow young women to pursue professional work while raising a family. In practice, however, the policy mandates that the employer cover the costs, without any state subsidization. Many companies today ignore the mandate, leaving new mothers at home without pay (Li, 2014). The United States operates on a similar voluntary basis, with only 16% of private sector employees having access to paid family leave (Donovan, 2019). State-subsidized programs possibly produce similar outcomes: In 2002, the state of California implemented a family leave policy which provided 6 weeks of leave with 55% wage replacement for new mothers. As many as 75,000 young women entered the workforce, but women as a whole experienced longer and more frequent periods of unemployment (Das & Polachek, 2014).</p>
+<p>Extending the length of leave alone, for example, can create more problems than solutions. In Colombia, an extension of the national unpaid maternity leave period from 12 to 14 weeks preceded increases in unemployment, lower wages, and saw young working women and mothers transfer to the informal and domestic sectors [@uribe_unintended_2019]. In 2003, Korea introduced a paid leave system to allow young women to pursue professional work while raising a family. In practice, however, the policy mandates that the employer cover the costs, without any state subsidization. Many companies today ignore the mandate, leaving new mothers at home without pay [@ma_economic_2014]. The United States operates on a similar voluntary basis, with only 16% of private sector employees having access to paid family leave [@donovan_paid_2019]. State-subsidized programs possibly produce similar outcomes: In 2002, the state of California implemented a family leave policy which provided 6 weeks of leave with 55% wage replacement for new mothers. As many as 75,000 young women entered the workforce, but women as a whole experienced longer and more frequent periods of unemployment [@das_california_2014].</p>
 
 #### **Maternity leave policy and underlying cultural attitudes and beliefs** 
-<p>Changes in leave policy has a similar push-and-pull effect on cultural attitudes towards women. Well-intentioned policies can  backfire by encouraging discriminatory behavior among employers during the hiring process. Workplace protections for women implemented in Taiwan in the 1980s, which included mandated paid maternal leave, preceded wages and employment rates among young women, as employers began to view women of child-rearing age as financial liabilities (Lai, Zu-Cheng, & Sarkar, 2016). This is common in cases where the firm is solely responsible for compensating the mother and hiring replacement workers: In Colombia, employers developed discriminatory attitudes towards female employees and job candidates for the same reasons as in Taiwan (Espino & Salvador, 2016).</p>
+<p>Changes in leave policy has a similar push-and-pull effect on cultural attitudes towards women. Well-intentioned policies can  backfire by encouraging discriminatory behavior among employers during the hiring process. Workplace protecytions for women implemented in Taiwan in the 1980s, which included mandated paid maternal leave, preceded wages and employment rates among young women, as employers began to view women of child-rearing age as financial liabilities [@lai_effects_2016]. This is common in cases where the firm is solely responsible for compensating the mother and hiring replacement workers: In Colombia, employers developed discriminatory attitudes towards female employees and job candidates for the same reasons as in Taiwan [@espino_maternity_2016].</p>
 
-<p>Researchers have also observed the opposite effect: one study found that countries with longer periods of mandated maternity leave had more progressive attitudes towards women's rights, and fewer gender-heirarchal conventions in the local language (e.g., heavily gendered pronouns and derogatory language towards women) (Givati & Troiano, 2012). After Korea implemented a formal leave program in 2003, public perception of salarywomen became more favorable, as financial necessity encouraged both mothers and fathers to pursue full-time professional work (Li, 2014). These are significant findings, though the mechanics behind them are yet unclear.</p>
+<p>Researchers have also observed the opposite effect: one study found that countries with longer periods of mandated maternity leave had more progressive attitudes towards women's rights, and fewer gender-heirarchal conventions in the local language (e.g., heavily gendered pronouns and derogatory language towards women) [@givati_law_2012]. After Korea implemented a formal leave program in 2003, public perception of salarywomen became more favorable, as financial necessity encouraged both mothers and fathers to pursue full-time professional work [@ma_economic_2014]. These are significant findings, though the mechanics behind them are yet unclear.</p>
 
 #### **Leave policy as a lever for social change**
-<p>Given the potential benefits and cultural implications of a comprehensive family leave system, policy makers interested in gender equality ought to re-examine existing gaps in maternity leave policy. The U.S. lags behind other democratic/industrialized nations in formalized leave policy, with comprehensive programs existing mostly at the state level. The last federal-level family leave program was the 1993 Family Medical Leave Act, which provides 12 weeks of unpaid, job-protected leave for new mothers (Bipartisan Policy Center, 2025). Additionally, while many states, including the U.S., are exploring expansions of maternity leave, paternity leave is often neglected. Despite Europe's reputation for building generous welfare systems, most European states do not offer compenstation for paternity leave at the same level as maternity leave (O'Brien, 2013). Expansions to limited leave policies can help families grow without needing to exit the workforce. **The effects these policies have on cultural beliefs and attitudes towards gender exist, but invite further exploration.**</p>
+<p>Given the potential benefits and cultural implications of a comprehensive family leave system, policy makers interested in gender equality ought to re-examine existing gaps in maternity leave policy. The U.S. lags behind other democratic/industrialized nations in formalized leave policy, with comprehensive programs existing mostly at the state level. The last federal-level family leave program was the 1993 Family Medical Leave Act, which provides 12 weeks of unpaid, job-protected leave for new mothers [@bipartisan_policy_2025]. Additionally, while many states, including the U.S., are exploring expansions of maternity leave, paternity leave is often neglected. Despite Europe's reputation for building generous welfare systems, most European states do not offer compenstation for paternity leave at the same level as maternity leave [@obrien_fitting_2013]. Expansions to limited leave policies can help families grow without needing to exit the workforce. **The effects these policies have on cultural beliefs and attitudes towards gender exist, but invite further exploration.**</p>
 
 ## **Research question**
 Our report broadly aims to answer the following questions:
@@ -310,79 +310,3 @@ We acknowledge the limited size of our dataset, and that simulating values where
 | maternal_self | Are leave protections in place for mothers who are self-employed? | 0: No, 1: Yes |
 | mat_bfeed_6mon | Are working mothers guaranteed paid options to facilitate exclusive breastfeeding for at least 6 months? | 0: No, 1: Yes |
 | breastfeed_duration | Are mothers of infants guaranteed breastfeeding breaks at work? | 0: No, 1: Yes |
-
-
-# Final Report
-
-**Audio instructions:** 
-
-If you want, you can listen to the instructions:
-
-<audio controls><source src="../audio/report-page.mp3" type="audio/mpeg"></audio>
-
-<sup> **Source**: Text-to-speech conversion done with Amazon Polly on AWS </sup>
-
-`Note`: These audio instructions should not be included in your final submission or repository, once you are done wiht them, please delete the files and remove them from the website. 
-
-
-This report is designed for a **non-technical audience** (e.g., the general public, executives, marketing teams, or clients), focusing on **high-level insights**, **actionable results**, and **visualizations** to convey the impact without requiring technical knowledge. The goal is to highlight how a model affects business strategy or revenue without diving into complex methods.
-
-## Guidelines for Creating a Good Narrative
-
-- **Clear Purpose**: Define the core message or objective early on.
-- **Know Your Audience**: Adjust language, tone, and detail based on the audience’s understanding.
-- **Strong Opening**: Start with a hook that sets context and stakes.
-- **Logical Flow**: Structure with a clear beginning, middle, and end.
-- **Key Insights**: Highlight the most important points; avoid unnecessary details or jargon.
-- **Data Support**: Use data to enhance the narrative without overwhelming.
-- **Visuals**: Incorporate charts to simplify ideas and engage the audience.
-- **Actionable Takeaways**: Conclude with recommendations or next steps.
-- **Authenticity**: Use storytelling to make the content engaging and relatable.
-- **Revise**: Edit for clarity and impact, removing unnecessary content.
-  
-## Report Content
-
-These are just examples, you can use any structure that is suitable for your project.
-
-### Case-1: Academic-Oriented Projects
-
-- **Introduction**: Provide an accessible overview and explain the motivation and importance of the research.
-   *Example*: "This study explores how climate change affects local ecosystems, vital for wildlife conservation."
-- **Objective**: Clearly define the research goal and relate it to real-world challenges.
-   *Example*: "We aim to analyze the effects of air pollution on public health in urban areas."
-- **Key Findings**: Present insights without technical terms, focusing on the impact.
-   *Example*: "Air pollution increases the risk of respiratory diseases by 20%."
-- **Methodology Overview**: Briefly explain relevant methods.
-   *Example*: "We analyzed air quality data from 50 cities and surveyed 10,000 residents."
-- **Visualizations**: Use simple graphs and infographics to convey findings.
-   *Example*: A map showing pollution levels and a bar chart of health risks.
-- **Societal Implications**: Highlight the broader impact.
-   *Example*: "This study highlights the need for better air quality policies."
-- **Call to Action**: Offer recommendations based on findings.
-   *Example*: "We recommend city planners invest in green spaces."
-- **Conclusion**: Recap the main findings and societal impact.
-   *Example*: "Understanding pollution's health impacts will help create healthier cities."
-
-### Case-2: Business-Oriented Projects
-
-- **Executive Summary**: Summarize key findings and their relevance to business goals.
-   *Example*: "This report predicts customer churn and offers strategies to reduce churn by 15%."
-- **Objective**: Define the problem or question addressed.
-   *Example*: "This project aims to identify the drivers of customer churn."
-- **Key Insights**: Present the most important, actionable insights.
-   *Example*: "Customers who interact with support twice within 30 days are 25% less likely to churn."
-- **Visualizations**: Use clear graphs to convey key insights.
-   *Example*: A bar chart showing churn likelihood based on engagement.
-- **Business Implications**: Explain how findings impact business outcomes and offer specific recommendations.
-   *Example*: "Focus retention efforts on low-engagement customers."
-- **Recommendations**: Provide clear, actionable steps with projections.
-   *Example*: "Implement an automated retention campaign, reducing churn by 10%."
-- **Conclusion**: Summarize findings and suggest next steps.
-   *Example*: "Addressing churn drivers can reduce loss and improve profitability."
-- **Appendix** (Optional): Additional charts or explanations for further insights.
-
-## Final Tips
-
-- **Simplicity**: Avoid jargon; focus on business-relevant insights.
-- **Visual Focus**: Prioritize charts and graphs over dense text.
-- **Emphasize Impact**: Always link data insights to business outcomes.
