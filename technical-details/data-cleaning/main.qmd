@@ -1,17 +1,31 @@
-# Data Cleaning
+---
+title: "Data Collection"
+format: 
+  html:
+    link-external-newwindow: true 
+bibliography: ../../assets/references.bib
+---
 
-We performed data cleaning in three stages.
+We performed data cleaning in three stages to prepare for analysis:
+
+1. Clean attitudes data
+2. Clean and merge family policy data
+3. Merge attidues and family policy data into one large dataset
+
+# Attitudes Data
 
 
-{{< embed policy-data-cleaning.ipynb >}}
+{{< embed wvs-wave7-cleaning.ipynb echo=true >}}
 
 
-TEST THIS IS SEPARATION THE NEXT SHOULD BE CODE FROM THE ATTITUDES CLEANING CODE
+# Policy Data
 
-{{< embed wvs-wave7-cleaning.ipynb >}}
 
-## FINAL MERGE
+{{< embed policy-data-cleaning.ipynb echo=true >}}
 
-TEST THE NEXT SHOULD BE FINAL MERGE
 
-{{< embed final-merge.ipynb >}}
+# Merging Attitudes and Policy Data
+
+
+{{< embed final-merge.ipynb echo=true >}}
+
