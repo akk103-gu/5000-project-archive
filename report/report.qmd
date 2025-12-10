@@ -17,26 +17,33 @@
 
 ## **Research question**
 Our report broadly aims to answer the following questions:
+
 - **Do the provisions outlined in a country's maternity leave policy reflect that country's broader attitudes towards women?**
 - **Which policies predict that a culture might be more conservative in its attitudes towards women, or more progressive?**
+
 Guiding our analysis are the following supporting questions:
+
 - Do countries tend to have similarly “generous” or “not generous” family policies?
 - Do countries have consensus in their attitudes towards women?
 - Can either of these two variables be used to predict the other? 
 
 ## **Data collection and cleaning**
 Our final dataset was constructed from the following sources:
+
 - **World Values Survey (Wave 7, 2017-2022)** [(link)](https://www.worldvaluessurvey.org/WVSDocumentationWV7.jsp)
    - An international survey of cultural beliefs, conducted every 5 years. 
-   - Contains 11 multi-choice questions related to the status and perception of women (e.g., "Men make better political leaders than women do.").
+   - Contains several multi-choice questions of which we selected 11 related to the status and perception of women (e.g., "Men make better political leaders than women do.").
    - Each entry represents a single human respondent, demographic data, and a single completed survey.
-   - Contains data for 66 countries.
+   - Contains data for 66 countries surveyd from 2017-2022.
+  
 - **PROSPERED dataset (1995-2016)** [(link)](https://dataverse.harvard.edu/dataset.xhtml?persistentId=doi:10.7910/DVN/SCZU92)
-   - An index of parental leave policies organized by country.
+   - An dataset of parental leave policies organized by country.
    - Contains data for all 193 UN member states from 1995-2016.
+
 - **World Bank Group: Women, Business, and the Law, pilot analysis (2022)** [(link)](https://wbl.worldbank.org/content/dam/sites/wbl/documents/2021/02/WBL2022%20Chapter%202.pdf)
-   - An index of parental leave policies and affordability of childcare services organized by country.
+   - An dataset of parental leave policies and affordability of childcare services organized by country.
    - Contains data for 95 countries in the year 2022.
+
 - **World Policy Center: Infant caregiving policies (2022)** [(link)](https://www.worldpolicycenter.org/topics/gender/infant-caregiving/policies)
    - An index of parental leave policies and affordability of childcare services organized by country.
    - Contains data for 193 countries in the year 2022.
