@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.8.21">
+<meta name="generator" content="quarto-1.7.32">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -78,7 +78,7 @@ div.csl-indent {
 }</style>
 
 
-<script src="https://cdn.jsdelivr.net/npm/jquery@3.5.1/dist/jquery.min.js" integrity="sha384-ZvpUoO/+PpLXR1lu4jmpXWu80pZlYUAfxl5NsBMWOEPSjUn/6Z/hRTt8+pR6L4N2" crossorigin="anonymous"></script><script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.5.1/jquery.min.js" integrity="sha512-bLT0Qm9VnAYZDflyKcBaQ2gg0hSYNQrJ8RilYldYQ1FxQYoCLtUjuuRuZo+fjqhx/qtq/1itJ0C2ejDxltZVFg==" crossorigin="anonymous"></script><script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
 <script src="../../site_libs/quarto-nav/headroom.min.js"></script>
 <script src="../../site_libs/clipboard/clipboard.min.js"></script>
 <script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
@@ -88,15 +88,14 @@ div.csl-indent {
 <link href="../../assets/gu-logo.png" rel="icon" type="image/png">
 <script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
-<script src="../../site_libs/quarto-html/axe/axe-check.js" type="module"></script>
 <script src="../../site_libs/quarto-html/popper.min.js"></script>
 <script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-ea1d7ac60288e0f1efdbc993fd8432ae.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-37eea08aefeeee20ff55810ff984fec1.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-e31584831b205ffbb2d98406f31c2a5b.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-c1fac2584b48ed01fb6e278e36375074.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -124,7 +123,7 @@ div.csl-indent {
     "search-label": "Search"
   }
 }</script>
-<script src="https://cdn.jsdelivr.net/npm/requirejs@2.3.6/require.min.js" integrity="sha384-c9c+LnTbwQ3aujuU7ULEPVvgLs+Fn6fJUvIGTsuu1ZcCf11fiEubah0ttpca4ntM sha384-6V1/AdqZRWk1KAlWbKBlGhN7VG4iE/yAZcO6NZPMF8od0vukrvr0tg4qY6NSrItx" crossorigin="anonymous"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.6/require.min.js" integrity="sha512-c3Nl8+7g4LMSTdrm621y7kf9v3SDPnhxLNhcjFJbKECVnmZHTdo+IRO05sNLTH/D3vA6u1X32ehoLC7WFVdheg==" crossorigin="anonymous"></script>
 
 <script type="application/javascript">define('jquery', [],function() {return window.jQuery;})</script>
 
@@ -138,8 +137,6 @@ div.csl-indent {
     <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
-    <a href="../../index.html" class="navbar-brand navbar-brand-logo">
-    </a>
     <a class="navbar-brand" href="../../index.html">
     <span class="navbar-title">DSAN-5000: Project</span>
     </a>
@@ -234,20 +231,20 @@ div.csl-indent {
 
 
 
+<p><strong>Consider adding a link to the unsupervised learning section at the very bottom after site built</strong></p>
 <p>First we load the data from PROSPERED<span class="citation" data-cites="prospered"><sup><a href="#ref-prospered" role="doc-biblioref">1</a></sup></span> database in .csv file into Pandas dataframe. Since the data is not in tidy format, we must melt and pivot the data into tidy format first.</p>
-<div id="1931316d" class="cell" data-execution_count="2">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co">#MAKE DATA INTO TIDY FORMAT</span></span>
+<div id="1931316d" class="cell" data-execution_count="40">
+<div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co">#MAKE DATA INTO TIDY FORMAT</span></span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="co">#Load data into pandas dataframe</span></span>
 <span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>prospered <span class="op">=</span> pd.read_csv(<span class="st">"../../data/raw-data/policy/prospered-database/maternitylv_3Oct2019.csv"</span>)</span>
-<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>prospered.head()</span>
-<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>display(prospered)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>display(prospered.head())</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-display">
 <div>
 
 
-<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<table class="dataframe caption-top table table-sm table-striped small" data-quarto-postprocess="true" data-border="1">
 <thead>
 <tr class="header">
 <th data-quarto-table-cell-role="th"></th>
@@ -276,7 +273,7 @@ div.csl-indent {
 </thead>
 <tbody>
 <tr class="odd">
-<th data-quarto-table-cell-role="th">0</th>
+<td data-quarto-table-cell-role="th">0</td>
 <td>Afghanistan</td>
 <td>AF</td>
 <td>AFG</td>
@@ -300,7 +297,7 @@ div.csl-indent {
 <td>0.0</td>
 </tr>
 <tr class="even">
-<th data-quarto-table-cell-role="th">1</th>
+<td data-quarto-table-cell-role="th">1</td>
 <td>Albania</td>
 <td>AL</td>
 <td>ALB</td>
@@ -324,7 +321,7 @@ div.csl-indent {
 <td>0.0</td>
 </tr>
 <tr class="odd">
-<th data-quarto-table-cell-role="th">2</th>
+<td data-quarto-table-cell-role="th">2</td>
 <td>Algeria</td>
 <td>DZ</td>
 <td>DZA</td>
@@ -348,7 +345,7 @@ div.csl-indent {
 <td>0.7</td>
 </tr>
 <tr class="even">
-<th data-quarto-table-cell-role="th">3</th>
+<td data-quarto-table-cell-role="th">3</td>
 <td>Andorra</td>
 <td>AD</td>
 <td>AND</td>
@@ -372,7 +369,7 @@ div.csl-indent {
 <td>3.0</td>
 </tr>
 <tr class="odd">
-<th data-quarto-table-cell-role="th">4</th>
+<td data-quarto-table-cell-role="th">4</td>
 <td>Angola</td>
 <td>AO</td>
 <td>AGO</td>
@@ -395,159 +392,16 @@ div.csl-indent {
 <td>6.0</td>
 <td>6.0</td>
 </tr>
-<tr class="even">
-<th data-quarto-table-cell-role="th">...</th>
-<td>...</td>
-<td>...</td>
-<td>...</td>
-<td>...</td>
-<td>...</td>
-<td>...</td>
-<td>...</td>
-<td>...</td>
-<td>...</td>
-<td>...</td>
-<td>...</td>
-<td>...</td>
-<td>...</td>
-<td>...</td>
-<td>...</td>
-<td>...</td>
-<td>...</td>
-<td>...</td>
-<td>...</td>
-<td>...</td>
-<td>...</td>
-</tr>
-<tr class="odd">
-<th data-quarto-table-cell-role="th">188</th>
-<td>Venezuela</td>
-<td>VE</td>
-<td>VEN</td>
-<td>1</td>
-<td>1</td>
-<td>1</td>
-<td>1</td>
-<td>1</td>
-<td>1</td>
-<td>1</td>
-<td>...</td>
-<td>0.0</td>
-<td>0.0</td>
-<td>0.0</td>
-<td>0.0</td>
-<td>0.0</td>
-<td>0.0</td>
-<td>0.0</td>
-<td>0.0</td>
-<td>0.0</td>
-<td>0.0</td>
-</tr>
-<tr class="even">
-<th data-quarto-table-cell-role="th">189</th>
-<td>Vietnam</td>
-<td>VN</td>
-<td>VNM</td>
-<td>1</td>
-<td>1</td>
-<td>1</td>
-<td>1</td>
-<td>1</td>
-<td>1</td>
-<td>1</td>
-<td>...</td>
-<td>6.0</td>
-<td>6.0</td>
-<td>6.0</td>
-<td>6.0</td>
-<td>6.0</td>
-<td>6.0</td>
-<td>6.0</td>
-<td>6.0</td>
-<td>6.0</td>
-<td>6.0</td>
-</tr>
-<tr class="odd">
-<th data-quarto-table-cell-role="th">190</th>
-<td>Yemen</td>
-<td>YE</td>
-<td>YEM</td>
-<td>1</td>
-<td>1</td>
-<td>1</td>
-<td>1</td>
-<td>1</td>
-<td>1</td>
-<td>1</td>
-<td>...</td>
-<td>0.0</td>
-<td>0.0</td>
-<td>0.0</td>
-<td>0.0</td>
-<td>0.0</td>
-<td>0.0</td>
-<td>0.0</td>
-<td>0.0</td>
-<td>0.0</td>
-<td>0.0</td>
-</tr>
-<tr class="even">
-<th data-quarto-table-cell-role="th">191</th>
-<td>Zambia</td>
-<td>ZM</td>
-<td>ZMB</td>
-<td>1</td>
-<td>1</td>
-<td>1</td>
-<td>1</td>
-<td>1</td>
-<td>1</td>
-<td>1</td>
-<td>...</td>
-<td>24.0</td>
-<td>24.0</td>
-<td>24.0</td>
-<td>24.0</td>
-<td>24.0</td>
-<td>24.0</td>
-<td>24.0</td>
-<td>24.0</td>
-<td>24.0</td>
-<td>24.0</td>
-</tr>
-<tr class="odd">
-<th data-quarto-table-cell-role="th">192</th>
-<td>Zimbabwe</td>
-<td>ZW</td>
-<td>ZWE</td>
-<td>1</td>
-<td>1</td>
-<td>1</td>
-<td>1</td>
-<td>1</td>
-<td>1</td>
-<td>1</td>
-<td>...</td>
-<td>12.0</td>
-<td>12.0</td>
-<td>12.0</td>
-<td>12.0</td>
-<td>12.0</td>
-<td>12.0</td>
-<td>12.0</td>
-<td>12.0</td>
-<td>12.0</td>
-<td>12.0</td>
-</tr>
 </tbody>
 </table>
 
-<p>193 rows × 267 columns</p>
+<p>5 rows × 267 columns</p>
 </div>
 </div>
 </div>
-<div id="374de0e7" class="cell" data-execution_count="3">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co">#Create a list of variable names to iterate through</span></span>
+<p>When making the data tidy, we also specify the columns we are interested in keeping.</p>
+<div id="374de0e7" class="cell" data-execution_count="41">
+<div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co">#Create a list of variable names to iterate through</span></span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>years <span class="op">=</span> <span class="bu">range</span>(<span class="dv">1995</span>, <span class="dv">2017</span>)</span>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>variable_base <span class="op">=</span> [<span class="st">'mtlv_pdr'</span>,<span class="st">'mtlv_min_amt'</span>,<span class="st">'mtlv_pre_max_dur'</span>,<span class="st">'mtlv_ten_any'</span>,<span class="st">'mtlv_tencont_months'</span>]</span>
 <span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a></span>
@@ -574,12 +428,12 @@ div.csl-indent {
 <span id="cb2-25"><a href="#cb2-25" aria-hidden="true" tabindex="-1"></a>                                     values<span class="op">=</span><span class="st">'value'</span>) <span class="co">#new values should come from value column</span></span>
 <span id="cb2-26"><a href="#cb2-26" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb2-27"><a href="#cb2-27" aria-hidden="true" tabindex="-1"></a>prospered_tidy <span class="op">=</span> prospered_tidy.reset_index() <span class="co">#to resolve below key error, make them regular columns</span></span>
-<span id="cb2-28"><a href="#cb2-28" aria-hidden="true" tabindex="-1"></a>display(prospered_tidy)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb2-28"><a href="#cb2-28" aria-hidden="true" tabindex="-1"></a>display(prospered_tidy.head())</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-display">
 <div>
 
 
-<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<table class="dataframe caption-top table table-sm table-striped small" data-quarto-postprocess="true" data-border="1">
 <thead>
 <tr class="header">
 <th data-quarto-table-cell-role="th">variable</th>
@@ -596,7 +450,7 @@ div.csl-indent {
 </thead>
 <tbody>
 <tr class="odd">
-<th data-quarto-table-cell-role="th">0</th>
+<td data-quarto-table-cell-role="th">0</td>
 <td>Afghanistan</td>
 <td>1995</td>
 <td>AF</td>
@@ -608,7 +462,7 @@ div.csl-indent {
 <td>0.0</td>
 </tr>
 <tr class="even">
-<th data-quarto-table-cell-role="th">1</th>
+<td data-quarto-table-cell-role="th">1</td>
 <td>Afghanistan</td>
 <td>1996</td>
 <td>AF</td>
@@ -620,7 +474,7 @@ div.csl-indent {
 <td>0.0</td>
 </tr>
 <tr class="odd">
-<th data-quarto-table-cell-role="th">2</th>
+<td data-quarto-table-cell-role="th">2</td>
 <td>Afghanistan</td>
 <td>1997</td>
 <td>AF</td>
@@ -632,7 +486,7 @@ div.csl-indent {
 <td>0.0</td>
 </tr>
 <tr class="even">
-<th data-quarto-table-cell-role="th">3</th>
+<td data-quarto-table-cell-role="th">3</td>
 <td>Afghanistan</td>
 <td>1998</td>
 <td>AF</td>
@@ -644,7 +498,7 @@ div.csl-indent {
 <td>0.0</td>
 </tr>
 <tr class="odd">
-<th data-quarto-table-cell-role="th">4</th>
+<td data-quarto-table-cell-role="th">4</td>
 <td>Afghanistan</td>
 <td>1999</td>
 <td>AF</td>
@@ -655,100 +509,27 @@ div.csl-indent {
 <td>0.0</td>
 <td>0.0</td>
 </tr>
-<tr class="even">
-<th data-quarto-table-cell-role="th">...</th>
-<td>...</td>
-<td>...</td>
-<td>...</td>
-<td>...</td>
-<td>...</td>
-<td>...</td>
-<td>...</td>
-<td>...</td>
-<td>...</td>
-</tr>
-<tr class="odd">
-<th data-quarto-table-cell-role="th">4241</th>
-<td>Zimbabwe</td>
-<td>2012</td>
-<td>ZW</td>
-<td>ZWE</td>
-<td>100.0</td>
-<td>14.0</td>
-<td>6.4</td>
-<td>1.0</td>
-<td>12.0</td>
-</tr>
-<tr class="even">
-<th data-quarto-table-cell-role="th">4242</th>
-<td>Zimbabwe</td>
-<td>2013</td>
-<td>ZW</td>
-<td>ZWE</td>
-<td>100.0</td>
-<td>14.0</td>
-<td>6.4</td>
-<td>1.0</td>
-<td>12.0</td>
-</tr>
-<tr class="odd">
-<th data-quarto-table-cell-role="th">4243</th>
-<td>Zimbabwe</td>
-<td>2014</td>
-<td>ZW</td>
-<td>ZWE</td>
-<td>100.0</td>
-<td>14.0</td>
-<td>6.4</td>
-<td>1.0</td>
-<td>12.0</td>
-</tr>
-<tr class="even">
-<th data-quarto-table-cell-role="th">4244</th>
-<td>Zimbabwe</td>
-<td>2015</td>
-<td>ZW</td>
-<td>ZWE</td>
-<td>100.0</td>
-<td>14.0</td>
-<td>6.4</td>
-<td>1.0</td>
-<td>12.0</td>
-</tr>
-<tr class="odd">
-<th data-quarto-table-cell-role="th">4245</th>
-<td>Zimbabwe</td>
-<td>2016</td>
-<td>ZW</td>
-<td>ZWE</td>
-<td>100.0</td>
-<td>14.0</td>
-<td>6.4</td>
-<td>1.0</td>
-<td>12.0</td>
-</tr>
 </tbody>
 </table>
 
-<p>4246 rows × 9 columns</p>
 </div>
 </div>
 </div>
 <p>Now that the data is in tidy format, we can keep only the variables from the years we’re interested in, which in our case is 2016 since that’s the latest availble data from this source.</p>
-<div id="5710e683" class="cell" data-execution_count="4">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co">#Keep only year 2016 to represent the latest in policy data (limited by this survey)</span></span>
+<div id="5710e683" class="cell" data-execution_count="42">
+<div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co">#Keep only year 2016 to represent the latest in policy data (limited by this survey)</span></span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="co">#Many of the values did not change from year to year, except Latvia (maybe others), so the 2014 amounts will represent the time period</span></span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>prospered_tidy[<span class="st">'year'</span>] <span class="op">=</span> prospered_tidy[<span class="st">'year'</span>].astype(<span class="bu">int</span>) <span class="co">#convert year from type str to type int</span></span>
 <span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>prospered_filtered <span class="op">=</span> prospered_tidy[prospered_tidy[<span class="st">'year'</span>] <span class="op">==</span> <span class="dv">2016</span>]</span>
-<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>display(prospered_filtered)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>prospered_filtered <span class="op">=</span> prospered_tidy[prospered_tidy[<span class="st">'year'</span>] <span class="op">==</span> <span class="dv">2016</span>].copy()</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>display(prospered_filtered.head())</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-display">
 <div>
 
 
-<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<table class="dataframe caption-top table table-sm table-striped small" data-quarto-postprocess="true" data-border="1">
 <thead>
 <tr class="header">
 <th data-quarto-table-cell-role="th">variable</th>
@@ -765,7 +546,7 @@ div.csl-indent {
 </thead>
 <tbody>
 <tr class="odd">
-<th data-quarto-table-cell-role="th">21</th>
+<td data-quarto-table-cell-role="th">21</td>
 <td>Afghanistan</td>
 <td>2016</td>
 <td>AF</td>
@@ -777,7 +558,7 @@ div.csl-indent {
 <td>0.0</td>
 </tr>
 <tr class="even">
-<th data-quarto-table-cell-role="th">43</th>
+<td data-quarto-table-cell-role="th">43</td>
 <td>Albania</td>
 <td>2016</td>
 <td>AL</td>
@@ -789,7 +570,7 @@ div.csl-indent {
 <td>0.0</td>
 </tr>
 <tr class="odd">
-<th data-quarto-table-cell-role="th">65</th>
+<td data-quarto-table-cell-role="th">65</td>
 <td>Algeria</td>
 <td>2016</td>
 <td>DZ</td>
@@ -801,7 +582,7 @@ div.csl-indent {
 <td>0.7</td>
 </tr>
 <tr class="even">
-<th data-quarto-table-cell-role="th">87</th>
+<td data-quarto-table-cell-role="th">87</td>
 <td>Andorra</td>
 <td>2016</td>
 <td>AD</td>
@@ -813,7 +594,7 @@ div.csl-indent {
 <td>3.0</td>
 </tr>
 <tr class="odd">
-<th data-quarto-table-cell-role="th">109</th>
+<td data-quarto-table-cell-role="th">109</td>
 <td>Angola</td>
 <td>2016</td>
 <td>AO</td>
@@ -824,105 +605,27 @@ div.csl-indent {
 <td>0.0</td>
 <td>6.0</td>
 </tr>
-<tr class="even">
-<th data-quarto-table-cell-role="th">...</th>
-<td>...</td>
-<td>...</td>
-<td>...</td>
-<td>...</td>
-<td>...</td>
-<td>...</td>
-<td>...</td>
-<td>...</td>
-<td>...</td>
-</tr>
-<tr class="odd">
-<th data-quarto-table-cell-role="th">4157</th>
-<td>Venezuela</td>
-<td>2016</td>
-<td>VE</td>
-<td>VEN</td>
-<td>100.0</td>
-<td>26.0</td>
-<td>6.0</td>
-<td>0.0</td>
-<td>0.0</td>
-</tr>
-<tr class="even">
-<th data-quarto-table-cell-role="th">4179</th>
-<td>Vietnam</td>
-<td>2016</td>
-<td>VN</td>
-<td>VNM</td>
-<td>100.0</td>
-<td>26.0</td>
-<td>8.6</td>
-<td>0.0</td>
-<td>6.0</td>
-</tr>
-<tr class="odd">
-<th data-quarto-table-cell-role="th">4201</th>
-<td>Yemen</td>
-<td>2016</td>
-<td>YE</td>
-<td>YEM</td>
-<td>100.0</td>
-<td>10.0</td>
-<td>999.0</td>
-<td>0.0</td>
-<td>0.0</td>
-</tr>
-<tr class="even">
-<th data-quarto-table-cell-role="th">4223</th>
-<td>Zambia</td>
-<td>2016</td>
-<td>ZM</td>
-<td>ZMB</td>
-<td>100.0</td>
-<td>17.1</td>
-<td>999.0</td>
-<td>1.0</td>
-<td>24.0</td>
-</tr>
-<tr class="odd">
-<th data-quarto-table-cell-role="th">4245</th>
-<td>Zimbabwe</td>
-<td>2016</td>
-<td>ZW</td>
-<td>ZWE</td>
-<td>100.0</td>
-<td>14.0</td>
-<td>6.4</td>
-<td>1.0</td>
-<td>12.0</td>
-</tr>
 </tbody>
 </table>
 
-<p>193 rows × 9 columns</p>
 </div>
 </div>
 </div>
-<p>We looked through the data dictionary for this database and replaced any values other than 0 or 1 with np.nan items instead. These values represented missing data in some form or another, such as “not applicable” or “missing data” or a specific condition that pertained uniquely to each variable (ie. wage replacement offered not as percentage but flat-rate or other rate).<span class="citation" data-cites="prospered"><sup><a href="#ref-prospered" role="doc-biblioref">1</a></sup></span></p>
-<div id="6bb21089" class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co">#Standardize type of variable in columns</span></span>
+<p>Next, we looked through the data dictionary for this database and replaced any values other than 0 or 1 with np.nan items instead. These values represented missing data in some form or another, such as “not applicable” or “missing data” or a specific condition that pertained uniquely to each variable (ie. wage replacement offered not as percentage but flat-rate or other rate).<span class="citation" data-cites="prospered"><sup><a href="#ref-prospered" role="doc-biblioref">1</a></sup></span></p>
+<p>We also print out the data type of each variable to ensure it aligns with the kind of information we expect from the variable.</p>
+<div id="6bb21089" class="cell" data-execution_count="43">
+<div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co">#Standardize type of variable in columns</span></span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(prospered_filtered.dtypes)</span>
 <span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="co">#Make the missing or "invalid" values np.nans</span></span>
 <span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
 <span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> variable <span class="kw">in</span> variable_base:</span>
-<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>    prospered_filtered[variable] <span class="op">=</span> prospered_filtered[variable].replace(<span class="op">-</span><span class="dv">7</span>, np.nan)</span>
-<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>    prospered_filtered[variable] <span class="op">=</span> prospered_filtered[variable].replace(<span class="op">-</span><span class="dv">8</span>, np.nan)</span>
-<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>    prospered_filtered[variable] <span class="op">=</span> prospered_filtered[variable].replace(<span class="dv">999</span>, np.nan)</span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>   prospered_filtered[variable] <span class="op">=</span> prospered_filtered[variable].replace(<span class="op">-</span><span class="dv">7</span>, np.nan).copy()</span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>   prospered_filtered[variable] <span class="op">=</span> prospered_filtered[variable].replace(<span class="op">-</span><span class="dv">8</span>, np.nan).copy()</span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>   prospered_filtered[variable] <span class="op">=</span> prospered_filtered[variable].replace(<span class="dv">999</span>, np.nan).copy()</span>
 <span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a><span class="co">#Change "order" of variables so higher is better, inverting data</span></span>
-<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a>prospered_filtered[<span class="st">'mtlv_ten_any'</span>] <span class="op">=</span> prospered_filtered[<span class="st">'mtlv_ten_any'</span>].replace({<span class="dv">1</span>:<span class="dv">0</span>,<span class="dv">0</span>:<span class="dv">1</span>}) <span class="co">#replace 0 with 1, and 1 with 0</span></span>
-<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a><span class="co">#so now 0 = yes, 1 = no</span></span>
-<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a>prospered_filtered[<span class="st">'mtlv_tencont_months'</span>] <span class="op">=</span> <span class="op">-</span>prospered_filtered[<span class="st">'mtlv_tencont_months'</span>] <span class="co">#although months cannot be negative, invert so lower numbers represent "worse" values</span></span>
-<span id="cb4-17"><a href="#cb4-17" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-18"><a href="#cb4-18" aria-hidden="true" tabindex="-1"></a>display(prospered_filtered)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a>display(prospered_filtered.head())</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>variable
 country                 object
@@ -936,43 +639,11 @@ mtlv_ten_any           float64
 mtlv_tencont_months    float64
 dtype: object</code></pre>
 </div>
-<div class="cell-output cell-output-stderr">
-<pre><code>/var/folders/lb/4xg4yj4s01z3vzsdv6n5w03h0000gn/T/ipykernel_3524/2070445965.py:8: SettingWithCopyWarning: 
-A value is trying to be set on a copy of a slice from a DataFrame.
-Try using .loc[row_indexer,col_indexer] = value instead
-
-See the caveats in the documentation: https://pandas.pydata.org/pandas-docs/stable/user_guide/indexing.html#returning-a-view-versus-a-copy
-  prospered_filtered[variable] = prospered_filtered[variable].replace(-7, np.nan)
-/var/folders/lb/4xg4yj4s01z3vzsdv6n5w03h0000gn/T/ipykernel_3524/2070445965.py:9: SettingWithCopyWarning: 
-A value is trying to be set on a copy of a slice from a DataFrame.
-Try using .loc[row_indexer,col_indexer] = value instead
-
-See the caveats in the documentation: https://pandas.pydata.org/pandas-docs/stable/user_guide/indexing.html#returning-a-view-versus-a-copy
-  prospered_filtered[variable] = prospered_filtered[variable].replace(-8, np.nan)
-/var/folders/lb/4xg4yj4s01z3vzsdv6n5w03h0000gn/T/ipykernel_3524/2070445965.py:10: SettingWithCopyWarning: 
-A value is trying to be set on a copy of a slice from a DataFrame.
-Try using .loc[row_indexer,col_indexer] = value instead
-
-See the caveats in the documentation: https://pandas.pydata.org/pandas-docs/stable/user_guide/indexing.html#returning-a-view-versus-a-copy
-  prospered_filtered[variable] = prospered_filtered[variable].replace(999, np.nan)
-/var/folders/lb/4xg4yj4s01z3vzsdv6n5w03h0000gn/T/ipykernel_3524/2070445965.py:13: SettingWithCopyWarning: 
-A value is trying to be set on a copy of a slice from a DataFrame.
-Try using .loc[row_indexer,col_indexer] = value instead
-
-See the caveats in the documentation: https://pandas.pydata.org/pandas-docs/stable/user_guide/indexing.html#returning-a-view-versus-a-copy
-  prospered_filtered['mtlv_ten_any'] = prospered_filtered['mtlv_ten_any'].replace({1:0,0:1}) #replace 0 with 1, and 1 with 0
-/var/folders/lb/4xg4yj4s01z3vzsdv6n5w03h0000gn/T/ipykernel_3524/2070445965.py:16: SettingWithCopyWarning: 
-A value is trying to be set on a copy of a slice from a DataFrame.
-Try using .loc[row_indexer,col_indexer] = value instead
-
-See the caveats in the documentation: https://pandas.pydata.org/pandas-docs/stable/user_guide/indexing.html#returning-a-view-versus-a-copy
-  prospered_filtered['mtlv_tencont_months'] = -prospered_filtered['mtlv_tencont_months'] #although months cannot be negative, invert so lower numbers represent "worse" values</code></pre>
-</div>
 <div class="cell-output cell-output-display">
 <div>
 
 
-<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<table class="dataframe caption-top table table-sm table-striped small" data-quarto-postprocess="true" data-border="1">
 <thead>
 <tr class="header">
 <th data-quarto-table-cell-role="th">variable</th>
@@ -989,7 +660,7 @@ See the caveats in the documentation: https://pandas.pydata.org/pandas-docs/stab
 </thead>
 <tbody>
 <tr class="odd">
-<th data-quarto-table-cell-role="th">21</th>
+<td data-quarto-table-cell-role="th">21</td>
 <td>Afghanistan</td>
 <td>2016</td>
 <td>AF</td>
@@ -997,11 +668,11 @@ See the caveats in the documentation: https://pandas.pydata.org/pandas-docs/stab
 <td>100.0</td>
 <td>12.8</td>
 <td>4.3</td>
-<td>1.0</td>
-<td>-0.0</td>
+<td>0.0</td>
+<td>0.0</td>
 </tr>
 <tr class="even">
-<th data-quarto-table-cell-role="th">43</th>
+<td data-quarto-table-cell-role="th">43</td>
 <td>Albania</td>
 <td>2016</td>
 <td>AL</td>
@@ -1009,11 +680,11 @@ See the caveats in the documentation: https://pandas.pydata.org/pandas-docs/stab
 <td>50.0</td>
 <td>52.0</td>
 <td>NaN</td>
-<td>1.0</td>
-<td>-0.0</td>
+<td>0.0</td>
+<td>0.0</td>
 </tr>
 <tr class="odd">
-<th data-quarto-table-cell-role="th">65</th>
+<td data-quarto-table-cell-role="th">65</td>
 <td>Algeria</td>
 <td>2016</td>
 <td>DZ</td>
@@ -1021,11 +692,11 @@ See the caveats in the documentation: https://pandas.pydata.org/pandas-docs/stab
 <td>100.0</td>
 <td>14.0</td>
 <td>6.0</td>
-<td>1.0</td>
-<td>-0.7</td>
+<td>0.0</td>
+<td>0.7</td>
 </tr>
 <tr class="even">
-<th data-quarto-table-cell-role="th">87</th>
+<td data-quarto-table-cell-role="th">87</td>
 <td>Andorra</td>
 <td>2016</td>
 <td>AD</td>
@@ -1033,11 +704,11 @@ See the caveats in the documentation: https://pandas.pydata.org/pandas-docs/stab
 <td>100.0</td>
 <td>6.0</td>
 <td>4.0</td>
-<td>1.0</td>
-<td>-3.0</td>
+<td>0.0</td>
+<td>3.0</td>
 </tr>
 <tr class="odd">
-<th data-quarto-table-cell-role="th">109</th>
+<td data-quarto-table-cell-role="th">109</td>
 <td>Angola</td>
 <td>2016</td>
 <td>AO</td>
@@ -1045,128 +716,288 @@ See the caveats in the documentation: https://pandas.pydata.org/pandas-docs/stab
 <td>100.0</td>
 <td>12.9</td>
 <td>4.3</td>
-<td>1.0</td>
-<td>-6.0</td>
-</tr>
-<tr class="even">
-<th data-quarto-table-cell-role="th">...</th>
-<td>...</td>
-<td>...</td>
-<td>...</td>
-<td>...</td>
-<td>...</td>
-<td>...</td>
-<td>...</td>
-<td>...</td>
-<td>...</td>
-</tr>
-<tr class="odd">
-<th data-quarto-table-cell-role="th">4157</th>
-<td>Venezuela</td>
-<td>2016</td>
-<td>VE</td>
-<td>VEN</td>
-<td>100.0</td>
-<td>26.0</td>
+<td>0.0</td>
 <td>6.0</td>
-<td>1.0</td>
-<td>-0.0</td>
-</tr>
-<tr class="even">
-<th data-quarto-table-cell-role="th">4179</th>
-<td>Vietnam</td>
-<td>2016</td>
-<td>VN</td>
-<td>VNM</td>
-<td>100.0</td>
-<td>26.0</td>
-<td>8.6</td>
-<td>1.0</td>
-<td>-6.0</td>
-</tr>
-<tr class="odd">
-<th data-quarto-table-cell-role="th">4201</th>
-<td>Yemen</td>
-<td>2016</td>
-<td>YE</td>
-<td>YEM</td>
-<td>100.0</td>
-<td>10.0</td>
-<td>NaN</td>
-<td>1.0</td>
-<td>-0.0</td>
-</tr>
-<tr class="even">
-<th data-quarto-table-cell-role="th">4223</th>
-<td>Zambia</td>
-<td>2016</td>
-<td>ZM</td>
-<td>ZMB</td>
-<td>100.0</td>
-<td>17.1</td>
-<td>NaN</td>
-<td>0.0</td>
-<td>-24.0</td>
-</tr>
-<tr class="odd">
-<th data-quarto-table-cell-role="th">4245</th>
-<td>Zimbabwe</td>
-<td>2016</td>
-<td>ZW</td>
-<td>ZWE</td>
-<td>100.0</td>
-<td>14.0</td>
-<td>6.4</td>
-<td>0.0</td>
-<td>-12.0</td>
 </tr>
 </tbody>
 </table>
 
-<p>193 rows × 9 columns</p>
 </div>
 </div>
+</div>
+<p>Finally, we will also invert one column here so that lower values represent less favorable policies. Specifically, if more months required before workers are eligible for maternity leave we will consider it less favorable. So if a country has -4 score in this column, it means they require 4 months of tenure for workers to qualify for maternity leave, which is less favorable if they only required 1 month of tenure.</p>
+<div id="f20e1c4f" class="cell" data-execution_count="44">
+<div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="co">#Change "order" of variables so higher is better, inverting data</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>prospered_filtered[<span class="st">'mtlv_ten_any'</span>] <span class="op">=</span> prospered_filtered[<span class="st">'mtlv_ten_any'</span>].replace({<span class="dv">1</span>:<span class="dv">0</span>,<span class="dv">0</span>:<span class="dv">1</span>}) <span class="co">#replace 0 with 1, and 1 with 0</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="co">#so now 0 = yes, 1 = no</span></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>prospered_filtered[<span class="st">'mtlv_tencont_months'</span>] <span class="op">=</span> <span class="op">-</span>prospered_filtered[<span class="st">'mtlv_tencont_months'</span>] <span class="co">#although months cannot be negative, invert so lower numbers represent "worse" values</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 <section id="merging-prospered-with-world-bank-dataset" class="level3">
 <h3 class="anchored" data-anchor-id="merging-prospered-with-world-bank-dataset">Merging Prospered with World Bank dataset</h3>
-<div id="d9c481f8" class="cell" data-execution_count="8">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="co">#Load world bank data</span></span>
-<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="co">#Note that these variables come from year [BLANK], but represent the most recent data found</span></span>
+<p>Next we merge the tidy, cleaned data from PROSPERED with the World Bank data, which was already in tidy format.</p>
+<p>Again we load the data as Pandas dataframe to accomplish this task.</p>
+<div id="d9c481f8" class="cell" data-execution_count="45">
+<div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="co">#Load world bank data</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="co">#Note that these variables come from 2022, but represent the most recent data found</span></span>
 <span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>world_bank <span class="op">=</span> pd.read_csv(<span class="st">"../../data/raw-data/policy/world-bank-data/world-bank-ML-data.csv"</span>, encoding<span class="op">=</span><span class="st">'latin-1'</span>)</span>
-<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a><span class="co">#Keep only variables of interest</span></span>
-<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>dismissal_policy <span class="op">=</span> world_bank[[<span class="st">'Economy'</span>,</span>
-<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>                               <span class="st">'Does the government administer 100</span><span class="sc">% o</span><span class="st">f maternity leave benefits?'</span>,</span>
-<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>                               <span class="st">'Length of paid paternity leave'</span>,</span>
-<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a>                               <span class="st">'Is dismissal of pregnant workers prohibited?'</span>]]</span>
-<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a><span class="co">#Rename the variables of interest</span></span>
-<span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a>dismissal_policy <span class="op">=</span> dismissal_policy.rename(columns<span class="op">=</span>{<span class="st">'Economy'</span>:<span class="st">'country'</span>,</span>
-<span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a>                                                    <span class="st">'Does the government administer 100</span><span class="sc">% o</span><span class="st">f maternity leave benefits?'</span>:<span class="st">'gvt_subsidized'</span>,</span>
-<span id="cb7-14"><a href="#cb7-14" aria-hidden="true" tabindex="-1"></a>                                                    <span class="st">'Length of paid paternity leave'</span>:<span class="st">'paid_paternity'</span>,</span>
-<span id="cb7-15"><a href="#cb7-15" aria-hidden="true" tabindex="-1"></a>                                                    <span class="st">'Is dismissal of pregnant workers prohibited?'</span>:<span class="st">'dismissal_prohibited'</span>})</span>
-<span id="cb7-16"><a href="#cb7-16" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-17"><a href="#cb7-17" aria-hidden="true" tabindex="-1"></a><span class="co">#Change "order" of variables so higher is better, inverting data</span></span>
-<span id="cb7-18"><a href="#cb7-18" aria-hidden="true" tabindex="-1"></a>dismissal_policy[<span class="st">'dismissal_prohibited'</span>] <span class="op">=</span> dismissal_policy[<span class="st">'dismissal_prohibited'</span>].replace({<span class="st">"No"</span>:<span class="dv">0</span>,<span class="st">"Yes"</span>:<span class="dv">1</span>})</span>
-<span id="cb7-19"><a href="#cb7-19" aria-hidden="true" tabindex="-1"></a>dismissal_policy[<span class="st">'gvt_subsidized'</span>] <span class="op">=</span> dismissal_policy[<span class="st">'gvt_subsidized'</span>].replace({<span class="st">"No"</span>:<span class="dv">0</span>,<span class="st">"Yes"</span>:<span class="dv">1</span>})</span>
-<span id="cb7-20"><a href="#cb7-20" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-21"><a href="#cb7-21" aria-hidden="true" tabindex="-1"></a><span class="co">#Merge with prospered dataset</span></span>
-<span id="cb7-22"><a href="#cb7-22" aria-hidden="true" tabindex="-1"></a>policy_filtered <span class="op">=</span> pd.merge(prospered_filtered, dismissal_policy, how <span class="op">=</span> <span class="st">"left"</span>, on <span class="op">=</span> <span class="st">"country"</span>)</span>
-<span id="cb7-23"><a href="#cb7-23" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-24"><a href="#cb7-24" aria-hidden="true" tabindex="-1"></a><span class="co">#Drop year column since variables differ by year</span></span>
-<span id="cb7-25"><a href="#cb7-25" aria-hidden="true" tabindex="-1"></a>policy_filtered <span class="op">=</span> policy_filtered.drop(<span class="st">'year'</span>, axis<span class="op">=</span><span class="dv">1</span>)</span>
-<span id="cb7-26"><a href="#cb7-26" aria-hidden="true" tabindex="-1"></a>display(policy_filtered)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>display(world_bank.head())</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-quarto-postprocess="true" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">Economy</th>
+<th data-quarto-table-cell-role="th">Region</th>
+<th data-quarto-table-cell-role="th">Is paid leave of at least 14 weeks available to mothers?</th>
+<th data-quarto-table-cell-role="th">Length of paid maternity leave</th>
+<th data-quarto-table-cell-role="th">Does the government administer 100% of maternity leave benefits?</th>
+<th data-quarto-table-cell-role="th">Is there paid leave available to fathers?</th>
+<th data-quarto-table-cell-role="th">Length of paid paternity leave</th>
+<th data-quarto-table-cell-role="th">Is there paid parental leave?</th>
+<th data-quarto-table-cell-role="th">Shared days</th>
+<th data-quarto-table-cell-role="th">Days for the mother</th>
+<th data-quarto-table-cell-role="th">Days for the father</th>
+<th data-quarto-table-cell-role="th">Is dismissal of pregnant workers prohibited?</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">0</td>
+<td>Afghanistan</td>
+<td>SA</td>
+<td>No</td>
+<td>90</td>
+<td>No</td>
+<td>Yes</td>
+<td>14</td>
+<td>No</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>No</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">1</td>
+<td>Albania</td>
+<td>ECA</td>
+<td>Yes</td>
+<td>365</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>3</td>
+<td>No</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">2</td>
+<td>Algeria</td>
+<td>MENA</td>
+<td>Yes</td>
+<td>98</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>3</td>
+<td>No</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>No</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">3</td>
+<td>Angola</td>
+<td>SSA</td>
+<td>No</td>
+<td>90</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>1</td>
+<td>No</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">4</td>
+<td>Antigua and Barbuda</td>
+<td>LAC</td>
+<td>Yes</td>
+<td>98</td>
+<td>No</td>
+<td>No</td>
+<td>0</td>
+<td>No</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<p>Next we rename the variables of interest from the World Bank data<span class="citation" data-cites="world_bank"><sup><a href="#ref-world_bank" role="doc-biblioref">2</a></sup></span>, and rename them for easier reading as we continue working with this data.</p>
+<div id="317cd1aa" class="cell" data-execution_count="46">
+<div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="co">#Keep only variables of interest</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>dismissal_policy <span class="op">=</span> world_bank[[<span class="st">'Economy'</span>,</span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>                               <span class="st">'Does the government administer 100</span><span class="sc">% o</span><span class="st">f maternity leave benefits?'</span>,</span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>                               <span class="st">'Length of paid paternity leave'</span>,</span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>                               <span class="st">'Is dismissal of pregnant workers prohibited?'</span>]]</span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a><span class="co">#Rename the variables of interest</span></span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a>dismissal_policy <span class="op">=</span> dismissal_policy.rename(columns<span class="op">=</span>{<span class="st">'Economy'</span>:<span class="st">'country'</span>,</span>
+<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a>                                                    <span class="st">'Does the government administer 100</span><span class="sc">% o</span><span class="st">f maternity leave benefits?'</span>:<span class="st">'gvt_subsidized'</span>,</span>
+<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a>                                                    <span class="st">'Length of paid paternity leave'</span>:<span class="st">'paid_paternity'</span>,</span>
+<span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a>                                                    <span class="st">'Is dismissal of pregnant workers prohibited?'</span>:<span class="st">'dismissal_prohibited'</span>})</span>
+<span id="cb8-12"><a href="#cb8-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-13"><a href="#cb8-13" aria-hidden="true" tabindex="-1"></a>display(dismissal_policy.head())</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-quarto-postprocess="true" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">country</th>
+<th data-quarto-table-cell-role="th">gvt_subsidized</th>
+<th data-quarto-table-cell-role="th">paid_paternity</th>
+<th data-quarto-table-cell-role="th">dismissal_prohibited</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">0</td>
+<td>Afghanistan</td>
+<td>No</td>
+<td>14</td>
+<td>No</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">1</td>
+<td>Albania</td>
+<td>Yes</td>
+<td>3</td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">2</td>
+<td>Algeria</td>
+<td>Yes</td>
+<td>3</td>
+<td>No</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">3</td>
+<td>Angola</td>
+<td>Yes</td>
+<td>1</td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">4</td>
+<td>Antigua and Barbuda</td>
+<td>No</td>
+<td>0</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<p>Here, we now invert the data again so that higher numerical represent more egalitarian views. The data below remain binary values if that’s how they were imported. We used the interactive table on the webpage to decipher what 0 and 1 represented before deciding to invert them for our research.</p>
+<div id="0b32793d" class="cell" data-execution_count="47">
+<div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="co">#Change "order" of variables so higher is better, inverting data</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>dismissal_policy[<span class="st">'dismissal_prohibited'</span>] <span class="op">=</span> dismissal_policy[<span class="st">'dismissal_prohibited'</span>].replace({<span class="st">"No"</span>:<span class="dv">0</span>,<span class="st">"Yes"</span>:<span class="dv">1</span>})</span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>dismissal_policy[<span class="st">'gvt_subsidized'</span>] <span class="op">=</span> dismissal_policy[<span class="st">'gvt_subsidized'</span>].replace({<span class="st">"No"</span>:<span class="dv">0</span>,<span class="st">"Yes"</span>:<span class="dv">1</span>})</span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>display(dismissal_policy.head())</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stderr">
-<pre><code>/var/folders/lb/4xg4yj4s01z3vzsdv6n5w03h0000gn/T/ipykernel_3524/3111476918.py:17: FutureWarning: Downcasting behavior in `replace` is deprecated and will be removed in a future version. To retain the old behavior, explicitly call `result.infer_objects(copy=False)`. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+<pre><code>/var/folders/lb/4xg4yj4s01z3vzsdv6n5w03h0000gn/T/ipykernel_71379/727715670.py:2: FutureWarning: Downcasting behavior in `replace` is deprecated and will be removed in a future version. To retain the old behavior, explicitly call `result.infer_objects(copy=False)`. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
   dismissal_policy['dismissal_prohibited'] = dismissal_policy['dismissal_prohibited'].replace({"No":0,"Yes":1})
-/var/folders/lb/4xg4yj4s01z3vzsdv6n5w03h0000gn/T/ipykernel_3524/3111476918.py:18: FutureWarning: Downcasting behavior in `replace` is deprecated and will be removed in a future version. To retain the old behavior, explicitly call `result.infer_objects(copy=False)`. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+/var/folders/lb/4xg4yj4s01z3vzsdv6n5w03h0000gn/T/ipykernel_71379/727715670.py:3: FutureWarning: Downcasting behavior in `replace` is deprecated and will be removed in a future version. To retain the old behavior, explicitly call `result.infer_objects(copy=False)`. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
   dismissal_policy['gvt_subsidized'] = dismissal_policy['gvt_subsidized'].replace({"No":0,"Yes":1})</code></pre>
 </div>
 <div class="cell-output cell-output-display">
 <div>
 
 
-<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<table class="dataframe caption-top table table-sm table-striped small" data-quarto-postprocess="true" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">country</th>
+<th data-quarto-table-cell-role="th">gvt_subsidized</th>
+<th data-quarto-table-cell-role="th">paid_paternity</th>
+<th data-quarto-table-cell-role="th">dismissal_prohibited</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">0</td>
+<td>Afghanistan</td>
+<td>0</td>
+<td>14</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">1</td>
+<td>Albania</td>
+<td>1</td>
+<td>3</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">2</td>
+<td>Algeria</td>
+<td>1</td>
+<td>3</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">3</td>
+<td>Angola</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">4</td>
+<td>Antigua and Barbuda</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<p>Finally, we merge this data with the PROSPERED data we have cleaned and made into tidy format.</p>
+<div id="4ff5c301" class="cell" data-execution_count="48">
+<div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="co">#Merge with prospered dataset</span></span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>policy_filtered <span class="op">=</span> pd.merge(prospered_filtered, dismissal_policy, how <span class="op">=</span> <span class="st">"left"</span>, on <span class="op">=</span> <span class="st">"country"</span>)</span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a><span class="co">#Drop year column since variables differ by year</span></span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>policy_filtered <span class="op">=</span> policy_filtered.drop(<span class="st">'year'</span>, axis<span class="op">=</span><span class="dv">1</span>)</span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a>display(policy_filtered.head())</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-quarto-postprocess="true" data-border="1">
 <thead>
 <tr class="header">
 <th data-quarto-table-cell-role="th"></th>
@@ -1185,7 +1016,7 @@ See the caveats in the documentation: https://pandas.pydata.org/pandas-docs/stab
 </thead>
 <tbody>
 <tr class="odd">
-<th data-quarto-table-cell-role="th">0</th>
+<td data-quarto-table-cell-role="th">0</td>
 <td>Afghanistan</td>
 <td>AF</td>
 <td>AFG</td>
@@ -1199,7 +1030,7 @@ See the caveats in the documentation: https://pandas.pydata.org/pandas-docs/stab
 <td>0.0</td>
 </tr>
 <tr class="even">
-<th data-quarto-table-cell-role="th">1</th>
+<td data-quarto-table-cell-role="th">1</td>
 <td>Albania</td>
 <td>AL</td>
 <td>ALB</td>
@@ -1213,7 +1044,7 @@ See the caveats in the documentation: https://pandas.pydata.org/pandas-docs/stab
 <td>1.0</td>
 </tr>
 <tr class="odd">
-<th data-quarto-table-cell-role="th">2</th>
+<td data-quarto-table-cell-role="th">2</td>
 <td>Algeria</td>
 <td>DZ</td>
 <td>DZA</td>
@@ -1227,7 +1058,7 @@ See the caveats in the documentation: https://pandas.pydata.org/pandas-docs/stab
 <td>0.0</td>
 </tr>
 <tr class="even">
-<th data-quarto-table-cell-role="th">3</th>
+<td data-quarto-table-cell-role="th">3</td>
 <td>Andorra</td>
 <td>AD</td>
 <td>AND</td>
@@ -1241,7 +1072,7 @@ See the caveats in the documentation: https://pandas.pydata.org/pandas-docs/stab
 <td>NaN</td>
 </tr>
 <tr class="odd">
-<th data-quarto-table-cell-role="th">4</th>
+<td data-quarto-table-cell-role="th">4</td>
 <td>Angola</td>
 <td>AO</td>
 <td>AGO</td>
@@ -1254,125 +1085,26 @@ See the caveats in the documentation: https://pandas.pydata.org/pandas-docs/stab
 <td>1.0</td>
 <td>1.0</td>
 </tr>
-<tr class="even">
-<th data-quarto-table-cell-role="th">...</th>
-<td>...</td>
-<td>...</td>
-<td>...</td>
-<td>...</td>
-<td>...</td>
-<td>...</td>
-<td>...</td>
-<td>...</td>
-<td>...</td>
-<td>...</td>
-<td>...</td>
-</tr>
-<tr class="odd">
-<th data-quarto-table-cell-role="th">188</th>
-<td>Venezuela</td>
-<td>VE</td>
-<td>VEN</td>
-<td>100.0</td>
-<td>26.0</td>
-<td>6.0</td>
-<td>1.0</td>
-<td>-0.0</td>
-<td>NaN</td>
-<td>NaN</td>
-<td>NaN</td>
-</tr>
-<tr class="even">
-<th data-quarto-table-cell-role="th">189</th>
-<td>Vietnam</td>
-<td>VN</td>
-<td>VNM</td>
-<td>100.0</td>
-<td>26.0</td>
-<td>8.6</td>
-<td>1.0</td>
-<td>-6.0</td>
-<td>NaN</td>
-<td>NaN</td>
-<td>NaN</td>
-</tr>
-<tr class="odd">
-<th data-quarto-table-cell-role="th">190</th>
-<td>Yemen</td>
-<td>YE</td>
-<td>YEM</td>
-<td>100.0</td>
-<td>10.0</td>
-<td>NaN</td>
-<td>1.0</td>
-<td>-0.0</td>
-<td>NaN</td>
-<td>NaN</td>
-<td>NaN</td>
-</tr>
-<tr class="even">
-<th data-quarto-table-cell-role="th">191</th>
-<td>Zambia</td>
-<td>ZM</td>
-<td>ZMB</td>
-<td>100.0</td>
-<td>17.1</td>
-<td>NaN</td>
-<td>0.0</td>
-<td>-24.0</td>
-<td>0.0</td>
-<td>0.0</td>
-<td>1.0</td>
-</tr>
-<tr class="odd">
-<th data-quarto-table-cell-role="th">192</th>
-<td>Zimbabwe</td>
-<td>ZW</td>
-<td>ZWE</td>
-<td>100.0</td>
-<td>14.0</td>
-<td>6.4</td>
-<td>0.0</td>
-<td>-12.0</td>
-<td>0.0</td>
-<td>0.0</td>
-<td>1.0</td>
-</tr>
 </tbody>
 </table>
 
-<p>193 rows × 11 columns</p>
 </div>
 </div>
 </div>
 </section>
 <section id="merging-prospered-and-world-bank-with-world-policy-center" class="level3">
 <h3 class="anchored" data-anchor-id="merging-prospered-and-world-bank-with-world-policy-center">Merging Prospered and World Bank with World Policy Center</h3>
-<div id="bc123265" class="cell" data-execution_count="9">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="co">#Load in World Policy Center data</span></span>
-<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>wpc_data <span class="op">=</span> pd.read_csv(<span class="st">"../../data/raw-data/policy/world-policy-center/wpc_raw.csv"</span>)</span>
-<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a><span class="co">#Keep only variables of interest</span></span>
-<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>cols_to_keep <span class="op">=</span> [<span class="st">'country'</span>,<span class="st">'dadstoo'</span>,<span class="st">'maternal_part'</span>,<span class="st">'maternal_dom'</span>,<span class="st">'maternal_ag'</span>,<span class="st">'maternal_self'</span>,<span class="st">'mat_bfeed_6mon'</span>,<span class="st">'breastfeed_duration'</span>]</span>
-<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>wpc_data <span class="op">=</span> wpc_data[cols_to_keep]</span>
-<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a><span class="co">#Changing into binary variable rather than multi-class to simplify analysis</span></span>
-<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a>wpc_data[<span class="st">'maternal_part'</span>] <span class="op">=</span> wpc_data[<span class="st">'maternal_part'</span>].replace({<span class="dv">1</span>:<span class="dv">0</span>,<span class="dv">2</span>:<span class="dv">1</span>,<span class="dv">3</span>:<span class="dv">1</span>,<span class="dv">4</span>:<span class="dv">1</span>,<span class="dv">5</span>:<span class="dv">1</span>})</span>
-<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a>wpc_data[<span class="st">'maternal_dom'</span>] <span class="op">=</span> wpc_data[<span class="st">'maternal_dom'</span>].replace({<span class="dv">1</span>:<span class="dv">0</span>,<span class="dv">3</span>:<span class="dv">0</span>,<span class="dv">4</span>:<span class="dv">1</span>,<span class="dv">5</span>:<span class="dv">1</span>})</span>
-<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a>wpc_data[<span class="st">'maternal_ag'</span>] <span class="op">=</span> wpc_data[<span class="st">'maternal_ag'</span>].replace({<span class="dv">1</span>:<span class="dv">0</span>,<span class="dv">3</span>:<span class="dv">0</span>,<span class="dv">4</span>:<span class="dv">1</span>,<span class="dv">5</span>:<span class="dv">1</span>})</span>
-<span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a>wpc_data[<span class="st">'maternal_self'</span>] <span class="op">=</span> wpc_data[<span class="st">'maternal_self'</span>].replace({<span class="dv">1</span>:<span class="dv">0</span>,<span class="dv">3</span>:<span class="dv">0</span>,<span class="dv">5</span>:<span class="dv">1</span>})</span>
-<span id="cb9-13"><a href="#cb9-13" aria-hidden="true" tabindex="-1"></a>wpc_data[<span class="st">'dadstoo'</span>] <span class="op">=</span> wpc_data[<span class="st">'dadstoo'</span>].replace({<span class="dv">1</span>:<span class="dv">0</span>,<span class="dv">2</span>:<span class="dv">0</span>,<span class="dv">3</span>:<span class="dv">1</span>,<span class="dv">4</span>:<span class="dv">1</span>,<span class="dv">5</span>:<span class="dv">1</span>})</span>
-<span id="cb9-14"><a href="#cb9-14" aria-hidden="true" tabindex="-1"></a>wpc_data[<span class="st">'mat_bfeed_6mon'</span>] <span class="op">=</span> wpc_data[<span class="st">'mat_bfeed_6mon'</span>].replace({<span class="dv">1</span>:<span class="dv">0</span>,<span class="dv">3</span>:<span class="dv">1</span>,<span class="dv">5</span>:<span class="dv">1</span>})</span>
-<span id="cb9-15"><a href="#cb9-15" aria-hidden="true" tabindex="-1"></a>wpc_data[<span class="st">'breastfeed_duration'</span>] <span class="op">=</span> wpc_data[<span class="st">'breastfeed_duration'</span>].replace({<span class="dv">1</span>:<span class="dv">0</span>,<span class="dv">2</span>:<span class="dv">1</span>,<span class="dv">4</span>:<span class="dv">1</span>,<span class="dv">5</span>:<span class="dv">1</span>})</span>
-<span id="cb9-16"><a href="#cb9-16" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-17"><a href="#cb9-17" aria-hidden="true" tabindex="-1"></a><span class="co">#Merge together with prospered and world bank dataset</span></span>
-<span id="cb9-18"><a href="#cb9-18" aria-hidden="true" tabindex="-1"></a>policy_filtered <span class="op">=</span> pd.merge(policy_filtered, wpc_data, how <span class="op">=</span> <span class="st">"left"</span>, on <span class="op">=</span> <span class="st">"country"</span>)</span>
-<span id="cb9-19"><a href="#cb9-19" aria-hidden="true" tabindex="-1"></a>display(policy_filtered)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Now we will merge the above data with information from both PROSPERED and World Bank with data from World Policy. First, we load in the World Policy data as a Pandas dataframe to prepare it for merging.</p>
+<div id="bc123265" class="cell" data-execution_count="49">
+<div class="sourceCode cell-code" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="co">#Load in World Policy Center data</span></span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>wpc_data <span class="op">=</span> pd.read_csv(<span class="st">"../../data/raw-data/policy/world-policy-center/wpc_raw.csv"</span>)</span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>display(policy_filtered.head())</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-display">
 <div>
 
 
-<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<table class="dataframe caption-top table table-sm table-striped small" data-quarto-postprocess="true" data-border="1">
 <thead>
 <tr class="header">
 <th data-quarto-table-cell-role="th"></th>
@@ -1387,6 +1119,127 @@ See the caveats in the documentation: https://pandas.pydata.org/pandas-docs/stab
 <th data-quarto-table-cell-role="th">gvt_subsidized</th>
 <th data-quarto-table-cell-role="th">paid_paternity</th>
 <th data-quarto-table-cell-role="th">dismissal_prohibited</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">0</td>
+<td>Afghanistan</td>
+<td>AF</td>
+<td>AFG</td>
+<td>100.0</td>
+<td>12.8</td>
+<td>4.3</td>
+<td>1.0</td>
+<td>-0.0</td>
+<td>0.0</td>
+<td>14.0</td>
+<td>0.0</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">1</td>
+<td>Albania</td>
+<td>AL</td>
+<td>ALB</td>
+<td>50.0</td>
+<td>52.0</td>
+<td>NaN</td>
+<td>1.0</td>
+<td>-0.0</td>
+<td>1.0</td>
+<td>3.0</td>
+<td>1.0</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">2</td>
+<td>Algeria</td>
+<td>DZ</td>
+<td>DZA</td>
+<td>100.0</td>
+<td>14.0</td>
+<td>6.0</td>
+<td>1.0</td>
+<td>-0.7</td>
+<td>1.0</td>
+<td>3.0</td>
+<td>0.0</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">3</td>
+<td>Andorra</td>
+<td>AD</td>
+<td>AND</td>
+<td>100.0</td>
+<td>6.0</td>
+<td>4.0</td>
+<td>1.0</td>
+<td>-3.0</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">4</td>
+<td>Angola</td>
+<td>AO</td>
+<td>AGO</td>
+<td>100.0</td>
+<td>12.9</td>
+<td>4.3</td>
+<td>1.0</td>
+<td>-6.0</td>
+<td>1.0</td>
+<td>1.0</td>
+<td>1.0</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<p>Again we keep only the variables of interest. In the next step we also made the decision to convert our variables into binary data to simplify analysis. Then we merge this clean and tidy data from World Policy with the PROSPERED and World Bank merged dataset. The result is our cleaned and merged data set containing variables for <strong>family policy</strong> for each country where there was enough data to merge on (193 countries).</p>
+<div id="e3865e47" class="cell" data-execution_count="52">
+<div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="co">#Keep only variables of interest</span></span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>cols_to_keep <span class="op">=</span> [<span class="st">'country'</span>,<span class="st">'dadstoo'</span>,<span class="st">'maternal_part'</span>,<span class="st">'maternal_dom'</span>,<span class="st">'maternal_ag'</span>,<span class="st">'maternal_self'</span>,<span class="st">'mat_bfeed_6mon'</span>,<span class="st">'breastfeed_duration'</span>]</span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>wpc_data <span class="op">=</span> wpc_data[cols_to_keep]</span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a><span class="co">#Changing into binary variable rather than multi-class to simplify analysis</span></span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a>wpc_data[<span class="st">'maternal_part'</span>] <span class="op">=</span> wpc_data[<span class="st">'maternal_part'</span>].replace({<span class="dv">1</span>:<span class="dv">0</span>,<span class="dv">2</span>:<span class="dv">1</span>,<span class="dv">3</span>:<span class="dv">1</span>,<span class="dv">4</span>:<span class="dv">1</span>,<span class="dv">5</span>:<span class="dv">1</span>})</span>
+<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a>wpc_data[<span class="st">'maternal_dom'</span>] <span class="op">=</span> wpc_data[<span class="st">'maternal_dom'</span>].replace({<span class="dv">1</span>:<span class="dv">0</span>,<span class="dv">3</span>:<span class="dv">0</span>,<span class="dv">4</span>:<span class="dv">1</span>,<span class="dv">5</span>:<span class="dv">1</span>})</span>
+<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a>wpc_data[<span class="st">'maternal_ag'</span>] <span class="op">=</span> wpc_data[<span class="st">'maternal_ag'</span>].replace({<span class="dv">1</span>:<span class="dv">0</span>,<span class="dv">3</span>:<span class="dv">0</span>,<span class="dv">4</span>:<span class="dv">1</span>,<span class="dv">5</span>:<span class="dv">1</span>})</span>
+<span id="cb13-9"><a href="#cb13-9" aria-hidden="true" tabindex="-1"></a>wpc_data[<span class="st">'maternal_self'</span>] <span class="op">=</span> wpc_data[<span class="st">'maternal_self'</span>].replace({<span class="dv">1</span>:<span class="dv">0</span>,<span class="dv">3</span>:<span class="dv">0</span>,<span class="dv">5</span>:<span class="dv">1</span>})</span>
+<span id="cb13-10"><a href="#cb13-10" aria-hidden="true" tabindex="-1"></a>wpc_data[<span class="st">'dadstoo'</span>] <span class="op">=</span> wpc_data[<span class="st">'dadstoo'</span>].replace({<span class="dv">1</span>:<span class="dv">0</span>,<span class="dv">2</span>:<span class="dv">0</span>,<span class="dv">3</span>:<span class="dv">1</span>,<span class="dv">4</span>:<span class="dv">1</span>,<span class="dv">5</span>:<span class="dv">1</span>})</span>
+<span id="cb13-11"><a href="#cb13-11" aria-hidden="true" tabindex="-1"></a>wpc_data[<span class="st">'mat_bfeed_6mon'</span>] <span class="op">=</span> wpc_data[<span class="st">'mat_bfeed_6mon'</span>].replace({<span class="dv">1</span>:<span class="dv">0</span>,<span class="dv">3</span>:<span class="dv">1</span>,<span class="dv">5</span>:<span class="dv">1</span>})</span>
+<span id="cb13-12"><a href="#cb13-12" aria-hidden="true" tabindex="-1"></a>wpc_data[<span class="st">'breastfeed_duration'</span>] <span class="op">=</span> wpc_data[<span class="st">'breastfeed_duration'</span>].replace({<span class="dv">1</span>:<span class="dv">0</span>,<span class="dv">2</span>:<span class="dv">1</span>,<span class="dv">4</span>:<span class="dv">1</span>,<span class="dv">5</span>:<span class="dv">1</span>})</span>
+<span id="cb13-13"><a href="#cb13-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-14"><a href="#cb13-14" aria-hidden="true" tabindex="-1"></a><span class="co">#Merge together with prospered and world bank dataset</span></span>
+<span id="cb13-15"><a href="#cb13-15" aria-hidden="true" tabindex="-1"></a>policy_filtered <span class="op">=</span> pd.merge(policy_filtered, wpc_data, how <span class="op">=</span> <span class="st">"left"</span>, on <span class="op">=</span> <span class="st">"country"</span>)</span>
+<span id="cb13-16"><a href="#cb13-16" aria-hidden="true" tabindex="-1"></a>display(policy_filtered.head())</span>
+<span id="cb13-17"><a href="#cb13-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-18"><a href="#cb13-18" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">len</span>(policy_filtered))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-quarto-postprocess="true" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">country</th>
+<th data-quarto-table-cell-role="th">ISO2</th>
+<th data-quarto-table-cell-role="th">ISO3</th>
+<th data-quarto-table-cell-role="th">mtlv_min_amt</th>
+<th data-quarto-table-cell-role="th">mtlv_pdr</th>
+<th data-quarto-table-cell-role="th">mtlv_pre_max_dur</th>
+<th data-quarto-table-cell-role="th">mtlv_ten_any</th>
+<th data-quarto-table-cell-role="th">mtlv_tencont_months</th>
+<th data-quarto-table-cell-role="th">gvt_subsidized</th>
+<th data-quarto-table-cell-role="th">paid_paternity</th>
+<th data-quarto-table-cell-role="th">...</th>
+<th data-quarto-table-cell-role="th">maternal_self_y</th>
+<th data-quarto-table-cell-role="th">mat_bfeed_6mon_y</th>
+<th data-quarto-table-cell-role="th">breastfeed_duration_y</th>
 <th data-quarto-table-cell-role="th">dadstoo</th>
 <th data-quarto-table-cell-role="th">maternal_part</th>
 <th data-quarto-table-cell-role="th">maternal_dom</th>
@@ -1398,7 +1251,7 @@ See the caveats in the documentation: https://pandas.pydata.org/pandas-docs/stab
 </thead>
 <tbody>
 <tr class="odd">
-<th data-quarto-table-cell-role="th">0</th>
+<td data-quarto-table-cell-role="th">0</td>
 <td>Afghanistan</td>
 <td>AF</td>
 <td>AFG</td>
@@ -1409,17 +1262,20 @@ See the caveats in the documentation: https://pandas.pydata.org/pandas-docs/stab
 <td>-0.0</td>
 <td>0.0</td>
 <td>14.0</td>
+<td>...</td>
 <td>0.0</td>
-<td>1.0</td>
-<td>1.0</td>
-<td>1.0</td>
-<td>1.0</td>
 <td>0.0</td>
-<td>1.0</td>
-<td>1.0</td>
+<td>0.0</td>
+<td>0.0</td>
+<td>0.0</td>
+<td>0.0</td>
+<td>0.0</td>
+<td>0.0</td>
+<td>0.0</td>
+<td>0.0</td>
 </tr>
 <tr class="even">
-<th data-quarto-table-cell-role="th">1</th>
+<td data-quarto-table-cell-role="th">1</td>
 <td>Albania</td>
 <td>AL</td>
 <td>ALB</td>
@@ -1430,17 +1286,20 @@ See the caveats in the documentation: https://pandas.pydata.org/pandas-docs/stab
 <td>-0.0</td>
 <td>1.0</td>
 <td>3.0</td>
-<td>1.0</td>
-<td>1.0</td>
-<td>1.0</td>
+<td>...</td>
 <td>0.0</td>
-<td>1.0</td>
-<td>1.0</td>
-<td>1.0</td>
-<td>1.0</td>
+<td>0.0</td>
+<td>0.0</td>
+<td>0.0</td>
+<td>0.0</td>
+<td>0.0</td>
+<td>0.0</td>
+<td>0.0</td>
+<td>0.0</td>
+<td>0.0</td>
 </tr>
 <tr class="odd">
-<th data-quarto-table-cell-role="th">2</th>
+<td data-quarto-table-cell-role="th">2</td>
 <td>Algeria</td>
 <td>DZ</td>
 <td>DZA</td>
@@ -1451,17 +1310,20 @@ See the caveats in the documentation: https://pandas.pydata.org/pandas-docs/stab
 <td>-0.7</td>
 <td>1.0</td>
 <td>3.0</td>
+<td>...</td>
 <td>0.0</td>
-<td>1.0</td>
-<td>1.0</td>
-<td>1.0</td>
-<td>1.0</td>
+<td>0.0</td>
+<td>0.0</td>
+<td>0.0</td>
+<td>0.0</td>
+<td>0.0</td>
+<td>0.0</td>
 <td>0.0</td>
 <td>0.0</td>
 <td>0.0</td>
 </tr>
 <tr class="even">
-<th data-quarto-table-cell-role="th">3</th>
+<td data-quarto-table-cell-role="th">3</td>
 <td>Andorra</td>
 <td>AD</td>
 <td>AND</td>
@@ -1472,17 +1334,20 @@ See the caveats in the documentation: https://pandas.pydata.org/pandas-docs/stab
 <td>-3.0</td>
 <td>NaN</td>
 <td>NaN</td>
-<td>NaN</td>
-<td>1.0</td>
-<td>1.0</td>
-<td>1.0</td>
-<td>1.0</td>
-<td>1.0</td>
-<td>1.0</td>
-<td>1.0</td>
+<td>...</td>
+<td>0.0</td>
+<td>0.0</td>
+<td>0.0</td>
+<td>0.0</td>
+<td>0.0</td>
+<td>0.0</td>
+<td>0.0</td>
+<td>0.0</td>
+<td>0.0</td>
+<td>0.0</td>
 </tr>
 <tr class="odd">
-<th data-quarto-table-cell-role="th">4</th>
+<td data-quarto-table-cell-role="th">4</td>
 <td>Angola</td>
 <td>AO</td>
 <td>AGO</td>
@@ -1493,152 +1358,35 @@ See the caveats in the documentation: https://pandas.pydata.org/pandas-docs/stab
 <td>-6.0</td>
 <td>1.0</td>
 <td>1.0</td>
-<td>1.0</td>
-<td>1.0</td>
-<td>1.0</td>
-<td>1.0</td>
-<td>1.0</td>
-<td>1.0</td>
-<td>1.0</td>
-<td>1.0</td>
-</tr>
-<tr class="even">
-<th data-quarto-table-cell-role="th">...</th>
 <td>...</td>
-<td>...</td>
-<td>...</td>
-<td>...</td>
-<td>...</td>
-<td>...</td>
-<td>...</td>
-<td>...</td>
-<td>...</td>
-<td>...</td>
-<td>...</td>
-<td>...</td>
-<td>...</td>
-<td>...</td>
-<td>...</td>
-<td>...</td>
-<td>...</td>
-<td>...</td>
-</tr>
-<tr class="odd">
-<th data-quarto-table-cell-role="th">188</th>
-<td>Venezuela</td>
-<td>VE</td>
-<td>VEN</td>
-<td>100.0</td>
-<td>26.0</td>
-<td>6.0</td>
-<td>1.0</td>
-<td>-0.0</td>
-<td>NaN</td>
-<td>NaN</td>
-<td>NaN</td>
-<td>1.0</td>
-<td>1.0</td>
-<td>1.0</td>
-<td>1.0</td>
-<td>1.0</td>
-<td>1.0</td>
-<td>1.0</td>
-</tr>
-<tr class="even">
-<th data-quarto-table-cell-role="th">189</th>
-<td>Vietnam</td>
-<td>VN</td>
-<td>VNM</td>
-<td>100.0</td>
-<td>26.0</td>
-<td>8.6</td>
-<td>1.0</td>
-<td>-6.0</td>
-<td>NaN</td>
-<td>NaN</td>
-<td>NaN</td>
-<td>1.0</td>
-<td>1.0</td>
-<td>1.0</td>
-<td>1.0</td>
-<td>0.0</td>
-<td>1.0</td>
-<td>1.0</td>
-</tr>
-<tr class="odd">
-<th data-quarto-table-cell-role="th">190</th>
-<td>Yemen</td>
-<td>YE</td>
-<td>YEM</td>
-<td>100.0</td>
-<td>10.0</td>
-<td>NaN</td>
-<td>1.0</td>
-<td>-0.0</td>
-<td>NaN</td>
-<td>NaN</td>
-<td>NaN</td>
-<td>0.0</td>
-<td>1.0</td>
-<td>0.0</td>
-<td>1.0</td>
 <td>0.0</td>
 <td>0.0</td>
 <td>0.0</td>
-</tr>
-<tr class="even">
-<th data-quarto-table-cell-role="th">191</th>
-<td>Zambia</td>
-<td>ZM</td>
-<td>ZMB</td>
-<td>100.0</td>
-<td>17.1</td>
-<td>NaN</td>
-<td>0.0</td>
-<td>-24.0</td>
 <td>0.0</td>
 <td>0.0</td>
-<td>1.0</td>
-<td>1.0</td>
-<td>1.0</td>
-<td>0.0</td>
-<td>1.0</td>
-<td>1.0</td>
-<td>1.0</td>
-<td>1.0</td>
-</tr>
-<tr class="odd">
-<th data-quarto-table-cell-role="th">192</th>
-<td>Zimbabwe</td>
-<td>ZW</td>
-<td>ZWE</td>
-<td>100.0</td>
-<td>14.0</td>
-<td>6.4</td>
-<td>0.0</td>
-<td>-12.0</td>
 <td>0.0</td>
 <td>0.0</td>
-<td>1.0</td>
 <td>0.0</td>
-<td>1.0</td>
-<td>1.0</td>
-<td>1.0</td>
 <td>0.0</td>
-<td>1.0</td>
-<td>1.0</td>
+<td>0.0</td>
 </tr>
 </tbody>
 </table>
 
-<p>193 rows × 18 columns</p>
+<p>5 rows × 32 columns</p>
 </div>
 </div>
+<div class="cell-output cell-output-stdout">
+<pre><code>193</code></pre>
 </div>
-<div id="690f5112" class="cell" data-execution_count="10">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Export to processed-data folder</span></span>
-<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>policy_filtered.to_csv(<span class="st">'../../data/processed-data/policy/policy_merged.csv'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
+<p>Then, we exported this data as a separate .csv to access in later analysis steps.</p>
+<div id="690f5112" class="cell">
+<div class="sourceCode cell-code" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="co">#Export to processed-data folder</span></span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>policy_filtered.to_csv(<span class="st">'../../data/processed-data/policy/policy_merged.csv'</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p><strong>Note on forcing some data to binary:</strong></p>
+<p>In the future, we might like to see how the analysis could have been different if we had kept these levels for variables where we could quantify the levels uniformly (i.e.&nbsp;on a scale of 0-5, 0 could represent less favorable policies and 5 could represent most favorable policies). We considered going back into this section of the data cleaning to “undo” this step of forcing so many variables into binary rather than multi-class categorical data, but for the sake of time and since there was at least one variable that was originally binary, we proceeded as is. The reason we considered going back to edit these variables back to multi-class rather than binary is because they seemed to impact our unsupervised and supervised learning analyses. Specifically, when standardizing the variables for dimensionality reduction the variables with binary data became more reflective of how “rare” a country was in having or not having a policy relative to the other countries in the dataset. More on this is explained in the unsupervised learning section of this website.</p>
 
 
 
@@ -1647,6 +1395,9 @@ See the caveats in the documentation: https://pandas.pydata.org/pandas-docs/stab
 <div id="quarto-appendix" class="default"><section class="quarto-appendix-contents" role="doc-bibliography" id="quarto-bibliography"><h2 class="anchored quarto-appendix-heading">References</h2><div id="refs" class="references csl-bib-body" data-entry-spacing="0" data-line-spacing="2" role="list">
 <div id="ref-prospered" class="csl-entry" role="listitem">
 <div class="csl-left-margin">1. </div><div class="csl-right-inline">Nandi, A., Ilona Vincent &amp; Efe Atabay. <span>PROSPERED</span> <span>Dataset</span>: <span>Maternity</span> leave policy. (2018) doi:<a href="https://doi.org/10.7910/DVN/SCZU92">10.7910/DVN/SCZU92</a>.</div>
+</div>
+<div id="ref-world_bank" class="csl-entry" role="listitem">
+<div class="csl-left-margin">2. </div><div class="csl-right-inline"><a href="https://wbl.worldbank.org/en/data/exploretopics/wbl_hc">World Bank Group. (2022)</a>.</div>
 </div>
 </div></section></div></main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">

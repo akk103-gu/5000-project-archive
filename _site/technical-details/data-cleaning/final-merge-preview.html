@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-    <title>Merging the policy and attitudes data together into one large dataset – DSAN-5000: Project</title>
+    <title>final-merge – DSAN-5000: Project</title>
     <style>
       code{white-space: pre-wrap;}
       span.smallcaps{font-variant: small-caps;}
@@ -54,7 +54,27 @@
       @media screen {
       pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
       }
-    </style>
+      /* CSS for citations */
+      div.csl-bib-body { }
+      div.csl-entry {
+        clear: both;
+        margin-bottom: 0em;
+      }
+      .hanging-indent div.csl-entry {
+        margin-left:2em;
+        text-indent:-2em;
+      }
+      div.csl-left-margin {
+        min-width:2em;
+        float:left;
+      }
+      div.csl-right-inline {
+        margin-left:2em;
+        padding-left:1em;
+      }
+      div.csl-indent {
+        margin-left: 2em;
+      }    </style>
 
     <style>
       body.hypothesis-enabled #quarto-embed-header {
@@ -199,7 +219,7 @@
     <div id="quarto-embed-header" class="headroom fixed-top bg-primary">
       
       <a onclick="window.quartoBackToArticle(); return false;" class="btn btn-primary quarto-back-link"><i class="bi bi-caret-left"></i> Back to Article</a>
-      <h6><i class="bi bi-journal-code"></i> Merging the policy and attitudes data together into one large dataset</h6>
+      <h6><i class="bi bi-journal-code"></i> Export to processed-data folder</h6>
 
             <a href="../../technical-details/data-cleaning/final-merge.ipynb" class="btn btn-primary quarto-download-embed" download="final-merge.ipynb">Download Notebook</a>
           </div>
@@ -291,7 +311,7 @@
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#limitation" id="toc-limitation" class="nav-link active" data-scroll-target="#limitation">Limitation</a></li>
+  <li><a href="#challenge-in-finding-enough-data" id="toc-challenge-in-finding-enough-data" class="nav-link active" data-scroll-target="#challenge-in-finding-enough-data">Challenge in Finding Enough Data</a></li>
   </ul>
 </nav>
 </nav>
@@ -300,26 +320,11 @@
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
     </div>
 <!-- main -->
-<main class="content" id="quarto-document-content">      <header id="title-block-header" class="quarto-title-block default">
-<div class="quarto-title">
-<h1 class="title">Merging the policy and attitudes data together into one large dataset</h1>
+<main class="content" id="quarto-document-content"><header id="title-block-header" class="quarto-title-block"></header>      <div id="c30da5e1" class="cell markdown">
+<p>Now we merge the cleaned and tidy attitudes data with the cleaned and tidy family policy. As noted earlier, we tried to keep as any countries as we could, however when merging the data we are limited by the fact that the World Values Survey data on attitudes only has data on 65 countries. As seen below, we will merge the data to match at least the countries listed in the World Values Survey to maximize the final merged data set containing information on both family policy and attitudes towards women.</p>
+<p>First we load the .csv file as a Pandas dataframe and drop any unnecessary columns.</p>
 </div>
-
-
-
-<div class="quarto-title-meta">
-
-    
-  
-    
-  </div>
-  
-
-
-</header>     <div id="c30da5e1" class="cell markdown">
-
-</div>
-<div class="cell-container"><div class="cell-decorator"><pre>In [16]:</pre></div><div id="e2bd5eb9" class="cell" data-execution_count="16">
+<div class="cell-container"><div class="cell-decorator"><pre>In [5]:</pre></div><div id="e2bd5eb9" class="cell" data-execution_count="5">
 <div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="co">#Load data into pandas dataframe</span></span>
@@ -587,22 +592,24 @@
 </div>
 </div></div>
 <div id="30fd523a" class="cell markdown">
-<p>We needed to ensure that when merging the datasets contained codes and names referring to the same country.</p>
+<p>Before doing the actual merge with the full dataset, we did a test run to see whether the merge would keep all 65 countries found in the World Values Survey data on attitudes. As seen below, when joining with the attitudes data on the left, we are able to retain all 65 countries.</p>
+<p>This successful merge while preserving all 65 countries from the World Values Survey also confirms that while preparing the attitudes data and re-mapping the actual country names into the cleaned and tidy attitudes data that the country names and ISO3 codes both aligned with those of the policy data. This standardization in country names and ISO3 codes is critical and allowed us to easily merge the data once we had the additional column of data in the attitudes data to add an extra layer of certainty that the countries were being referring to the same way in both data sets.</p>
 </div>
-<div class="cell-container"><div class="cell-decorator"><pre>In [17]:</pre></div><div id="e00c056d" class="cell" data-execution_count="17">
+<div class="cell-container"><div class="cell-decorator"><pre>In [7]:</pre></div><div id="e00c056d" class="cell" data-execution_count="7">
 <div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co">#Cleaning the country names and codes to ensure they align</span></span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>policy_country <span class="op">=</span> policy_df[[<span class="st">"country"</span>, <span class="st">"ISO2"</span>, <span class="st">"ISO3"</span>]]</span>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>attitudes_country <span class="op">=</span> attitudes_df[[<span class="st">"country"</span>, <span class="st">"ISO3"</span>]]</span>
 <span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>display(policy_country)</span>
-<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>display(attitudes_country)</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>display(policy_country.head())</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>display(attitudes_country.head())</span>
 <span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a><span class="co">#Keep only those with similar ISO3 codes</span></span>
 <span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>country_df <span class="op">=</span> pd.merge(attitudes_country, </span>
 <span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>                      policy_country, </span>
 <span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>                      how<span class="op">=</span><span class="st">"left"</span>, </span>
 <span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>                      on<span class="op">=</span>[<span class="st">"ISO3"</span>, <span class="st">"country"</span>])</span>
-<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>display(country_df)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>display(country_df.head())</span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">len</span>(country_df))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-display">
 <div>
 
@@ -647,46 +654,9 @@
 <td>AO</td>
 <td>AGO</td>
 </tr>
-<tr class="even">
-<td data-quarto-table-cell-role="th">...</td>
-<td>...</td>
-<td>...</td>
-<td>...</td>
-</tr>
-<tr class="odd">
-<td data-quarto-table-cell-role="th">188</td>
-<td>Venezuela</td>
-<td>VE</td>
-<td>VEN</td>
-</tr>
-<tr class="even">
-<td data-quarto-table-cell-role="th">189</td>
-<td>Vietnam</td>
-<td>VN</td>
-<td>VNM</td>
-</tr>
-<tr class="odd">
-<td data-quarto-table-cell-role="th">190</td>
-<td>Yemen</td>
-<td>YE</td>
-<td>YEM</td>
-</tr>
-<tr class="even">
-<td data-quarto-table-cell-role="th">191</td>
-<td>Zambia</td>
-<td>ZM</td>
-<td>ZMB</td>
-</tr>
-<tr class="odd">
-<td data-quarto-table-cell-role="th">192</td>
-<td>Zimbabwe</td>
-<td>ZW</td>
-<td>ZWE</td>
-</tr>
 </tbody>
 </table>
 
-<p>193 rows × 3 columns</p>
 </div>
 </div>
 <div class="cell-output cell-output-display">
@@ -727,40 +697,9 @@
 <td>Bangladesh</td>
 <td>BGD</td>
 </tr>
-<tr class="even">
-<td data-quarto-table-cell-role="th">...</td>
-<td>...</td>
-<td>...</td>
-</tr>
-<tr class="odd">
-<td data-quarto-table-cell-role="th">60</td>
-<td>Uruguay</td>
-<td>URY</td>
-</tr>
-<tr class="even">
-<td data-quarto-table-cell-role="th">61</td>
-<td>Uzbekistan</td>
-<td>UZB</td>
-</tr>
-<tr class="odd">
-<td data-quarto-table-cell-role="th">62</td>
-<td>Venezuela</td>
-<td>VEN</td>
-</tr>
-<tr class="even">
-<td data-quarto-table-cell-role="th">63</td>
-<td>Vietnam</td>
-<td>VNM</td>
-</tr>
-<tr class="odd">
-<td data-quarto-table-cell-role="th">64</td>
-<td>Zimbabwe</td>
-<td>ZWE</td>
-</tr>
 </tbody>
 </table>
 
-<p>65 rows × 2 columns</p>
 </div>
 </div>
 <div class="cell-output cell-output-display">
@@ -807,58 +746,24 @@
 <td>BGD</td>
 <td>BD</td>
 </tr>
-<tr class="even">
-<td data-quarto-table-cell-role="th">...</td>
-<td>...</td>
-<td>...</td>
-<td>...</td>
-</tr>
-<tr class="odd">
-<td data-quarto-table-cell-role="th">60</td>
-<td>Uruguay</td>
-<td>URY</td>
-<td>UY</td>
-</tr>
-<tr class="even">
-<td data-quarto-table-cell-role="th">61</td>
-<td>Uzbekistan</td>
-<td>UZB</td>
-<td>UZ</td>
-</tr>
-<tr class="odd">
-<td data-quarto-table-cell-role="th">62</td>
-<td>Venezuela</td>
-<td>VEN</td>
-<td>VE</td>
-</tr>
-<tr class="even">
-<td data-quarto-table-cell-role="th">63</td>
-<td>Vietnam</td>
-<td>VNM</td>
-<td>VN</td>
-</tr>
-<tr class="odd">
-<td data-quarto-table-cell-role="th">64</td>
-<td>Zimbabwe</td>
-<td>ZWE</td>
-<td>ZW</td>
-</tr>
 </tbody>
 </table>
 
-<p>65 rows × 3 columns</p>
 </div>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>65</code></pre>
 </div>
 </div></div>
-<div class="cell-container"><div class="cell-decorator"><pre>In [3]:</pre></div><div id="fc0efed2" class="cell" data-execution_count="3">
-<div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co">##### ANDREW COULD INCORPORATE INTO CLEANING BUT CAN ALSO KEEP AS IS BELOW</span></span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="co">#Drop jobs_scarce from attitudes_df</span></span>
-<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>attitudes_df <span class="op">=</span> attitudes_df.drop(<span class="st">'jobs_scarce'</span>, axis<span class="op">=</span><span class="dv">1</span>)</span>
-<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="co">#Rename country as ISO3</span></span>
-<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a><span class="co">#attitudes_df = attitudes_df.rename(columns={'country':'ISO3'})</span></span>
-<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>display(attitudes_df.head())</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div id="b6ed859b" class="cell markdown">
+<p>When reviewing the variables collected from the World Values Survey, we noticed that the jobs_scarce_2 and jobs_scarce variables were essentially measuring the same thing, but were just coded slightly differently in the data dictionary. To reduce redundancy, we only kept one of the variables - which represented essentially the same variable as the other but was coded with less ambiguity (ie. respondents could only answer with “Agree” but not “Strongly Agree”).<span class="citation" data-cites="wvs-w7"><sup><a href="#ref-wvs-w7" role="doc-biblioref">1</a></sup></span></p>
+</div>
+<div class="cell-container"><div class="cell-decorator"><pre>In [4]:</pre></div><div id="fc0efed2" class="cell" data-execution_count="4">
+<div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co">#ANDREW COULD INCORPORATE INTO CLEANING BUT CAN ALSO KEEP AS IS BELOW</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="co">#Drop jobs_scarce from attitudes_df</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>attitudes_df <span class="op">=</span> attitudes_df.drop(<span class="st">'jobs_scarce'</span>, axis<span class="op">=</span><span class="dv">1</span>)</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>display(attitudes_df.head())</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-display">
 <div>
 
@@ -969,16 +874,19 @@
 </div>
 </div>
 </div></div>
-<div class="cell-container"><div class="cell-decorator"><pre>In [4]:</pre></div><div id="1e2c690d" class="cell" data-execution_count="4">
-<div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co">#Merge data and retain ISO3</span></span>
-<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>policy_attitudes_df <span class="op">=</span> pd.merge(attitudes_df,</span>
-<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>                policy_df,</span>
-<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>                on<span class="op">=</span>[<span class="st">"ISO3"</span>, <span class="st">"country"</span>],</span>
-<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>                how<span class="op">=</span><span class="st">"left"</span>,</span>
-<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>                )</span>
-<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>display(policy_attitudes_df.head())</span>
-<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">len</span>(policy_attitudes_df))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div id="463688b0" class="cell markdown">
+<p>Finally, we merge the attitudes and policy data sets into one.</p>
+</div>
+<div class="cell-container"><div class="cell-decorator"><pre>In [5]:</pre></div><div id="1e2c690d" class="cell">
+<div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co">#Merge data on both country name and ISO3 code</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>policy_attitudes_df <span class="op">=</span> pd.merge(attitudes_df,</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>                policy_df,</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>                on<span class="op">=</span>[<span class="st">"ISO3"</span>, <span class="st">"country"</span>],</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>                how<span class="op">=</span><span class="st">"left"</span>,</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>                )</span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>display(policy_attitudes_df.head())</span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">len</span>(policy_attitudes_df))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-display">
 <div>
 
@@ -1141,32 +1049,29 @@
 <pre><code>65</code></pre>
 </div>
 </div></div>
-<div id="89c06600" class="cell markdown">
-<section id="limitation" class="level3">
-<h3 class="anchored" data-anchor-id="limitation">Limitation</h3>
-<p>There is a lack of consistency between the datasets and it’s difficult to get enough data for enough countries. Given the time constraint and for the purposes of learning - we considered two approaches:</p>
-<ol type="1">
-<li>Impute the missing data to keep all 193 countries</li>
-<li>Drop rows where there is missing data from the WVS, dropping the number of countries down to 65. Then impute any missing data.</li>
-</ol>
-<p>If we imputed: Since neither are ideal, we decided to go with the option that would give us more data to work with in the rest of the analysis. In an ideal world, we would find data for the missing countries on their attitudes towards women rather than imputing so many data points. Given this decision we recognize that the unsupervised and supervised learning results will be a reflection of data that is heavily imputed. Thus we are very likely to see results that are not reflective of true, real-world data. However, the results can still give us an idea of what the results may be especially given that the imputation method is specifically designed to find values that are most “likely” given other closely related rows in the dataset.</p>
-<p>Since we dropped rows with missing data from WVS: Since neither are ideal, we decided to go with the option that would help preserve the true data that we were able to collect for this project. We reocgnize that this is a limitation of the project and that later analyses will be done on a small data set.</p>
-</section>
-</div>
-<div class="cell-container"><div class="cell-decorator"><pre>In [15]:</pre></div><div id="a888085d" class="cell" data-execution_count="15">
-<div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="co">#Archive: </span></span>
-<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Dropping rows where no value for wvs - this was before we joined with attidues on the left.</span></span>
-<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="co">#policy_attitudes_df = policy_attitudes_df.dropna(subset=['university_edu'])</span></span>
-<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a><span class="co">#display(policy_attitudes_df.head())</span></span>
-<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a><span class="co">#print(len(policy_attitudes_df))</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-</div></div>
 <div class="cell-container"><div class="cell-decorator"><pre>In [5]:</pre></div><div id="bce32f2b" class="cell" data-execution_count="5">
 <div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Export to processed-data folder</span></span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>policy_attitudes_df.to_csv(<span class="st">'../../data/processed-data/merged/policy_attitudes.csv'</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div></div>
+<div id="89c06600" class="cell markdown">
+<section id="challenge-in-finding-enough-data" class="level3">
+<h3 class="anchored" data-anchor-id="challenge-in-finding-enough-data">Challenge in Finding Enough Data</h3>
+<p>There initially a lack of consistency between the countries contained by the datasets for attitudes and policy and it was difficult to get enough data for enough countries. Specifically, we were seeing closer to 35 countries in the final merge. This was when we were using data from the OECD Family Database<span class="citation" data-cites="oecd_family_db"><sup><a href="#ref-oecd_family_db" role="doc-biblioref">2</a></sup></span>, which contained only data on about 35 countries which inherently limited our data if trying to merge and have information on both attitudes and policy for each country.</p>
+<p>We eventually went back to look for other data sources that contained similar variables on family policy but for more than 35 countries. While we suceeded in finding these sources, we are still limited by the 65 countries in the attitudes data as seen above.</p>
+<p>There was also another iteration of the above process where we merged the data set with the policy data on the left, which resulted in all 193 countries from that data set being retained. However, we were now looking at data where more than half of the rows had data for only policy. To keep this 193 row dataset, we would have had to impute many values. We considered this approach at first, but eventually opted to move forward with the 65 row dataset to impute far less values even if that meant we would not have as much data on which to perform our analysis. We cite this as a limitation of our overall research project, but carefully weighed the alternatives and their implications before proceeding and keeping in mind what our decision meant for our analyses.</p>
+<p>Given this, we understand that our findings are based on a small data set which is not typically enough information on which to train machine learning models let alone conduct statistical tests. However, we know this is a common occurrence in research and a reflection of the sparse or at times “difficult to bridge” nature of data in the real-world. Because of this, we know that there are also many mathematical techniques researchers use to overcome the lack of large data sets and employed some of these approaches while conducting our supervised learning tasks.</p>
+</section>
+</div>
 
 
+<div id="refs" class="references csl-bib-body" data-entry-spacing="0" data-line-spacing="2" role="list">
+<div id="ref-wvs-w7" class="csl-entry" role="listitem">
+<div class="csl-left-margin">1. </div><div class="csl-right-inline">Haerpfer, C. <em>et al.</em> World <span>Values</span> <span>Survey</span> <span>Wave</span> 7 (2017-2022) <span>Cross</span>-<span>National</span> <span>Data</span>-<span>Set</span>. (2024) doi:<a href="https://doi.org/10.14281/18241.24">10.14281/18241.24</a>.</div>
+</div>
+<div id="ref-oecd_family_db" class="csl-entry" role="listitem">
+<div class="csl-left-margin">2. </div><div class="csl-right-inline">OECD. <a href="https://www.oecd.org/els/family/database.html"><span>OECD Family Database</span></a>. (2024).</div>
+</div>
+</div>
      </main> <!-- /main -->  <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     const icon = "";
