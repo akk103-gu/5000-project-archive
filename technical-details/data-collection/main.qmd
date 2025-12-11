@@ -53,11 +53,11 @@ A research team called PROSPERED at McGill University created this dataset which
 A non-profit organization called World Bank Group has a variety of data on internationally-relevant topics that is publicly available. Their Women, Business and Law team conducted a survey on childcare legislation features by country. The dataset contains features for 95 countries from the year 2022. 
 
 **Steps taken to obtain data:**
-<mark>ANDREW TO UPDATE</mark>.
 
-1. Go to Harvard Dataverse repository for [PROSPERED maternity leave policy](#https://dataverse.harvard.edu/dataset.xhtml?persistentId=doi:10.7910/DVN/SCZU92)
-2. Cick access dataset and download the original zip file containing data
-3. Unzip folder and save the .csv file to your local device
+1. Open the World Bank’s [Women, Business, and the Law portal](#https://wbl.worldbank.org/en/wbl), and select "Parenthood" as the indicator
+2. While is no direct download link to the dataset, there is an interactive table built into the page
+3. Copy and paste the data from the interactive table direcly from the webpage into .csv file 
+4. 
 
 | **Variable Name ** | **Definition** | **Values** |
 |---|---|---|
@@ -67,7 +67,7 @@ A non-profit organization called World Bank Group has a variety of data on inter
 
 
 
-### World Policy Analysis Center Database
+### World Policy Analysis Center Database [@world_policy]
 
 **About the Data Source**
 

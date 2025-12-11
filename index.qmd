@@ -21,9 +21,6 @@ Andrew Kim: First-year student in the Data Science and Analytics program. Curren
 
 Dana Kim - insert bio
 
-# Literature Review
-
-Insert more in-depth literature review
 
 
 

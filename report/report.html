@@ -1,0 +1,1076 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.7.32">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>report – DSAN-5000: Project</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../assets/gu-logo.png" rel="icon" type="image/png">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-37eea08aefeeee20ff55810ff984fec1.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-c1fac2584b48ed01fb6e278e36375074.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+</head>
+
+<body class="nav-fixed quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../index.html">
+    <span class="navbar-title">DSAN-5000: Project</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../index.html"> 
+<span class="menu-text">Home</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link active" href="../report/report.html" aria-current="page"> 
+<span class="menu-text">Report</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-data-preparation" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Data Preparation</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-data-preparation">    
+        <li>
+    <a class="dropdown-item" href="../technical-details/data-collection/main.html">
+ <span class="dropdown-text">Data Collection</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../technical-details/data-cleaning/main.html">
+ <span class="dropdown-text">Data Cleaning</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-unsupervised-learning" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Unsupervised Learning</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-unsupervised-learning">    
+        <li>
+    <a class="dropdown-item" href="../technical-details/unsupervised-learning/dimensionality-reduction/main.html">
+ <span class="dropdown-text">Dimensionality Reduction</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../technical-details/unsupervised-learning/clustering/main.html">
+ <span class="dropdown-text">Clustering</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" href="../technical-details/supervised-learning/main.html"> 
+<span class="menu-text">Supervised Learning</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-logs" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Logs</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-logs">    
+        <li>
+    <a class="dropdown-item" href="../technical-details/llm-usage-log.html">
+ <span class="dropdown-text">LLM Usage Log</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../technical-details/progress-log.html">
+ <span class="dropdown-text">Progress Log</span></a>
+  </li>  
+    </ul>
+  </li>
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#abstract" id="toc-abstract" class="nav-link active" data-scroll-target="#abstract"><strong>Abstract</strong></a></li>
+  <li><a href="#introduction" id="toc-introduction" class="nav-link" data-scroll-target="#introduction"><strong>Introduction</strong></a></li>
+  <li><a href="#research-question" id="toc-research-question" class="nav-link" data-scroll-target="#research-question"><strong>Research question</strong></a></li>
+  <li><a href="#data-collection-and-cleaning" id="toc-data-collection-and-cleaning" class="nav-link" data-scroll-target="#data-collection-and-cleaning"><strong>Data collection and cleaning</strong></a></li>
+  <li><a href="#unsupervised-learning" id="toc-unsupervised-learning" class="nav-link" data-scroll-target="#unsupervised-learning"><strong>Unsupervised learning</strong></a></li>
+  <li><a href="#supervised-learning" id="toc-supervised-learning" class="nav-link" data-scroll-target="#supervised-learning"><strong>Supervised learning</strong></a></li>
+  <li><a href="#discussion" id="toc-discussion" class="nav-link" data-scroll-target="#discussion"><strong>Discussion</strong></a></li>
+  <li><a href="#appendix" id="toc-appendix" class="nav-link" data-scroll-target="#appendix"><strong>Appendix</strong></a></li>
+  <li><a href="#final-report" id="toc-final-report" class="nav-link" data-scroll-target="#final-report">Final Report</a>
+  <ul class="collapse">
+  <li><a href="#guidelines-for-creating-a-good-narrative" id="toc-guidelines-for-creating-a-good-narrative" class="nav-link" data-scroll-target="#guidelines-for-creating-a-good-narrative">Guidelines for Creating a Good Narrative</a></li>
+  <li><a href="#report-content" id="toc-report-content" class="nav-link" data-scroll-target="#report-content">Report Content</a>
+  <ul class="collapse">
+  <li><a href="#case-1-academic-oriented-projects" id="toc-case-1-academic-oriented-projects" class="nav-link" data-scroll-target="#case-1-academic-oriented-projects">Case-1: Academic-Oriented Projects</a></li>
+  <li><a href="#case-2-business-oriented-projects" id="toc-case-2-business-oriented-projects" class="nav-link" data-scroll-target="#case-2-business-oriented-projects">Case-2: Business-Oriented Projects</a></li>
+  </ul></li>
+  <li><a href="#final-tips" id="toc-final-tips" class="nav-link" data-scroll-target="#final-tips">Final Tips</a></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content"><header id="title-block-header" class="quarto-title-block"></header>
+
+
+
+
+<section id="abstract" class="level2">
+<h2 class="anchored" data-anchor-id="abstract"><strong>Abstract</strong></h2>
+<p>
+Maternity leave differs vastly between countries on dimensions such as length, wages replacement, and job protections. Existing literature suggests that cultural attitudes might correlate with the specific provisions in a given country’s policy. We examined maternity leave policies against cultural beliefs towards women in 65 countries to determine if generous maternity leave policy correlates with progressive attitudes towards women. We found that a country’s policy features had modest but significant explanatory power in predicting that culture’s shared attitudes towards women. We also found that countries with similar leave policy and attitudes towards women tended to share languages and geographic borders. We conclude that policy makers interested in fostering gender equality could start by re-examining their government’s provisions for maternity leave, particularly in the domain of expanding paternity leave.
+</p>
+</section>
+<section id="introduction" class="level2">
+<h2 class="anchored" data-anchor-id="introduction"><strong>Introduction</strong></h2>
+<section id="socioeconomic-costs-and-benefits-of-generous-family-leave-policy" class="level4">
+<h4 class="anchored" data-anchor-id="socioeconomic-costs-and-benefits-of-generous-family-leave-policy"><strong>Socioeconomic costs and benefits of generous family leave policy</strong></h4>
+<p>
+Designing effective maternity leave policy is challenging, but worthwhile: While extending leave can have unintended socioeconomic consequences, the benefits to the health and wellbeing of mothers and families are well-documented. States that invest more in early childhood education, provide more public services for families, and offer longer parental leave periods observe higher wellbeing among children, with better relationships, physical health, and soverall atisfaction with life (Minguez, 2017). A recent NBER cost-benefit analysis simulated the effects of a 4-week and 12-week long paid leave program in the United States, with conservative estimates returning around $8,000 in societal benefits for every $1,000 spent, including lower rates of mother and infant mortality (Wang et al, 2024). Families in Norway, Iceland, and Sweden who used paternity leave more liberally had a greater probability of rearing a second child (Duvander et al., 2019), and a study conducted in Korea found increased fertility rates after the implementation of a formal leave system (Halliday, Kim &amp; Lee, 2022). These findings are especially relevant to countries where declining birthrates present a real existential threat.
+</p>
+<p>
+Extending the length of leave alone, for example, can create more problems than solutions. In Colombia, an extension of the national unpaid maternity leave period from 12 to 14 weeks preceded increases in unemployment, lower wages, and saw young working women and mothers transfer to the informal and domestic sectors (Uribe et al., 2019). In 2003, Korea introduced a paid leave system to allow young women to pursue professional work while raising a family. In practice, however, the policy mandates that the employer cover the costs, without any state subsidization. Many companies today ignore the mandate, leaving new mothers at home without pay (Li, 2014). The United States operates on a similar voluntary basis, with only 16% of private sector employees having access to paid family leave (Donovan, 2019). State-subsidized programs possibly produce similar outcomes: In 2002, the state of California implemented a family leave policy which provided 6 weeks of leave with 55% wage replacement for new mothers. As many as 75,000 young women entered the workforce, but women as a whole experienced longer and more frequent periods of unemployment (Das &amp; Polachek, 2014).
+</p>
+</section>
+<section id="maternity-leave-policy-and-underlying-cultural-attitudes-and-beliefs" class="level4">
+<h4 class="anchored" data-anchor-id="maternity-leave-policy-and-underlying-cultural-attitudes-and-beliefs"><strong>Maternity leave policy and underlying cultural attitudes and beliefs</strong></h4>
+<p>
+Changes in leave policy has a similar push-and-pull effect on cultural attitudes towards women. Well-intentioned policies can backfire by encouraging discriminatory behavior among employers during the hiring process. Workplace protections for women implemented in Taiwan in the 1980s, which included mandated paid maternal leave, preceded wages and employment rates among young women, as employers began to view women of child-rearing age as financial liabilities (Lai, Zu-Cheng, &amp; Sarkar, 2016). This is common in cases where the firm is solely responsible for compensating the mother and hiring replacement workers: In Colombia, employers developed discriminatory attitudes towards female employees and job candidates for the same reasons as in Taiwan (Espino &amp; Salvador, 2016).
+</p>
+<p>
+Researchers have also observed the opposite effect: one study found that countries with longer periods of mandated maternity leave had more progressive attitudes towards women’s rights, and fewer gender-heirarchal conventions in the local language (e.g., heavily gendered pronouns and derogatory language towards women) (Givati &amp; Troiano, 2012). After Korea implemented a formal leave program in 2003, public perception of salarywomen became more favorable, as financial necessity encouraged both mothers and fathers to pursue full-time professional work (Li, 2014). These are significant findings, though the mechanics behind them are yet unclear.
+</p>
+</section>
+<section id="leave-policy-as-a-lever-for-social-change" class="level4">
+<h4 class="anchored" data-anchor-id="leave-policy-as-a-lever-for-social-change"><strong>Leave policy as a lever for social change</strong></h4>
+<p>
+Given the potential benefits and cultural implications of a comprehensive family leave system, policy makers interested in gender equality ought to re-examine existing gaps in maternity leave policy. The U.S. lags behind other democratic/industrialized nations in formalized leave policy, with comprehensive programs existing mostly at the state level. The last federal-level family leave program was the 1993 Family Medical Leave Act, which provides 12 weeks of unpaid, job-protected leave for new mothers (Bipartisan Policy Center, 2025). Additionally, while many states, including the U.S., are exploring expansions of maternity leave, paternity leave is often neglected. Despite Europe’s reputation for building generous welfare systems, most European states do not offer compenstation for paternity leave at the same level as maternity leave (O’Brien, 2013). Expansions to limited leave policies can help families grow without needing to exit the workforce. <strong>The effects these policies have on cultural beliefs and attitudes towards gender exist, but invite further exploration.</strong>
+</p>
+</section>
+</section>
+<section id="research-question" class="level2">
+<h2 class="anchored" data-anchor-id="research-question"><strong>Research question</strong></h2>
+<p>Our report broadly aims to answer the following questions: - <strong>Do the provisions outlined in a country’s maternity leave policy reflect that country’s broader attitudes towards women?</strong> - <strong>Which policies predict that a culture might be more conservative in its attitudes towards women, or more progressive?</strong> Guiding our analysis are the following supporting questions: - Do countries tend to have similarly “generous” or “not generous” family policies? - Do countries have consensus in their attitudes towards women? - Can either of these two variables be used to predict the other?</p>
+</section>
+<section id="data-collection-and-cleaning" class="level2">
+<h2 class="anchored" data-anchor-id="data-collection-and-cleaning"><strong>Data collection and cleaning</strong></h2>
+<p>Our final dataset was constructed from the following sources: - <strong>World Values Survey (Wave 7, 2017-2022)</strong> <a href="https://www.worldvaluessurvey.org/WVSDocumentationWV7.jsp">(link)</a> - An international survey of cultural beliefs, conducted every 5 years. - Contains 11 multi-choice questions related to the status and perception of women (e.g., “Men make better political leaders than women do.”). - Each entry represents a single human respondent, demographic data, and a single completed survey. - Contains data for 66 countries. - <strong>PROSPERED dataset (1995-2016)</strong> <a href="https://dataverse.harvard.edu/dataset.xhtml?persistentId=doi:10.7910/DVN/SCZU92">(link)</a> - An index of parental leave policies organized by country. - Contains data for all 193 UN member states from 1995-2016. - <strong>World Bank Group: Women, Business, and the Law, pilot analysis (2022)</strong> <a href="https://wbl.worldbank.org/content/dam/sites/wbl/documents/2021/02/WBL2022%20Chapter%202.pdf">(link)</a> - An index of parental leave policies and affordability of childcare services organized by country. - Contains data for 95 countries in the year 2022. - <strong>World Policy Center: Infant caregiving policies (2022)</strong> <a href="https://www.worldpolicycenter.org/topics/gender/infant-caregiving/policies">(link)</a> - An index of parental leave policies and affordability of childcare services organized by country. - Contains data for 193 countries in the year 2022.</p>
+<p>
+The World Values Survey represents individual human responses, we reduced the unit of analysis to individual countries by representing each survey question as a ratio of all individuals in a country who responded “yes”. “Yes” in this context means the response which best represents progressive attitudes towards women (e.g., “NO, I disagree that men make better policical leaders than women”). The PROSPERED dataset contained data only up until 2016, but we included it in our analysis for the sake of expanding the total number of policy variables.
+</p>
+<p>After left joining each dataset to the World Values Survey by country name, the final dataset had a total of 65 countries, with 11 uniuqe “attitude” variables and 15 unique policy features. Rows entirely devoid of data were dropped, while rows with only one or two missing values were imputed using the SciKit Learn KNNImputer function in Python. <em>A complete data dictionary can be found in the appendix section</em>.</p>
+</section>
+<section id="unsupervised-learning" class="level2">
+<h2 class="anchored" data-anchor-id="unsupervised-learning"><strong>Unsupervised learning</strong></h2>
+<section id="pca" class="level4">
+<h4 class="anchored" data-anchor-id="pca"><strong>PCA</strong></h4>
+<p>
+Before merging the World Values Survey data to the three family leave policy datasets, we conducted principal component analysis (PCA) in order to identify underlying relationships within the separate datasets. Analyzing the policy data in isolation was advantageous, as the overlap in values yielded a much larger dataset. We imputed missing values and normalized the data with the SciKit Learn Preprocessing package, as with the merged data.
+</p>
+<p><img src="../assets/dim-red-attitudes-cell-5-output-2.png" class="img-fluid" alt="PCA loadings for the World Values Survey data"> <strong>Explained variance ratios: [0.42828235 0.16298289 0.13438113 0.07470542 0.06703717 0.05454668 0.03028711 0.02702376 0.01384284 0.00561884 0.00129182]</strong></p>
+<p>
+Within the 11 attitude variables, the first six principal components account for approximately 90% of the variance between countries, with PC1 accounting for around 42.8%. While no single component dominates, PC1 is quite large and implies significant covariance between each attitude measure between countries. The majority of the attributes in PC1 follow a positive trend, and the largest loadings seem to follow a theme. business_leader, political_leader, university_edu, jobs_scarce_2, and income_problem specifically represent women’s ability to compete with men for opportunities in competitive fields (e.g., “When jobs are scarce, men have more of a right to work than women do”).
+</p>
+<img src="../assets/dim-red-policy-cell-10-output-2.png" class="img-fluid" alt="PCA loadings for the policy data"> <strong>Explained variance ratios: [0.24366596 0.11523452 0.09627489 0.09073219 0.07119969 0.06412898 0.06132809 0.04996105 0.04381476 0.0397621 0.03810915 0.03318103 0.02653958 0.02053638 0.00553164]</strong>
+<p>
+Compared to the attitude variables, the size of explained variance ratios were noticeably smaller. Thus, the meaning we could attribute to any given principal component was relatively low. However, the individual loadings of each policy feature in PC1 move along the same dimension, indicating that the variables do weakly covary. Maternity leave minimum wage replacement (mtlv_min_amt = 0.04) has the lowest loading for PC1, which suggests that the minimum maternity leave wage replacement rate is likely not correlated with ariables that represent comprehensive family policy coverage, and operates independently.
+</p>
+<img src="../assets/dim-red-merged-cell-9-output-2.png" class="img-fluid" alt="PCA loadings for the merged data"> <strong>Explained variance ratios:[2.50775225e-01 1.12940377e-01 9.21532004e-02 7.46725984e-026.45085396e-02 6.23367951e-02 4.77239189e-02 3.92029036e-02…]</strong>
+<p>
+The explanatory power of the principal components in the merged dataset is comprable to that of the policy dataset, meaning that while the variables do covary to a point, the true complexity of the dataset cannot be captured in the first few dimensions. The variables that tend to be most orthogonal to other variables are maternal_part, paid_paternity, income_problem,mtlv_pre_max_dur, university_edu, and housewife_fulfilling.
+</p>
+<p><strong>PCA demonstrates that countries do have consensus in regards to cultural attitudes towards women. Thus, loadings for PC1, PC2, and PC3 in the World Values Survey dataset were saved for further use in the supervised learning section.</strong></p>
+</section>
+<section id="t-sne" class="level4">
+<h4 class="anchored" data-anchor-id="t-sne"><strong>t-SNE</strong></h4>
+<p>
+We utilized t-SNE to visualize each country’s similarity to other countries in terms of parental leave policy and cultural attitudes towards women. Though not strictly relevant for later sections, this revealed underlying patterns such as geographical proximity and cultural similarity, which were not explicitly recorded in each dataset.
+</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../assets/dim-red-attitudes-cell-7-output-1.png" class="img-fluid figure-img"></p>
+<figcaption>t-SNE clustering for the World Values Survey data</figcaption>
+</figure>
+</div>
+<p>
+While there are exceptions, the countries tend to cluster with their nearest geographical neighbors. Examples in the World Values Survey data include:
+</p>
+<ul>
+<li><p>Jordan, Iraq, Tunisia, Libya and Egypt (though Jordan and Egypt aren’t directly adjacent),</p></li>
+<li><p>Ukraine, Czechia (Czech Republic), Slovakia, Turkey, and the Russian Federation (Russia),</p></li>
+<li><p>Hong Kong and Taiwan. <img src="../assets/dim-red-policy-cell-12-output-1.png" class="img-fluid" alt="t-SNE clustering for the policy data"></p>
+<p>
+</p><p>When clustered by similarity in policy, we observe the same map-like quality which emerged from the World Values Survey data. A few notable clusters include:</p>
+<p></p></li>
+<li><p>Qatar, Saudi Arabia, United Arab Emirates, and Bahrain,</p></li>
+<li><p>Trinidad, Jamacia, Antigua, Grenada, St.&nbsp;Kitts and Navis, and Barbados,</p></li>
+<li><p>The Northern European countries, such as Denmark, Iceland, Norway, and the Netherlands. <img src="../assets/dim-red-merged-cell-11-output-1.png" class="img-fluid" alt="t-SNE clustering for the merged data"></p>
+<p>
+</p><p>Interestingly, the connections become somewhat clearer on the merged dataset, in contrast to the effects of the merge on PCA. We see very clear connections on:</p></li>
+<li><p>India, Bangladesh, Pakistan, and Myanmar,</p></li>
+<li><p>Much of eastern Europe – Russia, Kazakhstan, Tajikistan, Uzbekistan, Kyrgyzstan, Armenia, Ukraine, Turkey, The Czech Republic…,</p></li>
+<li><p>Western Europe, as well – Ireland, Great Britain, the Netherlands, and Andorra,</p></li>
+<li><p>Thailand, Malaysia, and Singapore,</p></li>
+<li><p>Guatemala, Mexico, Peru, and Argentina.</p>
+<p>
+</p><p>There are definite exceptions to this pattern, such as the United States falling within the Western European cluster. However, there is undeniable similarity between neighboring nations in both beliefs and concrete policy design, indicating a relationship between the two datasets, as well as underlying patterns of cultural exchange.</p>
+<p></p></li>
+</ul>
+</section>
+<section id="clustering-and-feature-selection" class="level4">
+<h4 class="anchored" data-anchor-id="clustering-and-feature-selection"><strong>Clustering and feature selection</strong></h4>
+<p>
+Finally, we optimized the hyperparameters of the clustering algorithims to quantify the observed grouping behavior between countries. Our objective was to identify which variables were causing the greatest variation in the data, and to find statistical significance in the visual patterns displayed in previous steps.
+</p>
+<p><img src="../assets/clustering-cell-10-output-1.png" class="img-fluid" alt="Feature selection"> Of the 26 original features, the following were found to account for the most significant amount of variance in the dataset: - World Values Survey: - university_edu - housewife_fulfilling - womens_movement - womens_group_R - wife_violence - political_opportunities - Policy features - mtlv_min_amt - mtlv_pdr - mtlv_tencont_months - gvt_subsidized - paid_paternity - maternal_ag - breastfeed_duration <em>A complete data dictionary can be found in the Appendix section. For an in-depth explanation into the selection process, see the “Clustering” page under the “Unsupervised Learning” tab.</em></p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../assets/clustering-cell-15-output-1.png" class="img-fluid figure-img"></p>
+<figcaption>Feature selection</figcaption>
+</figure>
+</div>
+<p>
+When running the k-means clustering optimization for its hyperparameters, the silhouette scores were sensitive to the randomness of the initialization point (where the k-means algorithim randomly initialized its starting centroids). This suggests that the countries do not “cluster” very cleanly into neat groups, but rather than there is a lot of variation that cannot be captured by putting countries into different buckets. This matches up with our PCA results which told us that the data cannot really be reduced into a single dimension and capture all the variation.
+</p>
+<p>
+To stablize sensitivity to the random initialization, our LLM suggested setting a value for the n_init argument in the function, which would run the algorithm with different random seeds and return the result with the lowest inertia. This produced an optimal intertia of around k=3 or 4. Looking at the silhouette scores (which tells how well-defined each cluster is), k=3 was indeed the most optimal. Finally, we applied the K-means clustering algorithim with the optimized hyperparameter. We visualized the results on the T-SNE reduced dimensions data for the sake of readability.
+</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../assets/clustering-cell-16-output-3.png" class="img-fluid figure-img"></p>
+<figcaption>K-means clustering</figcaption>
+</figure>
+</div>
+<p>
+The clusters did not separate cleanly, nor did any qualitative pattern emerge between the three clusters. However, this doesn’t necessarily disagree with our findings in the t-SNE or PCA data. Rather, it seems that the data is too complex to reduce down into three or four categories. The initial t-SNE analysis indicates that while groups do exist, they likely cluster around specific qualities, such as region or language group.
+</p>
+<p>
+We then implemented DBSCAN clustering, a method which calculates clusters independently, and which might pull together data points which had been marginalized in the K-means clustering process. We also implemented agglomerative clustering, which initializes each data point as its own cluster, and successively merges each point by proximity into larger and larger clusters.
+</p>
+<img src="../assets/clustering-cell-19-output-3.png" class="img-fluid" alt="DBSCAN clustering"> <img src="../assets/clustering-cell-21-output-2.png" class="img-fluid" alt="Agglomerative model selection"> <img src="../assets/clustering-cell-22-output-3.png" class="img-fluid" alt="Agglomerative clustering">
+<p>
+None of the three methods produced clusters which could describe our data in an informative way. Additionally, there was little consensus between the models as to the true number of clusters and their members. Patterns such as cultural and geographical similarity are clearly at play, but these factors are likely too subtle for the model to identify, especially given the small size of our dataset.
+</p>
+</section>
+</section>
+<section id="supervised-learning" class="level2">
+<h2 class="anchored" data-anchor-id="supervised-learning"><strong>Supervised learning</strong></h2>
+<p>
+With principal component analysis, we were able to find core components within the World Values Survey data on attitudes towards women by country. We found that PC1 accounted for around 0.4 of the variation in the dataset, thus making it a convenient target for regression. We used various supervised learning models in order to predict a given country’s cultural attitudes towards women (described by PC1) based on their family leave policies. We also ran regressions with PC2 and PC3 to see if they had any predictive value.
+</p>
+<section id="regression-using-k-fold-cross-validation-cv" class="level4">
+<h4 class="anchored" data-anchor-id="regression-using-k-fold-cross-validation-cv"><strong>Regression using K-Fold Cross Validation (CV)</strong></h4>
+<p>
+We abandoned the train/test split method in favor of K-Fold cross validation. K-Fold cross validation creates multiple variations of the train/test split, such that each data point is used in both the training and the test process at least once. This allows us to look at the data from multiple angles and reduces the probability of noise in the tiny test set compromising the accuracy of the model. We compared four K-Fold CV models – Linear, Ridge, Lasso, and Random forest – and selected the model which yielded the most accurate predictions.
+</p>
+<p>=== PC1 Results === Linear: Mean R² = -0.015 ± 0.389 Ridge: Mean R² = 0.047 ± 0.313 Lasso: Mean R² = 0.160 ± 0.165 Random Forest: Mean R² = 0.044 ± 0.329</p>
+<p>
+Family leave policy had a small but significant capacity to predict a country’s attitudes towards women (again, defined loosely by PC1). Of the four models, Lasso performed the best, indicating an explained variance of 0.16. The variance between folds was high (0.165), with marginal significance (p = 0.09). Given the complexity of human attitudes and prejudices, we did not expect to find explanatory power in something so specific as n obscure subset of policy. That we found something at all is quite notable.
+</p>
+</section>
+<section id="binary-classification" class="level4">
+<h4 class="anchored" data-anchor-id="binary-classification"><strong>Binary classification</strong></h4>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../assets/supervised-learning-cell-9-output-2.png" class="img-fluid figure-img"></p>
+<figcaption>Confusion matrix, binary classification</figcaption>
+</figure>
+</div>
+<p>
+We then trained a binary classification model to identify countries as either “conservative” or “progressive” using maternity leave policy data. The PC1 data was split along the median and transformed into a new column, labeling each country as either “progressive” or “conservative”. We also used StratifiedKFold package from the SciKit Learn library, which ensures that each “fold” (each random sample of the data used for training) has an equal proportion of conservative to progressive countries. We know that the data is split 50/50 down the middle, which StratifiedKFold can simulate.
+</p>
+<p>=== Binary Classification Results ===</p>
+<p>Logistic Regression: Accuracy: 0.662 ± 0.151 Precision: 0.668 ± 0.150 Recall: 0.695 ± 0.158 F1: 0.671 ± 0.133 ROC-AUC: 0.700 ± 0.157</p>
+<p>Ridge Logistic: Accuracy: 0.677 ± 0.075 Precision: 0.661 ± 0.099 Recall: 0.757 ± 0.148 F1: 0.693 ± 0.075 ROC-AUC: 0.752 ± 0.121</p>
+<p>Lasso Logistic: Accuracy: 0.662 ± 0.104 Precision: 0.643 ± 0.129 Recall: 0.719 ± 0.161 F1: 0.671 ± 0.116 ROC-AUC: 0.771 ± 0.129</p>
+<p>Random Forest: Accuracy: 0.662 ± 0.078 Precision: 0.645 ± 0.028 Recall: 0.738 ± 0.275 F1: 0.656 ± 0.142 ROC-AUC: 0.743 ± 0.064</p>
+<p>
+The Ridge Logistic method output an ROC-AUC value of 0.771 ± 0.129. This represents the probability that, given one conservative and one progressive country, the model can accurately categorize them accordingly. An ROC-AUC above 0.5 indicates a model makes informed judgements, rather than random guesses. Thus, we demonstrate here that it is possible to train a model classify countries as more progressive or conservative based its leave policy, though improvements in its accuracy can likely be made.
+</p>
+</section>
+<section id="multiclass-classification" class="level4">
+<h4 class="anchored" data-anchor-id="multiclass-classification"><strong>Multiclass classification</strong></h4>
+<p>
+The process is quite similar to binary classification. Instead of predicting between two values in a binary variable, we want to classify countries into three tiers: conservative, moderate, and progressive.
+</p>
+<p>=== Multiclass Classification Results ===</p>
+<p>Logistic Regression: Accuracy: 0.415 ± 0.062 Precision: 0.418 ± 0.119 Recall: 0.415 ± 0.062 F1: 0.396 ± 0.093 ROC-AUC: 0.533 ± 0.069</p>
+<p>Ridge Logistic: Accuracy: 0.431 ± 0.092 Precision: 0.411 ± 0.122 Recall: 0.431 ± 0.092 F1: 0.401 ± 0.107 ROC-AUC: 0.538 ± 0.139</p>
+<p>Lasso Logistic: Accuracy: 0.369 ± 0.058 Precision: 0.339 ± 0.109 Recall: 0.369 ± 0.058 F1: 0.341 ± 0.089 ROC-AUC: 0.523 ± 0.092</p>
+<p>Random Forest: Accuracy: 0.323 ± 0.075 Precision: 0.305 ± 0.101 Recall: 0.323 ± 0.075 F1: 0.306 ± 0.085 ROC-AUC: 0.528 ± 0.044</p>
+<p>
+Unfortunately, all four multiclass models proved weaker than the binary classification models. Between three countries, one conservative, one moderate, and one progressive, the Ridge Logistic model was accurately able to predict their position 53.8% of the time, with p-value of 0.24. This essentially means the model’s predictions were no more accurate than random guessing.
+</p>
+</section>
+<section id="feature-importance-analysis" class="level4">
+<h4 class="anchored" data-anchor-id="feature-importance-analysis"><strong>Feature importance analysis</strong></h4>
+<p>
+</p><p>The binary classification model was able to successfully distinguish between progressive and conservative countries with approximately 77% confidence. Feature importance scores reveal which policies had the greatest influence on the model, and which factors predict more progressive or more conservative attitudes toward women.</p>
+<p><img src="../assets/supervised-learning-cell-8-output-1.png" class="img-fluid" alt="Feature importance, binary classification"> Top Features Predicting PROGRESSIVE Attitudes: Feature Coefficient 8 dadstoo 0.480915 12 maternal_self 0.362957 7 dismissal_prohibited 0.297970 6 gvt_subsidized 0.173346 13 mat_bfeed_6mon 0.148192</p>
+<p>Top Features Predicting CONSERVATIVE Attitudes: Feature Coefficient 2 mtlv_pre_max_dur -0.217866 5 mtlv_ten_any -0.158780 10 maternal_ag -0.004588</p>
+<p>
+The policy feature most indicative of progressive attitudes was dadstoo, which represents whether or not social provisions are provided to encourage both mothers and fathers to participate in the child rearing process. paid_paternity was also positively correlated with progressive attitudes, indicating a strong relationship between progressive attitudes and the father’s freedom to care for their child. maternal_self, which represents mothers classified as self-employed, indicates that progressive countries are more willing to provide small producers, entrepreneurs, and family businesses with protections typically reserved for workers in large private or public firms.
+</p>
+<p>
+mtlv_max_pre_dur represents the length of leave afforded to mothers before giving birth.Somewhat counterintuitively, it seems that greater length of leave is associated with less progressive attitudes. All of these findings, including the factors which predict positive attitudes, are subject to the noise created by our small dataset.
+</p>
+<p>
+These findings provide an interesting point of comparison to the feature selection conducted in the unsupervised learning section. dadstoo, while essentially redundant to paid_paternity in the feature selection process, proved to have more predictive power in determining a country’s attitudes towards women. maternal_self was also determined to be redundant, but here, accounts for much of the variance along PC1.
+</p>
+</section>
+</section>
+<section id="discussion" class="level2">
+<h2 class="anchored" data-anchor-id="discussion"><strong>Discussion</strong></h2>
+</section>
+<section id="appendix" class="level2">
+<h2 class="anchored" data-anchor-id="appendix"><strong>Appendix</strong></h2>
+<section id="data-dictionary" class="level4">
+<h4 class="anchored" data-anchor-id="data-dictionary"><strong>Data dictionary</strong></h4>
+<p><strong>Attitudes towards women: World Values Survey (Wave 7)</strong></p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 39%">
+<col style="width: 42%">
+<col style="width: 18%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Variable name</th>
+<th>Survey question</th>
+<th>Units</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>political_leader</td>
+<td>Agree or disagree: Men make better political leaders than women do</td>
+<td>percent of population who answered “disagree”</td>
+</tr>
+<tr class="even">
+<td>university_edu</td>
+<td>Agree or disagree: A university education is more important for a boy than for a girl</td>
+<td>percent of population who answered “disagree”</td>
+</tr>
+<tr class="odd">
+<td>business_leader</td>
+<td>Agree or disagree: Men make better business executives than women do</td>
+<td>percent of population who answered “disagree”</td>
+</tr>
+<tr class="even">
+<td>housewife_fulfilling</td>
+<td>Agree or disagree: Being a housewife is just as fulfilling as working for pay</td>
+<td>percent of population who answered “disagree”</td>
+</tr>
+<tr class="odd">
+<td>jobs_scarce, jobs_scarce_2</td>
+<td>Agree or disagree: When jobs are scarce, men should have more right to a job than women</td>
+<td>percent of population who answered “disagree”</td>
+</tr>
+<tr class="even">
+<td>income_problem</td>
+<td>Agree or disagree: If a wife has a greater income than her husband, it’s bound to cause problems</td>
+<td>percent of population who answered “disagree”</td>
+</tr>
+<tr class="odd">
+<td>womens_movement</td>
+<td>(Support or not): How much confidence do you have in the women’s movement?</td>
+<td>percent of population who expressed confidence</td>
+</tr>
+<tr class="even">
+<td>womens_group</td>
+<td>(Yes or no): Are you an active member of a women’s group?</td>
+<td>percent of population who responded “yes”</td>
+</tr>
+<tr class="odd">
+<td>wife_violence</td>
+<td>(Justified, neutral, unjustified): How justifiable is it for a man to beat his wife?</td>
+<td>percent of population who responded “unjustified”</td>
+</tr>
+<tr class="even">
+<td>political_opportunities</td>
+<td>(Agree or disagree) In your country, women have equal opportunities to hold political office</td>
+<td>percent of population who responded “agree”</td>
+</tr>
+<tr class="odd">
+<td>women_democracy</td>
+<td>(Essential, neutral, not essential/harmful to democracy): How essential to democracy is women sharing the same rights as men?</td>
+<td>percent of population who responded “essential”</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Maternity leave policy:</strong></p>
+<p><em>Harvard PROSPERED data:</em></p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 44%">
+<col style="width: 35%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Variable name</th>
+<th>Definition</th>
+<th>Units</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>mtlv_min_amt</td>
+<td>Minimum percentage of wage replacement during paid maternity leave</td>
+<td>% of wages</td>
+</tr>
+<tr class="even">
+<td>mtlv_pdr</td>
+<td>Length of paid maternity leave available</td>
+<td>Weeks</td>
+</tr>
+<tr class="odd">
+<td>mtlv_pre_max_dur</td>
+<td>Maximum number of weeks of paid maternity leave available before birth</td>
+<td>Weeks</td>
+</tr>
+<tr class="even">
+<td>mtlv_ten_any</td>
+<td>Is there a minimum period of tenure required to be eligible for leave?</td>
+<td>1: No, 0: Yes</td>
+</tr>
+<tr class="odd">
+<td>mtlv_tencont_months</td>
+<td>What is the minimum tenure or contribution to social security required to be eligible for leave?</td>
+<td>Months</td>
+</tr>
+</tbody>
+</table>
+<p><em>World Bank:</em></p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 44%">
+<col style="width: 35%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Variable name</th>
+<th>Definition</th>
+<th>Units</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>gvt_subsidized</td>
+<td>Are maternity leave expenses paid for by the government?</td>
+<td>0: No, 1: Yes</td>
+</tr>
+<tr class="even">
+<td>paid_paternity</td>
+<td>How many weeks of paid paternity leave?</td>
+<td>Weeks</td>
+</tr>
+<tr class="odd">
+<td>dismissal_prohibited</td>
+<td>Is dismissal of pregnant workers prohibited?</td>
+<td>0: No, 1: Yes</td>
+</tr>
+</tbody>
+</table>
+<p><em>World Policy Center Infant Caregiving:</em></p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 44%">
+<col style="width: 35%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Variable name</th>
+<th>Definition</th>
+<th>Units</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>dadstoo</td>
+<td>For couples, is policy designed so that during leave, responsibility for child rearing is split between the mother and the father?</td>
+<td>0: No, 1: Yes</td>
+</tr>
+<tr class="even">
+<td>maternal_part</td>
+<td>Are leave protections in place for mothers working part-time?</td>
+<td>0: No, 1: Yes</td>
+</tr>
+<tr class="odd">
+<td>maternal_dom</td>
+<td>Are leave protections in place for mothers in domestic work (i.e., informal labor, household labor)?</td>
+<td>0: No, 1: Yes</td>
+</tr>
+<tr class="even">
+<td>maternal_ag</td>
+<td>Are leave protections in place for mothers in agricultural work?</td>
+<td>0: No, 1: Yes</td>
+</tr>
+<tr class="odd">
+<td>maternal_self</td>
+<td>Are leave protections in place for mothers who are self-employed?</td>
+<td>0: No, 1: Yes</td>
+</tr>
+<tr class="even">
+<td>mat_bfeed_6mon</td>
+<td>Are working mothers guaranteed paid options to facilitate exclusive breastfeeding for at least 6 months?</td>
+<td>0: No, 1: Yes</td>
+</tr>
+<tr class="odd">
+<td>breastfeed_duration</td>
+<td>Are mothers of infants guaranteed breastfeeding breaks at work?</td>
+<td>0: No, 1: Yes</td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="final-report" class="level1">
+<h1>Final Report</h1>
+<p><strong>Audio instructions:</strong></p>
+<p>If you want, you can listen to the instructions:</p>
+<audio controls="">
+<source src="../audio/report-page.mp3" type="audio/mpeg">
+</audio>
+<p><sup> <strong>Source</strong>: Text-to-speech conversion done with Amazon Polly on AWS </sup></p>
+<p><code>Note</code>: These audio instructions should not be included in your final submission or repository, once you are done wiht them, please delete the files and remove them from the website.</p>
+<p>This report is designed for a <strong>non-technical audience</strong> (e.g., the general public, executives, marketing teams, or clients), focusing on <strong>high-level insights</strong>, <strong>actionable results</strong>, and <strong>visualizations</strong> to convey the impact without requiring technical knowledge. The goal is to highlight how a model affects business strategy or revenue without diving into complex methods.</p>
+<section id="guidelines-for-creating-a-good-narrative" class="level2">
+<h2 class="anchored" data-anchor-id="guidelines-for-creating-a-good-narrative">Guidelines for Creating a Good Narrative</h2>
+<ul>
+<li><strong>Clear Purpose</strong>: Define the core message or objective early on.</li>
+<li><strong>Know Your Audience</strong>: Adjust language, tone, and detail based on the audience’s understanding.</li>
+<li><strong>Strong Opening</strong>: Start with a hook that sets context and stakes.</li>
+<li><strong>Logical Flow</strong>: Structure with a clear beginning, middle, and end.</li>
+<li><strong>Key Insights</strong>: Highlight the most important points; avoid unnecessary details or jargon.</li>
+<li><strong>Data Support</strong>: Use data to enhance the narrative without overwhelming.</li>
+<li><strong>Visuals</strong>: Incorporate charts to simplify ideas and engage the audience.</li>
+<li><strong>Actionable Takeaways</strong>: Conclude with recommendations or next steps.</li>
+<li><strong>Authenticity</strong>: Use storytelling to make the content engaging and relatable.</li>
+<li><strong>Revise</strong>: Edit for clarity and impact, removing unnecessary content.</li>
+</ul>
+</section>
+<section id="report-content" class="level2">
+<h2 class="anchored" data-anchor-id="report-content">Report Content</h2>
+<p>These are just examples, you can use any structure that is suitable for your project.</p>
+<section id="case-1-academic-oriented-projects" class="level3">
+<h3 class="anchored" data-anchor-id="case-1-academic-oriented-projects">Case-1: Academic-Oriented Projects</h3>
+<ul>
+<li><strong>Introduction</strong>: Provide an accessible overview and explain the motivation and importance of the research. <em>Example</em>: “This study explores how climate change affects local ecosystems, vital for wildlife conservation.”</li>
+<li><strong>Objective</strong>: Clearly define the research goal and relate it to real-world challenges. <em>Example</em>: “We aim to analyze the effects of air pollution on public health in urban areas.”</li>
+<li><strong>Key Findings</strong>: Present insights without technical terms, focusing on the impact. <em>Example</em>: “Air pollution increases the risk of respiratory diseases by 20%.”</li>
+<li><strong>Methodology Overview</strong>: Briefly explain relevant methods. <em>Example</em>: “We analyzed air quality data from 50 cities and surveyed 10,000 residents.”</li>
+<li><strong>Visualizations</strong>: Use simple graphs and infographics to convey findings. <em>Example</em>: A map showing pollution levels and a bar chart of health risks.</li>
+<li><strong>Societal Implications</strong>: Highlight the broader impact. <em>Example</em>: “This study highlights the need for better air quality policies.”</li>
+<li><strong>Call to Action</strong>: Offer recommendations based on findings. <em>Example</em>: “We recommend city planners invest in green spaces.”</li>
+<li><strong>Conclusion</strong>: Recap the main findings and societal impact. <em>Example</em>: “Understanding pollution’s health impacts will help create healthier cities.”</li>
+</ul>
+</section>
+<section id="case-2-business-oriented-projects" class="level3">
+<h3 class="anchored" data-anchor-id="case-2-business-oriented-projects">Case-2: Business-Oriented Projects</h3>
+<ul>
+<li><strong>Executive Summary</strong>: Summarize key findings and their relevance to business goals. <em>Example</em>: “This report predicts customer churn and offers strategies to reduce churn by 15%.”</li>
+<li><strong>Objective</strong>: Define the problem or question addressed. <em>Example</em>: “This project aims to identify the drivers of customer churn.”</li>
+<li><strong>Key Insights</strong>: Present the most important, actionable insights. <em>Example</em>: “Customers who interact with support twice within 30 days are 25% less likely to churn.”</li>
+<li><strong>Visualizations</strong>: Use clear graphs to convey key insights. <em>Example</em>: A bar chart showing churn likelihood based on engagement.</li>
+<li><strong>Business Implications</strong>: Explain how findings impact business outcomes and offer specific recommendations. <em>Example</em>: “Focus retention efforts on low-engagement customers.”</li>
+<li><strong>Recommendations</strong>: Provide clear, actionable steps with projections. <em>Example</em>: “Implement an automated retention campaign, reducing churn by 10%.”</li>
+<li><strong>Conclusion</strong>: Summarize findings and suggest next steps. <em>Example</em>: “Addressing churn drivers can reduce loss and improve profitability.”</li>
+<li><strong>Appendix</strong> (Optional): Additional charts or explanations for further insights.</li>
+</ul>
+</section>
+</section>
+<section id="final-tips" class="level2">
+<h2 class="anchored" data-anchor-id="final-tips">Final Tips</h2>
+<ul>
+<li><strong>Simplicity</strong>: Avoid jargon; focus on business-relevant insights.</li>
+<li><strong>Visual Focus</strong>: Prioritize charts and graphs over dense text.</li>
+<li><strong>Emphasize Impact</strong>: Always link data insights to business outcomes.</li>
+</ul>
+
+
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+        const codeEl = trigger.previousElementSibling.cloneNode(true);
+        for (const childEl of codeEl.children) {
+          if (isCodeAnnotation(childEl)) {
+            childEl.remove();
+          }
+        }
+        return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

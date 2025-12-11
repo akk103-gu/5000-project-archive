@@ -10,7 +10,9 @@ We performed data cleaning in three stages to prepare for analysis:
 
 1. Clean attitudes data
 2. Clean and merge family policy data
-3. Merge attidues and family policy data into one large dataset
+3. Merge attitudes and family policy data into one large dataset
+
+Our goal was to create a single data set that contained variables representing a country's various attitudes on women and various family policies to see what relationship, if any, there was between the two. Importantly, we aimed to create this final dataset into tidy format where the unit of analysis is the country.
 
 # Attitudes Data
 

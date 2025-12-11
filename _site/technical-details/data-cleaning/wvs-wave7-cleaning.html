@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.8.21">
+<meta name="generator" content="quarto-1.7.32">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -78,7 +78,7 @@ div.csl-indent {
 }</style>
 
 
-<script src="https://cdn.jsdelivr.net/npm/jquery@3.5.1/dist/jquery.min.js" integrity="sha384-ZvpUoO/+PpLXR1lu4jmpXWu80pZlYUAfxl5NsBMWOEPSjUn/6Z/hRTt8+pR6L4N2" crossorigin="anonymous"></script><script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.5.1/jquery.min.js" integrity="sha512-bLT0Qm9VnAYZDflyKcBaQ2gg0hSYNQrJ8RilYldYQ1FxQYoCLtUjuuRuZo+fjqhx/qtq/1itJ0C2ejDxltZVFg==" crossorigin="anonymous"></script><script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
 <script src="../../site_libs/quarto-nav/headroom.min.js"></script>
 <script src="../../site_libs/clipboard/clipboard.min.js"></script>
 <script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
@@ -88,15 +88,14 @@ div.csl-indent {
 <link href="../../assets/gu-logo.png" rel="icon" type="image/png">
 <script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
-<script src="../../site_libs/quarto-html/axe/axe-check.js" type="module"></script>
 <script src="../../site_libs/quarto-html/popper.min.js"></script>
 <script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-ea1d7ac60288e0f1efdbc993fd8432ae.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-37eea08aefeeee20ff55810ff984fec1.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-e31584831b205ffbb2d98406f31c2a5b.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-c1fac2584b48ed01fb6e278e36375074.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -124,7 +123,7 @@ div.csl-indent {
     "search-label": "Search"
   }
 }</script>
-<script src="https://cdn.jsdelivr.net/npm/requirejs@2.3.6/require.min.js" integrity="sha384-c9c+LnTbwQ3aujuU7ULEPVvgLs+Fn6fJUvIGTsuu1ZcCf11fiEubah0ttpca4ntM sha384-6V1/AdqZRWk1KAlWbKBlGhN7VG4iE/yAZcO6NZPMF8od0vukrvr0tg4qY6NSrItx" crossorigin="anonymous"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.6/require.min.js" integrity="sha512-c3Nl8+7g4LMSTdrm621y7kf9v3SDPnhxLNhcjFJbKECVnmZHTdo+IRO05sNLTH/D3vA6u1X32ehoLC7WFVdheg==" crossorigin="anonymous"></script>
 
 <script type="application/javascript">define('jquery', [],function() {return window.jQuery;})</script>
 
@@ -138,8 +137,6 @@ div.csl-indent {
     <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
-    <a href="../../index.html" class="navbar-brand navbar-brand-logo">
-    </a>
     <a class="navbar-brand" href="../../index.html">
     <span class="navbar-title">DSAN-5000: Project</span>
     </a>
@@ -228,8 +225,8 @@ div.csl-indent {
 
 
 <p>First we load the data downloaded from World Values Survey<span class="citation" data-cites="wvs-w7"><sup><a href="#ref-wvs-w7" role="doc-biblioref">1</a></sup></span> as a .csv file. We load this in as a Pandas dataframe to be able to prepare it into tidy format.</p>
-<div id="c6b97c23" class="cell" data-execution_count="6">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
+<div id="c6b97c23" class="cell" data-execution_count="8">
+<div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="co">#Load in data</span></span>
@@ -238,7 +235,7 @@ div.csl-indent {
 <span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="co">#View column names</span></span>
 <span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(wvs.columns)</span>
 <span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>display(wvs.head())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>display(wvs.head())</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Index(['version', 'doi', 'A_WAVE', 'A_YEAR', 'A_STUDY', 'B_COUNTRY',
        'B_COUNTRY_ALPHA', 'C_COW_NUM', 'C_COW_ALPHA', 'D_INTERVIEW',
@@ -252,7 +249,7 @@ div.csl-indent {
 <div>
 
 
-<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<table class="dataframe caption-top table table-sm table-striped small" data-quarto-postprocess="true" data-border="1">
 <thead>
 <tr class="header">
 <th data-quarto-table-cell-role="th"></th>
@@ -281,7 +278,7 @@ div.csl-indent {
 </thead>
 <tbody>
 <tr class="odd">
-<th data-quarto-table-cell-role="th">0</th>
+<td data-quarto-table-cell-role="th">0</td>
 <td>6-0-0 (2024-04-30)</td>
 <td>doi.org/10.14281/18241.24</td>
 <td>7</td>
@@ -305,7 +302,7 @@ div.csl-indent {
 <td>-999.0</td>
 </tr>
 <tr class="even">
-<th data-quarto-table-cell-role="th">1</th>
+<td data-quarto-table-cell-role="th">1</td>
 <td>6-0-0 (2024-04-30)</td>
 <td>doi.org/10.14281/18241.24</td>
 <td>7</td>
@@ -329,7 +326,7 @@ div.csl-indent {
 <td>-999.0</td>
 </tr>
 <tr class="odd">
-<th data-quarto-table-cell-role="th">2</th>
+<td data-quarto-table-cell-role="th">2</td>
 <td>6-0-0 (2024-04-30)</td>
 <td>doi.org/10.14281/18241.24</td>
 <td>7</td>
@@ -353,7 +350,7 @@ div.csl-indent {
 <td>-999.0</td>
 </tr>
 <tr class="even">
-<th data-quarto-table-cell-role="th">3</th>
+<td data-quarto-table-cell-role="th">3</td>
 <td>6-0-0 (2024-04-30)</td>
 <td>doi.org/10.14281/18241.24</td>
 <td>7</td>
@@ -377,7 +374,7 @@ div.csl-indent {
 <td>NaN</td>
 </tr>
 <tr class="odd">
-<th data-quarto-table-cell-role="th">4</th>
+<td data-quarto-table-cell-role="th">4</td>
 <td>6-0-0 (2024-04-30)</td>
 <td>doi.org/10.14281/18241.24</td>
 <td>7</td>
@@ -408,8 +405,8 @@ div.csl-indent {
 </div>
 </div>
 <p>Next, we kept only the columns that were relevant for our research question according to the feature it measured (i.e.&nbsp;the survey question asked). Then we renamed these variables for easier reference while cleaning and conducting later analyses.</p>
-<div id="f204464b" class="cell" data-execution_count="7">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co">#Keep certain columns</span></span>
+<div id="f204464b" class="cell" data-execution_count="9">
+<div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co">#Keep certain columns</span></span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>cols_to_keep <span class="op">=</span> [</span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>                <span class="co">#"C_COW_ALPHA",</span></span>
 <span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>                <span class="co">#"C_COW_NUM",</span></span>
@@ -444,12 +441,12 @@ div.csl-indent {
 <span id="cb3-33"><a href="#cb3-33" aria-hidden="true" tabindex="-1"></a>                            <span class="st">"Q233"</span>:<span class="st">"political_opportunities"</span>,</span>
 <span id="cb3-34"><a href="#cb3-34" aria-hidden="true" tabindex="-1"></a>                            <span class="st">"Q249"</span>:<span class="st">"women_democracy"</span>}) </span>
 <span id="cb3-35"><a href="#cb3-35" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-36"><a href="#cb3-36" aria-hidden="true" tabindex="-1"></a>display(wvs)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb3-36"><a href="#cb3-36" aria-hidden="true" tabindex="-1"></a>display(wvs.head())</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-display">
 <div>
 
 
-<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<table class="dataframe caption-top table table-sm table-striped small" data-quarto-postprocess="true" data-border="1">
 <thead>
 <tr class="header">
 <th data-quarto-table-cell-role="th"></th>
@@ -470,7 +467,7 @@ div.csl-indent {
 </thead>
 <tbody>
 <tr class="odd">
-<th data-quarto-table-cell-role="th">0</th>
+<td data-quarto-table-cell-role="th">0</td>
 <td>AND</td>
 <td>3</td>
 <td>3</td>
@@ -486,7 +483,7 @@ div.csl-indent {
 <td>6</td>
 </tr>
 <tr class="even">
-<th data-quarto-table-cell-role="th">1</th>
+<td data-quarto-table-cell-role="th">1</td>
 <td>AND</td>
 <td>3</td>
 <td>3</td>
@@ -502,7 +499,7 @@ div.csl-indent {
 <td>10</td>
 </tr>
 <tr class="odd">
-<th data-quarto-table-cell-role="th">2</th>
+<td data-quarto-table-cell-role="th">2</td>
 <td>AND</td>
 <td>3</td>
 <td>3</td>
@@ -518,7 +515,7 @@ div.csl-indent {
 <td>10</td>
 </tr>
 <tr class="even">
-<th data-quarto-table-cell-role="th">3</th>
+<td data-quarto-table-cell-role="th">3</td>
 <td>AND</td>
 <td>4</td>
 <td>4</td>
@@ -534,7 +531,7 @@ div.csl-indent {
 <td>9</td>
 </tr>
 <tr class="odd">
-<th data-quarto-table-cell-role="th">4</th>
+<td data-quarto-table-cell-role="th">4</td>
 <td>AND</td>
 <td>3</td>
 <td>3</td>
@@ -549,119 +546,22 @@ div.csl-indent {
 <td>2</td>
 <td>7</td>
 </tr>
-<tr class="even">
-<th data-quarto-table-cell-role="th">...</th>
-<td>...</td>
-<td>...</td>
-<td>...</td>
-<td>...</td>
-<td>...</td>
-<td>...</td>
-<td>...</td>
-<td>...</td>
-<td>...</td>
-<td>...</td>
-<td>...</td>
-<td>...</td>
-<td>...</td>
-</tr>
-<tr class="odd">
-<th data-quarto-table-cell-role="th">97215</th>
-<td>ZWE</td>
-<td>1</td>
-<td>3</td>
-<td>1</td>
-<td>1</td>
-<td>1</td>
-<td>1</td>
-<td>1</td>
-<td>1</td>
-<td>1</td>
-<td>1</td>
-<td>3</td>
-<td>2</td>
-</tr>
-<tr class="even">
-<th data-quarto-table-cell-role="th">97216</th>
-<td>ZWE</td>
-<td>1</td>
-<td>4</td>
-<td>4</td>
-<td>4</td>
-<td>5</td>
-<td>2</td>
-<td>1</td>
-<td>3</td>
-<td>1</td>
-<td>1</td>
-<td>4</td>
-<td>1</td>
-</tr>
-<tr class="odd">
-<th data-quarto-table-cell-role="th">97217</th>
-<td>ZWE</td>
-<td>3</td>
-<td>3</td>
-<td>2</td>
-<td>3</td>
-<td>4</td>
-<td>2</td>
-<td>2</td>
-<td>2</td>
-<td>0</td>
-<td>1</td>
-<td>1</td>
-<td>10</td>
-</tr>
-<tr class="even">
-<th data-quarto-table-cell-role="th">97218</th>
-<td>ZWE</td>
-<td>3</td>
-<td>3</td>
-<td>3</td>
-<td>3</td>
-<td>4</td>
-<td>2</td>
-<td>2</td>
-<td>2</td>
-<td>0</td>
-<td>1</td>
-<td>1</td>
-<td>10</td>
-</tr>
-<tr class="odd">
-<th data-quarto-table-cell-role="th">97219</th>
-<td>ZWE</td>
-<td>3</td>
-<td>3</td>
-<td>3</td>
-<td>3</td>
-<td>2</td>
-<td>1</td>
-<td>1</td>
-<td>3</td>
-<td>0</td>
-<td>1</td>
-<td>1</td>
-<td>10</td>
-</tr>
 </tbody>
 </table>
 
-<p>97220 rows × 13 columns</p>
 </div>
 </div>
 </div>
 <p>We then created a new column that contained the full name of the country in addition to the ISO3 country code. This was done in order to ensure that when merging with other datasets later, we could be reasonably sure that the merge was completed accurately. Specifically, when we began cleaning and merging the data in earlier iterations, we ran into the problem of ending up with less countries than expected. When looking closer into the process, we realized that some data sets may have contained ISO3 codes that were out of date. Thus for an extra layer of accuracy, we created this new column in the attitudes dataset below so that each country must have both the same ISO3 code and country name.</p>
 <p>Gemini<span class="citation" data-cites="google_gemini_2025"><sup><a href="#ref-google_gemini_2025" role="doc-biblioref">2</a></sup></span> was used to parse through a PDF screenshot of the data dictionary provided by World Values Survey for this wave 7 data to create the dictionary that would be used to map the new column names.</p>
 <div id="7b90e01c" class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co">#Create a new column that contains the full name of the country according to its ISO3 code </span></span>
+<div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co">#Create a new column that contains the full name of the country according to its ISO3 code </span></span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="co">#(taken and translated from the WVS codebook with LLM help to format code below):</span></span>
 <span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="co">#Create a dictionary that contains each country code and its corresponding country name as listed in WVS the codebook</span></span>
 <span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>country_iso3 <span class="op">=</span> {</span>
-<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Column 1</span></span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>    <span class="co">#Column 1</span></span>
 <span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>    <span class="st">"ALB"</span>: <span class="st">"Albania"</span>,</span>
 <span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>    <span class="st">"AND"</span>: <span class="st">"Andorra"</span>,</span>
 <span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>    <span class="st">"ARG"</span>: <span class="st">"Argentina"</span>,</span>
@@ -694,7 +594,7 @@ div.csl-indent {
 <span id="cb4-37"><a href="#cb4-37" aria-hidden="true" tabindex="-1"></a>    <span class="st">"GBR"</span>: <span class="st">"Great Britain"</span>,</span>
 <span id="cb4-38"><a href="#cb4-38" aria-hidden="true" tabindex="-1"></a>    <span class="st">"GRC"</span>: <span class="st">"Greece"</span>,</span>
 <span id="cb4-39"><a href="#cb4-39" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-40"><a href="#cb4-40" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Column 2</span></span>
+<span id="cb4-40"><a href="#cb4-40" aria-hidden="true" tabindex="-1"></a>    <span class="co">#Column 2</span></span>
 <span id="cb4-41"><a href="#cb4-41" aria-hidden="true" tabindex="-1"></a>    <span class="st">"LBN"</span>: <span class="st">"Lebanon"</span>,</span>
 <span id="cb4-42"><a href="#cb4-42" aria-hidden="true" tabindex="-1"></a>    <span class="st">"LBY"</span>: <span class="st">"Libya"</span>,</span>
 <span id="cb4-43"><a href="#cb4-43" aria-hidden="true" tabindex="-1"></a>    <span class="st">"LTU"</span>: <span class="st">"Lithuania"</span>,</span>
@@ -727,7 +627,7 @@ div.csl-indent {
 <span id="cb4-70"><a href="#cb4-70" aria-hidden="true" tabindex="-1"></a>    <span class="st">"SVN"</span>: <span class="st">"Slovenia"</span>,</span>
 <span id="cb4-71"><a href="#cb4-71" aria-hidden="true" tabindex="-1"></a>    <span class="st">"KOR"</span>: <span class="st">"South Korea"</span>,</span>
 <span id="cb4-72"><a href="#cb4-72" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-73"><a href="#cb4-73" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Bottom Section</span></span>
+<span id="cb4-73"><a href="#cb4-73" aria-hidden="true" tabindex="-1"></a>    <span class="co">#Bottom Section</span></span>
 <span id="cb4-74"><a href="#cb4-74" aria-hidden="true" tabindex="-1"></a>    <span class="st">"GTM"</span>: <span class="st">"Guatemala"</span>,</span>
 <span id="cb4-75"><a href="#cb4-75" aria-hidden="true" tabindex="-1"></a>    <span class="st">"HKG"</span>: <span class="st">"Hong Kong SAR PRC"</span>,</span>
 <span id="cb4-76"><a href="#cb4-76" aria-hidden="true" tabindex="-1"></a>    <span class="st">"HUN"</span>: <span class="st">"Hungary"</span>,</span>
@@ -767,7 +667,7 @@ div.csl-indent {
 <span id="cb4-110"><a href="#cb4-110" aria-hidden="true" tabindex="-1"></a>missing <span class="op">=</span> wvs[wvs[<span class="st">'country'</span>].isna()][<span class="st">'ISO3'</span>].unique()</span>
 <span id="cb4-111"><a href="#cb4-111" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Codes missing from map: </span><span class="sc">{</span>missing<span class="sc">}</span><span class="ss">"</span>)</span>
 <span id="cb4-112"><a href="#cb4-112" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-113"><a href="#cb4-113" aria-hidden="true" tabindex="-1"></a>display(wvs)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb4-113"><a href="#cb4-113" aria-hidden="true" tabindex="-1"></a>display(wvs.head())</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Codes missing from map: ['MAR']</code></pre>
 </div>
@@ -775,7 +675,7 @@ div.csl-indent {
 <div>
 
 
-<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<table class="dataframe caption-top table table-sm table-striped small" data-quarto-postprocess="true" data-border="1">
 <thead>
 <tr class="header">
 <th data-quarto-table-cell-role="th"></th>
@@ -797,7 +697,7 @@ div.csl-indent {
 </thead>
 <tbody>
 <tr class="odd">
-<th data-quarto-table-cell-role="th">0</th>
+<td data-quarto-table-cell-role="th">0</td>
 <td>AND</td>
 <td>3</td>
 <td>3</td>
@@ -814,7 +714,7 @@ div.csl-indent {
 <td>Andorra</td>
 </tr>
 <tr class="even">
-<th data-quarto-table-cell-role="th">1</th>
+<td data-quarto-table-cell-role="th">1</td>
 <td>AND</td>
 <td>3</td>
 <td>3</td>
@@ -831,7 +731,7 @@ div.csl-indent {
 <td>Andorra</td>
 </tr>
 <tr class="odd">
-<th data-quarto-table-cell-role="th">2</th>
+<td data-quarto-table-cell-role="th">2</td>
 <td>AND</td>
 <td>3</td>
 <td>3</td>
@@ -848,7 +748,7 @@ div.csl-indent {
 <td>Andorra</td>
 </tr>
 <tr class="even">
-<th data-quarto-table-cell-role="th">3</th>
+<td data-quarto-table-cell-role="th">3</td>
 <td>AND</td>
 <td>4</td>
 <td>4</td>
@@ -865,7 +765,7 @@ div.csl-indent {
 <td>Andorra</td>
 </tr>
 <tr class="odd">
-<th data-quarto-table-cell-role="th">4</th>
+<td data-quarto-table-cell-role="th">4</td>
 <td>AND</td>
 <td>3</td>
 <td>3</td>
@@ -881,120 +781,17 @@ div.csl-indent {
 <td>7</td>
 <td>Andorra</td>
 </tr>
-<tr class="even">
-<th data-quarto-table-cell-role="th">...</th>
-<td>...</td>
-<td>...</td>
-<td>...</td>
-<td>...</td>
-<td>...</td>
-<td>...</td>
-<td>...</td>
-<td>...</td>
-<td>...</td>
-<td>...</td>
-<td>...</td>
-<td>...</td>
-<td>...</td>
-<td>...</td>
-</tr>
-<tr class="odd">
-<th data-quarto-table-cell-role="th">97215</th>
-<td>ZWE</td>
-<td>1</td>
-<td>3</td>
-<td>1</td>
-<td>1</td>
-<td>1</td>
-<td>1</td>
-<td>1</td>
-<td>1</td>
-<td>1</td>
-<td>1</td>
-<td>3</td>
-<td>2</td>
-<td>Zimbabwe</td>
-</tr>
-<tr class="even">
-<th data-quarto-table-cell-role="th">97216</th>
-<td>ZWE</td>
-<td>1</td>
-<td>4</td>
-<td>4</td>
-<td>4</td>
-<td>5</td>
-<td>2</td>
-<td>1</td>
-<td>3</td>
-<td>1</td>
-<td>1</td>
-<td>4</td>
-<td>1</td>
-<td>Zimbabwe</td>
-</tr>
-<tr class="odd">
-<th data-quarto-table-cell-role="th">97217</th>
-<td>ZWE</td>
-<td>3</td>
-<td>3</td>
-<td>2</td>
-<td>3</td>
-<td>4</td>
-<td>2</td>
-<td>2</td>
-<td>2</td>
-<td>0</td>
-<td>1</td>
-<td>1</td>
-<td>10</td>
-<td>Zimbabwe</td>
-</tr>
-<tr class="even">
-<th data-quarto-table-cell-role="th">97218</th>
-<td>ZWE</td>
-<td>3</td>
-<td>3</td>
-<td>3</td>
-<td>3</td>
-<td>4</td>
-<td>2</td>
-<td>2</td>
-<td>2</td>
-<td>0</td>
-<td>1</td>
-<td>1</td>
-<td>10</td>
-<td>Zimbabwe</td>
-</tr>
-<tr class="odd">
-<th data-quarto-table-cell-role="th">97219</th>
-<td>ZWE</td>
-<td>3</td>
-<td>3</td>
-<td>3</td>
-<td>3</td>
-<td>2</td>
-<td>1</td>
-<td>1</td>
-<td>3</td>
-<td>0</td>
-<td>1</td>
-<td>1</td>
-<td>10</td>
-<td>Zimbabwe</td>
-</tr>
 </tbody>
 </table>
 
-<p>97220 rows × 14 columns</p>
 </div>
 </div>
 </div>
 <p>Now we must invert the variables so that “higher” numerical values represent more “egalitarian” views, while “lower” numerical values represent less “egalitarian” views. This was done to keep all variables “pointing” the same way for easier interpretation and analysis in future steps.</p>
 <p>We also turned multi-class values in the variables to binary to simplify and quantify overall whether a given country had an egalitarian view of women according to how they answered the question. We referred to the data dictionary of the World Values Survey again to accomplish this transformation of data for our research purposes.</p>
 <p>We then aggregated and found the percentage of people who shared that view, where the number represented how egalitarian that country scored for a given question.</p>
-<div id="cf887645" class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="co">#Convert into numerical representation of agree or disagree</span></span>
+<div id="cf887645" class="cell" data-execution_count="11">
+<div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="co">#Convert into numerical representation of agree or disagree</span></span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>wvs[<span class="st">"political_leader"</span>] <span class="op">=</span> wvs[<span class="st">"political_leader"</span>].replace({<span class="fl">1.0</span>:<span class="st">"agree"</span>,<span class="fl">2.0</span>:<span class="st">"agree"</span>,<span class="fl">3.0</span>:<span class="st">"disagree"</span>,<span class="fl">4.0</span>:<span class="st">"disagree"</span>})</span>
 <span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>wvs[<span class="st">"university_edu"</span>] <span class="op">=</span> wvs[<span class="st">"university_edu"</span>].replace({<span class="fl">1.0</span>:<span class="st">"agree"</span>,<span class="fl">2.0</span>:<span class="st">"agree"</span>,<span class="fl">3.0</span>:<span class="st">"disagree"</span>,<span class="fl">4.0</span>:<span class="st">"disagree"</span>})</span>
 <span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>wvs[<span class="st">"business_leader"</span>] <span class="op">=</span> wvs[<span class="st">"business_leader"</span>].replace({<span class="fl">1.0</span>:<span class="st">"agree"</span>,<span class="fl">2.0</span>:<span class="st">"agree"</span>,<span class="fl">3.0</span>:<span class="st">"disagree"</span>,<span class="fl">4.0</span>:<span class="st">"disagree"</span>})</span>
@@ -1013,16 +810,16 @@ div.csl-indent {
 <span id="cb6-17"><a href="#cb6-17" aria-hidden="true" tabindex="-1"></a>     <span class="kw">lambda</span> x: (x <span class="op">==</span> <span class="st">'agree'</span>).<span class="bu">sum</span>() <span class="op">/</span> x.count()</span>
 <span id="cb6-18"><a href="#cb6-18" aria-hidden="true" tabindex="-1"></a>).drop([<span class="st">'country'</span>, <span class="st">'ISO3'</span>], axis<span class="op">=</span><span class="dv">1</span>)</span>
 <span id="cb6-19"><a href="#cb6-19" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-20"><a href="#cb6-20" aria-hidden="true" tabindex="-1"></a>display(wvs)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb6-20"><a href="#cb6-20" aria-hidden="true" tabindex="-1"></a>display(wvs.head())</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stderr">
-<pre><code>/var/folders/lb/4xg4yj4s01z3vzsdv6n5w03h0000gn/T/ipykernel_2078/2157605581.py:16: FutureWarning: DataFrameGroupBy.apply operated on the grouping columns. This behavior is deprecated, and in a future version of pandas the grouping columns will be excluded from the operation. Either pass `include_groups=False` to exclude the groupings or explicitly select the grouping columns after groupby to silence this warning.
+<pre><code>/var/folders/lb/4xg4yj4s01z3vzsdv6n5w03h0000gn/T/ipykernel_69251/3096787796.py:16: FutureWarning: DataFrameGroupBy.apply operated on the grouping columns. This behavior is deprecated, and in a future version of pandas the grouping columns will be excluded from the operation. Either pass `include_groups=False` to exclude the groupings or explicitly select the grouping columns after groupby to silence this warning.
   wvs = wvs.groupby(['country', 'ISO3']).apply(</code></pre>
 </div>
 <div class="cell-output cell-output-display">
 <div>
 
 
-<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<table class="dataframe caption-top table table-sm table-striped small" data-quarto-postprocess="true" data-border="1">
 <thead>
 <tr class="header">
 <th data-quarto-table-cell-role="th"></th>
@@ -1059,8 +856,8 @@ div.csl-indent {
 </thead>
 <tbody>
 <tr class="odd">
-<th data-quarto-table-cell-role="th">Andorra</th>
-<th data-quarto-table-cell-role="th">AND</th>
+<td data-quarto-table-cell-role="th">Andorra</td>
+<td data-quarto-table-cell-role="th">AND</td>
 <td>0.113546</td>
 <td>0.025896</td>
 <td>0.144422</td>
@@ -1075,8 +872,8 @@ div.csl-indent {
 <td>0.936255</td>
 </tr>
 <tr class="even">
-<th data-quarto-table-cell-role="th">Argentina</th>
-<th data-quarto-table-cell-role="th">ARG</th>
+<td data-quarto-table-cell-role="th">Argentina</td>
+<td data-quarto-table-cell-role="th">ARG</td>
 <td>0.195414</td>
 <td>0.135593</td>
 <td>0.176471</td>
@@ -1091,8 +888,8 @@ div.csl-indent {
 <td>0.881356</td>
 </tr>
 <tr class="odd">
-<th data-quarto-table-cell-role="th">Armenia</th>
-<th data-quarto-table-cell-role="th">ARM</th>
+<td data-quarto-table-cell-role="th">Armenia</td>
+<td data-quarto-table-cell-role="th">ARM</td>
 <td>0.474244</td>
 <td>0.182339</td>
 <td>0.430908</td>
@@ -1107,8 +904,8 @@ div.csl-indent {
 <td>0.821750</td>
 </tr>
 <tr class="even">
-<th data-quarto-table-cell-role="th">Australia</th>
-<th data-quarto-table-cell-role="th">AUS</th>
+<td data-quarto-table-cell-role="th">Australia</td>
+<td data-quarto-table-cell-role="th">AUS</td>
 <td>0.108660</td>
 <td>0.025924</td>
 <td>0.090458</td>
@@ -1123,8 +920,8 @@ div.csl-indent {
 <td>0.858246</td>
 </tr>
 <tr class="odd">
-<th data-quarto-table-cell-role="th">Bangladesh</th>
-<th data-quarto-table-cell-role="th">BGD</th>
+<td data-quarto-table-cell-role="th">Bangladesh</td>
+<td data-quarto-table-cell-role="th">BGD</td>
 <td>0.615833</td>
 <td>0.428333</td>
 <td>0.665000</td>
@@ -1138,111 +935,14 @@ div.csl-indent {
 <td>0.703333</td>
 <td>0.931667</td>
 </tr>
-<tr class="even">
-<th data-quarto-table-cell-role="th">...</th>
-<th data-quarto-table-cell-role="th">...</th>
-<td>...</td>
-<td>...</td>
-<td>...</td>
-<td>...</td>
-<td>...</td>
-<td>...</td>
-<td>...</td>
-<td>...</td>
-<td>...</td>
-<td>...</td>
-<td>...</td>
-<td>...</td>
-</tr>
-<tr class="odd">
-<th data-quarto-table-cell-role="th">Uruguay</th>
-<th data-quarto-table-cell-role="th">URY</th>
-<td>0.074000</td>
-<td>0.049000</td>
-<td>0.093000</td>
-<td>0.559000</td>
-<td>0.130000</td>
-<td>0.130000</td>
-<td>0.217000</td>
-<td>0.698000</td>
-<td>0.158000</td>
-<td>0.040000</td>
-<td>0.626000</td>
-<td>0.780000</td>
-</tr>
-<tr class="even">
-<th data-quarto-table-cell-role="th">Uzbekistan</th>
-<th data-quarto-table-cell-role="th">UZB</th>
-<td>0.606400</td>
-<td>0.578400</td>
-<td>0.608800</td>
-<td>0.571200</td>
-<td>0.721600</td>
-<td>0.721600</td>
-<td>0.556800</td>
-<td>0.670400</td>
-<td>0.136000</td>
-<td>0.126400</td>
-<td>0.730400</td>
-<td>0.560800</td>
-</tr>
-<tr class="odd">
-<th data-quarto-table-cell-role="th">Venezuela</th>
-<th data-quarto-table-cell-role="th">VEN</th>
-<td>0.257983</td>
-<td>0.178992</td>
-<td>0.196639</td>
-<td>0.664706</td>
-<td>0.211765</td>
-<td>0.211765</td>
-<td>0.414286</td>
-<td>0.523529</td>
-<td>0.038655</td>
-<td>0.055462</td>
-<td>0.647059</td>
-<td>0.752941</td>
-</tr>
-<tr class="even">
-<th data-quarto-table-cell-role="th">Vietnam</th>
-<th data-quarto-table-cell-role="th">VNM</th>
-<td>0.551667</td>
-<td>0.276667</td>
-<td>0.415000</td>
-<td>0.627500</td>
-<td>0.520000</td>
-<td>0.520000</td>
-<td>0.470833</td>
-<td>0.896667</td>
-<td>0.175833</td>
-<td>0.135833</td>
-<td>0.802500</td>
-<td>0.873333</td>
-</tr>
-<tr class="odd">
-<th data-quarto-table-cell-role="th">Zimbabwe</th>
-<th data-quarto-table-cell-role="th">ZWE</th>
-<td>0.443621</td>
-<td>0.142387</td>
-<td>0.303704</td>
-<td>0.525926</td>
-<td>0.445267</td>
-<td>0.445267</td>
-<td>0.674897</td>
-<td>0.679012</td>
-<td>0.212346</td>
-<td>0.088066</td>
-<td>0.785185</td>
-<td>0.758025</td>
-</tr>
 </tbody>
 </table>
 
-<p>65 rows × 12 columns</p>
 </div>
 </div>
 </div>
 <div id="68eacb3a" class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="co">#"Agree" can represent egalitarian or conservative values depending on the question asked</span></span>
+<div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="co">#"Agree" can represent egalitarian or conservative values depending on the question asked</span></span>
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="co">#Thus, some values should be inverted so that a higher proportion represents more egalitarian values</span></span>
 <span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>wvs[<span class="st">"political_leader"</span>] <span class="op">=</span> <span class="dv">1</span><span class="op">-</span>wvs[<span class="st">"political_leader"</span>]</span>
 <span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>wvs[<span class="st">"university_edu"</span>] <span class="op">=</span> <span class="dv">1</span><span class="op">-</span>wvs[<span class="st">"university_edu"</span>]</span>
@@ -1251,19 +951,21 @@ div.csl-indent {
 <span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a>wvs[<span class="st">"jobs_scarce"</span>] <span class="op">=</span> <span class="dv">1</span><span class="op">-</span>wvs[<span class="st">"jobs_scarce"</span>]</span>
 <span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a>wvs[<span class="st">"jobs_scarce_2"</span>] <span class="op">=</span> <span class="dv">1</span><span class="op">-</span>wvs[<span class="st">"jobs_scarce_2"</span>]</span>
 <span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a>wvs[<span class="st">"income_problem"</span>] <span class="op">=</span> <span class="dv">1</span><span class="op">-</span>wvs[<span class="st">"income_problem"</span>]</span>
-<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a>wvs[<span class="st">"womens_movement"</span>] <span class="op">=</span> wvs[<span class="st">"womens_movement"</span>] <span class="co"># Agree == approval in the women's movement</span></span>
-<span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a>wvs[<span class="st">"womens_group_R"</span>] <span class="op">=</span> wvs[<span class="st">"womens_group_R"</span>] <span class="co"># Agree == does participate</span></span>
+<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a>wvs[<span class="st">"womens_movement"</span>] <span class="op">=</span> wvs[<span class="st">"womens_movement"</span>] <span class="co">#Agree == approval in the women's movement</span></span>
+<span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a>wvs[<span class="st">"womens_group_R"</span>] <span class="op">=</span> wvs[<span class="st">"womens_group_R"</span>] <span class="co">#Agree == does participate</span></span>
 <span id="cb8-12"><a href="#cb8-12" aria-hidden="true" tabindex="-1"></a>wvs[<span class="st">"wife_violence"</span>] <span class="op">=</span> <span class="dv">1</span><span class="op">-</span>wvs[<span class="st">"wife_violence"</span>]</span>
-<span id="cb8-13"><a href="#cb8-13" aria-hidden="true" tabindex="-1"></a>wvs[<span class="st">"political_opportunities"</span>] <span class="op">=</span> wvs[<span class="st">"political_opportunities"</span>] <span class="co"># Agree == many opportunities for women</span></span>
+<span id="cb8-13"><a href="#cb8-13" aria-hidden="true" tabindex="-1"></a>wvs[<span class="st">"political_opportunities"</span>] <span class="op">=</span> wvs[<span class="st">"political_opportunities"</span>] <span class="co">#Agree == many opportunities for women</span></span>
 <span id="cb8-14"><a href="#cb8-14" aria-hidden="true" tabindex="-1"></a>wvs[<span class="st">"women_democracy"</span>] <span class="op">=</span> wvs[<span class="st">"women_democracy"</span>]</span>
 <span id="cb8-15"><a href="#cb8-15" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb8-16"><a href="#cb8-16" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-17"><a href="#cb8-17" aria-hidden="true" tabindex="-1"></a>display(wvs)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb8-17"><a href="#cb8-17" aria-hidden="true" tabindex="-1"></a>display(wvs.head())</span>
+<span id="cb8-18"><a href="#cb8-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-19"><a href="#cb8-19" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">len</span>(wvs))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-display">
 <div>
 
 
-<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<table class="dataframe caption-top table table-sm table-striped small" data-quarto-postprocess="true" data-border="1">
 <thead>
 <tr class="header">
 <th data-quarto-table-cell-role="th"></th>
@@ -1300,8 +1002,8 @@ div.csl-indent {
 </thead>
 <tbody>
 <tr class="odd">
-<th data-quarto-table-cell-role="th">Andorra</th>
-<th data-quarto-table-cell-role="th">AND</th>
+<td data-quarto-table-cell-role="th">Andorra</td>
+<td data-quarto-table-cell-role="th">AND</td>
 <td>0.886454</td>
 <td>0.974104</td>
 <td>0.855578</td>
@@ -1316,8 +1018,8 @@ div.csl-indent {
 <td>0.936255</td>
 </tr>
 <tr class="even">
-<th data-quarto-table-cell-role="th">Argentina</th>
-<th data-quarto-table-cell-role="th">ARG</th>
+<td data-quarto-table-cell-role="th">Argentina</td>
+<td data-quarto-table-cell-role="th">ARG</td>
 <td>0.804586</td>
 <td>0.864407</td>
 <td>0.823529</td>
@@ -1332,8 +1034,8 @@ div.csl-indent {
 <td>0.881356</td>
 </tr>
 <tr class="odd">
-<th data-quarto-table-cell-role="th">Armenia</th>
-<th data-quarto-table-cell-role="th">ARM</th>
+<td data-quarto-table-cell-role="th">Armenia</td>
+<td data-quarto-table-cell-role="th">ARM</td>
 <td>0.525756</td>
 <td>0.817661</td>
 <td>0.569092</td>
@@ -1348,8 +1050,8 @@ div.csl-indent {
 <td>0.821750</td>
 </tr>
 <tr class="even">
-<th data-quarto-table-cell-role="th">Australia</th>
-<th data-quarto-table-cell-role="th">AUS</th>
+<td data-quarto-table-cell-role="th">Australia</td>
+<td data-quarto-table-cell-role="th">AUS</td>
 <td>0.891340</td>
 <td>0.974076</td>
 <td>0.909542</td>
@@ -1364,8 +1066,8 @@ div.csl-indent {
 <td>0.858246</td>
 </tr>
 <tr class="odd">
-<th data-quarto-table-cell-role="th">Bangladesh</th>
-<th data-quarto-table-cell-role="th">BGD</th>
+<td data-quarto-table-cell-role="th">Bangladesh</td>
+<td data-quarto-table-cell-role="th">BGD</td>
 <td>0.384167</td>
 <td>0.571667</td>
 <td>0.335000</td>
@@ -1379,112 +1081,18 @@ div.csl-indent {
 <td>0.703333</td>
 <td>0.931667</td>
 </tr>
-<tr class="even">
-<th data-quarto-table-cell-role="th">...</th>
-<th data-quarto-table-cell-role="th">...</th>
-<td>...</td>
-<td>...</td>
-<td>...</td>
-<td>...</td>
-<td>...</td>
-<td>...</td>
-<td>...</td>
-<td>...</td>
-<td>...</td>
-<td>...</td>
-<td>...</td>
-<td>...</td>
-</tr>
-<tr class="odd">
-<th data-quarto-table-cell-role="th">Uruguay</th>
-<th data-quarto-table-cell-role="th">URY</th>
-<td>0.926000</td>
-<td>0.951000</td>
-<td>0.907000</td>
-<td>0.441000</td>
-<td>0.870000</td>
-<td>0.870000</td>
-<td>0.783000</td>
-<td>0.698000</td>
-<td>0.158000</td>
-<td>0.960000</td>
-<td>0.626000</td>
-<td>0.780000</td>
-</tr>
-<tr class="even">
-<th data-quarto-table-cell-role="th">Uzbekistan</th>
-<th data-quarto-table-cell-role="th">UZB</th>
-<td>0.393600</td>
-<td>0.421600</td>
-<td>0.391200</td>
-<td>0.428800</td>
-<td>0.278400</td>
-<td>0.278400</td>
-<td>0.443200</td>
-<td>0.670400</td>
-<td>0.136000</td>
-<td>0.873600</td>
-<td>0.730400</td>
-<td>0.560800</td>
-</tr>
-<tr class="odd">
-<th data-quarto-table-cell-role="th">Venezuela</th>
-<th data-quarto-table-cell-role="th">VEN</th>
-<td>0.742017</td>
-<td>0.821008</td>
-<td>0.803361</td>
-<td>0.335294</td>
-<td>0.788235</td>
-<td>0.788235</td>
-<td>0.585714</td>
-<td>0.523529</td>
-<td>0.038655</td>
-<td>0.944538</td>
-<td>0.647059</td>
-<td>0.752941</td>
-</tr>
-<tr class="even">
-<th data-quarto-table-cell-role="th">Vietnam</th>
-<th data-quarto-table-cell-role="th">VNM</th>
-<td>0.448333</td>
-<td>0.723333</td>
-<td>0.585000</td>
-<td>0.372500</td>
-<td>0.480000</td>
-<td>0.480000</td>
-<td>0.529167</td>
-<td>0.896667</td>
-<td>0.175833</td>
-<td>0.864167</td>
-<td>0.802500</td>
-<td>0.873333</td>
-</tr>
-<tr class="odd">
-<th data-quarto-table-cell-role="th">Zimbabwe</th>
-<th data-quarto-table-cell-role="th">ZWE</th>
-<td>0.556379</td>
-<td>0.857613</td>
-<td>0.696296</td>
-<td>0.474074</td>
-<td>0.554733</td>
-<td>0.554733</td>
-<td>0.325103</td>
-<td>0.679012</td>
-<td>0.212346</td>
-<td>0.911934</td>
-<td>0.785185</td>
-<td>0.758025</td>
-</tr>
 </tbody>
 </table>
 
-<p>65 rows × 12 columns</p>
 </div>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>65</code></pre>
 </div>
 </div>
 <div id="04dc4b06" class="cell" data-execution_count="11">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="co">#Export</span></span>
-<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>wvs.to_csv(<span class="st">"../../data/processed-data/attitudes/world-values-survey/wvs_clean.csv"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="co">#Export</span></span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>wvs.to_csv(<span class="st">"../../data/processed-data/attitudes/world-values-survey/wvs_clean.csv"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 
 
