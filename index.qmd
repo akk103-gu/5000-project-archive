@@ -17,7 +17,7 @@ Research tells us that countries have vastly different policies related to famil
 
 # Authors
 
-Andrew Kim - insert bio
+Andrew Kim: First-year student in the Data Science and Analytics program. Primary research interests include labor statistics, particularly unemployment. Thinks computers are just alright. 
 
 Dana Kim - insert bio
 
