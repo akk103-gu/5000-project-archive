@@ -1,36 +1,35 @@
-# EDA via Unsupervised Learning
+---
+title: "Exploratory Data Analyis (EDA) via Unsupervised Learning"
+format: 
+  html:
+    link-external-newwindow: true 
+bibliography: ../../../assets/references.bib
+---
 
-## Dimensionality Reduction
+To better understand our data, we performed different unsupervised learning techniques on the:
 
-We conducted both dimensionality reduction and clustering for exploratory data analysis.
+1. Family Policy Data
+2. Attitudes Towards Women Data
+3. Merged Family Policy and Attitudes Towards Women Data
 
-Why?
-
-What do we hope to see?
-
-Overview of methods (consider adding this into the individual notebooks)
-
-Notes for each notebook:   
-- Go back and add to summary of results in each notebook?
-- Review dimensionality reduction and clustering requirements and add explanations to notebooks
-
-## Dimensionality reduction
-
-We conducted dimensionality reduction both separately on family policy data and attitudes data before applying it to the merged data.
-
-### Family Policy
-
-{{< embed dim-red-policy.ipynb >}}
+These unsupervised learning techniques were meant to help us understand whether there were patterns among countries that tended to have more or less generous family policy, more or less egalitarian attitudes towards women, and whether these patterns held up when looking at the merged data set of family policy and attitudes towards women. 
 
 
-TEST THIS IS SEPARATION THE NEXT SHOULD BE CODE FROM THE ATTITUDES CLEANING CODE
+# Dimensionality Reduction
 
-### Attitudes Towards Women
+First, we performed principal component analysis (PCA) and t-stochastic neighbor embeddings (T-SNE) on these 3 datasets (policy only, attitudes only, and policy + attitudes). 
 
-{{< embed dim-red-attitudes.ipynb >}}
+The results of these analyses were useful in later tasks of unsupervised learning, where being able to visualize the data in fewer dimensions while preserving as much information between the countries given the variables in the dataset helped map the unsupervised clustering results. The reduced dimensions were also helpful in the supervised learning section, where representing the attitudes data in the principal components with the most variance helped simplify the machine learning training. The results from the PCA were also helpful in identifying variables that co-varied with each other, helping us imrpove our model by reducing collinearity among variables in the dataset. In other words, we were able to remove variables that tended to be redundant to each other which can warp the machine learning tasks and model performance.
 
-## Family Policy and Attitudes Towards Women
 
-TEST THE NEXT SHOULD BE FINAL MERGE
+## Family Policy
 
-{{< embed dim-red-merged.ipynb >}}
+{{< embed dim-red-policy.ipynb echo=true >}}
+
+## Attitudes Towards Women
+
+{{< embed dim-red-attitudes.ipynb echo=true >}}
+
+## Family Policy + Attitudes Towards Women
+
+{{< embed dim-red-merged.ipynb echo=true >}}

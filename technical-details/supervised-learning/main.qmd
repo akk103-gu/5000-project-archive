@@ -1,11 +1,9 @@
-# Supervised Learning
-
-Introduction, motivation, why are we doing this and what do we hope to achieve
-
-Overview of methods (in the notebooks?)
-
-Summary and interpretation
-
-Feature selection? Why?
+---
+title: "Supervised Learning"
+format: 
+  html:
+    link-external-newwindow: true 
+bibliography: ../../assets/references.bib
+---
 
 {{< embed supervised-learning.ipynb >}}

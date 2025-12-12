@@ -1,22 +1,22 @@
-# EDA via Unsupervised Learning
+---
+title: "Exploratory Data Analyis (EDA) via Unsupervised Learning"
+format: 
+  html:
+    link-external-newwindow: true 
+bibliography: ../../../assets/references.bib
+---
 
-## Clustering
+To better understand our data, we performed different unsupervised learning techniques on the:
 
-We conducted both dimensionality reduction and clustering for exploratory data analysis. We did this for the merged dataset this time.
+1. Family Policy Data
+2. Attitudes Towards Women Data
+3. Merged Family Policy and Attitudes Towards Women Data
 
-Why?
-
-What do we hope to see?
-
-Overview of methods (consider adding this into the individual notebooks)
-
-Notes for each notebook:   
-- Go back and add to summary of results in each notebook?
-- Review dimensionality reduction and clustering requirements and add explanations to notebooks
+These unsupervised learning techniques were meant to help us understand whether there were patterns among countries that tended to have more or less generous family policy, more or less egalitarian attitudes towards women, and whether these patterns held up when looking at the merged data set of family policy and attitudes towards women. 
 
 
-### Family Policy and Attitudes Towards Women
+# Clustering
 
-TEST THE NEXT SHOULD BE FINAL MERGE
+For the unsupervised learning task of clustering, we applied 3 different clustering algorithms to the merged dataset only (family policy + attitudes towards women) to see how all variables together might define clusters of countries. We were interested to see whether the patterns that emerged in the dimensionality reduction (where certain countries of similar geographic proxmity) might also cluster together when applying various algorithims and tuning their hyperparameters. From these results, we hoped to determine whether there seemed to be a pattern among countries that were clustered together or whether any clusters formed well enough for us to reasonably say there was a pattern of similarity in both family policy and attitudes towards women in general. This would help answer our research question of whether these two facets of these countries (policy + attitudes) might be related.
 
-{{< embed clustering.ipynb >}}
+{{< embed clustering.ipynb echo=true >}}

@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-    <title>oecd-family-database – DSAN-5000: Project</title>
+    <title>Using API call for family policy data – DSAN-5000: Project</title>
     <style>
       code{white-space: pre-wrap;}
       span.smallcaps{font-variant: small-caps;}
@@ -54,27 +54,7 @@
       @media screen {
       pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
       }
-      /* CSS for citations */
-      div.csl-bib-body { }
-      div.csl-entry {
-        clear: both;
-        margin-bottom: 0em;
-      }
-      .hanging-indent div.csl-entry {
-        margin-left:2em;
-        text-indent:-2em;
-      }
-      div.csl-left-margin {
-        min-width:2em;
-        float:left;
-      }
-      div.csl-right-inline {
-        margin-left:2em;
-        padding-left:1em;
-      }
-      div.csl-indent {
-        margin-left: 2em;
-      }    </style>
+    </style>
 
     <style>
       body.hypothesis-enabled #quarto-embed-header {
@@ -126,7 +106,7 @@
       }      
     </style>
 
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.5.1/jquery.min.js" integrity="sha512-bLT0Qm9VnAYZDflyKcBaQ2gg0hSYNQrJ8RilYldYQ1FxQYoCLtUjuuRuZo+fjqhx/qtq/1itJ0C2ejDxltZVFg==" crossorigin="anonymous"></script><script>
+    <script>
     window.document.addEventListener("DOMContentLoaded", function () {
 
       var header = window.document.querySelector("#quarto-embed-header");
@@ -210,16 +190,14 @@
     "search-submit-button-title": "Submit",
     "search-label": "Search"
   }
-}</script>  <script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.6/require.min.js" integrity="sha512-c3Nl8+7g4LMSTdrm621y7kf9v3SDPnhxLNhcjFJbKECVnmZHTdo+IRO05sNLTH/D3vA6u1X32ehoLC7WFVdheg==" crossorigin="anonymous"></script>
-
-<script type="application/javascript">define('jquery', [],function() {return window.jQuery;})</script>  
+}</script>  
       </head>
 
   <body class="floating nav-fixed quarto-notebook quarto-light">
     <div id="quarto-embed-header" class="headroom fixed-top bg-primary">
       
       <a onclick="window.quartoBackToArticle(); return false;" class="btn btn-primary quarto-back-link"><i class="bi bi-caret-left"></i> Back to Article</a>
-      <h6><i class="bi bi-journal-code"></i> Data set: Child Well-being</h6>
+      <h6><i class="bi bi-journal-code"></i> Using API call for family policy data</h6>
 
             <a href="../../../technical-details/data-collection/oecd-family-database/oecd-family-database.ipynb" class="btn btn-primary quarto-download-embed" download="oecd-family-database.ipynb">Download Notebook</a>
           </div>
@@ -314,398 +292,144 @@
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
     </div>
 <!-- main -->
-<main class="content" id="quarto-document-content"><header id="title-block-header" class="quarto-title-block"></header>    <div id="a6c313b4" class="cell markdown">
-<p>Below is the code we used to initially collect the data from an API before we recognized that doing so from this specific source would limit our dataset too drastically for proper analysis.</p>
+<main class="content" id="quarto-document-content">      <header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Using API call for family policy data</h1>
 </div>
-<div id="8b941eb5" class="cell markdown">
-<p>First, we searched for relevant variables that gave us information on family policies by country in the OECD Family Database<span class="citation" data-cites="oecd_family_db"><sup><a href="#ref-oecd_family_db" role="doc-biblioref">1</a></sup></span>. There were two different datasets that contained these variables of interest:</p>
-<ul>
-<li><strong>Child Well-being</strong>
-<ul>
-<li>Longitudinal data from 2000-2021 available</li>
-<li>Variables:
-<ul>
-<li>Total length of paid maternity leave (weeks)</li>
-<li>Total length of paid paternity leave (weeks)</li>
-</ul></li>
-</ul></li>
-<li><strong>Public expenditure on family by type of expenditure (cash and in kind) in % GDP</strong>
-<ul>
-<li>Longitudinal data from 1980-2023 available</li>
-<li>Variables:
-<ul>
-<li>Percentage of GDP spent on family cash benefits, including maternity and paternity leave</li>
-</ul></li>
-</ul></li>
-</ul>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>   <div id="9894a2da-02cc-49d1-906e-668d47973daf" class="cell markdown">
+<p>Below is the code we used to initially collect the data from an API before we knew that it would limit our dataset too much.</p>
+<p>INSERT INFORMATION ABOUT HOW WE OBTAINED THE API QUERIES FROM THE OECD WEBSITE</p>
 </div>
-<div class="cell-container"><div class="cell-decorator"><pre>In [2]:</pre></div><div id="f3189ca5" class="cell" data-execution_count="2">
+<div class="cell-container"><div class="cell-decorator"><pre>In [4]:</pre></div><div id="f3189ca5" class="cell" data-execution_count="4">
 <div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> requests</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> io <span class="im">import</span> StringIO</span>
 <span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="co">#  Data set: Child Well-being</span></span>
-<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="co">#  Variable: Total length paid maternity leave, total length paid paternity leave </span></span>
-<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="co">#  Time frame: Only pulling data from 2010-2015 with below API call</span></span>
-<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="co"># Define API query URL (CSV with labels format)</span></span>
-<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>url <span class="op">=</span> <span class="st">"https://sdmx.oecd.org/public/rest/data/OECD.WISE.CWB,DSD_CWB@DF_CWB,1.0/.C1_4+C1_5.?startPeriod=2010&amp;endPeriod=2015&amp;dimensionAtObservation=AllDimensions&amp;format=csvfilewithlabels"</span></span>
-<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="co"># Fetch data</span></span>
-<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>response <span class="op">=</span> requests.get(url)</span>
-<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a><span class="co"># Load into pandas DataFrame</span></span>
-<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>df <span class="op">=</span> pd.read_csv(StringIO(response.text))</span>
-<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a><span class="co"># Display first few rows</span></span>
-<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>display(df.head())</span>
-<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a><span class="co"># Export to CSV</span></span>
-<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a><span class="co">#df.to_csv('../../data/raw-data/oecd-family-database/api/leave-length.csv', index=False) </span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<div class="cell-output cell-output-display">
-<div>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="co">#PF2-5 - Total length paid maternity leave, total length paid paternity leave in 2010-2015</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="co"># Define API query URL (CSV with labels format)</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>url <span class="op">=</span> <span class="st">"https://sdmx.oecd.org/public/rest/data/OECD.WISE.CWB,DSD_CWB@DF_CWB,1.0/.C1_4+C1_5.?startPeriod=2010&amp;endPeriod=2015&amp;dimensionAtObservation=AllDimensions&amp;format=csvfilewithlabels"</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="co"># Fetch data</span></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>response <span class="op">=</span> requests.get(url)</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a><span class="co"># Load into pandas DataFrame</span></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>df <span class="op">=</span> pd.read_csv(StringIO(response.text))</span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a><span class="co"># Display first few rows</span></span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(df.head())</span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a><span class="co"># Export to CSV</span></span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>df.to_csv(<span class="st">'../../data/raw-data/oecd-family-database/api/leave-length.csv'</span>, index<span class="op">=</span><span class="va">False</span>) </span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>  STRUCTURE                       STRUCTURE_ID    STRUCTURE_NAME ACTION  \
+0  DATAFLOW  OECD.WISE.CWB:DSD_CWB@DF_CWB(1.0)  Child well-being      I   
+1  DATAFLOW  OECD.WISE.CWB:DSD_CWB@DF_CWB(1.0)  Child well-being      I   
+2  DATAFLOW  OECD.WISE.CWB:DSD_CWB@DF_CWB(1.0)  Child well-being      I   
+3  DATAFLOW  OECD.WISE.CWB:DSD_CWB@DF_CWB(1.0)  Child well-being      I   
+4  DATAFLOW  OECD.WISE.CWB:DSD_CWB@DF_CWB(1.0)  Child well-being      I   
 
+  REF_AREA Reference area MEASURE  \
+0      AUT        Austria    C1_5   
+1      AUT        Austria    C1_5   
+2      AUT        Austria    C1_5   
+3      AUT        Austria    C1_5   
+4      AUT        Austria    C1_5   
 
-<table class="dataframe caption-top table table-sm table-striped small" data-quarto-postprocess="true" data-border="1">
-<thead>
-<tr class="header">
-<th data-quarto-table-cell-role="th"></th>
-<th data-quarto-table-cell-role="th">STRUCTURE</th>
-<th data-quarto-table-cell-role="th">STRUCTURE_ID</th>
-<th data-quarto-table-cell-role="th">STRUCTURE_NAME</th>
-<th data-quarto-table-cell-role="th">ACTION</th>
-<th data-quarto-table-cell-role="th">REF_AREA</th>
-<th data-quarto-table-cell-role="th">Reference area</th>
-<th data-quarto-table-cell-role="th">MEASURE</th>
-<th data-quarto-table-cell-role="th">Measure</th>
-<th data-quarto-table-cell-role="th">DOMAIN</th>
-<th data-quarto-table-cell-role="th">Domain</th>
-<th data-quarto-table-cell-role="th">...</th>
-<th data-quarto-table-cell-role="th">UNIT_MULT</th>
-<th data-quarto-table-cell-role="th">Unit multiplier</th>
-<th data-quarto-table-cell-role="th">UNIT_MEASURE</th>
-<th data-quarto-table-cell-role="th">Unit of measure</th>
-<th data-quarto-table-cell-role="th">BASE_PER</th>
-<th data-quarto-table-cell-role="th">Base period</th>
-<th data-quarto-table-cell-role="th">DECIMALS</th>
-<th data-quarto-table-cell-role="th">Decimals</th>
-<th data-quarto-table-cell-role="th">POP_GROUP</th>
-<th data-quarto-table-cell-role="th">Population group</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td data-quarto-table-cell-role="th">0</td>
-<td>DATAFLOW</td>
-<td>OECD.WISE.CWB:DSD_CWB@DF_CWB(1.0)</td>
-<td>Child well-being</td>
-<td>I</td>
-<td>AUT</td>
-<td>Austria</td>
-<td>C1_5</td>
-<td>Total length of paid paternity and parental le...</td>
-<td>C1</td>
-<td>Family policies</td>
-<td>...</td>
-<td>0</td>
-<td>Units</td>
-<td>WK</td>
-<td>Weeks</td>
-<td>NaN</td>
-<td>NaN</td>
-<td>1</td>
-<td>One</td>
-<td>_Z</td>
-<td>Not applicable</td>
-</tr>
-<tr class="even">
-<td data-quarto-table-cell-role="th">1</td>
-<td>DATAFLOW</td>
-<td>OECD.WISE.CWB:DSD_CWB@DF_CWB(1.0)</td>
-<td>Child well-being</td>
-<td>I</td>
-<td>AUT</td>
-<td>Austria</td>
-<td>C1_5</td>
-<td>Total length of paid paternity and parental le...</td>
-<td>C1</td>
-<td>Family policies</td>
-<td>...</td>
-<td>0</td>
-<td>Units</td>
-<td>WK</td>
-<td>Weeks</td>
-<td>NaN</td>
-<td>NaN</td>
-<td>1</td>
-<td>One</td>
-<td>_Z</td>
-<td>Not applicable</td>
-</tr>
-<tr class="odd">
-<td data-quarto-table-cell-role="th">2</td>
-<td>DATAFLOW</td>
-<td>OECD.WISE.CWB:DSD_CWB@DF_CWB(1.0)</td>
-<td>Child well-being</td>
-<td>I</td>
-<td>AUT</td>
-<td>Austria</td>
-<td>C1_5</td>
-<td>Total length of paid paternity and parental le...</td>
-<td>C1</td>
-<td>Family policies</td>
-<td>...</td>
-<td>0</td>
-<td>Units</td>
-<td>WK</td>
-<td>Weeks</td>
-<td>NaN</td>
-<td>NaN</td>
-<td>1</td>
-<td>One</td>
-<td>_Z</td>
-<td>Not applicable</td>
-</tr>
-<tr class="even">
-<td data-quarto-table-cell-role="th">3</td>
-<td>DATAFLOW</td>
-<td>OECD.WISE.CWB:DSD_CWB@DF_CWB(1.0)</td>
-<td>Child well-being</td>
-<td>I</td>
-<td>AUT</td>
-<td>Austria</td>
-<td>C1_5</td>
-<td>Total length of paid paternity and parental le...</td>
-<td>C1</td>
-<td>Family policies</td>
-<td>...</td>
-<td>0</td>
-<td>Units</td>
-<td>WK</td>
-<td>Weeks</td>
-<td>NaN</td>
-<td>NaN</td>
-<td>1</td>
-<td>One</td>
-<td>_Z</td>
-<td>Not applicable</td>
-</tr>
-<tr class="odd">
-<td data-quarto-table-cell-role="th">4</td>
-<td>DATAFLOW</td>
-<td>OECD.WISE.CWB:DSD_CWB@DF_CWB(1.0)</td>
-<td>Child well-being</td>
-<td>I</td>
-<td>AUT</td>
-<td>Austria</td>
-<td>C1_5</td>
-<td>Total length of paid paternity and parental le...</td>
-<td>C1</td>
-<td>Family policies</td>
-<td>...</td>
-<td>0</td>
-<td>Units</td>
-<td>WK</td>
-<td>Weeks</td>
-<td>NaN</td>
-<td>NaN</td>
-<td>1</td>
-<td>One</td>
-<td>_Z</td>
-<td>Not applicable</td>
-</tr>
-</tbody>
-</table>
+                                             Measure DOMAIN           Domain  \
+0  Total length of paid paternity and parental le...     C1  Family policies   
+1  Total length of paid paternity and parental le...     C1  Family policies   
+2  Total length of paid paternity and parental le...     C1  Family policies   
+3  Total length of paid paternity and parental le...     C1  Family policies   
+4  Total length of paid paternity and parental le...     C1  Family policies   
 
-<p>5 rows × 26 columns</p>
-</div>
+   ...  UNIT_MULT  Unit multiplier  UNIT_MEASURE  Unit of measure BASE_PER  \
+0  ...          0            Units            WK            Weeks      NaN   
+1  ...          0            Units            WK            Weeks      NaN   
+2  ...          0            Units            WK            Weeks      NaN   
+3  ...          0            Units            WK            Weeks      NaN   
+4  ...          0            Units            WK            Weeks      NaN   
+
+  Base period  DECIMALS Decimals POP_GROUP Population group  
+0         NaN         1      One        _Z   Not applicable  
+1         NaN         1      One        _Z   Not applicable  
+2         NaN         1      One        _Z   Not applicable  
+3         NaN         1      One        _Z   Not applicable  
+4         NaN         1      One        _Z   Not applicable  
+
+[5 rows x 26 columns]</code></pre>
 </div>
 </div></div>
-<div class="cell-container"><div class="cell-decorator"><pre>In [3]:</pre></div><div id="1e4974ce" class="cell" data-execution_count="3">
-<div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co">#  Data set: Public expenditure on family by type of expenditure (cash and in kind) in % GDP Data Set</span></span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="co">#  Variable: Percentage of GDP spent on family cash benefits (which includes maternity and paternity leave)</span></span>
-<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="co">#  Time frame: Only pulling data from 2010-2015 with below API call</span></span>
-<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="co"># Define API query URL (CSV with labels format)</span></span>
-<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>url <span class="op">=</span> <span class="st">"https://sdmx.oecd.org/public/rest/data/OECD.ELS.SPD,DSD_SOCX_AGG@DF_PUB_FAM,1.0/.A..PT_B1GQ..C+_T.TP512.?startPeriod=2010&amp;endPeriod=2015&amp;dimensionAtObservation=AllDimensions&amp;format=csvfilewithlabels"</span></span>
-<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a><span class="co"># Fetch data</span></span>
-<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>response <span class="op">=</span> requests.get(url)</span>
-<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a><span class="co"># Load into pandas DataFrame</span></span>
-<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>df <span class="op">=</span> pd.read_csv(StringIO(response.text))</span>
-<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a><span class="co"># Display first few rows</span></span>
-<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>display(df.head())</span>
-<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a><span class="co"># Export to CSV</span></span>
-<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a><span class="co">#df.to_csv('../../data/raw-data/oecd-family-database/api/family-cash-benefits.csv', index=False) </span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<div class="cell-output cell-output-display">
-<div>
+<div class="cell-container"><div class="cell-decorator"><pre>In [5]:</pre></div><div id="1e4974ce" class="cell" data-execution_count="5">
+<div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co">#PF1-1 - Percentage of GDP spent on family cash benefits (which includes maternity and paternity leave) in 2010-2015 </span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Define API query URL (CSV with labels format)</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>url <span class="op">=</span> <span class="st">"https://sdmx.oecd.org/public/rest/data/OECD.ELS.SPD,DSD_SOCX_AGG@DF_PUB_FAM,1.0/.A..PT_B1GQ..C+_T.TP512.?startPeriod=2010&amp;endPeriod=2015&amp;dimensionAtObservation=AllDimensions&amp;format=csvfilewithlabels"</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a><span class="co"># Fetch data</span></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>response <span class="op">=</span> requests.get(url)</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a><span class="co"># Load into pandas DataFrame</span></span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>df <span class="op">=</span> pd.read_csv(StringIO(response.text))</span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a><span class="co"># Display first few rows</span></span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(df.head())</span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a><span class="co"># Export to CSV</span></span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a>df.to_csv(<span class="st">'../../data/raw-data/oecd-family-database/api/family-cash-benefits.csv'</span>, index<span class="op">=</span><span class="va">False</span>) </span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>  STRUCTURE                               STRUCTURE_ID  \
+0  DATAFLOW  OECD.ELS.SPD:DSD_SOCX_AGG@DF_PUB_FAM(1.0)   
+1  DATAFLOW  OECD.ELS.SPD:DSD_SOCX_AGG@DF_PUB_FAM(1.0)   
+2  DATAFLOW  OECD.ELS.SPD:DSD_SOCX_AGG@DF_PUB_FAM(1.0)   
+3  DATAFLOW  OECD.ELS.SPD:DSD_SOCX_AGG@DF_PUB_FAM(1.0)   
+4  DATAFLOW  OECD.ELS.SPD:DSD_SOCX_AGG@DF_PUB_FAM(1.0)   
 
+                                      STRUCTURE_NAME ACTION REF_AREA  \
+0  Public expenditure on family by type of expend...      I      MEX   
+1  Public expenditure on family by type of expend...      I      MEX   
+2  Public expenditure on family by type of expend...      I      MEX   
+3  Public expenditure on family by type of expend...      I      MEX   
+4  Public expenditure on family by type of expend...      I      MEX   
 
-<table class="dataframe caption-top table table-sm table-striped small" data-quarto-postprocess="true" data-border="1">
-<thead>
-<tr class="header">
-<th data-quarto-table-cell-role="th"></th>
-<th data-quarto-table-cell-role="th">STRUCTURE</th>
-<th data-quarto-table-cell-role="th">STRUCTURE_ID</th>
-<th data-quarto-table-cell-role="th">STRUCTURE_NAME</th>
-<th data-quarto-table-cell-role="th">ACTION</th>
-<th data-quarto-table-cell-role="th">REF_AREA</th>
-<th data-quarto-table-cell-role="th">Reference area</th>
-<th data-quarto-table-cell-role="th">FREQ</th>
-<th data-quarto-table-cell-role="th">Frequency of observation</th>
-<th data-quarto-table-cell-role="th">MEASURE</th>
-<th data-quarto-table-cell-role="th">Measure</th>
-<th data-quarto-table-cell-role="th">...</th>
-<th data-quarto-table-cell-role="th">OBS_STATUS</th>
-<th data-quarto-table-cell-role="th">Observation status</th>
-<th data-quarto-table-cell-role="th">UNIT_MULT</th>
-<th data-quarto-table-cell-role="th">Unit multiplier</th>
-<th data-quarto-table-cell-role="th">DECIMALS</th>
-<th data-quarto-table-cell-role="th">Decimals</th>
-<th data-quarto-table-cell-role="th">CURRENCY</th>
-<th data-quarto-table-cell-role="th">Currency</th>
-<th data-quarto-table-cell-role="th">BASE_PER</th>
-<th data-quarto-table-cell-role="th">Base period</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td data-quarto-table-cell-role="th">0</td>
-<td>DATAFLOW</td>
-<td>OECD.ELS.SPD:DSD_SOCX_AGG@DF_PUB_FAM(1.0)</td>
-<td>Public expenditure on family by type of expend...</td>
-<td>I</td>
-<td>MEX</td>
-<td>Mexico</td>
-<td>A</td>
-<td>Annual</td>
-<td>SOCX</td>
-<td>Social expenditure</td>
-<td>...</td>
-<td>M</td>
-<td>Missing value; data cannot exist</td>
-<td>0</td>
-<td>Units</td>
-<td>1</td>
-<td>One</td>
-<td>_Z</td>
-<td>Not applicable</td>
-<td>NaN</td>
-<td>NaN</td>
-</tr>
-<tr class="even">
-<td data-quarto-table-cell-role="th">1</td>
-<td>DATAFLOW</td>
-<td>OECD.ELS.SPD:DSD_SOCX_AGG@DF_PUB_FAM(1.0)</td>
-<td>Public expenditure on family by type of expend...</td>
-<td>I</td>
-<td>MEX</td>
-<td>Mexico</td>
-<td>A</td>
-<td>Annual</td>
-<td>SOCX</td>
-<td>Social expenditure</td>
-<td>...</td>
-<td>M</td>
-<td>Missing value; data cannot exist</td>
-<td>0</td>
-<td>Units</td>
-<td>1</td>
-<td>One</td>
-<td>_Z</td>
-<td>Not applicable</td>
-<td>NaN</td>
-<td>NaN</td>
-</tr>
-<tr class="odd">
-<td data-quarto-table-cell-role="th">2</td>
-<td>DATAFLOW</td>
-<td>OECD.ELS.SPD:DSD_SOCX_AGG@DF_PUB_FAM(1.0)</td>
-<td>Public expenditure on family by type of expend...</td>
-<td>I</td>
-<td>MEX</td>
-<td>Mexico</td>
-<td>A</td>
-<td>Annual</td>
-<td>SOCX</td>
-<td>Social expenditure</td>
-<td>...</td>
-<td>M</td>
-<td>Missing value; data cannot exist</td>
-<td>0</td>
-<td>Units</td>
-<td>1</td>
-<td>One</td>
-<td>_Z</td>
-<td>Not applicable</td>
-<td>NaN</td>
-<td>NaN</td>
-</tr>
-<tr class="even">
-<td data-quarto-table-cell-role="th">3</td>
-<td>DATAFLOW</td>
-<td>OECD.ELS.SPD:DSD_SOCX_AGG@DF_PUB_FAM(1.0)</td>
-<td>Public expenditure on family by type of expend...</td>
-<td>I</td>
-<td>MEX</td>
-<td>Mexico</td>
-<td>A</td>
-<td>Annual</td>
-<td>SOCX</td>
-<td>Social expenditure</td>
-<td>...</td>
-<td>M</td>
-<td>Missing value; data cannot exist</td>
-<td>0</td>
-<td>Units</td>
-<td>1</td>
-<td>One</td>
-<td>_Z</td>
-<td>Not applicable</td>
-<td>NaN</td>
-<td>NaN</td>
-</tr>
-<tr class="odd">
-<td data-quarto-table-cell-role="th">4</td>
-<td>DATAFLOW</td>
-<td>OECD.ELS.SPD:DSD_SOCX_AGG@DF_PUB_FAM(1.0)</td>
-<td>Public expenditure on family by type of expend...</td>
-<td>I</td>
-<td>MEX</td>
-<td>Mexico</td>
-<td>A</td>
-<td>Annual</td>
-<td>SOCX</td>
-<td>Social expenditure</td>
-<td>...</td>
-<td>M</td>
-<td>Missing value; data cannot exist</td>
-<td>0</td>
-<td>Units</td>
-<td>1</td>
-<td>One</td>
-<td>_Z</td>
-<td>Not applicable</td>
-<td>NaN</td>
-<td>NaN</td>
-</tr>
-</tbody>
-</table>
+  Reference area FREQ Frequency of observation MEASURE             Measure  \
+0         Mexico    A                   Annual    SOCX  Social expenditure   
+1         Mexico    A                   Annual    SOCX  Social expenditure   
+2         Mexico    A                   Annual    SOCX  Social expenditure   
+3         Mexico    A                   Annual    SOCX  Social expenditure   
+4         Mexico    A                   Annual    SOCX  Social expenditure   
 
-<p>5 rows × 34 columns</p>
-</div>
+   ... OBS_STATUS                Observation status UNIT_MULT Unit multiplier  \
+0  ...          M  Missing value; data cannot exist         0           Units   
+1  ...          M  Missing value; data cannot exist         0           Units   
+2  ...          M  Missing value; data cannot exist         0           Units   
+3  ...          M  Missing value; data cannot exist         0           Units   
+4  ...          M  Missing value; data cannot exist         0           Units   
+
+  DECIMALS Decimals CURRENCY        Currency BASE_PER Base period  
+0        1      One       _Z  Not applicable      NaN         NaN  
+1        1      One       _Z  Not applicable      NaN         NaN  
+2        1      One       _Z  Not applicable      NaN         NaN  
+3        1      One       _Z  Not applicable      NaN         NaN  
+4        1      One       _Z  Not applicable      NaN         NaN  
+
+[5 rows x 34 columns]</code></pre>
 </div>
 </div></div>
 
 
-<div id="refs" class="references csl-bib-body" data-entry-spacing="0" data-line-spacing="2" role="list">
-<div id="ref-oecd_family_db" class="csl-entry" role="listitem">
-<div class="csl-left-margin">1. </div><div class="csl-right-inline">OECD. <a href="https://www.oecd.org/els/family/database.html"><span>OECD Family Database</span></a>. (2024).</div>
-</div>
-</div>
      </main> <!-- /main -->  <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     const icon = "";

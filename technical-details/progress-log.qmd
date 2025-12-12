@@ -1,77 +1,199 @@
 ---
-title: "Progress log"
+title: "Progress Log"
+format: 
+  html:
+    link-external-newwindow: true 
+bibliography: ../assets/references.bib
 ---
 
-Use this page to track your progress and keep a log of your contributions to the project, please update this each time you work on your project, it is generally a good habit to adopt.
+## Andrew Kim
 
-If you are working as a team, at the end, you can duplicate the project and add it to your individual portfolio websites. If you do, you **MUST** retain attribution to your teammates. Removing attribution would constitute plagiarism.
-
-## To-do
-
-* [ ] Explore possible topics by brainstorming with GPT 
-* [ ] write a technical methods sections for K-means
-* [ ] write a technical methods sections for PCA
-
-... etc 
-
-## Andrew Kim:
 **10/3**
+
 First meeting, discussed research interests and settled on something related to psychology, labor laws, and social justice. Between here and early November, had some conversations over zoom throughout the month, mostly just thinking of research topics.
+
 **11/13**
+
 This was the first day we had an agreed upon direction for the literature review. We wanted to examine the socioeconomic benefits and costs of expansions in maternity leave policy. I read and took notes on the following papers: 
-- Theory of Mandated Benefits and Evidence from Maternity Leave Policies
-- Economic Crisis and Women’s Labor Force Participation in South Korea
-- Effect of State Paid Family Leave Policies on Inequalities in Maternity Leave Usage in the United States
-- Unintended consequences of maternity leave legislation: The case of Colombia
-- Paid Childcare Leave, Fertility, and Female Labor Supply in Korea
+
+- Theory of Mandated Benefits and Evidence from Maternity Leave Policies[@givati_law_2012]
+- Economic Crisis and Women’s Labor Force Participation in South Korea[@ma_economic_2014]
+- Unintended consequences of maternity leave legislation: The case of Colombia[@uribe_unintended_2019]
+- Paid Childcare Leave, Fertility, and Female Labor Supply in Korea[@kim_paid_2023]
+  
 **11/20**
+
 The previous day we found several data sets which were of interest to our research question. Of the three outlined here, we used the WVS dataset and the Harvard PROSPERED dataset.
+
 - OECD data: useful data, but limiting ourselves to OECD countries would limit the size of our dataset too much. We pulled the OECD dataset using the OECD’s API system.
 - World Values Survey: Initially decided on using the 2010-2014 cohort to align with the now unused OECD dataset. 
 - Harvard Prospered dataset: This made it into the final dataset for policy variables.
+
 **11/22**
+
 - Conducted t-SNE analysis on the World Values Survey data, and identified clusters in the data based on geographical borders. 
 - Conducted t-SNE analysis on the OECD policy data, identifying similar geographical patterns in the data.
+
 **11/24**
+
 Meeting with Professor James
+
 - Discussed future directions for the project, given the small size of our dataset.
 - We agreed to find many more policy variables from surveys which contained relevant data for every country represented in the World Values Survey.
+
 **11/25**
+
 Created the final merge for the policy variables
+
 - Found data from the World Bank’s Women, Business, and the Law division on parenthood policy from 193 countries.
 - Found data from the World Policy Center on infant caregiving
 - Merged these two datasets to the Harvard Prospered dataset, bringing the total number of features to 15.
 - Collected findings in the data dictionary.
+
 **12/2**
+
 Took some time off from the project for Thanksgiving and in order to prepare for final exams.
+
 - Made slight changes to the cleaning process in order to preserve as many rows as possible, while imputing as few rows as possible.
 - Finished PCA and t-SNE for the final merged dataset (including both policy and attitudes data).
 - Learned about K-Fold cross validation as a viable method for conducting supervised learning with a small dataset.
 - Identified an R-squared value of 0.4 for the standard regression between the policy variables and PC1 of the attitudes survey – this was unfortunately the result of bad imputing practices.
+
 **12/4**
-Found quite high predictive power for both binary and multiclass models (ROC-AUC ~0.85 and ~0.75, respectively). Also due to irresponsible data cleaning practices.
+
+- Found quite high predictive power for both binary and multiclass models (ROC-AUC ~0.85 and ~0.75, respectively). Also due to irresponsible data cleaning practices.
+
 **12/5**
-Began organizing sources into a written literature review.
+
+- Began organizing sources into a written literature review.
+
 **12/6**
-Realized my error in the data cleaning process. Once corrected, the supervised learning models yielded far less confident results. Changes were made to the writeup, and different models were selected as optimal (changed from random forests to lasso).
+
+- Realized my error in the data cleaning process. Once corrected, the supervised learning models yielded far less confident results. Changes were made to the writeup, and different models were selected as optimal (changed from random forests to lasso).
+
 **12/7**
-Worked on the literature review.
+
+- Worked on the literature review.
+
 **12/9**
-Worked on the literature review and report.
+
+- Worked on the literature review and report.
+
 **12/10**
-Finished the report and updated the progress log.
+
+- Finished the report and updated the progress log.
 
 
 
-## Member-2
+## Dana Kim
 
-Provide their name, a link to their "About Me" page.
+**10/3**
 
-Also, describe a log of their project roles.
+- Discussed research interests and potential overlap of topics to study with Andrew
 
-**Weekly project contribution log:**
+**10/10**
 
+- Reviewed notes on discussion of research topics
+- Organized notes to synthesize the overlap in our research interests
+- Conducted preliminary search of data on topics of interest, reviewed Medicaid and Federal Student Aid data
+- Reviewed project instructions more closely to understand final deliverable requirements
 
-**W: 10-16-2024** 
+**10/17**
 
-* [x] Attend first group meeting
+- Reviewed Andrew’s Pew Research Center datasets to see if there were any relevant data points to focus on
+- Brainstormed more specific research topics based on synthesized overlap of research interests with AI
+- Narrowed down to 3 potential specific research questions, all with a similar theme on policy and labor
+- Used Gemini[@google_gemini_2025] to learn about potential sources of publicly available and data with large sample sizes
+- Practiced accessing relevant data set and reviewing data dictionary to be able to answer 1 of the specific research questions listed
+- Found IPSUM.org as a resource to access Census data that is cleaner and easier to use for analysis than directly from Census website
+- Began very preliminary literature review based on 3 specific research questions to review what kind of studies have been done on similar topics
+
+**10/24**
+
+- Review literature on paid family leave policy
+- Conduct background research on paid vs. unpaid family leave policies in the US:
+  - Role of Family Policy in Explaining the International Variation in Child Subjective Well-Being[@moreno2017policy]
+  - Fitting father into work-family policies: international challenges in turbulent times[@obrien_fitting_2013]
+  - Effect of State Paid Family Leave Policies on Inequalities in Maternity Leave Usage in the United States[@schenck_effect_2020]
+-  Find potential data sets to study paid family leave policy in US
+
+**11/13**
+
+- Refine data set selection, explore feasibility of paid family leave policy study through further literature review
+- Download potential datasets to answer this question
+
+**11/19**
+
+- Explore datasets further and extract relevant variables
+- Refine question to meet project requirements (dimensionality reduction, clustering)
+
+**11/20**
+
+- Data collection with API, fix corrupted csv datafile by downloading Rdata file and re-exporting as csv
+- Re-organized file structure in Github to stay organized, archiving files rather than deleting if needed
+
+**11/21**
+
+- Clean PROSPERED data into tidy format with country and unit of analysis
+- Clean OECD data with appropriate columns
+- Standardized data types all datasets
+- Merged cleaned/tidy datasets into one representing family policy
+- Dimensionality reduction (PCA) on family policy data
+
+**11/24**
+
+- Attended office hours with Professor James to verify understanding of dimensionality reduction and confirm whether our data set was too small
+
+**11/25**
+
+- Wrote out detailed interpretations for PCA and T-SNE and their implications for our research findings
+
+**11/28**
+
+- Reviewed clustering to apply to our dataset, practicing on Penguins data set with clearer clusters
+
+**11/30**
+
+- Re-ran and interpreted PCA and T-SNE results on new data after resolving merge challenge previously
+
+**12/2**
+
+- Re-interpreted PCA and T-SNE on policy and merged data
+- Set up clustering for merged data
+  - K-means
+
+**12/5**
+
+-  Completed clustering for merged data
+   -  K-means
+   -  DBSCAN
+   -  Agglomerative
+
+**12/6**
+
+- Finalizing clustering results including meaningful interpretations and implications for project research question
+- Started build.sh script, testing output to website
+- Created home page
+- Reviewed merged dataset for accuracy - having an unexpected effect on downstream analyses
+- Pulled old version of file from github to manually verify
+- Resolved discrepancy by extracting new variables (ISO3) from attitudes data set and translating into country names. Previously had been using different type of country code that was impacting our merge
+- Updated clustering with new data
+
+**12/7**
+
+- Building website structure and pages before writing final report (including literature review)
+- Polishing interpretations and prose for all technical sections
+- Created references.bib page with all sources to easily reference in other pages of website
+
+**12/9**
+
+- Writing data collection and data cleaning pages
+- Revising prose within data collection and data cleaning notebooks for final edits and removing any extraneous code or notes
+
+**12/10**
+
+- Finalizing interpretations and prose in data cleaning page, unsupervised page, and supervised page
+- Added more detail to interpretations in clustering notebook
+- Added to logs, updated home page
+- Updated formatting for more professional look in logs pages
+- Final push to git and GU domains for submission

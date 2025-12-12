@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>report – DSAN-5000: Project</title>
+<title>Final Report – DSAN-5000: Project</title>
 <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -190,23 +190,29 @@ div.csl-indent {
   <li><a href="#supervised-learning" id="toc-supervised-learning" class="nav-link" data-scroll-target="#supervised-learning"><strong>Supervised learning</strong></a></li>
   <li><a href="#discussion" id="toc-discussion" class="nav-link" data-scroll-target="#discussion"><strong>Discussion</strong></a></li>
   <li><a href="#appendix" id="toc-appendix" class="nav-link" data-scroll-target="#appendix"><strong>Appendix</strong></a></li>
-  <li><a href="#final-report" id="toc-final-report" class="nav-link" data-scroll-target="#final-report">Final Report</a>
-  <ul class="collapse">
-  <li><a href="#guidelines-for-creating-a-good-narrative" id="toc-guidelines-for-creating-a-good-narrative" class="nav-link" data-scroll-target="#guidelines-for-creating-a-good-narrative">Guidelines for Creating a Good Narrative</a></li>
-  <li><a href="#report-content" id="toc-report-content" class="nav-link" data-scroll-target="#report-content">Report Content</a>
-  <ul class="collapse">
-  <li><a href="#case-1-academic-oriented-projects" id="toc-case-1-academic-oriented-projects" class="nav-link" data-scroll-target="#case-1-academic-oriented-projects">Case-1: Academic-Oriented Projects</a></li>
-  <li><a href="#case-2-business-oriented-projects" id="toc-case-2-business-oriented-projects" class="nav-link" data-scroll-target="#case-2-business-oriented-projects">Case-2: Business-Oriented Projects</a></li>
-  </ul></li>
-  <li><a href="#final-tips" id="toc-final-tips" class="nav-link" data-scroll-target="#final-tips">Final Tips</a></li>
-  </ul></li>
   </ul>
 </nav>
     </div>
 <!-- main -->
-<main class="content" id="quarto-document-content"><header id="title-block-header" class="quarto-title-block"></header>
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Final Report</h1>
+</div>
 
 
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
 
 
 <section id="abstract" class="level2">
@@ -260,24 +266,24 @@ Given the potential benefits and cultural implications of a comprehensive family
 <h2 class="anchored" data-anchor-id="data-collection-and-cleaning"><strong>Data collection and cleaning</strong></h2>
 <p>Our final dataset was constructed from the following sources:</p>
 <ul>
-<li><strong>World Values Survey (Wave 7, 2017-2022)</strong> <a href="https://www.worldvaluessurvey.org/WVSDocumentationWV7.jsp">(link)</a>
+<li><a href="https://www.worldvaluessurvey.org/WVSDocumentationWV7.jsp"><strong>World Values Survey (Wave 7, 2017-2022)</strong></a>
 <ul>
 <li>An international survey of cultural beliefs, conducted every 5 years.</li>
 <li>Contains several multi-choice questions of which we selected 11 related to the status and perception of women (e.g., “Men make better political leaders than women do.”).</li>
 <li>Each entry represents a single human respondent, demographic data, and a single completed survey.</li>
 <li>Contains data for 66 countries surveyd from 2017-2022.</li>
 </ul></li>
-<li><strong>PROSPERED dataset (1995-2016)</strong> <a href="https://dataverse.harvard.edu/dataset.xhtml?persistentId=doi:10.7910/DVN/SCZU92">(link)</a>
+<li><a href="https://dataverse.harvard.edu/dataset.xhtml?persistentId=doi:10.7910/DVN/SCZU92"><strong>PROSPERED dataset (1995-2016)</strong></a>
 <ul>
 <li>An dataset of parental leave policies organized by country.</li>
 <li>Contains data for all 193 UN member states from 1995-2016.</li>
 </ul></li>
-<li><strong>World Bank Group: Women, Business, and the Law, pilot analysis (2022)</strong> <a href="https://wbl.worldbank.org/content/dam/sites/wbl/documents/2021/02/WBL2022%20Chapter%202.pdf">(link)</a>
+<li><a href="https://wbl.worldbank.org/content/dam/sites/wbl/documents/2021/02/WBL2022%20Chapter%202.pdf"><strong>World Bank Group: Women, Business, and the Law, pilot analysis (2022)</strong></a>
 <ul>
 <li>An dataset of parental leave policies and affordability of childcare services organized by country.</li>
 <li>Contains data for 95 countries in the year 2022.</li>
 </ul></li>
-<li><strong>World Policy Center: Infant caregiving policies (2022)</strong> <a href="https://www.worldpolicycenter.org/topics/gender/infant-caregiving/policies">(link)</a>
+<li><a href="https://www.worldpolicycenter.org/topics/gender/infant-caregiving/policies"><strong>World Policy Center: Infant caregiving policies (2022)</strong></a>
 <ul>
 <li>An index of parental leave policies and affordability of childcare services organized by country.</li>
 <li>Contains data for 193 countries in the year 2022.</li>
@@ -305,7 +311,7 @@ Compared to the attitude variables, the size of explained variance ratios were n
 </p>
 <img src="../assets/dim-red-merged-cell-9-output-2.png" class="img-fluid" alt="PCA loadings for the merged data"> <strong>Explained variance ratios:[2.50775225e-01 1.12940377e-01 9.21532004e-02 7.46725984e-026.45085396e-02 6.23367951e-02 4.77239189e-02 3.92029036e-02…]</strong>
 <p>
-The explanatory power of the principal components in the merged dataset is comprable to that of the policy dataset, meaning that while the variables do covary to a point, the true complexity of the dataset cannot be captured in the first few dimensions. The variables that tend to be most orthogonal to other variables are maternal_part, paid_paternity, income_problem,mtlv_pre_max_dur, university_edu, and housewife_fulfilling.
+The explanatory power of the principal components in the merged dataset is comprable to that of the policy dataset, meaning that while the variables do covary to a point, the true complexity of the dataset cannot be captured in the first few dimensions. The variables that tend to be most orthogonal to other variables are maternal_part, paid_paternity, income_problem, mtlv_pre_max_dur, university_edu, and housewife_fulfilling.
 </p>
 <p><strong>PCA demonstrates that countries do have consensus in regards to cultural attitudes towards women. Thus, loadings for PC1, PC2, and PC3 in the World Values Survey dataset were saved for further use in the supervised learning section.</strong></p>
 </section>
@@ -336,7 +342,7 @@ While there are exceptions, the countries tend to cluster with their nearest geo
 <p>
 </p><p>Interestingly, the connections become somewhat clearer on the merged dataset, in contrast to the effects of the merge on PCA. We see very clear connections on:</p></li>
 <li><p>India, Bangladesh, Pakistan, and Myanmar,</p></li>
-<li><p>Much of eastern Europe – Russia, Kazakhstan, Tajikistan, Uzbekistan, Kyrgyzstan, Armenia, Ukraine, Turkey, The Czech Republic…,</p></li>
+<li><p>Much of eastern Europe – Russia, Kazakhstan, Tajikistan, Uzbekistan, Kyrgyzstan, Armenia, Ukraine, Turkey, The Czech Republic.</p></li>
 <li><p>Western Europe, as well – Ireland, Great Britain, the Netherlands, and Andorra,</p></li>
 <li><p>Thailand, Malaysia, and Singapore,</p></li>
 <li><p>Guatemala, Mexico, Peru, and Argentina.</p>
@@ -665,70 +671,6 @@ These findings provide an interesting point of comparison to the feature selecti
 </tr>
 </tbody>
 </table>
-</section>
-</section>
-<section id="final-report" class="level1">
-<h1>Final Report</h1>
-<p><strong>Audio instructions:</strong></p>
-<p>If you want, you can listen to the instructions:</p>
-<audio controls="">
-<source src="../audio/report-page.mp3" type="audio/mpeg">
-</audio>
-<p><sup> <strong>Source</strong>: Text-to-speech conversion done with Amazon Polly on AWS </sup></p>
-<p><code>Note</code>: These audio instructions should not be included in your final submission or repository, once you are done wiht them, please delete the files and remove them from the website.</p>
-<p>This report is designed for a <strong>non-technical audience</strong> (e.g., the general public, executives, marketing teams, or clients), focusing on <strong>high-level insights</strong>, <strong>actionable results</strong>, and <strong>visualizations</strong> to convey the impact without requiring technical knowledge. The goal is to highlight how a model affects business strategy or revenue without diving into complex methods.</p>
-<section id="guidelines-for-creating-a-good-narrative" class="level2">
-<h2 class="anchored" data-anchor-id="guidelines-for-creating-a-good-narrative">Guidelines for Creating a Good Narrative</h2>
-<ul>
-<li><strong>Clear Purpose</strong>: Define the core message or objective early on.</li>
-<li><strong>Know Your Audience</strong>: Adjust language, tone, and detail based on the audience’s understanding.</li>
-<li><strong>Strong Opening</strong>: Start with a hook that sets context and stakes.</li>
-<li><strong>Logical Flow</strong>: Structure with a clear beginning, middle, and end.</li>
-<li><strong>Key Insights</strong>: Highlight the most important points; avoid unnecessary details or jargon.</li>
-<li><strong>Data Support</strong>: Use data to enhance the narrative without overwhelming.</li>
-<li><strong>Visuals</strong>: Incorporate charts to simplify ideas and engage the audience.</li>
-<li><strong>Actionable Takeaways</strong>: Conclude with recommendations or next steps.</li>
-<li><strong>Authenticity</strong>: Use storytelling to make the content engaging and relatable.</li>
-<li><strong>Revise</strong>: Edit for clarity and impact, removing unnecessary content.</li>
-</ul>
-</section>
-<section id="report-content" class="level2">
-<h2 class="anchored" data-anchor-id="report-content">Report Content</h2>
-<p>These are just examples, you can use any structure that is suitable for your project.</p>
-<section id="case-1-academic-oriented-projects" class="level3">
-<h3 class="anchored" data-anchor-id="case-1-academic-oriented-projects">Case-1: Academic-Oriented Projects</h3>
-<ul>
-<li><strong>Introduction</strong>: Provide an accessible overview and explain the motivation and importance of the research. <em>Example</em>: “This study explores how climate change affects local ecosystems, vital for wildlife conservation.”</li>
-<li><strong>Objective</strong>: Clearly define the research goal and relate it to real-world challenges. <em>Example</em>: “We aim to analyze the effects of air pollution on public health in urban areas.”</li>
-<li><strong>Key Findings</strong>: Present insights without technical terms, focusing on the impact. <em>Example</em>: “Air pollution increases the risk of respiratory diseases by 20%.”</li>
-<li><strong>Methodology Overview</strong>: Briefly explain relevant methods. <em>Example</em>: “We analyzed air quality data from 50 cities and surveyed 10,000 residents.”</li>
-<li><strong>Visualizations</strong>: Use simple graphs and infographics to convey findings. <em>Example</em>: A map showing pollution levels and a bar chart of health risks.</li>
-<li><strong>Societal Implications</strong>: Highlight the broader impact. <em>Example</em>: “This study highlights the need for better air quality policies.”</li>
-<li><strong>Call to Action</strong>: Offer recommendations based on findings. <em>Example</em>: “We recommend city planners invest in green spaces.”</li>
-<li><strong>Conclusion</strong>: Recap the main findings and societal impact. <em>Example</em>: “Understanding pollution’s health impacts will help create healthier cities.”</li>
-</ul>
-</section>
-<section id="case-2-business-oriented-projects" class="level3">
-<h3 class="anchored" data-anchor-id="case-2-business-oriented-projects">Case-2: Business-Oriented Projects</h3>
-<ul>
-<li><strong>Executive Summary</strong>: Summarize key findings and their relevance to business goals. <em>Example</em>: “This report predicts customer churn and offers strategies to reduce churn by 15%.”</li>
-<li><strong>Objective</strong>: Define the problem or question addressed. <em>Example</em>: “This project aims to identify the drivers of customer churn.”</li>
-<li><strong>Key Insights</strong>: Present the most important, actionable insights. <em>Example</em>: “Customers who interact with support twice within 30 days are 25% less likely to churn.”</li>
-<li><strong>Visualizations</strong>: Use clear graphs to convey key insights. <em>Example</em>: A bar chart showing churn likelihood based on engagement.</li>
-<li><strong>Business Implications</strong>: Explain how findings impact business outcomes and offer specific recommendations. <em>Example</em>: “Focus retention efforts on low-engagement customers.”</li>
-<li><strong>Recommendations</strong>: Provide clear, actionable steps with projections. <em>Example</em>: “Implement an automated retention campaign, reducing churn by 10%.”</li>
-<li><strong>Conclusion</strong>: Summarize findings and suggest next steps. <em>Example</em>: “Addressing churn drivers can reduce loss and improve profitability.”</li>
-<li><strong>Appendix</strong> (Optional): Additional charts or explanations for further insights.</li>
-</ul>
-</section>
-</section>
-<section id="final-tips" class="level2">
-<h2 class="anchored" data-anchor-id="final-tips">Final Tips</h2>
-<ul>
-<li><strong>Simplicity</strong>: Avoid jargon; focus on business-relevant insights.</li>
-<li><strong>Visual Focus</strong>: Prioritize charts and graphs over dense text.</li>
-<li><strong>Emphasize Impact</strong>: Always link data insights to business outcomes.</li>
-</ul>
 
 
 
@@ -862,6 +804,11 @@ These findings provide an interesting point of comparison to the feature selecti
           if (link.dataset.originalHref !== undefined) {
             link.href = link.dataset.originalHref;
           }
+            // target, if specified
+            link.setAttribute("target", "_blank");
+            if (link.getAttribute("rel") === null) {
+              link.setAttribute("rel", "noopener");
+            }
         }
       }
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {

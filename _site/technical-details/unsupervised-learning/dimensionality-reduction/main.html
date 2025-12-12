@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>main – DSAN-5000: Project</title>
+<title>Exploratory Data Analyis (EDA) via Unsupervised Learning – DSAN-5000: Project</title>
 <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -20,7 +20,62 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
-</style>
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+  margin-bottom: 0em;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
 
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.5.1/jquery.min.js" integrity="sha512-bLT0Qm9VnAYZDflyKcBaQ2gg0hSYNQrJ8RilYldYQ1FxQYoCLtUjuuRuZo+fjqhx/qtq/1itJ0C2ejDxltZVFg==" crossorigin="anonymous"></script><script src="../../../site_libs/quarto-nav/quarto-nav.js"></script>
@@ -165,61 +220,65 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#eda-via-unsupervised-learning" id="toc-eda-via-unsupervised-learning" class="nav-link active" data-scroll-target="#eda-via-unsupervised-learning">EDA via Unsupervised Learning</a>
-  <ul class="collapse">
-  <li><a href="#dimensionality-reduction" id="toc-dimensionality-reduction" class="nav-link" data-scroll-target="#dimensionality-reduction">Dimensionality Reduction</a></li>
-  <li><a href="#dimensionality-reduction-1" id="toc-dimensionality-reduction-1" class="nav-link" data-scroll-target="#dimensionality-reduction-1">Dimensionality reduction</a>
+  <li><a href="#dimensionality-reduction" id="toc-dimensionality-reduction" class="nav-link active" data-scroll-target="#dimensionality-reduction">Dimensionality Reduction</a>
   <ul class="collapse">
   <li><a href="#family-policy" id="toc-family-policy" class="nav-link" data-scroll-target="#family-policy">Family Policy</a></li>
-  </ul></li>
-  </ul></li>
-  <li><a href="#dimensionality-reduction-for-family-policy-variables" id="toc-dimensionality-reduction-for-family-policy-variables" class="nav-link" data-scroll-target="#dimensionality-reduction-for-family-policy-variables">Dimensionality Reduction for Family Policy Variables</a>
-  <ul class="collapse">
-  <li><a href="#data-pre-processing" id="toc-data-pre-processing" class="nav-link" data-scroll-target="#data-pre-processing">Data Pre-processing</a></li>
-  <li><a href="#pca" id="toc-pca" class="nav-link" data-scroll-target="#pca">PCA</a></li>
-  <li><a href="#t-sne" id="toc-t-sne" class="nav-link" data-scroll-target="#t-sne">T-SNE</a></li>
-  </ul></li>
   <li><a href="#attitudes-towards-women" id="toc-attitudes-towards-women" class="nav-link" data-scroll-target="#attitudes-towards-women">Attitudes Towards Women</a></li>
-  <li><a href="#family-policy-and-attitudes-towards-women" id="toc-family-policy-and-attitudes-towards-women" class="nav-link" data-scroll-target="#family-policy-and-attitudes-towards-women">Family Policy and Attitudes Towards Women</a></li>
-  <li><a href="#dimensionality-reduction-for-merged-dataset" id="toc-dimensionality-reduction-for-merged-dataset" class="nav-link" data-scroll-target="#dimensionality-reduction-for-merged-dataset">Dimensionality Reduction for Merged Dataset</a>
-  <ul class="collapse">
-  <li><a href="#data-pre-processing-1" id="toc-data-pre-processing-1" class="nav-link" data-scroll-target="#data-pre-processing-1">Data Pre-processing</a></li>
-  <li><a href="#pca-on-the-merged-dataset" id="toc-pca-on-the-merged-dataset" class="nav-link" data-scroll-target="#pca-on-the-merged-dataset">PCA on the merged dataset</a></li>
-  <li><a href="#t-sne-1" id="toc-t-sne-1" class="nav-link" data-scroll-target="#t-sne-1">T-SNE</a></li>
+  <li><a href="#family-policy-attitudes-towards-women" id="toc-family-policy-attitudes-towards-women" class="nav-link" data-scroll-target="#family-policy-attitudes-towards-women">Family Policy + Attitudes Towards Women</a></li>
   </ul></li>
   </ul>
-<div class="quarto-alternate-notebooks"><h2>Notebooks</h2><ul><li><a href="dim-red-attitudes-preview.html"><i class="bi bi-journal-code"></i>**Dimensionality reduction for the World Values Survey attitudes data**</a></li><li><a href="dim-red-policy-preview.html"><i class="bi bi-journal-code"></i>Dimensionality Reduction for Family Policy Variables</a></li><li><a href="dim-red-merged-preview.html"><i class="bi bi-journal-code"></i>Dimensionality Reduction for Merged Dataset</a></li></ul></div></nav>
+<div class="quarto-alternate-notebooks"><h2>Notebooks</h2><ul><li><a href="dim-red-policy-preview.html"><i class="bi bi-journal-code"></i>Data Pre-processing</a></li><li><a href="dim-red-attitudes-preview.html"><i class="bi bi-journal-code"></i>Data Pre-processing</a></li><li><a href="dim-red-merged-preview.html"><i class="bi bi-journal-code"></i>Data Pre-processing</a></li></ul></div></nav>
     </div>
 <!-- main -->
-<main class="content" id="quarto-document-content"><header id="title-block-header" class="quarto-title-block"></header>
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Exploratory Data Analyis (EDA) via Unsupervised Learning</h1>
+</div>
 
 
 
+<div class="quarto-title-meta">
 
-<section id="eda-via-unsupervised-learning" class="level1">
-<h1>EDA via Unsupervised Learning</h1>
-<section id="dimensionality-reduction" class="level2">
-<h2 class="anchored" data-anchor-id="dimensionality-reduction">Dimensionality Reduction</h2>
-<p>We conducted both dimensionality reduction and clustering for exploratory data analysis.</p>
-<p>Why?</p>
-<p>What do we hope to see?</p>
-<p>Overview of methods (consider adding this into the individual notebooks)</p>
-<p>Notes for each notebook:<br>
-- Go back and add to summary of results in each notebook? - Review dimensionality reduction and clustering requirements and add explanations to notebooks</p>
-</section>
-<section id="dimensionality-reduction-1" class="level2">
-<h2 class="anchored" data-anchor-id="dimensionality-reduction-1">Dimensionality reduction</h2>
-<p>We conducted dimensionality reduction both separately on family policy data and attitudes data before applying it to the merged data.</p>
-<section id="family-policy" class="level3">
-<h3 class="anchored" data-anchor-id="family-policy">Family Policy</h3>
-</section>
-</section>
-</section>
-<section id="dimensionality-reduction-for-family-policy-variables" class="level1 quarto-embed-nb-cell">
-<h1>Dimensionality Reduction for Family Policy Variables</h1>
-<section id="data-pre-processing" class="level2">
-<h2 class="anchored" data-anchor-id="data-pre-processing">Data Pre-processing</h2>
-<div id="6b8cc477" class="cell" data-execution_count="21">
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>To better understand our data, we performed different unsupervised learning techniques on the:</p>
+<ol type="1">
+<li>Family Policy Data</li>
+<li>Attitudes Towards Women Data</li>
+<li>Merged Family Policy and Attitudes Towards Women Data</li>
+</ol>
+<p>These unsupervised learning techniques were meant to help us understand whether there were patterns among countries that tended to have more or less generous family policy, more or less egalitarian attitudes towards women, and whether these patterns held up when looking at the merged data set of family policy and attitudes towards women.</p>
+<section id="dimensionality-reduction" class="level1">
+<h1>Dimensionality Reduction</h1>
+<p>First, we performed principal component analysis (PCA) and t-stochastic neighbor embeddings (T-SNE) on these 3 datasets (policy only, attitudes only, and policy + attitudes).</p>
+<p>The results of these analyses were useful in later tasks of unsupervised learning, where being able to visualize the data in fewer dimensions while preserving as much information between the countries given the variables in the dataset helped map the unsupervised clustering results. The reduced dimensions were also helpful in the supervised learning section, where representing the attitudes data in the principal components with the most variance helped simplify the machine learning training. The results from the PCA were also helpful in identifying variables that co-varied with each other, helping us imrpove our model by reducing collinearity among variables in the dataset. In other words, we were able to remove variables that tended to be redundant to each other which can warp the machine learning tasks and model performance.</p>
+<section id="family-policy" class="level2">
+<h2 class="anchored" data-anchor-id="family-policy">Family Policy</h2>
+<div class="quarto-embed-nb-cell">
+<section id="data-pre-processing" class="level3">
+<h3 class="anchored" data-anchor-id="data-pre-processing">Data Pre-processing</h3>
+<p>Before applying dimensionality reduction, we must prepare the data appropriately. First we will load the data as a Pandas dataframe and keep only the numerical columns, since dimensionality reduction algorthims only work on numerical data. We’ll save the “labels” of the numerical data (the country names) so we can make sense of our results after dimensionality reduction is applied.</p>
+<div id="6b8cc477" class="cell" data-execution_count="12">
+<div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="co">#Load family policy data</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>policy_df <span class="op">=</span> pd.read_csv(<span class="st">"../../../data/processed-data/policy/policy_merged.csv"</span>)</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="co">#Keep only values on which to perform PCA and T-SNE</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>countries <span class="op">=</span> policy_df[<span class="st">'country'</span>] <span class="co">#store all countries for later</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>policy_df <span class="op">=</span> policy_df.drop([<span class="st">'country'</span>,<span class="st">'ISO2'</span>,<span class="st">'ISO3'</span>, <span class="st">'Unnamed: 0'</span>], axis<span class="op">=</span><span class="dv">1</span>)</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>display(policy_df.head())</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-display">
 <div>
 
@@ -336,122 +395,18 @@ ul.task-list li input[type="checkbox"] {
 <td>1.0</td>
 <td>1.0</td>
 </tr>
-<tr class="even">
-<td data-quarto-table-cell-role="th">...</td>
-<td>...</td>
-<td>...</td>
-<td>...</td>
-<td>...</td>
-<td>...</td>
-<td>...</td>
-<td>...</td>
-<td>...</td>
-<td>...</td>
-<td>...</td>
-<td>...</td>
-<td>...</td>
-<td>...</td>
-<td>...</td>
-<td>...</td>
-</tr>
-<tr class="odd">
-<td data-quarto-table-cell-role="th">188</td>
-<td>100.0</td>
-<td>26.0</td>
-<td>6.0</td>
-<td>1.0</td>
-<td>-0.0</td>
-<td>NaN</td>
-<td>NaN</td>
-<td>NaN</td>
-<td>1.0</td>
-<td>1.0</td>
-<td>1.0</td>
-<td>1.0</td>
-<td>1.0</td>
-<td>1.0</td>
-<td>1.0</td>
-</tr>
-<tr class="even">
-<td data-quarto-table-cell-role="th">189</td>
-<td>100.0</td>
-<td>26.0</td>
-<td>8.6</td>
-<td>1.0</td>
-<td>-6.0</td>
-<td>NaN</td>
-<td>NaN</td>
-<td>NaN</td>
-<td>1.0</td>
-<td>1.0</td>
-<td>1.0</td>
-<td>1.0</td>
-<td>0.0</td>
-<td>1.0</td>
-<td>1.0</td>
-</tr>
-<tr class="odd">
-<td data-quarto-table-cell-role="th">190</td>
-<td>100.0</td>
-<td>10.0</td>
-<td>NaN</td>
-<td>1.0</td>
-<td>-0.0</td>
-<td>NaN</td>
-<td>NaN</td>
-<td>NaN</td>
-<td>0.0</td>
-<td>1.0</td>
-<td>0.0</td>
-<td>1.0</td>
-<td>0.0</td>
-<td>0.0</td>
-<td>0.0</td>
-</tr>
-<tr class="even">
-<td data-quarto-table-cell-role="th">191</td>
-<td>100.0</td>
-<td>17.1</td>
-<td>NaN</td>
-<td>0.0</td>
-<td>-24.0</td>
-<td>0.0</td>
-<td>0.0</td>
-<td>1.0</td>
-<td>1.0</td>
-<td>1.0</td>
-<td>0.0</td>
-<td>1.0</td>
-<td>1.0</td>
-<td>1.0</td>
-<td>1.0</td>
-</tr>
-<tr class="odd">
-<td data-quarto-table-cell-role="th">192</td>
-<td>100.0</td>
-<td>14.0</td>
-<td>6.4</td>
-<td>0.0</td>
-<td>-12.0</td>
-<td>0.0</td>
-<td>0.0</td>
-<td>1.0</td>
-<td>0.0</td>
-<td>1.0</td>
-<td>1.0</td>
-<td>1.0</td>
-<td>0.0</td>
-<td>1.0</td>
-<td>1.0</td>
-</tr>
 </tbody>
 </table>
 
-<p>193 rows × 15 columns</p>
 </div>
 </div>
 </div>
-<div id="0b50a9c7" class="cell" data-execution_count="22">
+<p>We check to see how many missing values we have in the dataset and where the missing values come from.</p>
+<div id="0b50a9c7" class="cell" data-execution_count="13">
+<div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co">#Count the number of missing values</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(policy_df.isnull().<span class="bu">sum</span>().<span class="bu">sum</span>()) <span class="co">#total missing values, 346</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"</span><span class="ch">\n</span><span class="st">"</span>, policy_df.isnull().<span class="bu">sum</span>()) <span class="co">#missing values per column</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="co">#print("\n", attributes.isnull().sum(axis=1)) #missing values per row</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>346
 
@@ -473,9 +428,18 @@ breastfeed_duration     19
 dtype: int64</code></pre>
 </div>
 </div>
-<p>Impute all numerical missing values, which includes both continuous and binary variables.</p>
-<p>Because dropping rows which contain NaN values would shrink the data set too much, rows with NaN values will be filled with estimates based on trends from 5 most similar rows.</p>
-<div id="4ea0af5c" class="cell" data-execution_count="23">
+<p>To manage these missing values, rather than dropping rows with missing values we decided to impute all numerical missing values, which includes both continuous and binary variables. While this creates a lot of data imputed from the existing dataset, we did this to avoid reducing our dataset even further which was already small at 193 countries for this policy-only data. The cells with NaN values will be filled with estimates based on trends from 5 most similar rows (countries).</p>
+<div id="4ea0af5c" class="cell" data-execution_count="14">
+<div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co">#Impute missing values (np.nan) since neither standardization nor PCA can be conducted below with np.nan values in data</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.impute <span class="im">import</span> KNNImputer</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>imputer <span class="op">=</span> KNNImputer(n_neighbors<span class="op">=</span><span class="dv">5</span>)  <span class="co">#create imputer object that will fill np.nan with an estimate based on the 5 most similar countries</span></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>imputer.fit(policy_df) <span class="co">#fit the imputer to the policy data</span></span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>imputer.set_output(transform<span class="op">=</span><span class="st">"pandas"</span>)</span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>policy_df <span class="op">=</span> imputer.transform(policy_df) <span class="co">#impute the policy data</span></span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>display(policy_df.head())</span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">len</span>(policy_df))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-display">
 <div>
 
@@ -601,7 +565,12 @@ dtype: int64</code></pre>
 <pre><code>193</code></pre>
 </div>
 </div>
-<div id="a6697ea1" class="cell" data-execution_count="24">
+<p>Now we check to ensure that all missing values have been handled.</p>
+<div id="a6697ea1" class="cell" data-execution_count="15">
+<div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="co">#Count the number of missing values</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(policy_df.isnull().<span class="bu">sum</span>().<span class="bu">sum</span>()) <span class="co">#total missing values, 0</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"</span><span class="ch">\n</span><span class="st">"</span>, policy_df.isnull().<span class="bu">sum</span>()) <span class="co">#missing values per column</span></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a><span class="co">#print("\n", attributes.isnull().sum(axis=1)) #missing values per row</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>0
 
@@ -623,8 +592,14 @@ breastfeed_duration     0
 dtype: int64</code></pre>
 </div>
 </div>
-<p>After imputing the missing values in all the numerical variables, we will round the binary variables before standardizing.</p>
-<div id="ffafd379" class="cell" data-execution_count="25">
+<p>After imputing the missing values in all the numerical variables, we will round the binary variables before standardizing. This is done before standardizing the data, since these columns were meant to be binary and having 0.8 where there should be a 0 or 1 would warp the results of the normalizing of each column later.</p>
+<div id="ffafd379" class="cell" data-execution_count="16">
+<div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="co">#Round imputed binary values into 0 or 1 based on imputed value</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>binary_cols <span class="op">=</span> [<span class="st">'mtlv_ten_any'</span>, <span class="st">'gvt_subsidized'</span>, <span class="st">'dismissal_prohibited'</span>, <span class="st">'dadstoo'</span>, <span class="st">'maternal_part'</span>, <span class="st">'maternal_ag'</span>, <span class="st">'maternal_dom'</span>, <span class="st">'maternal_self'</span>, <span class="st">'mat_bfeed_6mon'</span>, <span class="st">'breastfeed_duration'</span>] </span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>policy_df[binary_cols] <span class="op">=</span> policy_df[binary_cols].<span class="bu">round</span>().astype(<span class="bu">int</span>)</span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>display(policy_df.head())</span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">len</span>(policy_df))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-display">
 <div>
 
@@ -750,10 +725,26 @@ dtype: int64</code></pre>
 <pre><code>193</code></pre>
 </div>
 </div>
-<p>The data needs to be normalized now.</p>
-<p>When normalizing data, only normalize continuous variables. We will normalize binary variables as well - though we note that this will result in amplifying if a country has a policy that is rare among all countries in the dataset. For instance if only 5 countries have a policy, while others do not, these 5 countries will receive a very high z-score for their rarity in having this policy.</p>
+<p>Now we normalize the data. When normalizing data, we will normalize binary variables as well, some of which were imputed from above but all fall in either the 0 or 1 value because of the rounding above.</p>
+<p>We recognize that this will result in amplifying whether a country has a policy that is rare among all countries in the dataset. For instance if only 5 countries have a policy, while others do not, these 5 countries will receive a very high z-score for their rarity in having this policy.</p>
 <p>However, this may be favorable for our project since it will help us group together countries that may be unique in both having a rare policy. Since the policies we chose are all specific to family leave, this effect should help us detect connections between countries more easily.</p>
-<div id="07ed1227" class="cell">
+<div id="07ed1227" class="cell" data-execution_count="17">
+<div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="co">#Normalize data</span></span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.preprocessing <span class="im">import</span> StandardScaler</span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>scaler <span class="op">=</span> StandardScaler()</span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>policy_scaled<span class="op">=</span> scaler.fit_transform(policy_df)</span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a>policy_scaled_df <span class="op">=</span> pd.DataFrame(</span>
+<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a>    policy_scaled, </span>
+<span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a>    columns<span class="op">=</span>policy_df.columns, <span class="co"># to keep original column names</span></span>
+<span id="cb10-11"><a href="#cb10-11" aria-hidden="true" tabindex="-1"></a>    index<span class="op">=</span>policy_df.index <span class="co">#to keep original row indices (Countries)</span></span>
+<span id="cb10-12"><a href="#cb10-12" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb10-13"><a href="#cb10-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-14"><a href="#cb10-14" aria-hidden="true" tabindex="-1"></a>display(policy_scaled_df.head())</span>
+<span id="cb10-15"><a href="#cb10-15" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">len</span>(policy_scaled_df))</span>
+<span id="cb10-16"><a href="#cb10-16" aria-hidden="true" tabindex="-1"></a></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-display">
 <div>
 
@@ -880,9 +871,23 @@ dtype: int64</code></pre>
 </div>
 </div>
 </section>
-<section id="pca" class="level2">
-<h2 class="anchored" data-anchor-id="pca">PCA</h2>
-<div id="2f66bd88" class="cell" data-execution_count="27">
+<section id="principal-component-analysis-pca" class="level3">
+<h3 class="anchored" data-anchor-id="principal-component-analysis-pca">Principal Component Analysis (PCA)</h3>
+<p>Now that the data is prepared, we can perform PCA (and later, T-SNE).</p>
+<p>In the below cell we print out the explained variance ratio and each country’s “coordinates” in 15 dimensions, with each dimension representing one of the variables from our policy dataset.</p>
+<div id="2f66bd88" class="cell" data-execution_count="18">
+<div class="sourceCode cell-code" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="co"># CONDUCT PCA</span></span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.decomposition <span class="im">import</span> PCA</span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>pca <span class="op">=</span> PCA() <span class="co">#create PCA object</span></span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>pca_result <span class="op">=</span> pca.fit_transform(policy_scaled_df) <span class="co">#conduct pca on the normalized and imputed data</span></span>
+<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(pca.explained_variance_ratio_)</span>
+<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a><span class="co">#print(pca_result)</span></span>
+<span id="cb12-8"><a href="#cb12-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-9"><a href="#cb12-9" aria-hidden="true" tabindex="-1"></a><span class="co">#store results from PCA into df</span></span>
+<span id="cb12-10"><a href="#cb12-10" aria-hidden="true" tabindex="-1"></a>pca_df <span class="op">=</span> pd.DataFrame(data<span class="op">=</span>pca_result) <span class="co">#how much each country "varies" on PC1, PC2, PC3, PC4, etc.</span></span>
+<span id="cb12-11"><a href="#cb12-11" aria-hidden="true" tabindex="-1"></a>pca_df <span class="op">=</span> pd.concat([countries,pca_df],axis<span class="op">=</span><span class="dv">1</span>) <span class="co">#add back country names</span></span>
+<span id="cb12-12"><a href="#cb12-12" aria-hidden="true" tabindex="-1"></a>display(pca_df.head())</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[0.24366596 0.11523452 0.09627489 0.09073219 0.07119969 0.06412898
  0.06132809 0.04996105 0.04381476 0.0397621  0.03810915 0.03318103
@@ -1010,140 +1015,123 @@ dtype: int64</code></pre>
 <td>-0.436743</td>
 <td>0.095071</td>
 </tr>
-<tr class="even">
-<td data-quarto-table-cell-role="th">...</td>
-<td>...</td>
-<td>...</td>
-<td>...</td>
-<td>...</td>
-<td>...</td>
-<td>...</td>
-<td>...</td>
-<td>...</td>
-<td>...</td>
-<td>...</td>
-<td>...</td>
-<td>...</td>
-<td>...</td>
-<td>...</td>
-<td>...</td>
-<td>...</td>
-</tr>
-<tr class="odd">
-<td data-quarto-table-cell-role="th">188</td>
-<td>Venezuela</td>
-<td>2.083106</td>
-<td>0.282421</td>
-<td>-0.983741</td>
-<td>-0.254307</td>
-<td>0.315381</td>
-<td>-0.447671</td>
-<td>0.459654</td>
-<td>-1.175944</td>
-<td>0.684838</td>
-<td>-0.221590</td>
-<td>-0.168884</td>
-<td>0.096928</td>
-<td>-0.304503</td>
-<td>-0.322082</td>
-<td>0.050384</td>
-</tr>
-<tr class="even">
-<td data-quarto-table-cell-role="th">189</td>
-<td>Vietnam</td>
-<td>0.166191</td>
-<td>0.950365</td>
-<td>-0.060128</td>
-<td>-1.615294</td>
-<td>-0.527529</td>
-<td>-0.528147</td>
-<td>0.844268</td>
-<td>-0.164377</td>
-<td>1.607220</td>
-<td>0.490171</td>
-<td>2.317325</td>
-<td>0.009210</td>
-<td>-0.824232</td>
-<td>0.016526</td>
-<td>0.058877</td>
-</tr>
-<tr class="odd">
-<td data-quarto-table-cell-role="th">190</td>
-<td>Yemen</td>
-<td>-3.655346</td>
-<td>-0.724585</td>
-<td>0.826529</td>
-<td>-0.208239</td>
-<td>-0.184767</td>
-<td>-0.237527</td>
-<td>2.060738</td>
-<td>-0.029655</td>
-<td>1.235313</td>
-<td>-0.437471</td>
-<td>-0.587449</td>
-<td>-1.326852</td>
-<td>0.356662</td>
-<td>0.294345</td>
-<td>-0.023490</td>
-</tr>
-<tr class="even">
-<td data-quarto-table-cell-role="th">191</td>
-<td>Zambia</td>
-<td>-0.271221</td>
-<td>-0.246256</td>
-<td>-0.612222</td>
-<td>0.022130</td>
-<td>1.375744</td>
-<td>0.592656</td>
-<td>-1.986094</td>
-<td>0.054181</td>
-<td>1.397739</td>
-<td>1.134142</td>
-<td>0.415042</td>
-<td>-2.393088</td>
-<td>-0.015298</td>
-<td>-0.480037</td>
-<td>0.036493</td>
-</tr>
-<tr class="odd">
-<td data-quarto-table-cell-role="th">192</td>
-<td>Zimbabwe</td>
-<td>-0.382312</td>
-<td>0.465344</td>
-<td>1.399697</td>
-<td>-0.879742</td>
-<td>0.871574</td>
-<td>0.226186</td>
-<td>-0.787949</td>
-<td>0.277090</td>
-<td>0.248638</td>
-<td>0.962548</td>
-<td>0.154535</td>
-<td>0.770827</td>
-<td>-0.104707</td>
-<td>-0.023704</td>
-<td>0.104113</td>
-</tr>
 </tbody>
 </table>
 
-<p>193 rows × 16 columns</p>
 </div>
 </div>
 </div>
 <p>Based on the explained variance ratio output, we can see that PC1 accounts for almost 25% of the variance between countries. As for the remaining variance between countries, PC2 accounts for around 11.7%, PC3 accounts for about 9.5% and PC4 accounts for about 8.8%. The first 7 principal componenets account for the majority of the variation between countries (about 75% of the variation between all countries).</p>
 <p>Given these results, we can interpret this to mean that there is not really one principal component that best represents the variation between all the countries, as the ratio of explained variance is relatively low for each principal component. If we tried to use just the first principal componenet to capture information about how the countries vary given these variables, we would only see 20% of the variance between countries, ignoring a majority. This means that the dataset is very heterogeneous, implying that the variables that represent different aspects of family leave policy are highly variable. Each variable seems to be acting as an independent feature that doesn’t co-vary with others listed in this dataset. This makes sense given that policies go through long, tedious processes to be passed and thus may differ vastly from one another even if they are trying to manage a similar sphere of policy like family leave.</p>
-<div id="cbdee379" class="cell">
+<p>Now we will visualize the data in its first two principal components. Note that the below will not be very accurate, as the first 2 components only account for about 35% of the variance between countries.</p>
+<p><em>Gemini<span class="citation" data-cites="google_gemini_2025"><sup><a href="#ref-google_gemini_2025" role="doc-biblioref">1</a></sup></span> used to help render the interactive plot to the Quarto website</em></p>
+<div id="0765904a" class="cell" data-execution_count="19">
+<div class="sourceCode cell-code" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> pca_df[<span class="dv">0</span>] <span class="co">#PC1</span></span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a>y <span class="op">=</span> pca_df[<span class="dv">1</span>] <span class="co">#PC2</span></span>
+<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a>plt.figure(figsize<span class="op">=</span>(<span class="dv">10</span>, <span class="dv">8</span>))</span>
+<span id="cb14-7"><a href="#cb14-7" aria-hidden="true" tabindex="-1"></a>plt.scatter(x,y,alpha<span class="op">=</span><span class="fl">0.7</span>)</span>
+<span id="cb14-8"><a href="#cb14-8" aria-hidden="true" tabindex="-1"></a>plt.title(label<span class="op">=</span><span class="st">"Family Leave in PC1 and PC2"</span>)</span>
+<span id="cb14-9"><a href="#cb14-9" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> i,txt <span class="kw">in</span> <span class="bu">enumerate</span>(countries):</span>
+<span id="cb14-10"><a href="#cb14-10" aria-hidden="true" tabindex="-1"></a>    plt.text(x[i],y[i],txt)</span>
+<span id="cb14-11"><a href="#cb14-11" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-display">
-<pre><code>Unable to display output for mime type(s): application/vnd.plotly.v1+json</code></pre>
+<div>
+<figure class="figure">
+<p><img src="main_files/figure-html/dim-red-policy-cell-9-output-1.png" class="img-fluid figure-img"></p>
+</figure>
 </div>
 </div>
-<p>Countries that are geographically close tend to group at least somewhat close together on the reduced dimensionality graph from PCA. - Oceanic Islands: Papua New Guinea, Tonga, Nauru - Interestingly, United States of America is in the middle of these groups though it’s not geographically proximal. - They are far from others and grouped together. - Caribbean: Trinidad, Jamacia, Antigua, Grenada, St.&nbsp;Kitts and Navis, Barbados - They follow a diagonal but are in the same region on the reduced dimensions graph - Middle East: Qatar, Saudi Arabia, United Arab Emirates, Bahrain - Interestingly, Yemen and Oman are close geographically to these countries but are further from this cluster on their own. - Western Europe: Denmark, Finland, United Kingdom.</p>
-<p>Of course this isn’t perfect. Some countries that are not geographically close are shown close together on the graph. This applies to the following pairs of countries: - Brunei and Bangladesh - Dominica and Pakistan</p>
-<p>Or the other way aroud, where some countries are geographically close but not on the graph: - Japan and South Korea - Vietnam, Malaysia, and the Philippines - Iraq and Iran</p>
-<p>Many countries are grouped together in the main data cloud. Here, the countries are more difficult to parse out in geographic similarity.</p>
-<p>Overall, we can see that it varies whether geographically close countries are shown to be grouped together in the PCA reduced dimensionality view. However, there are at least a few patterns where these countries are close in the graph. Although the first two principal componenets of the policy variables only account for about 35% of the variation between countries, we can still see discernible groups of countries emerge. This may indicate that family policy is likely not determined entirely by physical location.</p>
-<div id="1d9cd4cb" class="cell" data-execution_count="29">
+</div>
+<div id="cbdee379" class="cell" data-execution_count="20">
+<div class="sourceCode cell-code" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="co"># #Visualizing the reduced dimensional data</span></span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a><span class="co"># #LLM suggested code below to visualize the first 2 principal components from PCA analysis</span></span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a><span class="co"># import plotly.express as px</span></span>
+<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a><span class="co"># from IPython.display import display, HTML # &lt;--- Import this</span></span>
+<span id="cb15-7"><a href="#cb15-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-8"><a href="#cb15-8" aria-hidden="true" tabindex="-1"></a><span class="co"># # DELETE THESE LINES:</span></span>
+<span id="cb15-9"><a href="#cb15-9" aria-hidden="true" tabindex="-1"></a><span class="co"># # import plotly.io as pio</span></span>
+<span id="cb15-10"><a href="#cb15-10" aria-hidden="true" tabindex="-1"></a><span class="co"># # pio.renderers.default = "iframe"</span></span>
+<span id="cb15-11"><a href="#cb15-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-12"><a href="#cb15-12" aria-hidden="true" tabindex="-1"></a><span class="co"># fig = px.scatter(</span></span>
+<span id="cb15-13"><a href="#cb15-13" aria-hidden="true" tabindex="-1"></a><span class="co">#     pca_df, </span></span>
+<span id="cb15-14"><a href="#cb15-14" aria-hidden="true" tabindex="-1"></a><span class="co">#     x=0, </span></span>
+<span id="cb15-15"><a href="#cb15-15" aria-hidden="true" tabindex="-1"></a><span class="co">#     y=1, </span></span>
+<span id="cb15-16"><a href="#cb15-16" aria-hidden="true" tabindex="-1"></a><span class="co">#     hover_name='country',</span></span>
+<span id="cb15-17"><a href="#cb15-17" aria-hidden="true" tabindex="-1"></a><span class="co">#     title='Interactive PCA Map: Family Policy Clusters',</span></span>
+<span id="cb15-18"><a href="#cb15-18" aria-hidden="true" tabindex="-1"></a><span class="co">#     width=1000,</span></span>
+<span id="cb15-19"><a href="#cb15-19" aria-hidden="true" tabindex="-1"></a><span class="co">#     height=800</span></span>
+<span id="cb15-20"><a href="#cb15-20" aria-hidden="true" tabindex="-1"></a><span class="co"># )</span></span>
+<span id="cb15-21"><a href="#cb15-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-22"><a href="#cb15-22" aria-hidden="true" tabindex="-1"></a><span class="co"># fig.add_vline(x=0, line_width=1)</span></span>
+<span id="cb15-23"><a href="#cb15-23" aria-hidden="true" tabindex="-1"></a><span class="co"># fig.add_hline(y=0, line_width=1)</span></span>
+<span id="cb15-24"><a href="#cb15-24" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-25"><a href="#cb15-25" aria-hidden="true" tabindex="-1"></a><span class="co"># var_pc1 = pca.explained_variance_ratio_[0] * 100</span></span>
+<span id="cb15-26"><a href="#cb15-26" aria-hidden="true" tabindex="-1"></a><span class="co"># var_pc2 = pca.explained_variance_ratio_[1] * 100</span></span>
+<span id="cb15-27"><a href="#cb15-27" aria-hidden="true" tabindex="-1"></a><span class="co"># fig.update_xaxes(title_text=f'PC1 ({var_pc1:.1f}%)')</span></span>
+<span id="cb15-28"><a href="#cb15-28" aria-hidden="true" tabindex="-1"></a><span class="co"># fig.update_yaxes(title_text=f'PC2 ({var_pc2:.1f}%)')</span></span>
+<span id="cb15-29"><a href="#cb15-29" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-30"><a href="#cb15-30" aria-hidden="true" tabindex="-1"></a><span class="co"># # CHANGE fig.show() TO THIS:</span></span>
+<span id="cb15-31"><a href="#cb15-31" aria-hidden="true" tabindex="-1"></a><span class="co"># # This converts the plot to a self-contained HTML string and embeds it directly.</span></span>
+<span id="cb15-32"><a href="#cb15-32" aria-hidden="true" tabindex="-1"></a><span class="co"># display(HTML(fig.to_html(include_plotlyjs='cdn')))</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p>Countries that are geographically close tend to group somewhat close together on when looking at the first two principal components of the data.</p>
+<ul>
+<li>Oceanic Islands: Papua New Guinea, Tonga, Nauru
+<ul>
+<li>Interestingly, United States of America is in the middle of these groups though it’s not geographically proximal.</li>
+<li>This group of countries is quite far from other countries, but grouped together to each other.</li>
+</ul></li>
+<li>Caribbean: Trinidad, Jamacia, Antigua, Grenada, St.&nbsp;Kitts and Navis, Barbados
+<ul>
+<li>They follow a diagonal but are in the same region on when looking at PC1 and PC2.</li>
+</ul></li>
+<li>Middle East: Qatar, Saudi Arabia, United Arab Emirates, Bahrain
+<ul>
+<li>Interestingly, Yemen and Oman are close geographically to these countries but are further from this group on their own.</li>
+</ul></li>
+<li>Western Europe: Denmark, Finland, United Kingdom.</li>
+</ul>
+<p>However, this does not seem to apply for all countries. Some countries that are not geographically close are shown close together in the visualization of PC1 and PC2. For instance, the following pairs of countries are far apart geographically, but close when looking at PC1 and PC2.</p>
+<ul>
+<li>Brunei and Bangladesh</li>
+<li>Dominica and Pakistan</li>
+</ul>
+<p>A similar pattern emerges for countries that are geographically close but nowhere near each other when looking at PC1 or PC2.</p>
+<ul>
+<li>Japan and South Korea</li>
+<li>Vietnam, Malaysia, and the Philippines</li>
+<li>Iraq and Iran</li>
+</ul>
+<p>Many countries on PC1 and PC2 are grouped together in the main data cloud. Here, the countries are more difficult to parse out in geographic similarity.</p>
+<p>Overall, we can see that geographic proximity may account for some of the variation between countries when looking at PC1 and PC2. However, this does not seem to be a dominant pattern for all countries, meaning that geographic proximity may not necessarily determine a country’s family policies. Even when the first two principal componenets of the policy variables account for about 35% of the variation between countries, we can still see discernible groups of countries emerge, which suggests geographic proximity may have some influence, but the deviations from this pattern indicate that family policy can vary among geographically proximal countries.</p>
+<p>Next we will check the loadings of the principal componenets to see which variables of family policy contribute the most to each principal component. In other words, looking at the loadings will help us see which variables drive the variation between countries the “most” (as defined by how much variance each principal component explains between the countries).</p>
+<div id="1d9cd4cb" class="cell" data-execution_count="21">
+<div class="sourceCode cell-code" id="cb16"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="co">#Checking the loadings to see what variables make up each principal component</span></span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a><span class="co">#Create dataframe of loadings</span></span>
+<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a>variables <span class="op">=</span> [<span class="st">"mtlv_min_amt"</span>,<span class="st">"mtlv_pdr"</span>,<span class="st">"mtlv_pre_max_dur"</span>,<span class="st">"mtlv_ten_any"</span>,<span class="st">"mtlv_tencont_months"</span>,<span class="st">"gvt_subsidized"</span>,<span class="st">"paid_paternity"</span>,<span class="st">"dismissal_prohibited"</span>,<span class="st">"dadstoo"</span>,<span class="st">"maternal_part"</span>,<span class="st">"maternal_dom"</span>,<span class="st">"maternal_ag"</span>,<span class="st">"maternal_self"</span>,<span class="st">"mat_bfeed_6mon"</span>,<span class="st">"breastfeed_duration"</span>]</span>
+<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a><span class="co">#Recommended by LLM to be able to create df of loadings from pca results</span></span>
+<span id="cb16-7"><a href="#cb16-7" aria-hidden="true" tabindex="-1"></a>loadings_df <span class="op">=</span> pd.DataFrame(</span>
+<span id="cb16-8"><a href="#cb16-8" aria-hidden="true" tabindex="-1"></a>    pca.components_.T, <span class="co">#transpose since PCA object will output the components with PC values as rows rather than columns</span></span>
+<span id="cb16-9"><a href="#cb16-9" aria-hidden="true" tabindex="-1"></a>    columns<span class="op">=</span>[<span class="ss">f"PC</span><span class="sc">{</span>i<span class="op">+</span><span class="dv">1</span><span class="sc">}</span><span class="ss">"</span> <span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(<span class="bu">len</span>(variables))], </span>
+<span id="cb16-10"><a href="#cb16-10" aria-hidden="true" tabindex="-1"></a>    index<span class="op">=</span>variables </span>
+<span id="cb16-11"><a href="#cb16-11" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb16-12"><a href="#cb16-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-13"><a href="#cb16-13" aria-hidden="true" tabindex="-1"></a>display(loadings_df.head())</span>
+<span id="cb16-14"><a href="#cb16-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-15"><a href="#cb16-15" aria-hidden="true" tabindex="-1"></a><span class="co">#Visualize loadings with heatmap to read more easily</span></span>
+<span id="cb16-16"><a href="#cb16-16" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> seaborn <span class="im">as</span> sns</span>
+<span id="cb16-17"><a href="#cb16-17" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb16-18"><a href="#cb16-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-19"><a href="#cb16-19" aria-hidden="true" tabindex="-1"></a>plt.figure(figsize<span class="op">=</span>(<span class="dv">10</span>, <span class="dv">8</span>))</span>
+<span id="cb16-20"><a href="#cb16-20" aria-hidden="true" tabindex="-1"></a>sns.heatmap(loadings_df, cmap<span class="op">=</span><span class="st">'coolwarm'</span>, center<span class="op">=</span><span class="dv">0</span>, annot<span class="op">=</span><span class="va">True</span>, fmt<span class="op">=</span><span class="st">".2f"</span>)</span>
+<span id="cb16-21"><a href="#cb16-21" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-display">
 <div>
 
@@ -1268,24 +1256,37 @@ dtype: int64</code></pre>
 <div class="cell-output cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="main_files/figure-html/dim-red-policy-cell-10-output-2.png" class="img-fluid figure-img"></p>
+<p><img src="main_files/figure-html/dim-red-policy-cell-11-output-2.png" class="img-fluid figure-img"></p>
 </figure>
 </div>
 </div>
 </div>
-<p>PC1: As we can see from the loadings of PC1, there is no one variable that dominates this dimension. Nearly every variable contributes relatively equally to the variation between countries meaning that primary way that countries differ from each other in family policy is in the comprehensiveness of them. Countries that tend to have one subset of these family policies tend to have others. However, maternity leave minimum wage replacement (mtlv_min_amt = 0.04) has the lowest loading for PC1. This suggests that the minimum maternity leave wage replacement rate is likely not correlated with these other variables that represent comprehensive family policy coverage, but rather operates independently.</p>
-<p>In fact, if we look at PC5, minimum maternity leave wage replacement rate dominates this dimension with a loading of 0.82, meaning it likely varies independently from most other variables. In the same dimension, there are just a few variables that have moderately negative loadings, suggesting that whether a country offers paternity leave (-0.27) or has tenure requirements for maternity leave eligibility (-0.25) negatively correlates with the generosity of their minimum maternity leave wage replacement rate. This means countries that offer higher minimum wage replacement for maternity leave users tend to not offer paternity leave nor have tenure requirements for maternity leave.</p>
-<p>PC2: In PC2, which accounts for about 11.7% of the variation between all countries, there are three variables that are the biggest drivers of this component: breastfeed_duration (0.55), mat_bfeed_6mon (0.51), mtlv_tencont_months (0.43). This suggests that policies focusing on breastfeeding breaks operates as a separate dimension of family policy. The same applies for the length of tenure requirement for maternity leave eligibility.</p>
-<p>At the same time, the moderate negative loadings, from maternal_self (-0.29) and maternal_ag (-0.24) tell us that breastfeeding and length of tenure requirements for maternity leave eligibility are moderately negatively correlated with whether countries are likely to offer maternity leave benefits to self-employed or agricultural workers. This means that countries that focus on breastfeeding and setting shorter tenure requirements for maternity leave unfortunately tend not to cover self-employed or agricultural workers.</p>
-<p>PC3: PC3 has its highest positive loadings from maternal_part (0.42), maternal_dom (0.31), maternal_ag (0.51) and its highest negative loadings from gvt_subsidized (-0.35). This suggests that countries that do not government subsidize their maternity leave benefits also tend to extend their maternity leave protections to more vulnerable workers such as those working part-time, in domestic occupations, or in agricultural occupations. This gives us insight that while broader protections for maternal leave can be extended to these less traditional working roles, they are likely financed by entities other than the government (i.e.&nbsp;employers).</p>
-<p>PC4: PC4 offers intresting insights about the difference in countries’ focus on mothers and fathers in their family policies. Countries that tend to offer longer maternity leave both overall and in the amount allocated before birth (mtlv_pdr = 0.50, mtlv_pre_max_dur = 0.51), also tend not to offer paid paternity leave nor policies that are designed to split responsibility for child rearing between mothers and fathers. This suggests a pattern among countries there is little consideration for fathers’ participation in child rearing even for countries who offer longer maternity leave. This could be interpreted to imply that countries who offer longer maternity leave do so in relation to their lack of expectation for fathers’ contribution to child rearing. On the other hand, it also suggests that countries that offer shorter maternity leave lengths are likely to do so in relation to the expectation that fathers have a more involved contribution to child-rearing.</p>
-<p>PC6: In PC6, we can see that whether a country has tenure requirements for their maternity leave (mtlv_ten_any = 0.87) operates relatively independently of other variables. This implies that eligibility barriers are independent other generosity of family policy.</p>
-<p>Overall, the loadings show us that family policy is made up of distinct dimensions rather than one index of generosity. It is more nuanced than whether or not a country is offering enough leave for child-rearing, and the difference in loadings among the principal components that make up the majority of the variance tells us how these variables contribute to the difference between countries.</p>
+<p>PC1: As we can see from the loadings of PC1, there is no one variable that dominates this dimension. Nearly every variable contributes relatively equally to the variation between countries meaning that primary way that countries differ from each other in family policy is in how comprehensive they are. In other words, countries that tend to have one subset of these family policies tend to also offer the other family policies. However, the maternity leave minimum wage replacement (mtlv_min_amt = 0) has the lowest loading for PC1. This suggests that the minimum maternity leave wage replacement rate is likely not correlated with these other variables that represent comprehensive family policy coverage, but rather operates independently.</p>
+<p>In fact, if we look at PC5, minimum maternity leave wage replacement rate dominates this dimension with a loading of 0.83, meaning it likely varies independently from most other variables. In the same dimension, there are a few variables that have moderately negative loadings, suggesting for instance that whether a country offers paternity leave (-0.33), includes fathers in leave policies (-0.23) or has tenure requirements for maternity leave eligibility (-0.17) negatively correlates with the generosity of their minimum maternity leave wage replacement rate. This means countries that offer higher minimum wage replacement for maternity leave users tend to not offer paternity leave, nor include fathers in family leave policies, nor have tenure requirements for maternity leave. This can be interpreted to mean that there is a pattern among countries where they may have higher expectations on women to be the primary caregiver for children rather than men, leading them to offering “better” maternity leave (longer leave, less requirements to qualify) in leiu of including fathers in family leave policies.</p>
+<p>PC2: In PC2, which accounts for about 11.7% of the variation between all countries, there are three variables that are the biggest drivers of this component: breastfeed_duration (0.56), mat_bfeed_6mon (0.51), mtlv_tencont_months (0.41). This suggests that policies focusing on breastfeeding breaks or the length of tenure requiremenst for maternity leave eligibility operate as a separate dimensions of family policy.</p>
+<p>At the same time, the moderate negative loadings, from maternal_self (-0.26) and maternal_ag (-0.28) tell us that breastfeeding and length of tenure requirements for maternity leave eligibility are somewhat negatively correlated with whether countries are likely to offer maternity leave benefits to self-employed or agricultural workers. This can be inferred to mean that countries that focus on breastfeeding and setting shorter tenure requirements for maternity leave unfortunately tend not to extend these benefits to self-employed or agricultural workers.</p>
+<p>PC3: PC3 has its highest positive loadings from maternal_part (0.46), maternal_dom (0.32), maternal_ag (0.45) and its highest negative loadings from gvt_subsidized (-0.33). This suggests that countries whose government does not subsidize their maternity leave benefits also tend to extend their maternity leave protections to more vulnerable workers such as those working part-time, in domestic occupations, or in agricultural occupations. This gives us insight that if maternal leave protections are extended to those in less traditional roles, they are likely financed by entities other than the government, perhaps by the employers themselves.</p>
+<p>PC4: PC4 offers intresting insights about the difference in countries’ focus on mothers and fathers in their family policies. Countries that tend to offer longer maternity leave both overall and in the amount allocated before birth (mtlv_pdr = 0.34, mtlv_pre_max_dur = 0.54), also tend not to offer paid paternity leave (paid_paternity = -0.52) nor policies that are designed to split responsibility for child rearing between mothers and fathers (dadstoo = -0.42). This suggests a pattern among countries there is little consideration for fathers’ participation in child rearing even for countries who offer longer maternity leave. This could be interpreted to imply that countries who offer longer maternity leave do so in relation to their lack of expectation for fathers’ contribution to child rearing. Conversely, it also suggests that countries that offer shorter maternity leave lengths are likely to do so in relation to the expectation that fathers have a more involved contribution to child-rearing.</p>
+<p>PC6: In PC6, we can see that whether a country has tenure requirements for their maternity leave (mtlv_ten_any = 0.91) operates relatively independently of other variables. This implies that eligibility barriers are likely independent other aspects of family policy among countries.</p>
+<p>Overall, the loadings show us that family policy is made up of distinct dimensions rather than one index of generosity. The distinction is more nuanced than whether or not a country is offering enough leave for child-rearing, but rather includes aspects such as whether those countries may place more expectations on women to be the primary caregiver, how well prioritized breastfeeding breaks are in family policy, and how differently these family policies are offered to workers in less traditional roles. The difference in loadings of the principal components have helped illuminate these different aspects of policy and how they may interact with each other.</p>
 </section>
-<section id="t-sne" class="level2">
-<h2 class="anchored" data-anchor-id="t-sne">T-SNE</h2>
-<p>Using t-SNE, we can see the relationship between countries given these variables. This approach is also dimensionality reduction but is a non-linear approach which means that relationships (which may not always be linear) are preserved better than with PCA which takes a linear approach. T-SNE prioritizes local relationships between countries rather than trying to break down the data “cloud” into its various dimensions.</p>
-<div id="1d6eebdc" class="cell" data-execution_count="34">
+<section id="t-distributed-stochastic-neighbor-embedding-t-sne" class="level3">
+<h3 class="anchored" data-anchor-id="t-distributed-stochastic-neighbor-embedding-t-sne">t-Distributed Stochastic Neighbor Embedding (t-SNE)</h3>
+<p>PCA was useful in preserving the global relationships between countries, however this may oversimplify the complex nature of family policy among countries by trying to “compress” all 15 dimensions into 15 linear dimensions. So in this section we will apply t-SNE which is another dimensionality reduction technique but differs from PCA by preserving local relationships by adapting to the underlying shape of the data. It does this by ‘unfolding’ the dimensions by modeling the probability that two points are neighbors, which may not always be a linear relationship.</p>
+<p>When interpreting the t-SNE results we will not be able to make interpretations based on distance, but rather the similarity between countries will be represented by how well they cluster with another.</p>
+<div id="1d6eebdc" class="cell" data-execution_count="22">
+<div class="sourceCode cell-code" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.manifold <span class="im">import</span> TSNE</span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a><span class="co">#Perform t-sne on the normalized and imputed dataframe</span></span>
+<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a>tsne <span class="op">=</span> TSNE(n_components <span class="op">=</span> <span class="dv">2</span>, perplexity<span class="op">=</span><span class="dv">10</span>, random_state<span class="op">=</span><span class="dv">42</span>) </span>
+<span id="cb17-6"><a href="#cb17-6" aria-hidden="true" tabindex="-1"></a>tsne_result <span class="op">=</span> tsne.fit_transform(policy_scaled_df) </span>
+<span id="cb17-7"><a href="#cb17-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-8"><a href="#cb17-8" aria-hidden="true" tabindex="-1"></a><span class="co">#Store results from TSNE into df</span></span>
+<span id="cb17-9"><a href="#cb17-9" aria-hidden="true" tabindex="-1"></a>tsne_df <span class="op">=</span> pd.DataFrame(tsne_result)</span>
+<span id="cb17-10"><a href="#cb17-10" aria-hidden="true" tabindex="-1"></a>tsne_df <span class="op">=</span> tsne_df.rename(columns <span class="op">=</span> {<span class="dv">0</span>:<span class="st">"dim_1"</span>,<span class="dv">1</span>:<span class="st">"dim_2"</span>})</span>
+<span id="cb17-11"><a href="#cb17-11" aria-hidden="true" tabindex="-1"></a>family_policy_tsne <span class="op">=</span> pd.concat([countries,tsne_df],axis<span class="op">=</span><span class="dv">1</span>) </span>
+<span id="cb17-12"><a href="#cb17-12" aria-hidden="true" tabindex="-1"></a>display(family_policy_tsne.head())</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-display">
 <div>
 
@@ -1336,34 +1337,75 @@ dtype: int64</code></pre>
 </div>
 </div>
 </div>
-<div id="644a02ee" class="cell" data-execution_count="35">
+<div id="644a02ee" class="cell" data-execution_count="23">
+<div class="sourceCode cell-code" id="cb18"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> tsne_df[<span class="st">'dim_1'</span>]</span>
+<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a>y <span class="op">=</span> tsne_df[<span class="st">'dim_2'</span>]</span>
+<span id="cb18-5"><a href="#cb18-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-6"><a href="#cb18-6" aria-hidden="true" tabindex="-1"></a>plt.figure(figsize<span class="op">=</span>(<span class="dv">10</span>, <span class="dv">8</span>))</span>
+<span id="cb18-7"><a href="#cb18-7" aria-hidden="true" tabindex="-1"></a>plt.scatter(x,y,alpha<span class="op">=</span><span class="fl">0.7</span>)</span>
+<span id="cb18-8"><a href="#cb18-8" aria-hidden="true" tabindex="-1"></a>plt.title(label<span class="op">=</span><span class="st">"Family Leave in t-SNE Reduced Dimensions"</span>)</span>
+<span id="cb18-9"><a href="#cb18-9" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> i,txt <span class="kw">in</span> <span class="bu">enumerate</span>(countries):</span>
+<span id="cb18-10"><a href="#cb18-10" aria-hidden="true" tabindex="-1"></a>    plt.text(x[i],y[i],txt)</span>
+<span id="cb18-11"><a href="#cb18-11" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="main_files/figure-html/dim-red-policy-cell-12-output-1.png" class="img-fluid figure-img"></p>
+<p><img src="main_files/figure-html/dim-red-policy-cell-13-output-1.png" class="img-fluid figure-img"></p>
 </figure>
 </div>
 </div>
 </div>
-<div id="ba324ecb" class="cell">
-<div class="cell-output cell-output-display">
-<pre><code>Unable to display output for mime type(s): application/vnd.plotly.v1+json</code></pre>
+<div id="ba324ecb" class="cell" data-execution_count="24">
+<div class="sourceCode cell-code" id="cb19"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="co"># import plotly.express as px</span></span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a><span class="co"># fig = px.scatter(tsne_df,</span></span>
+<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a><span class="co">#                  x = tsne_df['dim_1'],</span></span>
+<span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a><span class="co">#                  y = tsne_df['dim_2'], </span></span>
+<span id="cb19-6"><a href="#cb19-6" aria-hidden="true" tabindex="-1"></a><span class="co">#                  title="T-SNE Dimensionality Reduction: Family Leave Policy by Country",</span></span>
+<span id="cb19-7"><a href="#cb19-7" aria-hidden="true" tabindex="-1"></a><span class="co">#                  hover_name=family_policy_tsne['country']</span></span>
+<span id="cb19-8"><a href="#cb19-8" aria-hidden="true" tabindex="-1"></a><span class="co">#                 )</span></span>
+<span id="cb19-9"><a href="#cb19-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-10"><a href="#cb19-10" aria-hidden="true" tabindex="-1"></a><span class="co"># fig.show()</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
-</div>
-<p>The results of the T-SNE dimensionality reduction gives us very similar results as the PCA, especially when looking for countries being grouped together by similar geographic proxmimity. - Oceanic Islands: Papua New Guinea, Tonga, Nauru - Interestingly, United States of America is in the middle of these groups though it’s not geographically proximal. - They are far from others and grouped together. - Caribbean: Trinidad, Jamacia, Antigua, Grenada, St.&nbsp;Kitts and Navis, Barbados - Middle East: Qatar, Saudi Arabia, United Arab Emirates, Bahrain - Interestingly, Yemen and Oman are close geographically to these countries but are further from this cluster on their own. - Western Europe: Finland, United Kingdom.</p>
-<p>Of course this isn’t perfect. Some countries that are not geographically close are shown close together on the graph. This applies to the following pairs of countries: - Japan, Congo - France, Mongolia</p>
-<p>Or the other way aroud, where some countries are geographically close but not on the graph: - Japan and South Korea - Iraq and Iran</p>
-<p>A similar conclusion can be drawn from the T-SNE results which show us that geographically proximal countries are grouped together soemtimes, but it varies. Again, with these mixed results, we see that countries are similar in family policy not solely based on geographic proximity.</p>
+<p>The results of the t-SNE dimensionality reduction gives us very similar results as the PCA, especially when looking for countries being grouped together by similar geographic proxmimity.</p>
+<ul>
+<li><p>Oceanic Islands: Papua New Guinea, Tonga, Nauru</p>
+<ul>
+<li>Interestingly, United States of America is still in the middle of these groups though it’s not geographically proximal.</li>
+</ul></li>
+<li><p>Caribbean: Trinidad, Jamacia, Antigua, Grenada, St.&nbsp;Kitts and Navis, Barbados</p></li>
+<li><p>Middle East: Qatar, Saudi Arabia, United Arab Emirates, Bahrain</p>
+<ul>
+<li>Interestingly, Yemen and Oman are close geographically to these countries but are further from this cluster on their own.</li>
+</ul></li>
+<li><p>Western Europe: Finland, United Kingdom.</p></li>
+</ul>
+<p>Again, this pattern isn’t perfect. Some countries that are not geographically close seem to cluster together above. This applies to the following pairs of countries: - Japan, Congo - France, Mongolia</p>
+<p>Or the other way aroud, where some countries are geographically close but not clustering: - Japan and South Korea - Iraq and Iran</p>
+<p>Thus, we can drawn very similar conclusion as we did from the PCA analysis, which is that geographic proximity may have some influence in similarity between countries in family policy, but that this not a deterministic rule.</p>
 </section>
-<a class="quarto-notebook-link" id="nblink-1" href="dim-red-policy-preview.html#1ac5932a">Source: Dimensionality Reduction for Family Policy Variables</a></section>
-<p>TEST THIS IS SEPARATION THE NEXT SHOULD BE CODE FROM THE ATTITUDES CLEANING CODE</p>
-<section id="attitudes-towards-women" class="level3">
-<h3 class="anchored" data-anchor-id="attitudes-towards-women">Attitudes Towards Women</h3>
+<a class="quarto-notebook-link" id="nblink-1" href="dim-red-policy-preview.html#95797d24">Source: Data Pre-processing</a></div>
 </section>
+<section id="attitudes-towards-women" class="level2">
+<h2 class="anchored" data-anchor-id="attitudes-towards-women">Attitudes Towards Women</h2>
 <div class="quarto-embed-nb-cell">
-<section id="dimensionality-reduction-for-the-world-values-survey-attitudes-data" class="level3">
-<h3 class="anchored" data-anchor-id="dimensionality-reduction-for-the-world-values-survey-attitudes-data"><strong>Dimensionality reduction for the World Values Survey attitudes data</strong></h3>
-<div id="7b68dcdb" class="cell" data-execution_count="1">
+<section id="data-pre-processing-1" class="level3">
+<h3 class="anchored" data-anchor-id="data-pre-processing-1">Data Pre-processing</h3>
+<p>Again we must load the data and prepare it for the process of PCA and t-SNE later. We will follow very similar steps to the ones taken for family policy.</p>
+<p>We will keep only one of the jobs_scarce columns since they represent essentially the same information.</p>
+<div id="7b68dcdb" class="cell" data-execution_count="11">
+<div class="sourceCode cell-code" id="cb20"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-4"><a href="#cb20-4" aria-hidden="true" tabindex="-1"></a>wvs <span class="op">=</span> pd.read_csv(<span class="st">"../../../data/processed-data/attitudes/world-values-survey/wvs_clean.csv"</span>)</span>
+<span id="cb20-5"><a href="#cb20-5" aria-hidden="true" tabindex="-1"></a>countries <span class="op">=</span> wvs[<span class="st">"country"</span>] <span class="co"># Saving for index later</span></span>
+<span id="cb20-6"><a href="#cb20-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-7"><a href="#cb20-7" aria-hidden="true" tabindex="-1"></a><span class="co">#Drop jobs_scarce from attitudes_df</span></span>
+<span id="cb20-8"><a href="#cb20-8" aria-hidden="true" tabindex="-1"></a>wvs <span class="op">=</span> wvs.drop(<span class="st">'jobs_scarce'</span>, axis<span class="op">=</span><span class="dv">1</span>)</span>
+<span id="cb20-9"><a href="#cb20-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-10"><a href="#cb20-10" aria-hidden="true" tabindex="-1"></a>display(wvs.head())</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-display">
 <div>
 
@@ -1474,8 +1516,55 @@ dtype: int64</code></pre>
 </div>
 </div>
 </div>
-<p>Like the policy data, the attitudes data must also be normalized. All variables are already continuous and there are no NaN values to handle. Once normalized, we can perform PCA.</p>
-<div id="167dbd0a" class="cell" data-execution_count="2">
+<p>First, check for missing values.</p>
+<div id="28e95397" class="cell" data-execution_count="12">
+<div class="sourceCode cell-code" id="cb21"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="co">#Count the number of missing values</span></span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(wvs.isnull().<span class="bu">sum</span>().<span class="bu">sum</span>()) <span class="co">#total missing values</span></span>
+<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"</span><span class="ch">\n</span><span class="st">"</span>, wvs.isnull().<span class="bu">sum</span>()) <span class="co">#missing values per column</span></span>
+<span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a><span class="co">#print("\n", attributes.isnull().sum(axis=1)) #missing values per row</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>0
+
+ country                    0
+ISO3                       0
+political_leader           0
+university_edu             0
+business_leader            0
+housewife_fulfilling       0
+jobs_scarce_2              0
+income_problem             0
+womens_movement            0
+womens_group_R             0
+wife_violence              0
+political_opportunities    0
+women_democracy            0
+dtype: int64</code></pre>
+</div>
+</div>
+</section>
+<section id="principal-component-analysis-pca-1" class="level3">
+<h3 class="anchored" data-anchor-id="principal-component-analysis-pca-1">Principal Component Analysis (PCA)</h3>
+<p>There are no missing values to handle and all the variables here are continuous. Like the policy data, we must now normalize the attitudes data. Apply the normalization to only the numerical values, again we can add the country names back later.</p>
+<p>Then we conduct PCA on these normalized variables and check the explained variance ratio for each principal component.</p>
+<div id="167dbd0a" class="cell" data-execution_count="13">
+<div class="sourceCode cell-code" id="cb23"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Keep only the numerical columns</span></span>
+<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a>numerical_cols <span class="op">=</span> wvs.select_dtypes(include<span class="op">=</span>[np.number]).columns</span>
+<span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a>wvs <span class="op">=</span> wvs[numerical_cols]</span>
+<span id="cb23-4"><a href="#cb23-4" aria-hidden="true" tabindex="-1"></a>display(wvs.head())</span>
+<span id="cb23-5"><a href="#cb23-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-6"><a href="#cb23-6" aria-hidden="true" tabindex="-1"></a><span class="co"># Standardizing each attribute</span></span>
+<span id="cb23-7"><a href="#cb23-7" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.preprocessing <span class="im">import</span> StandardScaler</span>
+<span id="cb23-8"><a href="#cb23-8" aria-hidden="true" tabindex="-1"></a>scaler <span class="op">=</span> StandardScaler()</span>
+<span id="cb23-9"><a href="#cb23-9" aria-hidden="true" tabindex="-1"></a>wvs_standardized <span class="op">=</span> scaler.fit_transform(wvs)</span>
+<span id="cb23-10"><a href="#cb23-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-11"><a href="#cb23-11" aria-hidden="true" tabindex="-1"></a><span class="co"># # Conducting PCA</span></span>
+<span id="cb23-12"><a href="#cb23-12" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.decomposition <span class="im">import</span> PCA</span>
+<span id="cb23-13"><a href="#cb23-13" aria-hidden="true" tabindex="-1"></a><span class="co"># For demonstration, we'll print ALL 10 components and compare each to the first.</span></span>
+<span id="cb23-14"><a href="#cb23-14" aria-hidden="true" tabindex="-1"></a>pca <span class="op">=</span> PCA() <span class="co">#create the PCA object</span></span>
+<span id="cb23-15"><a href="#cb23-15" aria-hidden="true" tabindex="-1"></a>wvs_pca <span class="op">=</span> pca.fit_transform(wvs_standardized) <span class="co">#fit the PCA object to the standardized data</span></span>
+<span id="cb23-16"><a href="#cb23-16" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(pca.explained_variance_ratio_) <span class="co">#print the explained variance for each component (all 10 in this case)</span></span>
+<span id="cb23-17"><a href="#cb23-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-18"><a href="#cb23-18" aria-hidden="true" tabindex="-1"></a><span class="co">#if you reduce the countries to only those that overlap with family policy, it does not yield promising results (data is too small)</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-display">
 <div>
 
@@ -1568,94 +1657,9 @@ dtype: int64</code></pre>
 <td>0.703333</td>
 <td>0.931667</td>
 </tr>
-<tr class="even">
-<td data-quarto-table-cell-role="th">...</td>
-<td>...</td>
-<td>...</td>
-<td>...</td>
-<td>...</td>
-<td>...</td>
-<td>...</td>
-<td>...</td>
-<td>...</td>
-<td>...</td>
-<td>...</td>
-<td>...</td>
-</tr>
-<tr class="odd">
-<td data-quarto-table-cell-role="th">60</td>
-<td>0.926000</td>
-<td>0.951000</td>
-<td>0.907000</td>
-<td>0.441000</td>
-<td>0.870000</td>
-<td>0.783000</td>
-<td>0.698000</td>
-<td>0.158000</td>
-<td>0.960000</td>
-<td>0.626000</td>
-<td>0.780000</td>
-</tr>
-<tr class="even">
-<td data-quarto-table-cell-role="th">61</td>
-<td>0.393600</td>
-<td>0.421600</td>
-<td>0.391200</td>
-<td>0.428800</td>
-<td>0.278400</td>
-<td>0.443200</td>
-<td>0.670400</td>
-<td>0.136000</td>
-<td>0.873600</td>
-<td>0.730400</td>
-<td>0.560800</td>
-</tr>
-<tr class="odd">
-<td data-quarto-table-cell-role="th">62</td>
-<td>0.742017</td>
-<td>0.821008</td>
-<td>0.803361</td>
-<td>0.335294</td>
-<td>0.788235</td>
-<td>0.585714</td>
-<td>0.523529</td>
-<td>0.038655</td>
-<td>0.944538</td>
-<td>0.647059</td>
-<td>0.752941</td>
-</tr>
-<tr class="even">
-<td data-quarto-table-cell-role="th">63</td>
-<td>0.448333</td>
-<td>0.723333</td>
-<td>0.585000</td>
-<td>0.372500</td>
-<td>0.480000</td>
-<td>0.529167</td>
-<td>0.896667</td>
-<td>0.175833</td>
-<td>0.864167</td>
-<td>0.802500</td>
-<td>0.873333</td>
-</tr>
-<tr class="odd">
-<td data-quarto-table-cell-role="th">64</td>
-<td>0.556379</td>
-<td>0.857613</td>
-<td>0.696296</td>
-<td>0.474074</td>
-<td>0.554733</td>
-<td>0.325103</td>
-<td>0.679012</td>
-<td>0.212346</td>
-<td>0.911934</td>
-<td>0.785185</td>
-<td>0.758025</td>
-</tr>
 </tbody>
 </table>
 
-<p>65 rows × 11 columns</p>
 </div>
 </div>
 <div class="cell-output cell-output-stdout">
@@ -1665,7 +1669,15 @@ dtype: int64</code></pre>
 </div>
 <p>Based on the explained variance ratio output, we can see that PC1 accounts for around 42.8% of the variance between countries. As for the remaining variance between countries, PC2 accounts for around 16.3%, PC3 accounts for about 13.2% and PC4 accounts for about 7.4%. The first 6 principal componenets account for the majority (about 90% of the variation between all countries).</p>
 <p>While the variance is split widely between the principal components, PC1 is quite large, implying attitudes tend to covary by country. In other words, by country, individuals tend to either have many concurrent conservative attitudes towards women, or many concurrent progressive ones. However, given that 58% of the data is contained in the other principal components, the attributes are still quite multifaceted.</p>
-<div id="320e6bc0" class="cell" data-execution_count="3">
+<p>Below we look at what the “coordinates” for each country is in the given 10 dimensions (representing the 10 variables). We will visualize the countries by PC1 and PC2.</p>
+<div id="320e6bc0" class="cell">
+<div class="sourceCode cell-code" id="cb25"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="co">#Individual component vectors for each country</span></span>
+<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a>wvs_pca_df <span class="op">=</span> pd.DataFrame(wvs_pca) <span class="co">#create a dataframe of each country's vectors across all 10 components</span></span>
+<span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a><span class="co">#ie to read each row: how much does component index 0-9 account for Algeria's variance?</span></span>
+<span id="cb25-4"><a href="#cb25-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-5"><a href="#cb25-5" aria-hidden="true" tabindex="-1"></a>wvs_attitude_towards_women <span class="op">=</span> pd.concat([countries,wvs_pca_df],axis<span class="op">=</span><span class="dv">1</span>) <span class="co">#combine the original df with these vectors representing each country' variance in these 10 dimensions</span></span>
+<span id="cb25-6"><a href="#cb25-6" aria-hidden="true" tabindex="-1"></a>display(wvs_attitude_towards_women.head())</span>
+<span id="cb25-7"><a href="#cb25-7" aria-hidden="true" tabindex="-1"></a>wvs_attitude_towards_women.to_csv(<span class="st">"../../../data/transformed-data/attitudes/attitudes_pca.csv"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-display">
 <div>
 
@@ -1764,104 +1776,54 @@ dtype: int64</code></pre>
 <td>-0.160827</td>
 <td>-0.270377</td>
 </tr>
-<tr class="even">
-<td data-quarto-table-cell-role="th">...</td>
-<td>...</td>
-<td>...</td>
-<td>...</td>
-<td>...</td>
-<td>...</td>
-<td>...</td>
-<td>...</td>
-<td>...</td>
-<td>...</td>
-<td>...</td>
-<td>...</td>
-<td>...</td>
-</tr>
-<tr class="odd">
-<td data-quarto-table-cell-role="th">60</td>
-<td>Uruguay</td>
-<td>2.542848</td>
-<td>-0.760482</td>
-<td>0.545558</td>
-<td>-1.042896</td>
-<td>0.486959</td>
-<td>0.069861</td>
-<td>0.143765</td>
-<td>-0.290805</td>
-<td>0.201004</td>
-<td>-0.148232</td>
-<td>-0.215957</td>
-</tr>
-<tr class="even">
-<td data-quarto-table-cell-role="th">61</td>
-<td>Uzbekistan</td>
-<td>-3.728255</td>
-<td>-0.748291</td>
-<td>0.848556</td>
-<td>0.307911</td>
-<td>-0.400560</td>
-<td>-0.801995</td>
-<td>0.652910</td>
-<td>-1.215083</td>
-<td>-0.602039</td>
-<td>-0.338644</td>
-<td>-0.167325</td>
-</tr>
-<tr class="odd">
-<td data-quarto-table-cell-role="th">62</td>
-<td>Venezuela</td>
-<td>0.935901</td>
-<td>-0.051080</td>
-<td>-0.589504</td>
-<td>-0.612466</td>
-<td>-0.505085</td>
-<td>-0.040938</td>
-<td>-0.600166</td>
-<td>-0.866252</td>
-<td>-0.383641</td>
-<td>0.179441</td>
-<td>0.142217</td>
-</tr>
-<tr class="even">
-<td data-quarto-table-cell-role="th">63</td>
-<td>Vietnam</td>
-<td>-1.134950</td>
-<td>0.421286</td>
-<td>2.289428</td>
-<td>0.243985</td>
-<td>0.677714</td>
-<td>-1.125302</td>
-<td>-0.972459</td>
-<td>0.086018</td>
-<td>0.556296</td>
-<td>0.119007</td>
-<td>0.201963</td>
-</tr>
-<tr class="odd">
-<td data-quarto-table-cell-role="th">64</td>
-<td>Zimbabwe</td>
-<td>-0.718076</td>
-<td>-0.776402</td>
-<td>1.215776</td>
-<td>0.436088</td>
-<td>0.571564</td>
-<td>0.775223</td>
-<td>-1.175581</td>
-<td>-0.926971</td>
-<td>0.911868</td>
-<td>0.197621</td>
-<td>0.238629</td>
-</tr>
 </tbody>
 </table>
 
-<p>65 rows × 12 columns</p>
 </div>
 </div>
 </div>
-<div id="983b9433" class="cell" data-execution_count="4">
+<div id="92a63ab3" class="cell" data-execution_count="15">
+<div class="sourceCode cell-code" id="cb26"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-3"><a href="#cb26-3" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> wvs_pca_df[<span class="dv">0</span>]</span>
+<span id="cb26-4"><a href="#cb26-4" aria-hidden="true" tabindex="-1"></a>y <span class="op">=</span> wvs_pca_df[<span class="dv">1</span>]</span>
+<span id="cb26-5"><a href="#cb26-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-6"><a href="#cb26-6" aria-hidden="true" tabindex="-1"></a>plt.figure(figsize<span class="op">=</span>(<span class="dv">10</span>, <span class="dv">8</span>))</span>
+<span id="cb26-7"><a href="#cb26-7" aria-hidden="true" tabindex="-1"></a>plt.scatter(x,y,alpha<span class="op">=</span><span class="fl">0.7</span>)</span>
+<span id="cb26-8"><a href="#cb26-8" aria-hidden="true" tabindex="-1"></a>plt.title(label<span class="op">=</span><span class="st">"Attitudes Towards Women in PC1 and PC2"</span>)</span>
+<span id="cb26-9"><a href="#cb26-9" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> i,txt <span class="kw">in</span> <span class="bu">enumerate</span>(countries):</span>
+<span id="cb26-10"><a href="#cb26-10" aria-hidden="true" tabindex="-1"></a>    plt.text(x[i],y[i],txt)</span>
+<span id="cb26-11"><a href="#cb26-11" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="main_files/figure-html/dim-red-attitudes-cell-6-output-1.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>Again, we check the loadings for each principal component to give us insight into how the different variables may contribute to each principal component.</p>
+<div id="983b9433" class="cell" data-execution_count="16">
+<div class="sourceCode cell-code" id="cb27"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a><span class="co">#Checking the loadings to determine whether we can use PC1 to represent attitudes towards women (recommended by LLM)</span></span>
+<span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-3"><a href="#cb27-3" aria-hidden="true" tabindex="-1"></a><span class="co">#Create dataframe of loadings</span></span>
+<span id="cb27-4"><a href="#cb27-4" aria-hidden="true" tabindex="-1"></a>loadings_df <span class="op">=</span> pd.DataFrame(</span>
+<span id="cb27-5"><a href="#cb27-5" aria-hidden="true" tabindex="-1"></a>    pca.components_.T, <span class="co">#transpose since PCA object will output the components with PC values as rows rather than columns</span></span>
+<span id="cb27-6"><a href="#cb27-6" aria-hidden="true" tabindex="-1"></a>    columns<span class="op">=</span>[<span class="ss">f"PC</span><span class="sc">{</span>i<span class="op">+</span><span class="dv">1</span><span class="sc">}</span><span class="ss">"</span> <span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(<span class="bu">len</span>(numerical_cols))], </span>
+<span id="cb27-7"><a href="#cb27-7" aria-hidden="true" tabindex="-1"></a>    index<span class="op">=</span>numerical_cols</span>
+<span id="cb27-8"><a href="#cb27-8" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb27-9"><a href="#cb27-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-10"><a href="#cb27-10" aria-hidden="true" tabindex="-1"></a>display(loadings_df.head())</span>
+<span id="cb27-11"><a href="#cb27-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-12"><a href="#cb27-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-13"><a href="#cb27-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-14"><a href="#cb27-14" aria-hidden="true" tabindex="-1"></a><span class="co">#Visualize loadings with heatmap to read more easily</span></span>
+<span id="cb27-15"><a href="#cb27-15" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> seaborn <span class="im">as</span> sns</span>
+<span id="cb27-16"><a href="#cb27-16" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb27-17"><a href="#cb27-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-18"><a href="#cb27-18" aria-hidden="true" tabindex="-1"></a>plt.figure(figsize<span class="op">=</span>(<span class="dv">10</span>, <span class="dv">8</span>))</span>
+<span id="cb27-19"><a href="#cb27-19" aria-hidden="true" tabindex="-1"></a>sns.heatmap(loadings_df, cmap<span class="op">=</span><span class="st">'coolwarm'</span>, center<span class="op">=</span><span class="dv">0</span>, annot<span class="op">=</span><span class="va">True</span>, fmt<span class="op">=</span><span class="st">".2f"</span>)</span>
+<span id="cb27-20"><a href="#cb27-20" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-display">
 <div>
 
@@ -1962,7 +1924,7 @@ dtype: int64</code></pre>
 <div class="cell-output cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="main_files/figure-html/dim-red-attitudes-cell-5-output-2.png" class="img-fluid figure-img"></p>
+<p><img src="main_files/figure-html/dim-red-attitudes-cell-7-output-2.png" class="img-fluid figure-img"></p>
 </figure>
 </div>
 </div>
@@ -1972,11 +1934,20 @@ dtype: int64</code></pre>
 <p>PC3 has heavy loadings on womens_movement, womens_group_R, and political_opportunities. womens_group_R represents whether or not a survey respondent.</p>
 <p>As the loadings get smaller and smaller, they tend to become highly concentrated around one or two attributes, indicating that while many variables co-vary, many also vary independently from country to country.</p>
 </section>
-<section id="implementing-tsne" class="level3">
-<h3 class="anchored" data-anchor-id="implementing-tsne"><strong>Implementing TSNE</strong></h3>
-<p>Like the PCA data, we should reformat the data such that larger numbers indicate more egalitarian values, and smaller indicate more conservative values. We’ll also standardize the data, as we did with the PCA.</p>
-<p>Now, we can move on to the t-SNE processing.</p>
-<div id="890b7640" class="cell" data-execution_count="5">
+<section id="t-stochastic-neighbor-embeddings-t-sne" class="level3">
+<h3 class="anchored" data-anchor-id="t-stochastic-neighbor-embeddings-t-sne">t-Stochastic Neighbor Embeddings (t-SNE)</h3>
+<p>Again, we conduct t-SNE here to visualize the data in fewer dimensions with a non-linear approach. Here we will determine whether the results from linear dimensionality approach (PCA) are the same while preserving local relationships as opposed to the global relationships. While PCA was helpful in contextualizing how each variable contributes to different components of the ‘data cloud’, where each component represents a certain amount of variance between the countries, t-SNE may be more precise in drawing conclusions about the reltionships between a group of similar/neighboring countries rather than relationships between two specific countries based on their distance from each other. t-SNE has less regard for maintaining the overall shape of the data cloud from the original variables, but rather prioritizes maintaining these similarities.</p>
+<div id="890b7640" class="cell" data-execution_count="17">
+<div class="sourceCode cell-code" id="cb28"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.manifold <span class="im">import</span> TSNE</span>
+<span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-3"><a href="#cb28-3" aria-hidden="true" tabindex="-1"></a>tsne <span class="op">=</span> TSNE(n_components <span class="op">=</span> <span class="dv">2</span>, perplexity<span class="op">=</span><span class="dv">3</span>, random_state <span class="op">=</span> <span class="dv">42</span>)</span>
+<span id="cb28-4"><a href="#cb28-4" aria-hidden="true" tabindex="-1"></a>wvs_tsne <span class="op">=</span> tsne.fit_transform(wvs_standardized) </span>
+<span id="cb28-5"><a href="#cb28-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-6"><a href="#cb28-6" aria-hidden="true" tabindex="-1"></a>wvs_tsne <span class="op">=</span> pd.DataFrame(wvs_tsne) <span class="co">#convert results to df</span></span>
+<span id="cb28-7"><a href="#cb28-7" aria-hidden="true" tabindex="-1"></a>wvs_tsne <span class="op">=</span> wvs_tsne.rename(columns <span class="op">=</span> {<span class="dv">0</span>:<span class="st">"dim_1"</span>,<span class="dv">1</span>:<span class="st">"dim_2"</span>})</span>
+<span id="cb28-8"><a href="#cb28-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-9"><a href="#cb28-9" aria-hidden="true" tabindex="-1"></a>wvs_tsne <span class="op">=</span> pd.concat([countries,wvs_tsne],axis<span class="op">=</span><span class="dv">1</span>) <span class="co">#add back the country names to df</span></span>
+<span id="cb28-10"><a href="#cb28-10" aria-hidden="true" tabindex="-1"></a>display(wvs_tsne.head()) </span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-display">
 <div>
 
@@ -2028,34 +1999,71 @@ dtype: int64</code></pre>
 </div>
 </div>
 <p>Finally, we’ll plot the results and search for any trends within the data.</p>
-<div id="f37dceca" class="cell" data-execution_count="6">
+<div id="f37dceca" class="cell" data-execution_count="19">
+<div class="sourceCode cell-code" id="cb29"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb29-3"><a href="#cb29-3" aria-hidden="true" tabindex="-1"></a>colors <span class="op">=</span> np.random.rand(<span class="dv">65</span>)</span>
+<span id="cb29-4"><a href="#cb29-4" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> wvs_tsne[<span class="st">'dim_1'</span>]</span>
+<span id="cb29-5"><a href="#cb29-5" aria-hidden="true" tabindex="-1"></a>y <span class="op">=</span> wvs_tsne[<span class="st">'dim_2'</span>]</span>
+<span id="cb29-6"><a href="#cb29-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb29-7"><a href="#cb29-7" aria-hidden="true" tabindex="-1"></a>plt.figure(figsize<span class="op">=</span>(<span class="dv">10</span>, <span class="dv">8</span>))</span>
+<span id="cb29-8"><a href="#cb29-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb29-9"><a href="#cb29-9" aria-hidden="true" tabindex="-1"></a>plt.scatter(x,y,c<span class="op">=</span>colors,alpha<span class="op">=</span><span class="fl">0.7</span>)</span>
+<span id="cb29-10"><a href="#cb29-10" aria-hidden="true" tabindex="-1"></a>plt.title(label<span class="op">=</span><span class="st">"Attitudes Towards Women in t-SNE Reduced Dimensions"</span>)</span>
+<span id="cb29-11"><a href="#cb29-11" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> i,txt <span class="kw">in</span> <span class="bu">enumerate</span>(countries):</span>
+<span id="cb29-12"><a href="#cb29-12" aria-hidden="true" tabindex="-1"></a>    plt.text(x[i],y[i],txt)</span>
+<span id="cb29-13"><a href="#cb29-13" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="main_files/figure-html/dim-red-attitudes-cell-7-output-1.png" class="img-fluid figure-img"></p>
+<p><img src="main_files/figure-html/dim-red-attitudes-cell-9-output-1.png" class="img-fluid figure-img"></p>
 </figure>
 </div>
 </div>
 </div>
-<p>Looking closely at the graph, it appears that countries which share a language or a border tend to be more similar in their attitudes towards women, compared to other countries. We can see clusters formed by these geographically/linguistically connected regions: - USA/Canada/New Zealand/Australia - Russia/Ukraine/Kazakhstan/Slovakia/Turkey - Ecuador/Mexico/Guatemala/Chile - Taiwan/Hong Kong - Serbia/Romania/Lebanon - Jordan/Iraq/Egypt</p>
-<div id="22377a13" class="cell" data-execution_count="9">
+<p>Looking closely at the graph, it again appears that countries which share a language or a border tend to be more similar in their attitudes towards women, compared to other countries. We can see clusters formed by these geographically/linguistically connected regions: - USA/Canada/New Zealand/Australia - Russia/Ukraine/Kazakhstan/Slovakia/Turkey - Ecuador/Mexico/Guatemala/Chile - Taiwan/Hong Kong - Serbia/Romania/Lebanon - Jordan/Iraq/Egypt</p>
+<p>However, the pattern is not a perfect representation of geographic similarity</p>
+<div id="22377a13" class="cell">
+<div class="sourceCode cell-code" id="cb30"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a><span class="co"># import plotly.express as px</span></span>
+<span id="cb30-2"><a href="#cb30-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb30-3"><a href="#cb30-3" aria-hidden="true" tabindex="-1"></a><span class="co"># import plotly.io as pio</span></span>
+<span id="cb30-4"><a href="#cb30-4" aria-hidden="true" tabindex="-1"></a><span class="co"># pio.renderers.default = "iframe"</span></span>
+<span id="cb30-5"><a href="#cb30-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb30-6"><a href="#cb30-6" aria-hidden="true" tabindex="-1"></a><span class="co"># fig = px.scatter(wvs_tsne,</span></span>
+<span id="cb30-7"><a href="#cb30-7" aria-hidden="true" tabindex="-1"></a><span class="co">#                  x = wvs_tsne['dim_1'],</span></span>
+<span id="cb30-8"><a href="#cb30-8" aria-hidden="true" tabindex="-1"></a><span class="co">#                  y = wvs_tsne['dim_2'], </span></span>
+<span id="cb30-9"><a href="#cb30-9" aria-hidden="true" tabindex="-1"></a><span class="co">#                  title="Similarity in attitudes towards women by country",</span></span>
+<span id="cb30-10"><a href="#cb30-10" aria-hidden="true" tabindex="-1"></a><span class="co">#                  hover_name=wvs_tsne['country']</span></span>
+<span id="cb30-11"><a href="#cb30-11" aria-hidden="true" tabindex="-1"></a><span class="co">#                 )</span></span>
+<span id="cb30-12"><a href="#cb30-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb30-13"><a href="#cb30-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb30-14"><a href="#cb30-14" aria-hidden="true" tabindex="-1"></a><span class="co"># fig.show()</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-display">
 <iframe scrolling="no" width="100%" height="545px" src="iframe_figures/figure_9.html" frameborder="0" allowfullscreen=""></iframe>
 </div>
 </div>
 </section>
-<a class="quarto-notebook-link" id="nblink-2" href="dim-red-attitudes-preview.html#ce4c6f04">Source: **Dimensionality reduction for the World Values Survey attitudes data**</a></div>
-<section id="family-policy-and-attitudes-towards-women" class="level2">
-<h2 class="anchored" data-anchor-id="family-policy-and-attitudes-towards-women">Family Policy and Attitudes Towards Women</h2>
-<p>TEST THE NEXT SHOULD BE FINAL MERGE</p>
+<a class="quarto-notebook-link" id="nblink-2" href="dim-red-attitudes-preview.html#ce4c6f04">Source: Data Pre-processing</a></div>
 </section>
-<section id="dimensionality-reduction-for-merged-dataset" class="level1 quarto-embed-nb-cell">
-<h1>Dimensionality Reduction for Merged Dataset</h1>
-<p>The merged dataset contains information on family policy and attitudes towards women.</p>
-<section id="data-pre-processing-1" class="level3">
-<h3 class="anchored" data-anchor-id="data-pre-processing-1">Data Pre-processing</h3>
-<p>Steps for procesing data: - Read in data, which has missing values - Impute mising values, round binary values to 0 or 1 - Standardize all numerical values including binary</p>
+<section id="family-policy-attitudes-towards-women" class="level2">
+<h2 class="anchored" data-anchor-id="family-policy-attitudes-towards-women">Family Policy + Attitudes Towards Women</h2>
+<div class="quarto-embed-nb-cell">
+<section id="data-pre-processing-2" class="level3">
+<h3 class="anchored" data-anchor-id="data-pre-processing-2">Data Pre-processing</h3>
+<p>Again we pre-process the data for PCA and t-SNE below. The steps below are most similar to the steps taken for family policy dimensionality reduction since it also contained binary and missing values.</p>
+<p>Steps for procesing data with binary and missing values: - Read in data, which has missing values - Impute mising values, round binary values to 0 or 1 - Standardize all numerical values including binary</p>
 <div id="5065f9f2" class="cell" data-execution_count="1">
+<div class="sourceCode cell-code" id="cb31"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
+<span id="cb31-2"><a href="#cb31-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb31-3"><a href="#cb31-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb31-4"><a href="#cb31-4" aria-hidden="true" tabindex="-1"></a>attributes <span class="op">=</span> pd.read_csv(<span class="st">"../../../data/processed-data/merged/policy_attitudes.csv"</span>)</span>
+<span id="cb31-5"><a href="#cb31-5" aria-hidden="true" tabindex="-1"></a>display(attributes.head())</span>
+<span id="cb31-6"><a href="#cb31-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb31-7"><a href="#cb31-7" aria-hidden="true" tabindex="-1"></a>countries <span class="op">=</span> attributes[<span class="st">"country"</span>] <span class="co"># Saving for index later</span></span>
+<span id="cb31-8"><a href="#cb31-8" aria-hidden="true" tabindex="-1"></a>attributes <span class="op">=</span> attributes.drop(columns<span class="op">=</span>[<span class="st">'country'</span>,<span class="st">'ISO2'</span>,<span class="st">'ISO3'</span>,<span class="st">'Unnamed: 0'</span>])</span>
+<span id="cb31-9"><a href="#cb31-9" aria-hidden="true" tabindex="-1"></a>display(attributes.head())</span>
+<span id="cb31-10"><a href="#cb31-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb31-11"><a href="#cb31-11" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">len</span>(attributes))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-display">
 <div>
 
@@ -2376,8 +2384,12 @@ dtype: int64</code></pre>
 <pre><code>65</code></pre>
 </div>
 </div>
-<p>Now since we still have some missing data, we will impute those values. We are imputing signifiicantly less number of values than if we were trying to keep all 193 countries.</p>
+<p>Now since we still have some missing data, we will impute those values. We are imputing signifiicantly less number of values than if we were trying to keep all 193 countries, since in the merged data we only have 65 countries.</p>
 <div id="a95cb136" class="cell" data-execution_count="2">
+<div class="sourceCode cell-code" id="cb33"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a><span class="co">#Count the number of missing values</span></span>
+<span id="cb33-2"><a href="#cb33-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(attributes.isnull().<span class="bu">sum</span>().<span class="bu">sum</span>()) <span class="co">#total missing values, 589</span></span>
+<span id="cb33-3"><a href="#cb33-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"</span><span class="ch">\n</span><span class="st">"</span>, attributes.isnull().<span class="bu">sum</span>()) <span class="co">#missing values per column</span></span>
+<span id="cb33-4"><a href="#cb33-4" aria-hidden="true" tabindex="-1"></a><span class="co">#print("\n", attributes.isnull().sum(axis=1)) #missing values per row</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>258
 
@@ -2410,8 +2422,22 @@ breastfeed_duration        15
 dtype: int64</code></pre>
 </div>
 </div>
-<p>In every column, there are about 15-25 missing values which means that there are 15-25 countries that don’t have policy data that overlaps with attitudes data. We will impute these values rather than drop these rows since doing so would decrease our already small dataset too much.</p>
+<p>In every column, there are about 15-25 missing values which means that there are 15-25 countries that don’t have policy data that overlaps with attitudes data. We will impute these values rather than drop these rows since doing so would decrease our already small dataset (n=65) too much.</p>
 <div id="3018ae2d" class="cell" data-execution_count="3">
+<div class="sourceCode cell-code" id="cb35"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a><span class="co">#Impute missing data to keep as many rows as possible</span></span>
+<span id="cb35-2"><a href="#cb35-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb35-3"><a href="#cb35-3" aria-hidden="true" tabindex="-1"></a><span class="co">#Impute with 5 nearest neighbors</span></span>
+<span id="cb35-4"><a href="#cb35-4" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.impute <span class="im">import</span> KNNImputer</span>
+<span id="cb35-5"><a href="#cb35-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb35-6"><a href="#cb35-6" aria-hidden="true" tabindex="-1"></a>imputer <span class="op">=</span> KNNImputer(n_neighbors<span class="op">=</span><span class="dv">5</span>)</span>
+<span id="cb35-7"><a href="#cb35-7" aria-hidden="true" tabindex="-1"></a>imputer.set_output(transform<span class="op">=</span><span class="st">"pandas"</span>)</span>
+<span id="cb35-8"><a href="#cb35-8" aria-hidden="true" tabindex="-1"></a>attributes <span class="op">=</span> imputer.fit_transform(attributes) </span>
+<span id="cb35-9"><a href="#cb35-9" aria-hidden="true" tabindex="-1"></a><span class="co">#fills in nan vlaues with most closely estimated value based on 5 most similar countries given other available data</span></span>
+<span id="cb35-10"><a href="#cb35-10" aria-hidden="true" tabindex="-1"></a><span class="co">#applied to only the numerical columns</span></span>
+<span id="cb35-11"><a href="#cb35-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb35-12"><a href="#cb35-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb35-13"><a href="#cb35-13" aria-hidden="true" tabindex="-1"></a>display(attributes.head())</span>
+<span id="cb35-14"><a href="#cb35-14" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">len</span>(attributes))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-display">
 <div>
 
@@ -2576,6 +2602,12 @@ dtype: int64</code></pre>
 </div>
 <p>Round the binary values to be 0 or 1 before standardizing.</p>
 <div id="c1944f93" class="cell" data-execution_count="4">
+<div class="sourceCode cell-code" id="cb37"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a><span class="co">#Round imputed binary values into 0 or 1 based on imputed value</span></span>
+<span id="cb37-2"><a href="#cb37-2" aria-hidden="true" tabindex="-1"></a>binary_cols <span class="op">=</span> [<span class="st">'mtlv_ten_any'</span>, <span class="st">'gvt_subsidized'</span>, <span class="st">'dismissal_prohibited'</span>, <span class="st">'dadstoo'</span>, <span class="st">'maternal_part'</span>, <span class="st">'maternal_ag'</span>, <span class="st">'maternal_dom'</span>, <span class="st">'maternal_self'</span>, <span class="st">'mat_bfeed_6mon'</span>, <span class="st">'breastfeed_duration'</span>] </span>
+<span id="cb37-3"><a href="#cb37-3" aria-hidden="true" tabindex="-1"></a>attributes[binary_cols] <span class="op">=</span> attributes[binary_cols].<span class="bu">round</span>().astype(<span class="bu">int</span>)</span>
+<span id="cb37-4"><a href="#cb37-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb37-5"><a href="#cb37-5" aria-hidden="true" tabindex="-1"></a>display(attributes.head())</span>
+<span id="cb37-6"><a href="#cb37-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">len</span>(attributes))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-display">
 <div>
 
@@ -2738,8 +2770,10 @@ dtype: int64</code></pre>
 <pre><code>65</code></pre>
 </div>
 </div>
-<p>Now there is no missing data because we imputed. Next we standardize all the columns, including the binary values.</p>
+<p>Now there is no missing data because we imputed.</p>
 <div id="19696a04" class="cell" data-execution_count="5">
+<div class="sourceCode cell-code" id="cb39"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb39-1"><a href="#cb39-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(attributes.isnull().<span class="bu">sum</span>().<span class="bu">sum</span>()) <span class="co">#total missing values, 589</span></span>
+<span id="cb39-2"><a href="#cb39-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"</span><span class="ch">\n</span><span class="st">"</span>, attributes.isnull().<span class="bu">sum</span>()) <span class="co">#missing values per column</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>0
 
@@ -2772,7 +2806,21 @@ breastfeed_duration        0
 dtype: int64</code></pre>
 </div>
 </div>
+<p>Next we standardize all the columns, including the binary values. Standardizing the binary values will similarly give us a large ‘signal’ for contries with rare policies relative to the other countries in this data set.</p>
 <div id="12378424" class="cell" data-execution_count="6">
+<div class="sourceCode cell-code" id="cb41"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb41-1"><a href="#cb41-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.preprocessing <span class="im">import</span> StandardScaler</span>
+<span id="cb41-2"><a href="#cb41-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb41-3"><a href="#cb41-3" aria-hidden="true" tabindex="-1"></a>scaler <span class="op">=</span> StandardScaler()</span>
+<span id="cb41-4"><a href="#cb41-4" aria-hidden="true" tabindex="-1"></a>attributes_standardized <span class="op">=</span> scaler.fit_transform(attributes)</span>
+<span id="cb41-5"><a href="#cb41-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb41-6"><a href="#cb41-6" aria-hidden="true" tabindex="-1"></a>attributes_standardized_df <span class="op">=</span> pd.DataFrame(</span>
+<span id="cb41-7"><a href="#cb41-7" aria-hidden="true" tabindex="-1"></a>    attributes_standardized, </span>
+<span id="cb41-8"><a href="#cb41-8" aria-hidden="true" tabindex="-1"></a>    columns<span class="op">=</span>attributes.columns, <span class="co"># to keep original column names</span></span>
+<span id="cb41-9"><a href="#cb41-9" aria-hidden="true" tabindex="-1"></a>    index<span class="op">=</span>attributes.index <span class="co">#to keep original row indices (Countries)</span></span>
+<span id="cb41-10"><a href="#cb41-10" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb41-11"><a href="#cb41-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb41-12"><a href="#cb41-12" aria-hidden="true" tabindex="-1"></a>display(attributes_standardized_df.head())</span>
+<span id="cb41-13"><a href="#cb41-13" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">len</span>(attributes_standardized_df))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-display">
 <div>
 
@@ -2936,9 +2984,20 @@ dtype: int64</code></pre>
 </div>
 </div>
 </section>
-<section id="pca-on-the-merged-dataset" class="level2">
-<h2 class="anchored" data-anchor-id="pca-on-the-merged-dataset">PCA on the merged dataset</h2>
+<section id="principal-component-analysis-pca-2" class="level3">
+<h3 class="anchored" data-anchor-id="principal-component-analysis-pca-2">Principal Component Analysis (PCA)</h3>
 <div id="39459e2c" class="cell" data-execution_count="7">
+<div class="sourceCode cell-code" id="cb43"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb43-1"><a href="#cb43-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.decomposition <span class="im">import</span> PCA</span>
+<span id="cb43-2"><a href="#cb43-2" aria-hidden="true" tabindex="-1"></a><span class="co"># For demonstration, we'll print ALL 10 components and compare each to the first.</span></span>
+<span id="cb43-3"><a href="#cb43-3" aria-hidden="true" tabindex="-1"></a>pca <span class="op">=</span> PCA() <span class="co">#create the PCA object</span></span>
+<span id="cb43-4"><a href="#cb43-4" aria-hidden="true" tabindex="-1"></a>attributes_pca <span class="op">=</span> pca.fit_transform(attributes_standardized) <span class="co">#fit the PCA object to the standardized data</span></span>
+<span id="cb43-5"><a href="#cb43-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(pca.explained_variance_ratio_)</span>
+<span id="cb43-6"><a href="#cb43-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb43-7"><a href="#cb43-7" aria-hidden="true" tabindex="-1"></a>attributes_pca_df <span class="op">=</span> pd.DataFrame(attributes_pca)</span>
+<span id="cb43-8"><a href="#cb43-8" aria-hidden="true" tabindex="-1"></a><span class="co">#ie to read each row: how much does component index 0-9 account for Algeria's variance?</span></span>
+<span id="cb43-9"><a href="#cb43-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb43-10"><a href="#cb43-10" aria-hidden="true" tabindex="-1"></a>attributes_pca_df <span class="op">=</span> pd.concat([countries,attributes_pca_df],axis<span class="op">=</span><span class="dv">1</span>)</span>
+<span id="cb43-11"><a href="#cb43-11" aria-hidden="true" tabindex="-1"></a>display(attributes_pca_df)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[2.50775225e-01 1.12940377e-01 9.21532004e-02 7.46725984e-02
  6.45085396e-02 6.23367951e-02 4.77239189e-02 3.92029036e-02
@@ -3251,8 +3310,75 @@ dtype: int64</code></pre>
 </div>
 </div>
 </div>
-<p>PC1 contributes to about 25% of the variance between countries, and PC2 contributes to about 11%, which is similar to the result we got when looking only at the policy. It seems like the addition of the policy variables introduces much more variation between countries that is difficult to capture in lower dimensions.</p>
-<div id="ee07a53d" class="cell" data-execution_count="13">
+<p>PC1 contributes to about 25% of the variance between countries, and PC2 contributes to about 11%, which is similar to the result we got when looking only at the policy. It seems like the addition of the policy variables introduces much more variation between countries that is difficult to capture when looking only at attitudes. This suggests that family policy does have an influence on how different countries are from each other, perhaps more than attitudes towards women.</p>
+<div id="50fa99b8" class="cell" data-execution_count="10">
+<div class="sourceCode cell-code" id="cb45"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb45-1"><a href="#cb45-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb45-2"><a href="#cb45-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb45-3"><a href="#cb45-3" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> attributes_pca_df[<span class="dv">0</span>]</span>
+<span id="cb45-4"><a href="#cb45-4" aria-hidden="true" tabindex="-1"></a>y <span class="op">=</span> attributes_pca_df[<span class="dv">1</span>]</span>
+<span id="cb45-5"><a href="#cb45-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb45-6"><a href="#cb45-6" aria-hidden="true" tabindex="-1"></a>plt.figure(figsize<span class="op">=</span>(<span class="dv">10</span>, <span class="dv">8</span>))</span>
+<span id="cb45-7"><a href="#cb45-7" aria-hidden="true" tabindex="-1"></a>plt.scatter(x,y,alpha<span class="op">=</span><span class="fl">0.7</span>)</span>
+<span id="cb45-8"><a href="#cb45-8" aria-hidden="true" tabindex="-1"></a>plt.title(label<span class="op">=</span><span class="st">"Family Leave and Attitudes Towards Women in PC1 and PC2"</span>)</span>
+<span id="cb45-9"><a href="#cb45-9" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> i,txt <span class="kw">in</span> <span class="bu">enumerate</span>(countries):</span>
+<span id="cb45-10"><a href="#cb45-10" aria-hidden="true" tabindex="-1"></a>    plt.text(x[i],y[i],txt)</span>
+<span id="cb45-11"><a href="#cb45-11" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="main_files/figure-html/dim-red-merged-cell-9-output-1.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+<div id="72b0d4a2" class="cell">
+<div class="sourceCode cell-code" id="cb46"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb46-1"><a href="#cb46-1" aria-hidden="true" tabindex="-1"></a><span class="co"># #Visualizing the reduced dimensional data</span></span>
+<span id="cb46-2"><a href="#cb46-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb46-3"><a href="#cb46-3" aria-hidden="true" tabindex="-1"></a><span class="co"># #LLM suggested code below to visualize the first 2 principal components from PCA analysis</span></span>
+<span id="cb46-4"><a href="#cb46-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb46-5"><a href="#cb46-5" aria-hidden="true" tabindex="-1"></a><span class="co"># import plotly.express as px</span></span>
+<span id="cb46-6"><a href="#cb46-6" aria-hidden="true" tabindex="-1"></a><span class="co"># from IPython.display import display, HTML # &lt;--- Import this</span></span>
+<span id="cb46-7"><a href="#cb46-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb46-8"><a href="#cb46-8" aria-hidden="true" tabindex="-1"></a><span class="co"># # DELETE THESE LINES:</span></span>
+<span id="cb46-9"><a href="#cb46-9" aria-hidden="true" tabindex="-1"></a><span class="co"># # import plotly.io as pio</span></span>
+<span id="cb46-10"><a href="#cb46-10" aria-hidden="true" tabindex="-1"></a><span class="co"># # pio.renderers.default = "iframe"</span></span>
+<span id="cb46-11"><a href="#cb46-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb46-12"><a href="#cb46-12" aria-hidden="true" tabindex="-1"></a><span class="co"># fig = px.scatter(</span></span>
+<span id="cb46-13"><a href="#cb46-13" aria-hidden="true" tabindex="-1"></a><span class="co">#     attributes_pca_df, </span></span>
+<span id="cb46-14"><a href="#cb46-14" aria-hidden="true" tabindex="-1"></a><span class="co">#     x=0, </span></span>
+<span id="cb46-15"><a href="#cb46-15" aria-hidden="true" tabindex="-1"></a><span class="co">#     y=1, </span></span>
+<span id="cb46-16"><a href="#cb46-16" aria-hidden="true" tabindex="-1"></a><span class="co">#     hover_name='country',</span></span>
+<span id="cb46-17"><a href="#cb46-17" aria-hidden="true" tabindex="-1"></a><span class="co">#     title='Interactive PCA Map: Family Policy Clusters',</span></span>
+<span id="cb46-18"><a href="#cb46-18" aria-hidden="true" tabindex="-1"></a><span class="co">#     width=1000,</span></span>
+<span id="cb46-19"><a href="#cb46-19" aria-hidden="true" tabindex="-1"></a><span class="co">#     height=800</span></span>
+<span id="cb46-20"><a href="#cb46-20" aria-hidden="true" tabindex="-1"></a><span class="co"># )</span></span>
+<span id="cb46-21"><a href="#cb46-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb46-22"><a href="#cb46-22" aria-hidden="true" tabindex="-1"></a><span class="co"># fig.add_vline(x=0, line_width=1)</span></span>
+<span id="cb46-23"><a href="#cb46-23" aria-hidden="true" tabindex="-1"></a><span class="co"># fig.add_hline(y=0, line_width=1)</span></span>
+<span id="cb46-24"><a href="#cb46-24" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb46-25"><a href="#cb46-25" aria-hidden="true" tabindex="-1"></a><span class="co"># var_pc1 = pca.explained_variance_ratio_[0] * 100</span></span>
+<span id="cb46-26"><a href="#cb46-26" aria-hidden="true" tabindex="-1"></a><span class="co"># var_pc2 = pca.explained_variance_ratio_[1] * 100</span></span>
+<span id="cb46-27"><a href="#cb46-27" aria-hidden="true" tabindex="-1"></a><span class="co"># fig.update_xaxes(title_text=f'PC1 ({var_pc1:.1f}%)')</span></span>
+<span id="cb46-28"><a href="#cb46-28" aria-hidden="true" tabindex="-1"></a><span class="co"># fig.update_yaxes(title_text=f'PC2 ({var_pc2:.1f}%)')</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<div id="ee07a53d" class="cell" data-execution_count="11">
+<div class="sourceCode cell-code" id="cb47"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb47-1"><a href="#cb47-1" aria-hidden="true" tabindex="-1"></a><span class="co">#Checking the loadings to determine whether we can use PC1 to represent attitudes towards women (recommended by LLM)</span></span>
+<span id="cb47-2"><a href="#cb47-2" aria-hidden="true" tabindex="-1"></a><span class="co">#Create dataframe of loadings</span></span>
+<span id="cb47-3"><a href="#cb47-3" aria-hidden="true" tabindex="-1"></a>loadings_df <span class="op">=</span> pd.DataFrame(</span>
+<span id="cb47-4"><a href="#cb47-4" aria-hidden="true" tabindex="-1"></a>    pca.components_.T, <span class="co">#transpose since PCA object will output the components with PC values as rows rather than columns</span></span>
+<span id="cb47-5"><a href="#cb47-5" aria-hidden="true" tabindex="-1"></a>    columns<span class="op">=</span>[<span class="ss">f"PC</span><span class="sc">{</span>i<span class="op">+</span><span class="dv">1</span><span class="sc">}</span><span class="ss">"</span> <span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(<span class="bu">len</span>(attributes.columns.tolist()))], </span>
+<span id="cb47-6"><a href="#cb47-6" aria-hidden="true" tabindex="-1"></a>    index<span class="op">=</span>attributes.columns.tolist()</span>
+<span id="cb47-7"><a href="#cb47-7" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb47-8"><a href="#cb47-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb47-9"><a href="#cb47-9" aria-hidden="true" tabindex="-1"></a>display(loadings_df.head())</span>
+<span id="cb47-10"><a href="#cb47-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb47-11"><a href="#cb47-11" aria-hidden="true" tabindex="-1"></a><span class="co">#Visualize loadings with heatmap to read more easily</span></span>
+<span id="cb47-12"><a href="#cb47-12" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> seaborn <span class="im">as</span> sns</span>
+<span id="cb47-13"><a href="#cb47-13" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb47-14"><a href="#cb47-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb47-15"><a href="#cb47-15" aria-hidden="true" tabindex="-1"></a>plt.figure(figsize<span class="op">=</span>(<span class="dv">20</span>, <span class="dv">15</span>))</span>
+<span id="cb47-16"><a href="#cb47-16" aria-hidden="true" tabindex="-1"></a>sns.heatmap(loadings_df, cmap<span class="op">=</span><span class="st">'coolwarm'</span>, center<span class="op">=</span><span class="dv">0</span>, annot<span class="op">=</span><span class="va">True</span>, fmt<span class="op">=</span><span class="st">".2f"</span>, annot_kws<span class="op">=</span>{<span class="st">"size"</span>:<span class="dv">7</span>})</span>
+<span id="cb47-17"><a href="#cb47-17" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-display">
 <div>
 
@@ -3287,649 +3413,155 @@ dtype: int64</code></pre>
 <tbody>
 <tr class="odd">
 <td data-quarto-table-cell-role="th">political_leader</td>
-<td>3.525612e-01</td>
-<td>-2.169605e-01</td>
-<td>2.844454e-02</td>
-<td>3.077167e-02</td>
-<td>9.790864e-03</td>
-<td>-5.170874e-02</td>
-<td>-6.003368e-02</td>
-<td>-7.767254e-02</td>
+<td>0.352561</td>
+<td>-0.216961</td>
+<td>0.028445</td>
+<td>0.030772</td>
+<td>0.009791</td>
+<td>-0.051709</td>
+<td>-0.060034</td>
+<td>-0.077673</td>
 <td>-0.025434</td>
-<td>-1.870104e-02</td>
+<td>-0.018701</td>
 <td>...</td>
-<td>-1.530170e-01</td>
-<td>-1.423110e-01</td>
-<td>-3.587522e-02</td>
-<td>1.497468e-01</td>
-<td>-2.878839e-01</td>
-<td>-1.300245e-01</td>
-<td>2.693454e-01</td>
-<td>-1.392899e-01</td>
-<td>7.044248e-01</td>
+<td>-0.153017</td>
+<td>-0.142311</td>
+<td>-0.035875</td>
+<td>0.149747</td>
+<td>-0.287884</td>
+<td>-0.130024</td>
+<td>0.269345</td>
+<td>-0.139290</td>
+<td>0.704425</td>
 <td>-0.000000e+00</td>
 </tr>
 <tr class="even">
 <td data-quarto-table-cell-role="th">university_edu</td>
-<td>3.333032e-01</td>
-<td>-1.886596e-01</td>
-<td>-3.652597e-02</td>
-<td>-6.782973e-02</td>
-<td>-1.021978e-01</td>
-<td>-1.417756e-01</td>
-<td>-2.032123e-02</td>
-<td>-9.304349e-02</td>
+<td>0.333303</td>
+<td>-0.188660</td>
+<td>-0.036526</td>
+<td>-0.067830</td>
+<td>-0.102198</td>
+<td>-0.141776</td>
+<td>-0.020321</td>
+<td>-0.093043</td>
 <td>-0.032107</td>
-<td>2.902270e-02</td>
+<td>0.029023</td>
 <td>...</td>
-<td>-2.358173e-01</td>
-<td>-1.157751e-01</td>
-<td>1.301107e-01</td>
-<td>3.201832e-02</td>
-<td>7.322746e-01</td>
-<td>1.564984e-01</td>
-<td>-2.217704e-01</td>
-<td>2.091227e-03</td>
-<td>1.149741e-01</td>
-<td>-8.253887e-17</td>
+<td>-0.235817</td>
+<td>-0.115775</td>
+<td>0.130111</td>
+<td>0.032018</td>
+<td>0.732275</td>
+<td>0.156498</td>
+<td>-0.221770</td>
+<td>0.002091</td>
+<td>0.114974</td>
+<td>-4.293655e-17</td>
 </tr>
 <tr class="odd">
 <td data-quarto-table-cell-role="th">business_leader</td>
-<td>3.476988e-01</td>
-<td>-2.358432e-01</td>
-<td>-1.815569e-02</td>
-<td>3.262829e-02</td>
-<td>-1.438863e-02</td>
-<td>-1.694227e-02</td>
-<td>-9.194395e-02</td>
-<td>-7.135158e-02</td>
+<td>0.347699</td>
+<td>-0.235843</td>
+<td>-0.018156</td>
+<td>0.032628</td>
+<td>-0.014389</td>
+<td>-0.016942</td>
+<td>-0.091944</td>
+<td>-0.071352</td>
 <td>-0.032164</td>
-<td>-5.818813e-02</td>
+<td>-0.058188</td>
 <td>...</td>
-<td>-1.706639e-01</td>
-<td>-1.325450e-01</td>
-<td>7.205778e-04</td>
-<td>1.233885e-01</td>
-<td>-1.587575e-01</td>
-<td>-1.115435e-01</td>
-<td>2.066631e-01</td>
-<td>-4.092981e-01</td>
-<td>-6.657617e-01</td>
-<td>1.550571e-17</td>
+<td>-0.170664</td>
+<td>-0.132545</td>
+<td>0.000721</td>
+<td>0.123389</td>
+<td>-0.158757</td>
+<td>-0.111543</td>
+<td>0.206663</td>
+<td>-0.409298</td>
+<td>-0.665762</td>
+<td>-3.192468e-17</td>
 </tr>
 <tr class="even">
 <td data-quarto-table-cell-role="th">housewife_fulfilling</td>
-<td>4.839365e-02</td>
-<td>-1.508995e-01</td>
-<td>-2.228052e-01</td>
-<td>1.950548e-01</td>
-<td>-2.373531e-01</td>
-<td>-1.833046e-01</td>
-<td>-2.727694e-02</td>
-<td>2.771571e-02</td>
+<td>0.048394</td>
+<td>-0.150899</td>
+<td>-0.222805</td>
+<td>0.195055</td>
+<td>-0.237353</td>
+<td>-0.183305</td>
+<td>-0.027277</td>
+<td>0.027716</td>
 <td>0.539678</td>
-<td>4.619832e-01</td>
+<td>0.461983</td>
 <td>...</td>
-<td>1.791181e-01</td>
-<td>-3.313945e-02</td>
-<td>2.177004e-01</td>
-<td>1.766728e-01</td>
-<td>5.872250e-02</td>
-<td>-2.040349e-02</td>
-<td>1.098932e-01</td>
-<td>-1.089299e-02</td>
-<td>-2.769794e-02</td>
-<td>1.338351e-17</td>
+<td>0.179118</td>
+<td>-0.033139</td>
+<td>0.217700</td>
+<td>0.176673</td>
+<td>0.058722</td>
+<td>-0.020403</td>
+<td>0.109893</td>
+<td>-0.010893</td>
+<td>-0.027698</td>
+<td>-1.440313e-17</td>
 </tr>
 <tr class="odd">
 <td data-quarto-table-cell-role="th">jobs_scarce_2</td>
-<td>3.482499e-01</td>
-<td>-2.095531e-01</td>
-<td>-1.142994e-03</td>
-<td>8.464706e-02</td>
-<td>-1.272328e-02</td>
-<td>-7.205179e-02</td>
-<td>-1.036470e-01</td>
-<td>-3.530666e-02</td>
+<td>0.348250</td>
+<td>-0.209553</td>
+<td>-0.001143</td>
+<td>0.084647</td>
+<td>-0.012723</td>
+<td>-0.072052</td>
+<td>-0.103647</td>
+<td>-0.035307</td>
 <td>0.080419</td>
-<td>-3.192419e-02</td>
+<td>-0.031924</td>
 <td>...</td>
-<td>1.474106e-02</td>
-<td>-3.216159e-02</td>
-<td>-1.665912e-01</td>
-<td>-1.256251e-01</td>
-<td>-1.947882e-01</td>
-<td>-1.139184e-01</td>
-<td>-3.376752e-01</td>
-<td>7.059397e-01</td>
-<td>-1.569054e-01</td>
-<td>-1.560996e-17</td>
-</tr>
-<tr class="even">
-<td data-quarto-table-cell-role="th">income_problem</td>
-<td>3.027878e-01</td>
-<td>-1.286383e-01</td>
-<td>8.295870e-02</td>
-<td>4.947350e-03</td>
-<td>-3.095202e-02</td>
-<td>-1.797672e-01</td>
-<td>1.524811e-02</td>
-<td>6.385936e-03</td>
-<td>-0.059146</td>
-<td>-2.495738e-01</td>
-<td>...</td>
-<td>6.404702e-01</td>
-<td>2.152302e-01</td>
-<td>-3.664553e-02</td>
-<td>-3.478005e-02</td>
-<td>-9.849491e-02</td>
-<td>3.337300e-01</td>
-<td>-3.888320e-02</td>
-<td>-1.504386e-01</td>
-<td>4.601329e-02</td>
-<td>-8.147311e-18</td>
-</tr>
-<tr class="odd">
-<td data-quarto-table-cell-role="th">womens_movement</td>
-<td>-6.084835e-03</td>
-<td>-1.446893e-01</td>
-<td>2.256117e-01</td>
-<td>1.317725e-01</td>
-<td>4.884818e-01</td>
-<td>3.010869e-01</td>
-<td>-1.234144e-01</td>
-<td>1.534858e-02</td>
-<td>0.102546</td>
-<td>-2.381154e-01</td>
-<td>...</td>
-<td>-4.016574e-02</td>
-<td>-1.746842e-01</td>
-<td>3.001282e-01</td>
-<td>1.797381e-01</td>
-<td>1.663049e-01</td>
-<td>-2.667996e-02</td>
-<td>-2.641748e-02</td>
-<td>2.825529e-02</td>
-<td>3.064760e-03</td>
-<td>-1.499477e-17</td>
-</tr>
-<tr class="even">
-<td data-quarto-table-cell-role="th">womens_group_R</td>
-<td>-1.342553e-01</td>
-<td>-2.840471e-01</td>
-<td>-9.504197e-02</td>
-<td>2.743483e-01</td>
-<td>8.314654e-02</td>
-<td>1.888985e-01</td>
-<td>-2.492075e-01</td>
-<td>6.449369e-02</td>
-<td>-0.049863</td>
-<td>-5.055449e-02</td>
-<td>...</td>
-<td>1.068608e-01</td>
-<td>-7.110677e-02</td>
-<td>-1.470560e-01</td>
-<td>-1.379366e-01</td>
-<td>-2.227330e-03</td>
-<td>2.789839e-01</td>
-<td>-5.667379e-02</td>
-<td>-9.583910e-02</td>
-<td>4.142853e-02</td>
-<td>2.693192e-17</td>
-</tr>
-<tr class="odd">
-<td data-quarto-table-cell-role="th">wife_violence</td>
-<td>1.582027e-01</td>
-<td>9.872662e-02</td>
-<td>2.409436e-01</td>
-<td>-3.904432e-01</td>
-<td>1.606049e-01</td>
-<td>-1.811307e-01</td>
-<td>-3.007343e-02</td>
-<td>-1.955113e-02</td>
-<td>-0.201065</td>
-<td>2.599108e-01</td>
-<td>...</td>
-<td>-2.421473e-01</td>
-<td>4.137523e-01</td>
-<td>1.857944e-02</td>
-<td>2.105952e-01</td>
-<td>-6.662358e-02</td>
-<td>2.205318e-01</td>
-<td>-5.822619e-02</td>
-<td>9.739587e-03</td>
-<td>-4.974171e-02</td>
-<td>-3.837036e-17</td>
-</tr>
-<tr class="even">
-<td data-quarto-table-cell-role="th">political_opportunities</td>
-<td>8.526544e-02</td>
-<td>3.689311e-02</td>
-<td>3.559434e-01</td>
-<td>4.224263e-01</td>
-<td>8.865119e-02</td>
-<td>-5.878414e-02</td>
-<td>-6.412622e-02</td>
-<td>-1.453529e-01</td>
-<td>-0.275372</td>
-<td>8.516928e-02</td>
-<td>...</td>
-<td>2.334953e-01</td>
-<td>1.384360e-01</td>
-<td>2.514994e-01</td>
-<td>1.721028e-01</td>
-<td>9.422768e-02</td>
-<td>-1.176249e-01</td>
-<td>-1.202172e-02</td>
-<td>4.904830e-02</td>
-<td>-4.049789e-02</td>
-<td>6.780809e-17</td>
-</tr>
-<tr class="odd">
-<td data-quarto-table-cell-role="th">women_democracy</td>
-<td>1.839867e-01</td>
-<td>7.382154e-02</td>
-<td>3.554209e-01</td>
-<td>-1.442041e-01</td>
-<td>2.741375e-01</td>
-<td>-2.832817e-02</td>
-<td>1.249661e-01</td>
-<td>-1.566702e-01</td>
-<td>0.152304</td>
-<td>2.841009e-01</td>
-<td>...</td>
-<td>1.043675e-01</td>
-<td>-3.989123e-01</td>
-<td>-3.609768e-01</td>
-<td>-1.407920e-01</td>
-<td>-3.681598e-02</td>
-<td>-1.357689e-01</td>
-<td>4.310680e-02</td>
-<td>-1.148613e-02</td>
-<td>-2.474075e-02</td>
-<td>3.654852e-17</td>
-</tr>
-<tr class="even">
-<td data-quarto-table-cell-role="th">mtlv_min_amt</td>
-<td>-6.820700e-03</td>
-<td>-1.078921e-01</td>
-<td>-2.770132e-01</td>
-<td>2.047519e-01</td>
-<td>2.457731e-01</td>
-<td>-6.316863e-02</td>
-<td>4.774769e-01</td>
-<td>-1.692572e-01</td>
-<td>-0.304906</td>
-<td>3.320864e-01</td>
-<td>...</td>
-<td>9.517978e-02</td>
-<td>-6.075909e-02</td>
-<td>-1.135579e-01</td>
-<td>1.182053e-01</td>
-<td>2.010895e-02</td>
-<td>2.563934e-01</td>
-<td>5.485937e-02</td>
-<td>2.939124e-02</td>
-<td>-3.214359e-02</td>
-<td>1.394982e-17</td>
-</tr>
-<tr class="odd">
-<td data-quarto-table-cell-role="th">mtlv_pdr</td>
-<td>1.005102e-01</td>
-<td>2.506000e-01</td>
-<td>1.654918e-01</td>
-<td>3.037002e-01</td>
-<td>5.380433e-02</td>
-<td>2.778895e-01</td>
-<td>3.269853e-01</td>
-<td>-1.813648e-01</td>
-<td>0.156016</td>
-<td>1.668471e-01</td>
-<td>...</td>
-<td>-9.384555e-02</td>
-<td>1.333673e-01</td>
-<td>2.544722e-01</td>
-<td>-2.533763e-01</td>
-<td>-8.242077e-02</td>
-<td>-8.141742e-03</td>
-<td>-3.665499e-02</td>
-<td>-1.519004e-02</td>
-<td>2.118222e-02</td>
-<td>-1.028537e-16</td>
-</tr>
-<tr class="even">
-<td data-quarto-table-cell-role="th">mtlv_pre_max_dur</td>
-<td>5.239519e-03</td>
-<td>3.701228e-01</td>
-<td>2.426033e-01</td>
-<td>2.569450e-01</td>
-<td>-6.391137e-02</td>
-<td>-2.329783e-01</td>
-<td>2.350843e-02</td>
-<td>8.397450e-02</td>
-<td>0.345412</td>
-<td>-2.170794e-01</td>
-<td>...</td>
-<td>-1.838636e-01</td>
-<td>-2.085231e-01</td>
-<td>-1.856164e-01</td>
-<td>2.858669e-01</td>
-<td>-8.507074e-02</td>
-<td>4.807116e-01</td>
-<td>-1.384149e-01</td>
-<td>-5.640645e-02</td>
-<td>-1.655047e-02</td>
-<td>1.475435e-17</td>
-</tr>
-<tr class="odd">
-<td data-quarto-table-cell-role="th">mtlv_ten_any</td>
-<td>1.816487e-01</td>
-<td>1.946587e-01</td>
-<td>-3.351296e-01</td>
-<td>6.953437e-02</td>
-<td>6.528627e-02</td>
-<td>1.935224e-02</td>
-<td>2.053346e-01</td>
-<td>3.492153e-01</td>
-<td>-0.240733</td>
-<td>-1.480234e-01</td>
-<td>...</td>
-<td>-4.813879e-02</td>
-<td>-2.184453e-01</td>
-<td>1.818669e-01</td>
-<td>3.939861e-01</td>
-<td>-1.664600e-01</td>
-<td>-6.998382e-02</td>
-<td>-1.874940e-02</td>
-<td>2.112217e-01</td>
-<td>-2.702374e-02</td>
-<td>-8.582930e-17</td>
-</tr>
-<tr class="even">
-<td data-quarto-table-cell-role="th">mtlv_tencont_months</td>
-<td>5.496259e-02</td>
-<td>5.854107e-02</td>
-<td>-1.543675e-01</td>
-<td>-1.319536e-01</td>
-<td>4.512930e-01</td>
-<td>-3.312474e-01</td>
-<td>1.190859e-01</td>
-<td>1.350612e-01</td>
-<td>0.161948</td>
-<td>-2.382581e-01</td>
-<td>...</td>
-<td>1.364453e-01</td>
-<td>-3.444034e-02</td>
-<td>8.190215e-02</td>
-<td>-2.680381e-01</td>
-<td>1.691551e-01</td>
-<td>-1.146009e-01</td>
-<td>8.816050e-02</td>
-<td>-6.323669e-02</td>
-<td>-1.331450e-02</td>
-<td>6.147423e-17</td>
-</tr>
-<tr class="odd">
-<td data-quarto-table-cell-role="th">gvt_subsidized</td>
-<td>2.141373e-01</td>
-<td>2.989063e-01</td>
-<td>2.800779e-02</td>
-<td>-8.946252e-02</td>
-<td>-1.708958e-01</td>
-<td>3.814168e-02</td>
-<td>1.019256e-02</td>
-<td>-1.071690e-01</td>
-<td>0.141242</td>
-<td>-1.585521e-01</td>
-<td>...</td>
-<td>2.391685e-01</td>
-<td>1.910388e-01</td>
-<td>1.108600e-01</td>
-<td>1.776342e-01</td>
-<td>9.674013e-02</td>
-<td>-3.179977e-01</td>
-<td>8.079037e-02</td>
-<td>1.665412e-02</td>
-<td>7.782737e-03</td>
-<td>-1.917977e-17</td>
-</tr>
-<tr class="even">
-<td data-quarto-table-cell-role="th">paid_paternity</td>
-<td>1.089950e-01</td>
-<td>-5.998234e-03</td>
-<td>8.234169e-02</td>
-<td>-1.429454e-01</td>
-<td>-2.837728e-01</td>
-<td>5.404524e-01</td>
-<td>1.892281e-01</td>
-<td>-4.288719e-02</td>
-<td>-0.053874</td>
-<td>-7.973549e-02</td>
-<td>...</td>
-<td>1.813837e-01</td>
-<td>-1.018876e-01</td>
-<td>-3.186827e-01</td>
-<td>2.173124e-01</td>
-<td>2.378205e-01</td>
-<td>4.066827e-02</td>
-<td>5.878975e-02</td>
-<td>2.388945e-02</td>
-<td>-2.546818e-02</td>
-<td>4.272336e-17</td>
-</tr>
-<tr class="odd">
-<td data-quarto-table-cell-role="th">dismissal_prohibited</td>
-<td>2.430733e-01</td>
-<td>-3.149143e-02</td>
-<td>-1.739860e-01</td>
-<td>3.067650e-01</td>
-<td>2.871041e-02</td>
-<td>6.271168e-02</td>
-<td>2.648144e-01</td>
-<td>-4.670425e-03</td>
-<td>0.135157</td>
-<td>-2.496695e-01</td>
-<td>...</td>
-<td>-3.148659e-01</td>
-<td>4.364824e-01</td>
-<td>-2.959655e-01</td>
-<td>-1.778448e-01</td>
-<td>7.149357e-02</td>
-<td>-9.352543e-02</td>
-<td>-5.103560e-03</td>
-<td>-1.227656e-01</td>
-<td>2.595387e-02</td>
-<td>4.214293e-17</td>
-</tr>
-<tr class="even">
-<td data-quarto-table-cell-role="th">dadstoo</td>
-<td>2.811501e-01</td>
-<td>-5.386760e-02</td>
-<td>1.563382e-02</td>
-<td>-1.579756e-01</td>
-<td>-7.683527e-02</td>
-<td>3.146947e-01</td>
-<td>-4.557246e-02</td>
-<td>1.837750e-01</td>
-<td>0.050810</td>
-<td>1.142732e-01</td>
-<td>...</td>
-<td>-8.699019e-02</td>
-<td>-7.750293e-03</td>
-<td>3.823501e-01</td>
-<td>-2.816565e-01</td>
-<td>-2.495071e-01</td>
-<td>3.337525e-01</td>
-<td>-9.483053e-02</td>
-<td>-4.266016e-02</td>
-<td>8.616063e-03</td>
-<td>7.109944e-17</td>
-</tr>
-<tr class="odd">
-<td data-quarto-table-cell-role="th">maternal_part</td>
-<td>2.335725e-30</td>
-<td>6.427563e-24</td>
-<td>2.743861e-21</td>
-<td>-1.074144e-19</td>
-<td>6.789816e-18</td>
-<td>1.555152e-18</td>
-<td>-1.138412e-18</td>
-<td>2.775558e-17</td>
-<td>0.000000</td>
-<td>1.110223e-16</td>
-<td>...</td>
-<td>-1.387779e-16</td>
-<td>1.665335e-16</td>
-<td>-1.665335e-16</td>
-<td>1.110223e-16</td>
-<td>2.775558e-17</td>
-<td>-9.714451e-17</td>
-<td>9.020562e-17</td>
-<td>1.318390e-16</td>
-<td>8.023096e-18</td>
-<td>1.000000e+00</td>
-</tr>
-<tr class="even">
-<td data-quarto-table-cell-role="th">maternal_dom</td>
-<td>1.451764e-01</td>
-<td>1.238839e-01</td>
-<td>-3.572287e-02</td>
-<td>1.232631e-01</td>
-<td>2.698496e-01</td>
-<td>1.901030e-01</td>
-<td>-3.126239e-01</td>
-<td>5.422811e-01</td>
-<td>0.071331</td>
-<td>3.436000e-01</td>
-<td>...</td>
-<td>6.863470e-02</td>
-<td>2.549465e-01</td>
-<td>-2.983018e-01</td>
-<td>1.243460e-01</td>
-<td>1.433580e-01</td>
-<td>-7.978017e-02</td>
-<td>2.574341e-02</td>
-<td>-5.025068e-02</td>
-<td>2.844566e-02</td>
-<td>-4.718661e-17</td>
-</tr>
-<tr class="odd">
-<td data-quarto-table-cell-role="th">maternal_ag</td>
-<td>-5.486372e-02</td>
-<td>9.296950e-03</td>
-<td>1.904269e-01</td>
-<td>3.373751e-01</td>
-<td>-2.368529e-01</td>
-<td>-2.209099e-01</td>
-<td>-2.233405e-01</td>
-<td>3.689728e-02</td>
-<td>-0.318644</td>
-<td>2.214213e-02</td>
-<td>...</td>
-<td>-1.571152e-01</td>
-<td>-3.357968e-02</td>
-<td>-7.715203e-02</td>
-<td>-1.253921e-01</td>
-<td>2.136929e-02</td>
-<td>-1.428613e-01</td>
-<td>5.835191e-02</td>
-<td>-3.034670e-03</td>
-<td>2.030827e-03</td>
-<td>-2.776018e-17</td>
-</tr>
-<tr class="even">
-<td data-quarto-table-cell-role="th">maternal_self</td>
-<td>1.851730e-01</td>
-<td>2.197389e-01</td>
-<td>1.204928e-01</td>
-<td>5.343294e-02</td>
-<td>-2.147782e-01</td>
-<td>-8.551114e-02</td>
-<td>1.441296e-01</td>
-<td>4.361418e-01</td>
-<td>-0.237037</td>
-<td>7.647897e-02</td>
-<td>...</td>
-<td>7.666538e-02</td>
-<td>-2.764062e-01</td>
-<td>5.811343e-02</td>
-<td>-3.673156e-01</td>
-<td>1.357847e-01</td>
-<td>-3.812609e-02</td>
-<td>5.714045e-02</td>
-<td>-1.012725e-01</td>
-<td>-1.141322e-03</td>
-<td>1.008478e-16</td>
-</tr>
-<tr class="odd">
-<td data-quarto-table-cell-role="th">mat_bfeed_6mon</td>
-<td>1.660584e-01</td>
-<td>3.612612e-01</td>
-<td>-2.452271e-01</td>
-<td>3.924641e-02</td>
-<td>7.114328e-02</td>
-<td>6.574355e-02</td>
-<td>-3.612856e-01</td>
-<td>-3.006406e-01</td>
-<td>-0.060574</td>
-<td>-2.351761e-02</td>
-<td>...</td>
-<td>-2.245110e-02</td>
-<td>-3.986499e-02</td>
-<td>-1.349686e-02</td>
-<td>-1.577431e-01</td>
-<td>1.121280e-01</td>
-<td>2.849848e-01</td>
-<td>5.664880e-01</td>
-<td>2.817099e-01</td>
-<td>-5.485674e-02</td>
-<td>-7.184830e-17</td>
-</tr>
-<tr class="even">
-<td data-quarto-table-cell-role="th">breastfeed_duration</td>
-<td>1.272598e-01</td>
-<td>3.464873e-01</td>
-<td>-3.472742e-01</td>
-<td>2.240862e-02</td>
-<td>7.471951e-02</td>
-<td>6.126463e-02</td>
-<td>-2.810899e-01</td>
-<td>-3.094724e-01</td>
-<td>-0.112420</td>
-<td>9.026733e-02</td>
-<td>...</td>
-<td>8.410189e-02</td>
-<td>-1.408117e-01</td>
-<td>-4.087582e-02</td>
-<td>-1.758431e-02</td>
-<td>-7.879024e-02</td>
-<td>-1.211056e-01</td>
-<td>-5.654789e-01</td>
-<td>-3.414258e-01</td>
-<td>7.367379e-02</td>
-<td>1.322651e-16</td>
+<td>0.014741</td>
+<td>-0.032162</td>
+<td>-0.166591</td>
+<td>-0.125625</td>
+<td>-0.194788</td>
+<td>-0.113918</td>
+<td>-0.337675</td>
+<td>0.705940</td>
+<td>-0.156905</td>
+<td>3.049854e-17</td>
 </tr>
 </tbody>
 </table>
 
-<p>26 rows × 26 columns</p>
+<p>5 rows × 26 columns</p>
 </div>
 </div>
 <div class="cell-output cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="main_files/figure-html/dim-red-merged-cell-9-output-2.png" class="img-fluid figure-img"></p>
+<p><img src="main_files/figure-html/dim-red-merged-cell-11-output-2.png" class="img-fluid figure-img"></p>
 </figure>
 </div>
 </div>
 </div>
-<p>Based on the heatmap of the PC loadings above, we can see that there are a few variables that contribute most to a given dimension, even if some those dimensions contribute to less of the overall variance between countries. Here, I’ll look for variables that have a loading weight of more than +- 0.5.</p>
+<p>We will use the results from this heatmap above to inform our feature selection process for later steps like clustering. We can see that there are a few variables that contribute most to a given dimension, even if some those dimensions contribute to less of the overall variance between countries. Here, we’ll look for variables that have a loading weight of more than +- 0.5.</p>
 <p>The variables that tend to be most orthogonal to other variables are: - maternal_part - paid_paternity - income_problem - mtlv_pre_max_dur - university_edu - housewife_fulfilling</p>
 <p>These are variables that likely do not correlate with others, so they should likely be kept in future analyses.</p>
 </section>
-<section id="t-sne-1" class="level2">
-<h2 class="anchored" data-anchor-id="t-sne-1">T-SNE</h2>
-<div id="8a343c52" class="cell" data-execution_count="14">
+<section id="t-stochastic-neighbor-embedding-t-sne" class="level3">
+<h3 class="anchored" data-anchor-id="t-stochastic-neighbor-embedding-t-sne">t-Stochastic Neighbor Embedding (t-SNE)</h3>
+<p>Now we can compare the results of the linear dimensionality reduction (PCA) with non-linear approach, which may help capture more complex local relationships and reveal more accurate clusters of countries based on both policy and attitudes variables.</p>
+<div id="8a343c52" class="cell" data-execution_count="12">
+<div class="sourceCode cell-code" id="cb48"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb48-1"><a href="#cb48-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.manifold <span class="im">import</span> TSNE</span>
+<span id="cb48-2"><a href="#cb48-2" aria-hidden="true" tabindex="-1"></a>tsne <span class="op">=</span> TSNE(n_components <span class="op">=</span> <span class="dv">2</span>, perplexity<span class="op">=</span><span class="dv">5</span>, random_state <span class="op">=</span> <span class="dv">42</span>)</span>
+<span id="cb48-3"><a href="#cb48-3" aria-hidden="true" tabindex="-1"></a>attributes_tsne <span class="op">=</span> tsne.fit_transform(attributes_standardized) </span>
+<span id="cb48-4"><a href="#cb48-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb48-5"><a href="#cb48-5" aria-hidden="true" tabindex="-1"></a>attributes_tsne <span class="op">=</span> pd.DataFrame(attributes_tsne) <span class="co">#convert results to df</span></span>
+<span id="cb48-6"><a href="#cb48-6" aria-hidden="true" tabindex="-1"></a>attributes_tsne <span class="op">=</span> attributes_tsne.rename(columns <span class="op">=</span> {<span class="dv">0</span>:<span class="st">"dim_1"</span>,<span class="dv">1</span>:<span class="st">"dim_2"</span>})</span>
+<span id="cb48-7"><a href="#cb48-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb48-8"><a href="#cb48-8" aria-hidden="true" tabindex="-1"></a>attributes_tsne <span class="op">=</span> pd.concat([countries,attributes_tsne],axis<span class="op">=</span><span class="dv">1</span>) <span class="co">#add back the country names to df</span></span>
+<span id="cb48-9"><a href="#cb48-9" aria-hidden="true" tabindex="-1"></a>display(attributes_tsne.head()) </span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-display">
 <div>
 
@@ -3947,32 +3579,32 @@ dtype: int64</code></pre>
 <tr class="odd">
 <td data-quarto-table-cell-role="th">0</td>
 <td>Andorra</td>
-<td>8.152523</td>
-<td>-39.069233</td>
+<td>22.849030</td>
+<td>37.357037</td>
 </tr>
 <tr class="even">
 <td data-quarto-table-cell-role="th">1</td>
 <td>Argentina</td>
-<td>10.684295</td>
-<td>-16.459461</td>
+<td>12.657248</td>
+<td>16.339764</td>
 </tr>
 <tr class="odd">
 <td data-quarto-table-cell-role="th">2</td>
 <td>Armenia</td>
-<td>-18.317858</td>
-<td>-2.001475</td>
+<td>-31.073812</td>
+<td>-0.740267</td>
 </tr>
 <tr class="even">
 <td data-quarto-table-cell-role="th">3</td>
 <td>Australia</td>
-<td>12.475834</td>
-<td>-29.350815</td>
+<td>10.035035</td>
+<td>38.274242</td>
 </tr>
 <tr class="odd">
 <td data-quarto-table-cell-role="th">4</td>
 <td>Bangladesh</td>
-<td>9.492039</td>
-<td>32.450405</td>
+<td>6.953403</td>
+<td>-34.233295</td>
 </tr>
 </tbody>
 </table>
@@ -3980,26 +3612,62 @@ dtype: int64</code></pre>
 </div>
 </div>
 </div>
-<div id="f9d7c83f" class="cell" data-execution_count="15">
+<div id="f9d7c83f" class="cell" data-execution_count="13">
+<div class="sourceCode cell-code" id="cb49"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb49-1"><a href="#cb49-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb49-2"><a href="#cb49-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb49-3"><a href="#cb49-3" aria-hidden="true" tabindex="-1"></a>colors <span class="op">=</span> np.random.rand(<span class="dv">65</span>)</span>
+<span id="cb49-4"><a href="#cb49-4" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> attributes_tsne[<span class="st">'dim_1'</span>]</span>
+<span id="cb49-5"><a href="#cb49-5" aria-hidden="true" tabindex="-1"></a>y <span class="op">=</span> attributes_tsne[<span class="st">'dim_2'</span>]</span>
+<span id="cb49-6"><a href="#cb49-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb49-7"><a href="#cb49-7" aria-hidden="true" tabindex="-1"></a>plt.figure(figsize<span class="op">=</span>(<span class="dv">10</span>, <span class="dv">8</span>))</span>
+<span id="cb49-8"><a href="#cb49-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb49-9"><a href="#cb49-9" aria-hidden="true" tabindex="-1"></a>plt.scatter(x,y,c<span class="op">=</span>colors,alpha<span class="op">=</span><span class="fl">0.7</span>)</span>
+<span id="cb49-10"><a href="#cb49-10" aria-hidden="true" tabindex="-1"></a>plt.title(label<span class="op">=</span><span class="st">"Family Policy and Attitudes Towards Women in t-SNE Reduced Dimensions"</span>)</span>
+<span id="cb49-11"><a href="#cb49-11" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> i,txt <span class="kw">in</span> <span class="bu">enumerate</span>(countries):</span>
+<span id="cb49-12"><a href="#cb49-12" aria-hidden="true" tabindex="-1"></a>    plt.text(x[i],y[i],txt)</span>
+<span id="cb49-13"><a href="#cb49-13" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="main_files/figure-html/dim-red-merged-cell-11-output-1.png" class="img-fluid figure-img"></p>
+<p><img src="main_files/figure-html/dim-red-merged-cell-13-output-1.png" class="img-fluid figure-img"></p>
 </figure>
 </div>
 </div>
 </div>
-<div id="7e72a466" class="cell">
-<div class="cell-output cell-output-display">
-<pre><code>Unable to display output for mime type(s): application/vnd.plotly.v1+json</code></pre>
+<div id="7e72a466" class="cell" data-execution_count="14">
+<div class="sourceCode cell-code" id="cb50"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb50-1"><a href="#cb50-1" aria-hidden="true" tabindex="-1"></a><span class="co"># import plotly.express as px</span></span>
+<span id="cb50-2"><a href="#cb50-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb50-3"><a href="#cb50-3" aria-hidden="true" tabindex="-1"></a><span class="co"># import plotly.io as pio</span></span>
+<span id="cb50-4"><a href="#cb50-4" aria-hidden="true" tabindex="-1"></a><span class="co"># pio.renderers.default = "iframe"</span></span>
+<span id="cb50-5"><a href="#cb50-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb50-6"><a href="#cb50-6" aria-hidden="true" tabindex="-1"></a><span class="co"># fig = px.scatter(attributes_tsne,</span></span>
+<span id="cb50-7"><a href="#cb50-7" aria-hidden="true" tabindex="-1"></a><span class="co">#                  x = attributes_tsne['dim_1'],</span></span>
+<span id="cb50-8"><a href="#cb50-8" aria-hidden="true" tabindex="-1"></a><span class="co">#                  y = attributes_tsne['dim_2'], </span></span>
+<span id="cb50-9"><a href="#cb50-9" aria-hidden="true" tabindex="-1"></a><span class="co">#                  title="Similarity in attitudes towards women by country",</span></span>
+<span id="cb50-10"><a href="#cb50-10" aria-hidden="true" tabindex="-1"></a><span class="co">#                  hover_name=attributes_tsne['country']</span></span>
+<span id="cb50-11"><a href="#cb50-11" aria-hidden="true" tabindex="-1"></a><span class="co">#                 )</span></span>
+<span id="cb50-12"><a href="#cb50-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb50-13"><a href="#cb50-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb50-14"><a href="#cb50-14" aria-hidden="true" tabindex="-1"></a><span class="co"># fig.show()</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
+<div id="1afc9569" class="cell" data-execution_count="12">
+<div class="sourceCode cell-code" id="cb51"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb51-1"><a href="#cb51-1" aria-hidden="true" tabindex="-1"></a><span class="co">#Export T-SNE results to csv</span></span>
+<span id="cb51-2"><a href="#cb51-2" aria-hidden="true" tabindex="-1"></a>attributes_tsne.to_csv(<span class="st">"../../../data/transformed-data/merged/merged-tsne.csv"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
+<p>The results from dimensionality reduction in this section were used primarily for feature selection in clustering, more comprehensively visualizing clustering results and simplifying our supervised learning task.</p>
 </section>
-<a class="quarto-notebook-link" id="nblink-3" href="dim-red-merged-preview.html#d09022d6">Source: Dimensionality Reduction for Merged Dataset</a></section>
+<a class="quarto-notebook-link" id="nblink-3" href="dim-red-merged-preview.html#4a5791d2">Source: Data Pre-processing</a></div>
 
 
 
-</main> <!-- /main -->
+</section>
+</section>
+
+<div id="quarto-appendix" class="default"><section class="quarto-appendix-contents" role="doc-bibliography" id="quarto-bibliography"><h2 class="anchored quarto-appendix-heading">References</h2><div id="refs" class="references csl-bib-body" data-entry-spacing="0" data-line-spacing="2" role="list">
+<div id="ref-google_gemini_2025" class="csl-entry" role="listitem">
+<div class="csl-left-margin">1. </div><div class="csl-right-inline"><a href="https://g.co">Google. (2025)</a>.</div>
+</div>
+</div></section></div></main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     const icon = "";
@@ -4086,6 +3754,11 @@ dtype: int64</code></pre>
           if (link.dataset.originalHref !== undefined) {
             link.href = link.dataset.originalHref;
           }
+            // target, if specified
+            link.setAttribute("target", "_blank");
+            if (link.getAttribute("rel") === null) {
+              link.setAttribute("rel", "noopener");
+            }
         }
       }
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {

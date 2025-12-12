@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>main – DSAN-5000: Project</title>
+<title>Supervised Learning – DSAN-5000: Project</title>
 <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -161,31 +161,36 @@ ul.task-list li input[type="checkbox"] {
 <!-- sidebar -->
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" class="toc-active">
-    <h2 id="toc-title">On this page</h2>
-   
-  <ul>
-  <li><a href="#supervised-learning" id="toc-supervised-learning" class="nav-link active" data-scroll-target="#supervised-learning">Supervised Learning</a></li>
-  </ul>
-<div class="quarto-alternate-notebooks"><h2>Notebooks</h2><ul><li><a href="supervised-learning-preview.html"><i class="bi bi-journal-code"></i>**Supervised learning**</a></li></ul></div></nav>
-    </div>
+        
+    <div class="quarto-alternate-notebooks"><h2>Notebooks</h2><ul><li><a href="supervised-learning-preview.html"><i class="bi bi-journal-code"></i>Data Pre-processing</a></li></ul></div></div>
 <!-- main -->
-<main class="content" id="quarto-document-content"><header id="title-block-header" class="quarto-title-block"></header>
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Supervised Learning</h1>
+</div>
 
 
 
+<div class="quarto-title-meta">
 
-<section id="supervised-learning" class="level1">
-<h1>Supervised Learning</h1>
-<p>Introduction, motivation, why are we doing this and what do we hope to achieve</p>
-<p>Overview of methods (in the notebooks?)</p>
-<p>Summary and interpretation</p>
-<p>Feature selection? Why?</p>
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
 <div class="quarto-embed-nb-cell">
-<section id="supervised-learning-1" class="level3">
-<h3 class="anchored" data-anchor-id="supervised-learning-1"><strong>Supervised learning</strong></h3>
 <p>With principal component analysis, we were able to find core components within the World Values Survey data on attitudes towards women by country. We found that PC1 accounted for around 0.4 of the variation, and was influenced by most of the individual variables. PC1 thus makes a convenient target for regression.</p>
 <p>In this section, we use various supervised learning models in order to forecast changes in cultural attitudes towards women (described by PC1) based on a country’s maternal leave policies.</p>
+<section id="data-pre-processing" class="level3">
+<h3 class="anchored" data-anchor-id="data-pre-processing">Data Pre-processing</h3>
+<p>First we must create a new data set that contains the merged data and the PCA loadings for the attitudes data. Then we will impute the missing data as in previous steps.</p>
 <div id="5161cf5a" class="cell" data-execution_count="1">
 <div class="cell-output cell-output-display">
 <div>
@@ -300,7 +305,7 @@ ul.task-list li input[type="checkbox"] {
 <td>8.0</td>
 <td>AU</td>
 <td>AUS</td>
-<td>86.0</td>
+<td>91.0</td>
 <td>12.38</td>
 <td>7.0</td>
 <td>...</td>
@@ -346,7 +351,16 @@ ul.task-list li input[type="checkbox"] {
 </div>
 </div>
 </div>
-<div id="b5b83d00" class="cell" data-execution_count="2">
+<p>Now we define the targets for our regression, binary, and multi-class classification tasks.</p>
+<div id="b5b83d00" class="cell" data-execution_count="3">
+<div class="cell-output cell-output-display">
+<pre><code>0    3.443477
+1    2.433772
+2   -0.145428
+3    3.330420
+4   -2.363602
+Name: 0, dtype: float64</code></pre>
+</div>
 <div class="cell-output cell-output-display">
 <pre><code>0     progressive
 1     progressive
@@ -366,216 +380,265 @@ Name: 0, dtype: category
 Categories (3, object): ['conservative' &lt; 'moderate' &lt; 'progressive']</code></pre>
 </div>
 </div>
-<div id="e4fc829d" class="cell" data-execution_count="3">
+<p>Now we subset the data so we have a copy of just the original variables from the policy dataset.</p>
+<div id="e4fc829d" class="cell" data-execution_count="4">
+<div class="cell-output cell-output-display">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-quarto-postprocess="true" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">mtlv_min_amt</th>
+<th data-quarto-table-cell-role="th">mtlv_pdr</th>
+<th data-quarto-table-cell-role="th">mtlv_pre_max_dur</th>
+<th data-quarto-table-cell-role="th">mtlv_tencont_months</th>
+<th data-quarto-table-cell-role="th">paid_paternity</th>
+<th data-quarto-table-cell-role="th">mtlv_ten_any</th>
+<th data-quarto-table-cell-role="th">gvt_subsidized</th>
+<th data-quarto-table-cell-role="th">dismissal_prohibited</th>
+<th data-quarto-table-cell-role="th">dadstoo</th>
+<th data-quarto-table-cell-role="th">maternal_part</th>
+<th data-quarto-table-cell-role="th">maternal_ag</th>
+<th data-quarto-table-cell-role="th">maternal_dom</th>
+<th data-quarto-table-cell-role="th">maternal_self</th>
+<th data-quarto-table-cell-role="th">mat_bfeed_6mon</th>
+<th data-quarto-table-cell-role="th">breastfeed_duration</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">0</td>
+<td>100.0</td>
+<td>6.00</td>
+<td>4.0</td>
+<td>-3.0</td>
+<td>0.6</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">1</td>
+<td>100.0</td>
+<td>12.90</td>
+<td>6.4</td>
+<td>-3.0</td>
+<td>2.0</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">2</td>
+<td>100.0</td>
+<td>20.00</td>
+<td>10.0</td>
+<td>-0.0</td>
+<td>7.0</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">3</td>
+<td>91.0</td>
+<td>12.38</td>
+<td>7.0</td>
+<td>-5.0</td>
+<td>0.0</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">4</td>
+<td>100.0</td>
+<td>16.00</td>
+<td>8.0</td>
+<td>-6.0</td>
+<td>0.0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Feature matrix shape: (65, 15)</code></pre>
 </div>
 </div>
 </section>
 <section id="regression-using-k-fold-cross-validation" class="level3">
-<h3 class="anchored" data-anchor-id="regression-using-k-fold-cross-validation"><strong>Regression Using K-Fold Cross Validation</strong></h3>
+<h3 class="anchored" data-anchor-id="regression-using-k-fold-cross-validation">Regression Using K-Fold Cross Validation</h3>
 <p>Given the small sample size, the train/test split method is not ideal since any loss of data could compromise our work. K-Fold cross validation creates multiple variations of the train/test split, such that each data point is used in both the training and the test process. This allows us to look at the data from multiple angles and reduces the probability of noise in the test set compromising the accuracy of the model, or outliers biasing the test set.</p>
-<p>Some methods may prove more or less stable than others, so we’ll begin by selecting the most reliable model. We’ll be comparing four variations of K-Fold Cross Validation: - Linear - Ridge - Lasso - Random forest</p>
+<p>Some methods may prove more or less stable than others, so we’ll begin by selecting the most reliable model. We’ll be comparing four variations of K-Fold Cross Validation:</p>
+<ul>
+<li>Linear</li>
+<li>Ridge</li>
+<li>Lasso</li>
+<li>Random forest</li>
+</ul>
 <p>The following code also experiments with PC2 and PC3 as regression targets.</p>
-<div id="1361bebe" class="cell" data-execution_count="4">
+<div id="1361bebe" class="cell" data-execution_count="5">
 <div class="cell-output cell-output-stdout">
-<pre><code>R² scores for each fold: [ 0.52255082 -0.29867812 -0.25712747  0.27107548 -0.001581  ]
-Mean R²: 0.047
-Std R²: 0.313
+<pre><code>R² scores for each fold: [ 0.52617135 -0.36526674 -0.17293228  0.26258938 -0.01865217]
+Mean R²: 0.046
+Std R²: 0.316
 
 === PC1 Results ===
-Linear: Mean R² = -0.015 ± 0.389
-Ridge: Mean R² = 0.047 ± 0.313
-Linear: Mean R² = -0.015 ± 0.389
-Ridge: Mean R² = 0.047 ± 0.313
-Lasso: Mean R² = 0.160 ± 0.165
-Lasso: Mean R² = 0.160 ± 0.165
-Random Forest: Mean R² = 0.044 ± 0.329
+Linear: Mean R² = -0.003 ± 0.365
+Ridge: Mean R² = 0.046 ± 0.316
+Lasso: Mean R² = 0.158 ± 0.155
+Random Forest: Mean R² = 0.079 ± 0.341
 
 === PC2 Results ===
-Linear: Mean R² = -0.943 ± 0.384
-Ridge: Mean R² = -0.790 ± 0.283
-Lasso: Mean R² = -0.214 ± 0.113
-Random Forest: Mean R² = 0.044 ± 0.329
-
-=== PC2 Results ===
-Linear: Mean R² = -0.943 ± 0.384
-Ridge: Mean R² = -0.790 ± 0.283
-Lasso: Mean R² = -0.214 ± 0.113
-Random Forest: Mean R² = -0.368 ± 0.639
+Linear: Mean R² = -0.924 ± 0.355
+Ridge: Mean R² = -0.781 ± 0.268
+Lasso: Mean R² = -0.210 ± 0.113
+Random Forest: Mean R² = -0.352 ± 0.627
 
 === PC3 Results ===
-Linear: Mean R² = -0.852 ± 0.838
-Ridge: Mean R² = -0.810 ± 0.831
-Lasso: Mean R² = -0.608 ± 0.670
-Random Forest: Mean R² = -0.368 ± 0.639
-
-=== PC3 Results ===
-Linear: Mean R² = -0.852 ± 0.838
-Ridge: Mean R² = -0.810 ± 0.831
-Lasso: Mean R² = -0.608 ± 0.670
-Random Forest: Mean R² = -0.488 ± 0.350
-Random Forest: Mean R² = -0.488 ± 0.350</code></pre>
+Linear: Mean R² = -0.870 ± 0.864
+Ridge: Mean R² = -0.823 ± 0.852
+Lasso: Mean R² = -0.609 ± 0.669
+Random Forest: Mean R² = -0.499 ± 0.371</code></pre>
 </div>
 </div>
 <p>Family leave policy had a limited ability to predict the primary dimensions for our data on attitudes towards women (PC1, specifically).</p>
 <p>Of the four models, Lasso performed the best, indicating an explained variance of 0.16. The variance between folds was high (0.165), with marginal significance (p = 0.09). This is a reasonable finding given the nature of attitudes and prejudices, which cannot be reduced to the result of a subset of policy. Classification tasks are, as we will see, somewhat better suited to this analysis.</p>
 </section>
 <section id="binary-classification" class="level3">
-<h3 class="anchored" data-anchor-id="binary-classification"><strong>Binary classification</strong></h3>
+<h3 class="anchored" data-anchor-id="binary-classification">Binary classification</h3>
 <p>We will now use binary classification to identify countries as either “conservative” or “progressive” in their attitudes towards women based on maternity leave policy data.</p>
 <p>Above, we created a median split in the PC1 data, classifying countries as either “conservative” or “progressive”. Here, we use the StratifiedKFold package from the SciKit Learn library in order to conduct binary classification using policy data as the input. Stratified KFold ensures that each “fold” (that is, each random sample of the data used for training) has an equal proportion of conservative to progressive countries. We know that the data is split 50/50 down the middle, so using KFold (which selects countries regardless of their classification) would introduce unecessary noise.</p>
 <p>Like the first regression, we’ll test multiple models in order to find the one best suited to our task.</p>
-<div id="c01807b0" class="cell" data-execution_count="5">
+<div id="c01807b0" class="cell" data-execution_count="6">
 <div class="cell-output cell-output-stdout">
 <pre><code>=== Binary Classification Results ===
 
 Logistic Regression:
-  Accuracy:  0.662 ± 0.151
-  Precision: 0.668 ± 0.150
-  Recall:    0.695 ± 0.158
-  F1:        0.671 ± 0.133
-  ROC-AUC:   0.700 ± 0.157
-
-Logistic Regression:
-  Accuracy:  0.662 ± 0.151
-  Precision: 0.668 ± 0.150
-  Recall:    0.695 ± 0.158
-  F1:        0.671 ± 0.133
-  ROC-AUC:   0.700 ± 0.157
+  Accuracy:  0.646 ± 0.151
+  Precision: 0.658 ± 0.142
+  Recall:    0.667 ± 0.188
+  F1:        0.647 ± 0.142
+  ROC-AUC:   0.700 ± 0.144
 
 Ridge Logistic:
   Accuracy:  0.677 ± 0.075
   Precision: 0.661 ± 0.099
   Recall:    0.757 ± 0.148
   F1:        0.693 ± 0.075
-  ROC-AUC:   0.752 ± 0.121
+  ROC-AUC:   0.757 ± 0.118
 
 Lasso Logistic:
   Accuracy:  0.662 ± 0.104
   Precision: 0.643 ± 0.129
   Recall:    0.719 ± 0.161
   F1:        0.671 ± 0.116
-  ROC-AUC:   0.771 ± 0.129
-
-Ridge Logistic:
-  Accuracy:  0.677 ± 0.075
-  Precision: 0.661 ± 0.099
-  Recall:    0.757 ± 0.148
-  F1:        0.693 ± 0.075
-  ROC-AUC:   0.752 ± 0.121
-
-Lasso Logistic:
-  Accuracy:  0.662 ± 0.104
-  Precision: 0.643 ± 0.129
-  Recall:    0.719 ± 0.161
-  F1:        0.671 ± 0.116
-  ROC-AUC:   0.771 ± 0.129
+  ROC-AUC:   0.788 ± 0.085
 
 Random Forest:
-  Accuracy:  0.662 ± 0.078
-  Precision: 0.645 ± 0.028
-  Recall:    0.738 ± 0.275
-  F1:        0.656 ± 0.142
-  ROC-AUC:   0.743 ± 0.064
-
-Random Forest:
-  Accuracy:  0.662 ± 0.078
-  Precision: 0.645 ± 0.028
-  Recall:    0.738 ± 0.275
-  F1:        0.656 ± 0.142
-  ROC-AUC:   0.743 ± 0.064
+  Accuracy:  0.692 ± 0.069
+  Precision: 0.680 ± 0.051
+  Recall:    0.767 ± 0.231
+  F1:        0.696 ± 0.098
+  ROC-AUC:   0.748 ± 0.078
 
 Hist Gradient Boosting:
-  Accuracy:  0.631 ± 0.090
-  Precision: 0.607 ± 0.071
+  Accuracy:  0.585 ± 0.062
+  Precision: 0.564 ± 0.056
   Recall:    0.657 ± 0.188
-  F1:        0.624 ± 0.130
-  ROC-AUC:   0.693 ± 0.080
-
-Hist Gradient Boosting:
-  Accuracy:  0.631 ± 0.090
-  Precision: 0.607 ± 0.071
-  Recall:    0.657 ± 0.188
-  F1:        0.624 ± 0.130
-  ROC-AUC:   0.693 ± 0.080
+  F1:        0.595 ± 0.108
+  ROC-AUC:   0.688 ± 0.082
 </code></pre>
 </div>
 </div>
 <p>The Ridge Logistic method output an ROC-AUC value of 0.771 ± 0.129. The ROC-AUC gives the probability that a model given one conservative and one progressive country, can accurately determine which of the two is conservative and which one is progressive. An ROC-AUC above 0.5 indicates the model was making informed judgements, rather than random guesses. This finding is quite notable, given the small size of our data set. It is possible to train a model to accurately classify a country as more progressive or conservative based on the generosity of its parental leave policy, though improvements can likely be made.</p>
 </section>
 <section id="multiclass-classification" class="level3">
-<h3 class="anchored" data-anchor-id="multiclass-classification"><strong>Multiclass classification</strong></h3>
+<h3 class="anchored" data-anchor-id="multiclass-classification">Multiclass classification</h3>
 <p>The process is quite similar to binary classification. Instead of predicting between two values in a binary variable, we want to classify countries into three tiers: conservative, moderate, and progressive.</p>
-<div id="d688aee7" class="cell" data-execution_count="6">
+<div id="d688aee7" class="cell" data-execution_count="7">
 <div class="cell-output cell-output-stdout">
 <pre><code>=== Multiclass Classification Results ===
 
 Logistic Regression:
   Accuracy:  0.415 ± 0.062
-  Precision: 0.418 ± 0.119
+  Precision: 0.412 ± 0.116
   Recall:    0.415 ± 0.062
-  F1:        0.396 ± 0.093
-  ROC-AUC:   0.533 ± 0.069
-
-Logistic Regression:
-  Accuracy:  0.415 ± 0.062
-  Precision: 0.418 ± 0.119
-  Recall:    0.415 ± 0.062
-  F1:        0.396 ± 0.093
-  ROC-AUC:   0.533 ± 0.069
+  F1:        0.393 ± 0.091
+  ROC-AUC:   0.542 ± 0.065
 
 Ridge Logistic:
   Accuracy:  0.431 ± 0.092
   Precision: 0.411 ± 0.122
   Recall:    0.431 ± 0.092
   F1:        0.401 ± 0.107
-  ROC-AUC:   0.538 ± 0.139
+  ROC-AUC:   0.542 ± 0.128
 
 Lasso Logistic:
-  Accuracy:  0.369 ± 0.058
-  Precision: 0.339 ± 0.109
-  Recall:    0.369 ± 0.058
-  F1:        0.341 ± 0.089
-  ROC-AUC:   0.523 ± 0.092
-
-Ridge Logistic:
-  Accuracy:  0.431 ± 0.092
-  Precision: 0.411 ± 0.122
-  Recall:    0.431 ± 0.092
-  F1:        0.401 ± 0.107
-  ROC-AUC:   0.538 ± 0.139
-
-Lasso Logistic:
-  Accuracy:  0.369 ± 0.058
-  Precision: 0.339 ± 0.109
-  Recall:    0.369 ± 0.058
-  F1:        0.341 ± 0.089
-  ROC-AUC:   0.523 ± 0.092
+  Accuracy:  0.369 ± 0.090
+  Precision: 0.333 ± 0.122
+  Recall:    0.369 ± 0.090
+  F1:        0.338 ± 0.106
+  ROC-AUC:   0.524 ± 0.099
 
 Random Forest:
   Accuracy:  0.323 ± 0.075
-  Precision: 0.305 ± 0.101
+  Precision: 0.313 ± 0.100
   Recall:    0.323 ± 0.075
-  F1:        0.306 ± 0.085
-  ROC-AUC:   0.528 ± 0.044
-
-Random Forest:
-  Accuracy:  0.323 ± 0.075
-  Precision: 0.305 ± 0.101
-  Recall:    0.323 ± 0.075
-  F1:        0.306 ± 0.085
-  ROC-AUC:   0.528 ± 0.044
+  F1:        0.306 ± 0.084
+  ROC-AUC:   0.529 ± 0.041
 </code></pre>
 </div>
 </div>
 <p>The model for the multiclass classification were much weaker than the binary classification model. Between three countries, one conservative, one moderate, and one progressive, the Ridge Logistic model was accurately able to predict their position 53.8% of the time, with p-value of 0.24. Essentially, this means the model’s predictions are no more accurate than random guessing.</p>
 </section>
 <section id="feature-importance-analysis" class="level3">
-<h3 class="anchored" data-anchor-id="feature-importance-analysis"><strong>Feature Importance Analysis</strong></h3>
+<h3 class="anchored" data-anchor-id="feature-importance-analysis">Feature Importance Analysis</h3>
 <p>While the multiclass classification task yielded results indistinguishable from random guessing, the binary classification successfully distinguished progressive from conservative countries (ROC-AUC ≈ 0.77). This suggests that policies can predict the <em>direction</em> of attitudes (progressive vs.&nbsp;conservative) but not fine-grained distinctions (moderate vs.&nbsp;extremes).</p>
 <p>We now examine which policy features are most important for this binary classification task. Feature importance scores reveal which policies have the strongest relationship with progressive vs.&nbsp;conservative attitudes toward women.</p>
-<div id="a1195b9c" class="cell" data-execution_count="11">
+<div id="a1195b9c" class="cell" data-execution_count="8">
 <div class="cell-output cell-output-display">
 <div>
 <figure class="figure">
@@ -587,27 +650,31 @@ Random Forest:
 <pre><code>
 Top Features Predicting PROGRESSIVE Attitudes:
                  Feature  Coefficient
-8                dadstoo     0.480915
-12         maternal_self     0.362957
-7   dismissal_prohibited     0.297970
-6         gvt_subsidized     0.173346
-13        mat_bfeed_6mon     0.148192
+8                dadstoo     0.484778
+12         maternal_self     0.363348
+7   dismissal_prohibited     0.294921
+6         gvt_subsidized     0.176509
+13        mat_bfeed_6mon     0.150425
 
 Top Features Predicting CONSERVATIVE Attitudes:
              Feature  Coefficient
-2   mtlv_pre_max_dur    -0.217866
-5       mtlv_ten_any    -0.158780
-10       maternal_ag    -0.004588</code></pre>
+2   mtlv_pre_max_dur    -0.210210
+5       mtlv_ten_any    -0.162473
+10       maternal_ag    -0.004370</code></pre>
 </div>
 </div>
 <p>The Ridge Logistic Regression coefficients reveal which policies are most strongly associated with progressive vs.&nbsp;conservative attitudes. Positive coefficients (green bars) indicate policies that predict more progressive attitudes, while negative coefficients (red bars) predict more conservative attitudes.</p>
-<p>Key insights from the model: - <strong>Positive coefficients</strong> show policies associated with gender-progressive countries. The policy feature most indicative of progressive attitudes was dadstoo, which represents whether or not social provisions are provided to encourage both mothers and fathers to participate in the child rearing process. paid_paternity was also positively correlated with progressive attitudes, indicating a strong relationship between progressive attitudes and the father’s freedom to care for a child. maternal_self, which represents mothers classified as self-employed, indicates that progressive countries are more willing to provide small producers, entrepreneurs, and family businesses with protections typically reserved for workers in large private or public firms. - <strong>Negative coefficients</strong> show policies associated with gender-conservative countries. mtlv_max_pre_dur represents the length of leave afforded to mothers before giving birth. Somewhat counterintuitively, it seems that greater length of leave is associated with less progressive attitudes.</p>
+<p>Key insights from the model:</p>
+<ul>
+<li><p><strong>Positive coefficients</strong> show policies associated with gender-progressive countries. The policy feature most indicative of progressive attitudes was dadstoo, which represents whether or not social provisions are provided to encourage both mothers and fathers to participate in the child rearing process. paid_paternity was also positively correlated with progressive attitudes, indicating a strong relationship between progressive attitudes and the father’s freedom to care for a child. maternal_self, which represents mothers classified as self-employed, indicates that progressive countries are more willing to provide small producers, entrepreneurs, and family businesses with protections typically reserved for workers in large private or public firms.</p></li>
+<li><p><strong>Negative coefficients</strong> show policies associated with gender-conservative countries. mtlv_max_pre_dur represents the length of leave afforded to mothers before giving birth. Somewhat counterintuitively, it seems that greater length of leave is associated with less progressive attitudes.</p></li>
+</ul>
 <p>Note that these are correlational patterns in cross-national data, not causal effects. The coefficients show which policies co-occur with certain attitude profiles, which could reflect cultural values that shape both policy design and public opinion. Additionally, the size of the data set limits the overall power of these findings, and likely contributed to the more counterintuitive findings.</p>
 </section>
 <section id="confusion-matrices" class="level3">
-<h3 class="anchored" data-anchor-id="confusion-matrices"><strong>Confusion Matrices</strong></h3>
+<h3 class="anchored" data-anchor-id="confusion-matrices">Confusion Matrices</h3>
 <p>While ROC-AUC tells us overall classification performance, confusion matrices show us exactly where the model makes mistakes. For binary classification, we can see how many conservative countries were misclassified as progressive (false positives) and vice versa (false negatives).</p>
-<div id="e9ba4d20" class="cell" data-execution_count="13">
+<div id="e9ba4d20" class="cell" data-execution_count="9">
 <div class="cell-output cell-output-stdout">
 <pre><code>=== BINARY CLASSIFICATION: Confusion Matrix ===
 </code></pre>
@@ -631,14 +698,13 @@ Accuracy: 69.23%</code></pre>
 </div>
 </section>
 <section id="conclusion" class="level3">
-<h3 class="anchored" data-anchor-id="conclusion"><strong>Conclusion</strong></h3>
+<h3 class="anchored" data-anchor-id="conclusion">Conclusion</h3>
 <p>We were able to develop a model which could somewhat reliably classify a country as progressive or conservative in its attitudes towards women based on that country’s specific maternal leave policies. The standard regression using policy features to predict a continuous variable for attitudes (PC1) indicates a small but significant effect size (R² = 0.16, p = 0.09). This means that the policies a country prioritizes has some relationship with the shared social attitudes among their citizens, but also that the reasons behind human beliefs are complex, and cannot be reduced to the result of a single factor, such as policy.</p>
 <p>The binary paradigm performed reasonably well, and was able to use policy features to distinguish between progressive and conservative countries approximately 77% of the time. A confusion matrix found that in a thousand trials, the model was able to accurately classify countries about 69.2% of the time.This speaks to the usefulness of the binary model, and its possible utility for policy makers interested in promoting more positive attitudes towards women in their countries.</p>
 </section>
-<a class="quarto-notebook-link" id="nblink-1" href="supervised-learning-preview.html#f9e9f0d1">Source: **Supervised learning**</a></div>
+<a class="quarto-notebook-link" id="nblink-1" href="supervised-learning-preview.html#f9e9f0d1">Source: Data Pre-processing</a></div>
 
 
-</section>
 
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
@@ -727,6 +793,11 @@ Accuracy: 69.23%</code></pre>
           if (link.dataset.originalHref !== undefined) {
             link.href = link.dataset.originalHref;
           }
+            // target, if specified
+            link.setAttribute("target", "_blank");
+            if (link.getAttribute("rel") === null) {
+              link.setAttribute("rel", "noopener");
+            }
         }
       }
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {

@@ -1,27 +1,29 @@
 ---
-title: "LLM usage log"
+title: "LLM Usage Log"
 ---
 
-This page can serve as a "catch-all" for LLM use cases that don’t involve content creation, such as reformatting your own ideas, commenting code that you wrote, or proofreading text, PDF summarization.
-
-LLM tools were used in the following way for the tasks below
+LLM tools were used in the following ways for the tasks below:
 
 ## Brainstorming
 
-* To create the initial idea, LLM tools were used to brainstorm ideas and provide feedback and refine the project plan.
+* To create the initial idea, LLM tools were used to brainstorm ideas based on interests, refine project plan, and suggest possible data sources
 
 ## Writing: 
 
-* Reformating text from bulleted lists into proses 
+* Reformating text from bulleted lists into proses
 * Proofreading
 * Text summarization for literature review 
-* Converting references into citation key format
 
 ## Code: 
 
 * Code commenting and explanatory documentation 
+* Making code more efficient given test code
+* Formatting text from PDF into Python code for country mapping
+* Formatting markdown for tables
 
-## Supervised learning:
 
-* Used LLM to learn more about supervised learning methods with a small dataset.
-* Introduced concept of KFold cross-validation. Used as a tutor to help write most of the supervised section, including the binary/multiclass classification and feature importance analysis.
+## Conceptual:
+
+* To confirm accurate understanding of algorithms by verifying interpretations of unsupervised learning sections (PCA, t-SNE, clustering) 
+* To understand how to conduct supervised learning methods with a small dataset
+  * Introduced concept of KFold cross-validation, used as a tutor to help write most of the supervised section, including the binary/multiclass classification and feature importance analysis

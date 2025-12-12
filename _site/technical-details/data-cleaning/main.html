@@ -1129,7 +1129,6 @@ div.csl-indent {
 <section id="policy-data" class="level1">
 <h1>Policy Data</h1>
 <div class="quarto-embed-nb-cell">
-<p><strong>Consider adding a link to the unsupervised learning section at the very bottom after site built</strong></p>
 <p>First we load the data from PROSPERED<span class="citation" data-cites="prospered"><sup><a href="#ref-prospered" role="doc-biblioref">3</a></sup></span> database in .csv file into Pandas dataframe. Since the data is not in tidy format, we must melt and pivot the data into tidy format first.</p>
 <div id="1931316d" class="cell" data-execution_count="40">
 <div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="co">#MAKE DATA INTO TIDY FORMAT</span></span>
@@ -2280,7 +2279,7 @@ dtype: object</code></pre>
 <p><strong>Note on forcing some data to binary:</strong></p>
 <p>In the future, we might like to see how the analysis could have been different if we had kept these levels for variables where we could quantify the levels uniformly (i.e.&nbsp;on a scale of 0-5, 0 could represent less favorable policies and 5 could represent most favorable policies). We considered going back into this section of the data cleaning to “undo” this step of forcing so many variables into binary rather than multi-class categorical data, but for the sake of time and since there was at least one variable that was originally binary, we proceeded as is. The reason we considered going back to edit these variables back to multi-class rather than binary is because they seemed to impact our unsupervised and supervised learning analyses. Specifically, when standardizing the variables for dimensionality reduction the variables with binary data became more reflective of how “rare” a country was in having or not having a policy relative to the other countries in the dataset. More on this is explained in the unsupervised learning section of this website.</p>
 </section>
-<a class="quarto-notebook-link" id="nblink-2" href="policy-data-cleaning-preview.html#bfe0a60b">Source: Merging Prospered with World Bank dataset</a></div>
+<a class="quarto-notebook-link" id="nblink-2" href="policy-data-cleaning-preview.html#73be3d69">Source: Merging Prospered with World Bank dataset</a></div>
 </section>
 <section id="merging-attitudes-and-policy-data" class="level1">
 <h1>Merging Attitudes and Policy Data</h1>
