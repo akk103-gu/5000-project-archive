@@ -1,7 +1,3 @@
----
-title: "Landing Page"
----
-
 # Project Overview
 
 Research tells us that countries have vastly different policies related to families, including maternity leave length, maternity leave requirements, and maternity leave wage replacement rates. When reviewing the literature on this topic, there seemed to be a pattern of countries who tended to offer more generous family policies and those who did not. At the same time, a pattern of differing attitudes towards women emerged among some of these countries in the scientific discussion on different countries' family policies. From this literature review, we aim to answer the following research question:
