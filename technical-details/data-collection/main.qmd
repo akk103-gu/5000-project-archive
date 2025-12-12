@@ -6,12 +6,6 @@ format:
 bibliography: ../../assets/references.bib
 ---
 
-**Ensure what's written here allows anyone else in the future to replicate this work**
-
-**Add citations for data sources**
-
-**Andrew steps to obtain data**
-
 To answer our research question with data-driven insights, we downloaded tabular data files from publicly available sources online for machine-learning based analysis. The data we collected for analysis was primarily tabular data with different sources providing different variables of interest as we investigated our research question. For the data that was collected and analyzed for this project, we downloaded and directly added these files to our Git repository for easy access during later analyses.
 
 ## Data on Family Policy by Country

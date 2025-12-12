@@ -914,7 +914,7 @@
     "href": "technical-details/data-collection/main.html",
     "title": "Data Collection",
     "section": "",
-    "text": "Ensure what’s written here allows anyone else in the future to replicate this work\nAdd citations for data sources\nAndrew steps to obtain data\nTo answer our research question with data-driven insights, we downloaded tabular data files from publicly available sources online for machine-learning based analysis. The data we collected for analysis was primarily tabular data with different sources providing different variables of interest as we investigated our research question. For the data that was collected and analyzed for this project, we downloaded and directly added these files to our Git repository for easy access during later analyses."
+    "text": "To answer our research question with data-driven insights, we downloaded tabular data files from publicly available sources online for machine-learning based analysis. The data we collected for analysis was primarily tabular data with different sources providing different variables of interest as we investigated our research question. For the data that was collected and analyzed for this project, we downloaded and directly added these files to our Git repository for easy access during later analyses."
   },
   {
     "objectID": "technical-details/data-collection/main.html#data-on-family-policy-by-country",
