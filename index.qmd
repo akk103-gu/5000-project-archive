@@ -14,7 +14,7 @@ Research tells us that countries have vastly different policies related to famil
 # Authors
 
 ## Andrew Kim
-First-year student in the Data Science and Analytics program. Currently interested in studying labor statistics. Thinks computers are just alright. 
+I am a first year graduate student at Georgetown University in the Data Science and Analytics (DSAN) Master's of Science program. My background is in Psychology, with a particular focus on disorders of personality. In my senior year of undergrad, I took my first programming course, with the intention of bringing quantitative skills into the social sciences. Currently, I am interested in researching labor statistics, and continuing my studies into personality disorders.
 
 
 ## Dana Kim
